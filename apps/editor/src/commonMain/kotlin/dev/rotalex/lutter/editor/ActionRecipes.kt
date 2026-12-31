@@ -357,22 +357,52 @@ private fun recipeValue(
 ): Value? {
     val trimmed = text.trim()
     return when (type) {
-        TypeRef.Str -> trimmed.takeIf { it.isNotEmpty() }?.let { Value.Str(it) }
-        TypeRef.Url -> trimmed.takeIf { it.isNotEmpty() }?.let { Value.Url(it) }
-        TypeRef.Bool ->
+        TypeRef.Str -> {
+            trimmed.takeIf { it.isNotEmpty() }?.let { Value.Str(it) }
+        }
+
+        TypeRef.Url -> {
+            trimmed.takeIf { it.isNotEmpty() }?.let { Value.Url(it) }
+        }
+
+        TypeRef.Bool -> {
             when (trimmed.lowercase()) {
                 "true", "on", "yes" -> Value.Bool(true)
                 "false", "off", "no" -> Value.Bool(false)
                 else -> null
             }
+        }
 
-        TypeRef.Int32 -> trimmed.toIntOrNull()?.let { Value.Int32(it) }
-        TypeRef.Int64 -> trimmed.toLongOrNull()?.let { Value.Int64(it) }
-        TypeRef.Float32 -> trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Float32(it) }
-        TypeRef.Float64 -> trimmed.toDoubleOrNull()?.takeIf { it.isFinite() }?.let { Value.Float64(it) }
-        TypeRef.Dp -> trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Dp(it) }
-        TypeRef.Sp -> trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Sp(it) }
-        is TypeRef.Nullable -> recipeValue(type.inner, text)
-        else -> null
+        TypeRef.Int32 -> {
+            trimmed.toIntOrNull()?.let { Value.Int32(it) }
+        }
+
+        TypeRef.Int64 -> {
+            trimmed.toLongOrNull()?.let { Value.Int64(it) }
+        }
+
+        TypeRef.Float32 -> {
+            trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Float32(it) }
+        }
+
+        TypeRef.Float64 -> {
+            trimmed.toDoubleOrNull()?.takeIf { it.isFinite() }?.let { Value.Float64(it) }
+        }
+
+        TypeRef.Dp -> {
+            trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Dp(it) }
+        }
+
+        TypeRef.Sp -> {
+            trimmed.toFloatOrNull()?.takeIf { it.isFinite() }?.let { Value.Sp(it) }
+        }
+
+        is TypeRef.Nullable -> {
+            recipeValue(type.inner, text)
+        }
+
+        else -> {
+            null
+        }
     }
 }

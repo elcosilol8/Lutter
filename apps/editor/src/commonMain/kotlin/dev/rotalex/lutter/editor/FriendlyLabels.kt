@@ -59,7 +59,9 @@ private fun splitKeyWords(key: String): List<String> {
                 current.append(char.lowercaseChar())
             }
 
-            else -> current.append(char)
+            else -> {
+                current.append(char)
+            }
         }
     }
     if (current.isNotEmpty()) words += current.toString()

@@ -113,8 +113,14 @@ internal fun StatePane(
         }
         val opening: Value? =
             when (val parsed = initialEdit(initial)) {
-                is InitialEdit.Literal -> parsed.value
-                InitialEdit.Absent -> null
+                is InitialEdit.Literal -> {
+                    parsed.value
+                }
+
+                InitialEdit.Absent -> {
+                    null
+                }
+
                 is InitialEdit.Unparseable -> {
                     failure = parsed.message
                     return
@@ -178,13 +184,17 @@ internal fun StatePane(
                         onCommit = { text ->
                             val parsed: InitialEdit = initialEdit(text)
                             when (parsed) {
-                                is InitialEdit.Literal ->
+                                is InitialEdit.Literal -> {
                                     report(session.putState(page.id, row.decl.copy(initial = parsed.value)))
+                                }
 
-                                InitialEdit.Absent ->
+                                InitialEdit.Absent -> {
                                     report(session.putState(page.id, row.decl.copy(initial = null)))
+                                }
 
-                                is InitialEdit.Unparseable -> failure = parsed.message
+                                is InitialEdit.Unparseable -> {
+                                    failure = parsed.message
+                                }
                             }
                         },
                     )

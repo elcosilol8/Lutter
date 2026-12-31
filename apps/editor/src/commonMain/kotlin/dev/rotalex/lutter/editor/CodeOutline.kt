@@ -115,7 +115,9 @@ internal fun codeOutline(content: String): List<CodeDeclaration> {
                 CodeDeclarationKind.OBJECT,
                 CodeDeclarationKind.INTERFACE,
                 -> BlockKind.TYPE
+
                 CodeDeclarationKind.FUNCTION -> BlockKind.FUNCTION
+
                 else -> BlockKind.OTHER
             },
             blocks,
@@ -240,7 +242,10 @@ private fun constructorProperties(
     var close = line.length
     for (index in open until line.length) {
         when (line[index]) {
-            '(' -> level++
+            '(' -> {
+                level++
+            }
+
             ')' -> {
                 level--
                 if (level == 0) {
@@ -279,7 +284,10 @@ private fun trackBlocks(
                 blocks += if (firstBrace) firstBraceKind else BlockKind.OTHER
                 firstBrace = false
             }
-            '}' -> if (blocks.isNotEmpty()) blocks.removeAt(blocks.lastIndex)
+
+            '}' -> {
+                if (blocks.isNotEmpty()) blocks.removeAt(blocks.lastIndex)
+            }
         }
     }
 }
@@ -298,11 +306,26 @@ private fun blankLiteralsAndComments(content: String): String {
         val rest: String = content.substring(index)
         index +=
             when {
-                rest.startsWith("//") -> blankUntil(content, index, blanked) { it == '\n' }
-                rest.startsWith("/*") -> blankBlockComment(content, index, blanked)
-                rest.startsWith("\"\"\"") -> blankRawString(content, index, blanked)
-                content[index] == '"' -> blankQuoted(content, index, blanked, '"')
-                content[index] == '\'' -> blankQuoted(content, index, blanked, '\'')
+                rest.startsWith("//") -> {
+                    blankUntil(content, index, blanked) { it == '\n' }
+                }
+
+                rest.startsWith("/*") -> {
+                    blankBlockComment(content, index, blanked)
+                }
+
+                rest.startsWith("\"\"\"") -> {
+                    blankRawString(content, index, blanked)
+                }
+
+                content[index] == '"' -> {
+                    blankQuoted(content, index, blanked, '"')
+                }
+
+                content[index] == '\'' -> {
+                    blankQuoted(content, index, blanked, '\'')
+                }
+
                 else -> {
                     blanked.append(content[index])
                     1
@@ -342,12 +365,14 @@ private fun blankBlockComment(
                 blanked.append("  ")
                 index += 2
             }
+
             content.startsWith("*/", index) -> {
                 depth--
                 blanked.append("  ")
                 index += 2
                 if (depth == 0) break
             }
+
             else -> {
                 blanked.append(if (content[index] == '\n') '\n' else ' ')
                 index++

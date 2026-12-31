@@ -201,15 +201,16 @@ internal fun ActionPane(
 
         graph.rows().forEach { row ->
             when (row) {
-                is ActionRow.Branch ->
+                is ActionRow.Branch -> {
                     Text(
                         text = row.name.value,
                         style = MaterialTheme.typography.labelMedium,
                         color = theme.onSurfaceVariant,
                         modifier = Modifier.padding(start = (12 * row.depth).dp, top = 4.dp),
                     )
+                }
 
-                is ActionRow.Slot ->
+                is ActionRow.Slot -> {
                     SlotRow(
                         slot = row,
                         choices = choices,
@@ -227,8 +228,9 @@ internal fun ActionPane(
                             ) { failure = it }
                         },
                     )
+                }
 
-                is ActionRow.Step ->
+                is ActionRow.Step -> {
                     StepRow(
                         row = row,
                         graph = graph,
@@ -257,6 +259,7 @@ internal fun ActionPane(
                             ) { failure = it }
                         },
                     )
+                }
             }
         }
 
@@ -362,7 +365,7 @@ private fun ArgumentSection(
         val address = step.address
         val tag = "action-arg:$address:${field.key.value}"
         when (field.kind) {
-            ArgKind.Literal ->
+            ArgKind.Literal -> {
                 LiteralArg(
                     tag = tag,
                     label = field.label(),
@@ -379,8 +382,9 @@ private fun ArgumentSection(
                     },
                     onCommit = { text -> commit(session, node.id, event, step.path, field.key, text, onFailure) },
                 )
+            }
 
-            ArgKind.State ->
+            ArgKind.State -> {
                 StateArg(
                     tag = tag,
                     label = field.label(),
@@ -394,8 +398,9 @@ private fun ArgumentSection(
                         ) { onFailure(it) }
                     },
                 )
+            }
 
-            ArgKind.Positional ->
+            ArgKind.Positional -> {
                 PositionalArgs(
                     session = session,
                     node = node,
@@ -406,6 +411,7 @@ private fun ArgumentSection(
                     document = document,
                     onFailure = onFailure,
                 )
+            }
         }
     }
 }
@@ -834,7 +840,9 @@ private fun RecipeSection(
                     onAdd(result.step, result.summary)
                 }
 
-                is RecipeResult.Invalid -> problem = result.message
+                is RecipeResult.Invalid -> {
+                    problem = result.message
+                }
             }
         },
         modifier = Modifier.testTag("action-recipe-add"),
@@ -875,13 +883,14 @@ private fun RecipeFields(
             )
         }
 
-        RecipeKind.ShowMessage ->
+        RecipeKind.ShowMessage -> {
             RecipeTextField(
                 tag = "action-recipe-message",
                 label = "Message",
                 value = draft.message,
                 onValue = { onDraft(draft.copy(message = it)) },
             )
+        }
 
         RecipeKind.GoToPage -> {
             if (pages.isEmpty()) {
@@ -905,7 +914,9 @@ private fun RecipeFields(
             }
         }
 
-        RecipeKind.GoBack -> Unit
+        RecipeKind.GoBack -> {
+            Unit
+        }
 
         RecipeKind.ChangeValue, RecipeKind.FlipOnOff -> {
             val eligible = recipeStates(draft.kind, states)
