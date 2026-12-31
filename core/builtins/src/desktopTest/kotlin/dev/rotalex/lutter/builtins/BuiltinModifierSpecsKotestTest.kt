@@ -93,8 +93,8 @@ class BuiltinModifierSpecsKotestTest :
             ClipModifier.spec.emit.function.packageName shouldBe "androidx.compose.ui.draw"
         }
 
-        test("the set is the plan's fifteen, and no type is claimed twice") {
-            specs.size shouldBe 15
+        test("the set is the plan's twenty-five, and no type is claimed twice") {
+            specs.size shouldBe 25
             specs.map { it.type }.toSet().size shouldBe specs.size
             specs.map { it.type.value }.sorted() shouldBe
                 listOf(
@@ -135,7 +135,7 @@ class BuiltinModifierSpecsKotestTest :
             specs.forEach { spec ->
                 schema.modifiers[spec.type] shouldBeSameInstanceAs spec
             }
-            schema.modifiers.all().size shouldBe 15
+            schema.modifiers.all().size shouldBe 25
             schema.types[AlignmentSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
             schema.types[ShapeSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
         }

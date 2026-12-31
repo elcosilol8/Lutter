@@ -38,6 +38,7 @@ dependencies {
 
     implementation(project(":tools:plugin-container"))
 
+    testImplementation(kotlin("test"))
     testImplementation(platform(libs.junit.jupiter))
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
