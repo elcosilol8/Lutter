@@ -267,6 +267,7 @@ private fun CodeFileView(
     val scope = rememberCoroutineScope()
     var query: String by remember { mutableStateOf("") }
     var highlightLine: Int? by remember { mutableStateOf(null) }
+    var toolsOpen: Boolean by remember { mutableStateOf(false) }
     val matches: List<Int> = remember(lines, query) { codeSearchMatches(lines, query) }
     val matchedLines: Set<Int> = remember(matches) { matches.toSet() }
 
@@ -290,8 +291,15 @@ private fun CodeFileView(
             color = theme.primary,
             modifier = Modifier.testTag("code-active-path"),
         )
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        TextButton(
+            onClick = { toolsOpen = !toolsOpen },
+            modifier = Modifier.testTag("code-tools-toggle"),
+        ) {
+            Text(if (toolsOpen) "Hide outline and search" else "Outline and search")
+        }
+        if (toolsOpen) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -356,6 +364,7 @@ private fun CodeFileView(
                     )
                 }
             }
+        }
         }
         if (lines.isEmpty()) {
             Text(
