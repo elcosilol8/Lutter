@@ -138,18 +138,6 @@ public fun CodeScreen(
                     remember(current.resolved, packageName) {
                         generatedCode(session.schema, current.resolved, packageName)
                     }
-                Text(
-                    text =
-                        when {
-                            view.failure != null -> "The generator failed · package $packageName"
-                            view.isEmpty -> "Nothing was generated · package $packageName"
-                            else -> "${view.files.size} files · package $packageName · read-only"
-                        },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = theme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),
-                )
-
                 view.failure?.let { reason ->
                     Text(
                         text = "This is a bug in the generator, not in your document: $reason",
@@ -277,12 +265,6 @@ private fun CodeFileView(
                 .padding(10.dp)
                 .testTag("code:${file.path}"),
     ) {
-        Text(
-            text = "${file.path} · ${lines.size} lines · read-only",
-            style = MaterialTheme.typography.labelLarge,
-            color = theme.primary,
-            modifier = Modifier.testTag("code-active-path"),
-        )
         TextButton(
             onClick = { toolsOpen = !toolsOpen },
             modifier = Modifier.testTag("code-tools-toggle"),
