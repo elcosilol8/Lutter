@@ -18,7 +18,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -199,7 +199,7 @@ private fun CodeBrowser(
     val active: GeneratedFile = files[activeIndex]
 
     Column(modifier.fillMaxWidth()) {
-        ScrollableTabRow(
+        PrimaryScrollableTabRow(
             selectedTabIndex = activeIndex,
             modifier = Modifier.fillMaxWidth().testTag("code-tabs"),
             containerColor = theme.surfaceVariant,
