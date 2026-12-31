@@ -174,7 +174,6 @@ public object FlutterLosses {
             }
 
             else -> {
-                Unit
             }
         }
         val elevation = node.numberPropOrNull("elevation")

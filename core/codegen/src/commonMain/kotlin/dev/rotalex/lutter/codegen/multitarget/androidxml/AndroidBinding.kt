@@ -411,7 +411,6 @@ internal fun androidListenerWiringLines(
             }
 
             else -> {
-                Unit
             }
         }
     }

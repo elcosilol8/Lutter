@@ -428,7 +428,6 @@ internal fun analyzeComposeNode(
         }
 
         else -> {
-            Unit
         }
     }
     if (parentKind == "Scaffold" && node.slot == null && node.kind in setOf("TopBar", "BottomBar", "Fab")) {

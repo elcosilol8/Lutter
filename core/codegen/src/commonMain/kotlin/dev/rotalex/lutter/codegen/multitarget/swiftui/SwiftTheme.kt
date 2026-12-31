@@ -279,7 +279,6 @@ public object SwiftTheme {
                 }
 
                 else -> {
-                    Unit
                 }
             }
         }

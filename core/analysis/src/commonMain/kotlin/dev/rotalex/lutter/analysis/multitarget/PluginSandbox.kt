@@ -90,7 +90,6 @@ public fun normalizeSandboxPath(path: String): String? {
     for (segment in cleaned.split('/')) {
         when (segment) {
             "", "." -> {
-                Unit
             }
 
             ".." -> {

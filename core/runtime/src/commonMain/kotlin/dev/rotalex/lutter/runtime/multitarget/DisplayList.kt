@@ -418,7 +418,6 @@ public class MtPainter(
             }
 
             else -> {
-                Unit
             }
         }
         val borderWidth = node.number("borderWidth", 0.0)

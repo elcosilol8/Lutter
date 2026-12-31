@@ -140,7 +140,6 @@ public object MtTokens {
                 }
 
                 is MtTokenResolution.Resolved -> {
-                    Unit
                 }
             }
         }

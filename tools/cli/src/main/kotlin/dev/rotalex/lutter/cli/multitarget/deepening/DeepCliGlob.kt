@@ -35,7 +35,6 @@ public object DeepCliGlob {
         for (segment in unified.split('/')) {
             when (segment) {
                 "", "." -> {
-                    Unit
                 }
 
                 ".." -> {

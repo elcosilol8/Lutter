@@ -411,7 +411,6 @@ public object MtPaths {
         for (segment in replaced.split('/')) {
             when (segment) {
                 "", "." -> {
-                    Unit
                 }
 
                 ".." -> {

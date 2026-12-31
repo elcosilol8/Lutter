@@ -175,7 +175,6 @@ internal fun composeTypographyLines(
             }
 
             else -> {
-                Unit
             }
         }
     }

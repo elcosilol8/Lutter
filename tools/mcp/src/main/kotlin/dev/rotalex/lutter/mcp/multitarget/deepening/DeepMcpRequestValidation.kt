@@ -495,7 +495,6 @@ public object DeepMcpRequestValidator {
         }
         when (spec.kind) {
             DeepMcpRequestFieldKind.STRING -> {
-                Unit
             }
 
             DeepMcpRequestFieldKind.INT -> {

@@ -392,7 +392,6 @@ public class MtRuntime(
             }
 
             "Tabs", "BottomBar" -> {
-                Unit
             }
 
             "ListItem" -> {
@@ -435,7 +434,6 @@ public class MtRuntime(
             }
 
             else -> {
-                Unit
             }
         }
         for (gesture in recognized) {

@@ -261,7 +261,6 @@ public object FlutterValidation {
             }
 
             else -> {
-                Unit
             }
         }
         val opacity = node.numberPropOrNull("opacity")

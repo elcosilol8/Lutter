@@ -397,7 +397,6 @@ public class DpIntervalSet {
                 }
 
                 range.low <= existing.low && range.high >= existing.high -> {
-                    Unit
                 }
 
                 range.low > existing.low && range.high < existing.high -> {

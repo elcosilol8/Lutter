@@ -573,7 +573,6 @@ public object McpValidator {
             }
 
             else -> {
-                Unit
             }
         }
     }

@@ -518,7 +518,6 @@ public object DeepCliArgValidator {
         }
         when (spec.kind) {
             DeepCliArgFieldKind.STRING -> {
-                Unit
             }
 
             DeepCliArgFieldKind.INT -> {

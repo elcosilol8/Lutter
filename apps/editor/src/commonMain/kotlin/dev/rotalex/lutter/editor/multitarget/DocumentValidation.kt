@@ -201,7 +201,6 @@ public object MtDocumentValidation {
             val capability = MtCapabilityMatrix.capability(target, node.kind)
             when (capability.support) {
                 MtSupport.FULL -> {
-                    Unit
                 }
 
                 MtSupport.UNSUPPORTED -> {

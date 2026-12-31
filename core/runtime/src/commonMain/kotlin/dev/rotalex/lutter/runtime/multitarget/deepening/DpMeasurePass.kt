@@ -405,7 +405,6 @@ public object DpMeasurePass {
         val placedChildren = mutableListOf<DpPlacedNode2>()
         when (node.kind) {
             DpLayoutKind.Leaf -> {
-                Unit
             }
 
             DpLayoutKind.Row, DpLayoutKind.Column -> {

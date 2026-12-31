@@ -394,7 +394,6 @@ public class MtMcpServer(
             }
 
             else -> {
-                Unit
             }
         }
     }

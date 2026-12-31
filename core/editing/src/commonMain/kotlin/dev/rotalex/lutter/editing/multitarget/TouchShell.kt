@@ -582,7 +582,6 @@ public object GripLayout {
             }
 
             else -> {
-                Unit
             }
         }
         return TouchRect(left, top, right, bottom)

@@ -644,7 +644,6 @@ public object DockLayout {
         fun walk(current: LayoutNode) {
             when (current) {
                 is LayoutNode.Leaf -> {
-                    Unit
                 }
 
                 is LayoutNode.Tabs -> {

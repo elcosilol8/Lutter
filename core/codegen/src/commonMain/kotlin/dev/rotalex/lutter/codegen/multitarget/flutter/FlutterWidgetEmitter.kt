@@ -516,7 +516,6 @@ public class FlutterWidgetEmitter(
             }
 
             else -> {
-                Unit
             }
         }
         node.prop("color")?.let { colorValue ->
@@ -780,7 +779,6 @@ public class FlutterWidgetEmitter(
                 }
 
                 else -> {
-                    Unit
                 }
             }
         }

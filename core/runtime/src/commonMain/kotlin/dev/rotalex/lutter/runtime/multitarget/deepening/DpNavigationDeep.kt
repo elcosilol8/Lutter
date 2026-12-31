@@ -220,7 +220,6 @@ public class DpNavigator(
             for ((name, guard) in guards) {
                 when (val decision = guard.check(current, candidate)) {
                     DpGuardDecision.Allow -> {
-                        Unit
                     }
 
                     is DpGuardDecision.Block -> {

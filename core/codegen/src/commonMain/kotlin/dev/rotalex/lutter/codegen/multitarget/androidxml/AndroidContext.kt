@@ -67,7 +67,6 @@ internal class AndroidResourceCollector(
                 }
 
                 else -> {
-                    Unit
                 }
             }
         }

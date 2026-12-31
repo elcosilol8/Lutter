@@ -354,7 +354,6 @@ public object FlutterStateGenerator {
                     }
 
                     else -> {
-                        Unit
                     }
                 }
             }

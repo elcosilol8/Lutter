@@ -921,7 +921,6 @@ public class MtGestureRecognizer(
                         }
 
                         longPressFired -> {
-                            Unit
                         }
 
                         distance <= touchSlop -> {
@@ -951,7 +950,6 @@ public class MtGestureRecognizer(
             }
 
             else -> {
-                Unit
             }
         }
         return out

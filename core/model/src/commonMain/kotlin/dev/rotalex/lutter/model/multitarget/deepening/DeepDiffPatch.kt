@@ -776,7 +776,6 @@ public object DeepPatcher {
                 }
 
                 else -> {
-                    Unit
                 }
             }
             result.add(op)
@@ -874,7 +873,6 @@ public object DeepMerger {
                 val theirsValue = theirsNode.prop(name)
                 when {
                     oursValue == theirsValue -> {
-                        Unit
                     }
 
                     baseValue == oursValue -> {
@@ -882,7 +880,6 @@ public object DeepMerger {
                     }
 
                     baseValue == theirsValue -> {
-                        Unit
                     }
 
                     else -> {
@@ -942,7 +939,6 @@ public object DeepMerger {
             val theirsValue = theirs.theme.tokens[name]
             when {
                 oursValue == theirsValue -> {
-                    Unit
                 }
 
                 baseValue == oursValue -> {
@@ -955,7 +951,6 @@ public object DeepMerger {
                 }
 
                 baseValue == theirsValue -> {
-                    Unit
                 }
 
                 else -> {

@@ -187,7 +187,6 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
             }
 
             else -> {
-                Unit
             }
         }
         for (child in node.children) visit(child)

@@ -227,7 +227,6 @@ internal fun collectAndroidListenerMethods(root: MtNode): List<AndroidListenerMe
             }
 
             else -> {
-                Unit
             }
         }
         for (child in node.children) visit(child)

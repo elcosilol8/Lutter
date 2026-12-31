@@ -484,7 +484,6 @@ public object FlutterControls {
             }
 
             else -> {
-                Unit
             }
         }
         if (widget == "ChoiceChip" || widget == "InputChip") {

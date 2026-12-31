@@ -401,7 +401,6 @@ internal fun analyzeAndroidNode(
         }
 
         else -> {
-            Unit
         }
     }
     if (parentKind == "Scaffold" &&

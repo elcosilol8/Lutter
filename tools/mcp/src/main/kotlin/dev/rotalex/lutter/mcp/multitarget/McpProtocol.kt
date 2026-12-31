@@ -264,7 +264,6 @@ public object McpPaths {
         for (segment in replaced.split('/')) {
             when (segment) {
                 "", "." -> {
-                    Unit
                 }
 
                 ".." -> {

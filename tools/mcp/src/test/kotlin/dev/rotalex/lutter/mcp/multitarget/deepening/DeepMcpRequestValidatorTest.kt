@@ -116,7 +116,6 @@ class DeepMcpRequestValidatorTest {
                 }
 
                 else -> {
-                    Unit
                 }
             }
         }

@@ -468,7 +468,6 @@ public object DpFlexSolver {
         var between = gap
         when (arrangement) {
             MtArrangement.Start -> {
-                Unit
             }
 
             MtArrangement.Center -> {

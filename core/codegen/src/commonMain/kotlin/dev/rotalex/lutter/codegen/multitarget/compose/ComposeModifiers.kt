@@ -65,7 +65,6 @@ internal fun composeSizeParts(
         }
 
         else -> {
-            Unit
         }
     }
     val fillHeight = node.prop("fillMaxHeight")
@@ -83,7 +82,6 @@ internal fun composeSizeParts(
         }
 
         else -> {
-            Unit
         }
     }
     val width = composeDpExpr(node, ctx, "width")

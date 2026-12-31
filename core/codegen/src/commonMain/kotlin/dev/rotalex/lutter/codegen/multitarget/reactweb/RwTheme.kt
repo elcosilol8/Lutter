@@ -350,7 +350,6 @@ internal object RwTheme {
             }
 
             else -> {
-                Unit
             }
         }
     }

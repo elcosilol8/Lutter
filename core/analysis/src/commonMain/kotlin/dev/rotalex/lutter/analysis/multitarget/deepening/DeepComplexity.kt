@@ -639,7 +639,6 @@ public object DeepStatsExtractor {
                     }
 
                     else -> {
-                        Unit
                     }
                 }
             }

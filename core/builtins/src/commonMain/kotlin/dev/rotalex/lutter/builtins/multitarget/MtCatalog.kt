@@ -4930,7 +4930,6 @@ public object MtCatalog {
             }
 
             ChildPolicy.MULTIPLE, ChildPolicy.SLOTS -> {
-                Unit
             }
         }
         if (target != null) {
@@ -4959,7 +4958,6 @@ public object MtCatalog {
                 }
 
                 else -> {
-                    Unit
                 }
             }
         }

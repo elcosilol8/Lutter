@@ -187,7 +187,6 @@ public fun mtPredictLosses(
         val capability = MtCapabilityMatrix.capability(target, node.kind)
         when (capability.support) {
             MtSupport.FULL -> {
-                Unit
             }
 
             MtSupport.UNSUPPORTED -> {
@@ -236,7 +235,6 @@ public fun mtPredictLosses(
             val propCapability = MtPropMatrix.capability(target, prop.name)
             when (propCapability.support) {
                 MtSupport.FULL -> {
-                    Unit
                 }
 
                 MtSupport.UNSUPPORTED -> {

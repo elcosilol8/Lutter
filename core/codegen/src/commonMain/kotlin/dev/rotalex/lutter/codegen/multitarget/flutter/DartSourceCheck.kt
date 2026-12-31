@@ -62,7 +62,6 @@ public object DartSourceCheck {
                 }
 
                 inLineComment -> {
-                    Unit
                 }
 
                 inBlockComment -> {

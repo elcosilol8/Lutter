@@ -122,7 +122,6 @@ public class AndroidXmlBackend(
             }
 
             AndroidHostType.LAYOUTS_ONLY -> {
-                Unit
             }
         }
         if (normalized.generateReadme) {

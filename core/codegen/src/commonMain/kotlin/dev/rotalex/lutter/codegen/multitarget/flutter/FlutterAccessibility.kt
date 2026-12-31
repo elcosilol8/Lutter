@@ -184,7 +184,6 @@ public object FlutterAccessibility {
             }
 
             else -> {
-                Unit
             }
         }
         if (isTappable(node)) {
