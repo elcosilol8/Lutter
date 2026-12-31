@@ -249,7 +249,7 @@ class ShortcutsPaletteTest {
         assertTrue(matcher.isPending())
         val matched = matcher.feed(second, 200L)
         assertTrue(matched is SequenceMatcher.Result.Matched)
-        assertEquals("file.saveAll", (matched as SequenceMatcher.Result.Matched).commandId)
+        assertEquals("file.saveAll", matched.commandId)
     }
 
     @Test

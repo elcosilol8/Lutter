@@ -84,14 +84,14 @@ class DesktopPanelsTest {
         assertEquals(listOf("layers", "canvas"), DockLayout.panelIds(left))
         val bottom = DockLayout.split(leaf("canvas"), "canvas", "console", DockSide.BOTTOM)
         assertTrue(bottom is LayoutNode.Split)
-        assertEquals(SplitOrientation.VERTICAL, (bottom as LayoutNode.Split).orientation)
+        assertEquals(SplitOrientation.VERTICAL, bottom.orientation)
     }
 
     @Test
     fun addTabConvertsLeaf() {
         val tabbed = DockLayout.addTab(leaf("canvas"), "canvas", "preview")
         assertTrue(tabbed is LayoutNode.Tabs)
-        assertEquals("preview", (tabbed as LayoutNode.Tabs).activePanel())
+        assertEquals("preview", tabbed.activePanel())
         val more = DockLayout.addTab(tabbed, "canvas", "diff")
         assertEquals(listOf("canvas", "preview", "diff"), DockLayout.panelIds(more))
     }

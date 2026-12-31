@@ -197,14 +197,14 @@ class TouchShellTest {
         val top = SheetPhysics.topOffsetFor(config.detents[2], 800f, 800f) + 30f
         val result = SheetPhysics.release(top, 0f, 800f, 800f, config)
         assertTrue(result is SheetRelease.Settle)
-        assertEquals("full", (result as SheetRelease.Settle).detent.name)
+        assertEquals("full", result.detent.name)
     }
 
     @Test
     fun sheetReleaseUpwardFlingExpands() {
         val result = SheetPhysics.release(500f, -2400f, 800f, 800f)
         assertTrue(result is SheetRelease.Settle)
-        assertEquals("full", (result as SheetRelease.Settle).detent.name)
+        assertEquals("full", result.detent.name)
     }
 
     @Test
@@ -321,7 +321,7 @@ class TouchShellTest {
         val planner = HapticPlanner(HapticSettings(reducedMotion = true))
         val decision = planner.plan(HapticEvent.SUCCESS, 0L, patternName = "successRise")
         assertTrue(decision is HapticDecision.Play)
-        val pattern = (decision as HapticDecision.Play).pattern
+        val pattern = decision.pattern
         assertEquals(1, pattern.pulses.size)
         assertTrue(pattern.peakAmplitude <= 80)
     }
@@ -345,7 +345,7 @@ class TouchShellTest {
                 samples(Triple(10f, 10f, 0L), Triple(11f, 10f, 600L)),
             )
         assertTrue(gesture is TouchGesture.LongPress)
-        assertEquals(600L, (gesture as TouchGesture.LongPress).durationMs)
+        assertEquals(600L, gesture.durationMs)
     }
 
     @Test
@@ -360,7 +360,7 @@ class TouchShellTest {
                 ),
             )
         assertTrue(gesture is TouchGesture.Drag)
-        assertEquals(90f, (gesture as TouchGesture.Drag).totalDelta.x)
+        assertEquals(90f, gesture.totalDelta.x)
     }
 
     @Test
@@ -370,7 +370,7 @@ class TouchShellTest {
                 samples(Triple(0f, 100f, 0L), Triple(80f, 100f, 50L), Triple(160f, 100f, 90L)),
             )
         assertTrue(gesture is TouchGesture.Swipe)
-        assertEquals(TouchEdge.RIGHT, (gesture as TouchGesture.Swipe).edge)
+        assertEquals(TouchEdge.RIGHT, gesture.edge)
     }
 
     @Test

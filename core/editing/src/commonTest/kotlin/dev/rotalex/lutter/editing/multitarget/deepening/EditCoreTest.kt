@@ -53,7 +53,7 @@ class EditCoreTest {
 
     private fun applied(result: EdOpResult): MtNode {
         assertTrue(result is EdOpResult.Applied)
-        return (result as EdOpResult.Applied).tree
+        return result.tree
     }
 
     @Test
@@ -191,7 +191,7 @@ class EditCoreTest {
         assertTrue(composed is EdOp.SetProp)
         assertEquals(
             MtValue.Text("B"),
-            (composed as EdOp.SetProp).value,
+            composed.value,
         )
         assertEquals(EdOp.NoOp, EdOps.compose(EdOp.NoOp, EdOp.NoOp))
         assertTrue(EdOps.commutes(first, EdOps.setText(MtId("footer"), "text", "x")))
@@ -296,7 +296,7 @@ class EditCoreTest {
         val encoded = EdClipboardCodec.encode(payload)
         val decoded = EdClipboardCodec.decode(encoded)
         assertTrue(decoded is EdClipboardResult.Ok)
-        val restored = (decoded as EdClipboardResult.Ok).payload
+        val restored = decoded.payload
         assertEquals(payload.nodes, restored.nodes)
         assertEquals("doc", restored.sourceDocument)
     }
@@ -320,7 +320,7 @@ class EditCoreTest {
         assertTrue(decoded is EdClipboardResult.Ok)
         assertEquals(
             listOf(node),
-            (decoded as EdClipboardResult.Ok).payload.nodes,
+            decoded.payload.nodes,
         )
     }
 

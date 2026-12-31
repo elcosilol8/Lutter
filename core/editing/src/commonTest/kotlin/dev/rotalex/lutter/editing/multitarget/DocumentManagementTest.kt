@@ -66,7 +66,7 @@ class DocumentManagementTest {
         val ws = workspace()
         val result = ws.create(MtId("d"), "Alpha", nowMs = 4000L)
         assertTrue(result is DocResult.Ok)
-        assertEquals("Alpha 2", (result as DocResult.Ok).entry?.name)
+        assertEquals("Alpha 2", result.entry?.name)
         val third = ws.create(MtId("e"), "alpha", nowMs = 5000L)
         assertEquals("alpha 3", (third as DocResult.Ok).entry?.name)
     }

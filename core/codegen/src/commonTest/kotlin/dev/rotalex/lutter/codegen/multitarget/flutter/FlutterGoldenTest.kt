@@ -76,9 +76,12 @@ class FlutterGoldenTest {
         val result = FlutterBackend().generate(FlutterFixtures.helloDocument())
         val expected =
             """
+            /// Route names generated from the document screens.
             abstract final class AppRoutes {
+              /// Route for the 'Home' screen.
               static const String root = '/';
 
+              /// Every route the generated router knows.
               static const List<String> all = ['/'];
             }
             """.trimIndent() + "\n"
@@ -90,13 +93,18 @@ class FlutterGoldenTest {
         val result = FlutterBackend().generate(FlutterFixtures.listNavigationDocument())
         val expected =
             """
+            /// Route names generated from the document screens.
             abstract final class AppRoutes {
+              /// Route for the 'Items' screen.
               static const String items = '/items';
 
+              /// Route for the 'Item Detail' screen.
               static const String itemsById = '/items/:id';
 
+              /// Builds a concrete `Item Detail` route.
               static String itemsByIdPath(String id) => '/items/${'$'}id';
 
+              /// Every route the generated router knows.
               static const List<String> all = ['/items', '/items/:id'];
             }
             """.trimIndent() + "\n"
@@ -108,9 +116,13 @@ class FlutterGoldenTest {
         val result = FlutterBackend().generate(FlutterFixtures.resourcesDocument())
         val expected =
             """
+            /// String resources generated from the document. Keeping copy in one class
+            /// makes localisation a mechanical replacement later.
             abstract final class AppStrings {
+              /// The `appTitle` string.
               static const String appTitle = 'My App';
 
+              /// The `welcomeMessage` string.
               static const String welcomeMessage = 'Welcome!';
 
             }

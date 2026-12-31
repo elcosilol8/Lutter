@@ -530,8 +530,7 @@ class SwipeToDismissBoxDeepEmitterTest {
         assertEquals(
             """
 SwipeToDismissBox(
-    state = rememberSwipeToDismissBoxState(confirmValueChange = { value -> if (value != SwipeToDismissBoxValue.Settled) onDismissItem()
-        else false }),
+    state = rememberSwipeToDismissBoxState(confirmValueChange = { value -> if (value != SwipeToDismissBoxValue.Settled) onDismissItem() else false }),
     backgroundContent = { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer)) },
     modifier = Modifier.fillMaxWidth(),
 ) {
