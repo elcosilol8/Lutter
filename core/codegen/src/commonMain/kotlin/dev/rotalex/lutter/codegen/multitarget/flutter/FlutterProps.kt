@@ -73,7 +73,7 @@ internal fun MtNode.listProp(name: String): List<MtValue> =
             value.value
                 .split(',')
                 .map { MtValue.Text(it.trim()) }
-                .filter { (it as MtValue.Text).value.isNotEmpty() }
+                .filter { it.value.isNotEmpty() }
         null -> emptyList()
         else -> listOf(value)
     }

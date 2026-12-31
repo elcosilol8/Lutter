@@ -164,7 +164,6 @@ public object HtmlTheme {
             HtmlTokenKind.FONT_FAMILY -> (value as? MtValue.Text)?.value?.let { sanitiseFontFamily(it) }
             HtmlTokenKind.NUMBER -> (value as? MtValue.Number)?.let { HtmlValues.formatNumber(it.value) }
             HtmlTokenKind.TEXT -> (value as? MtValue.Text)?.value?.let { HtmlEscaping.cssString(it) }
-            else -> null
         }
 
     /** Rejects shadow text containing constructs that could break out of the declaration. */

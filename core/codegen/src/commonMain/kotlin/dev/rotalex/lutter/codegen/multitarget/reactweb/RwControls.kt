@@ -597,7 +597,7 @@ internal fun rwEmitProgress(
     val value = RwValue.firstProp(node, "value", "progress")
     val indeterminate = RwValue.nodeBool(node, "indeterminate", false) || value == null
     if (!indeterminate) {
-        val progressValue = value ?: MtValue.Number(0.0)
+        val progressValue = value
         val normalized =
             when (progressValue) {
                 is MtValue.Number ->
