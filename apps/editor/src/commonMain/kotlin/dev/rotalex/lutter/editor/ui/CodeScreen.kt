@@ -206,7 +206,7 @@ private fun CodeBrowser(
             ?: files.indexOfFirst { it.path.endsWith(".kt") }.coerceAtLeast(0)
     val active: GeneratedFile = files[activeIndex]
 
-    Column(modifier.fillMaxWidth()) {
+    Column(modifier.fillMaxSize()) {
         PrimaryScrollableTabRow(
             selectedTabIndex = activeIndex,
             modifier = Modifier.fillMaxWidth().testTag("code-tabs"),
@@ -279,7 +279,7 @@ private fun CodeFileView(
     Column(
         modifier =
             modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .clip(RoundedCornerShape(8.dp))
                 .background(theme.surface)
                 .padding(10.dp)
