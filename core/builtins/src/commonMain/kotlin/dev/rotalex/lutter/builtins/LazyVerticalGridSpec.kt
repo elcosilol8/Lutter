@@ -92,7 +92,13 @@ public object LazyVerticalGridSpec {
         )
 
     /** The whole frame: the loop variable, the element type [items] carries, and its source. */
-    public val iteration: IterationSpec = IterationSpec("item", TypeRef.Str, items.key)
+    public val iteration: IterationSpec =
+        IterationSpec(
+            "item",
+            TypeRef.Str,
+            items.key,
+            KotlinSymbol("androidx.compose.foundation.lazy.grid", "items"),
+        )
 
     /** The children, one cell per element of [items], each able to read [iteration]'s variable. */
     public val children: SlotSpec =
