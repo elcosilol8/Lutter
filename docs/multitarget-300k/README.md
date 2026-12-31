@@ -55,3 +55,5 @@ untouched; in-flight lanes 15/16 and 4/5 not stepped on; no new dependencies;
 `rootLibs` untouched; English artifacts; KDoc only; declared losses per
 target, no faked parity. Generic reusable UI goes to `core/ui`; local
 surfaces stay local.
+
+CI iteration note: spotless formatting applied on the iteration branch.
