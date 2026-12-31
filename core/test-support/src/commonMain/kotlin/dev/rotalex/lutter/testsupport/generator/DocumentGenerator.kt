@@ -1548,6 +1548,7 @@ public class DocumentGenerator(
  */
         val HOST_BOUND: Map<ComponentType, ComponentType> = mapOf(
             ComponentType("m3.NavigationItem") to ComponentType("m3.NavigationBar"),
+            ComponentType("m3.SegmentedButton") to ComponentType("m3.SegmentedButtonRow"),
         )
 
         /** six MVP actions, by id. */
