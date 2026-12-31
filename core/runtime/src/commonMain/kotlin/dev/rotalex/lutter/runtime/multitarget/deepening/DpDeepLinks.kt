@@ -328,7 +328,7 @@ public class DpRoutePattern2(
         value: String,
         type: DpArgType,
     ): Boolean =
-        when (type) {
+        when (val typeName = type) {
             DpArgType.Text -> {
                 value.isNotEmpty()
             }

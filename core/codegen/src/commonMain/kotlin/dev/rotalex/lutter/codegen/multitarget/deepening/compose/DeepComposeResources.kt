@@ -50,7 +50,7 @@ public data class DeepResourceRef(
 
 /** Maps a raw resource type segment to its [DeepResourceKind]. */
 public fun deepResourceKindOf(type: String): DeepResourceKind =
-    when (type) {
+    when (val typeName = type) {
         "string" -> DeepResourceKind.STRING
         "plurals" -> DeepResourceKind.PLURALS
         "array" -> DeepResourceKind.STRING_ARRAY

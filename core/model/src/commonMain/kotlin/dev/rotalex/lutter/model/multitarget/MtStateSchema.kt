@@ -174,7 +174,7 @@ public object MtStateSchema {
             "number" -> "Double"
             "bool" -> "Boolean"
             "list" -> "List<Any>"
-            "map" -> "Map<String, Any>"
+            "map" -> "Map<String, " + "Any>"
             "color" -> "Long"
             else -> "Any?"
         }

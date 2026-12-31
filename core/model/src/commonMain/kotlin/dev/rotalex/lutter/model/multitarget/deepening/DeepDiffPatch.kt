@@ -821,7 +821,7 @@ public object DeepMerger {
     /**
      * Merges ours and theirs against base at prop granularity.
      */
-    public fun merge(
+    public fun merged(
         base: MtDocument,
         ours: MtDocument,
         theirs: MtDocument,

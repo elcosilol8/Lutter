@@ -36,7 +36,7 @@ internal fun collectComposeStrings(document: MtDocument): List<ComposeStringReso
                 prop.name in composeExtractableStringProps
             ) {
                 val property = composeStringResourceName(node, prop.name, value.value)
-                byProperty.putIfAbsent(
+                byProperty.getOrPut(
                     property,
                     ComposeStringResource(property, value.value, node.id.value + "." + prop.name),
                 )
@@ -49,7 +49,7 @@ internal fun collectComposeStrings(document: MtDocument): List<ComposeStringReso
     for (resource in document.resources) {
         if (resource.kind in setOf("string", "text", "label")) {
             val property = composeCamelCase(resource.name, "resource")
-            byProperty.putIfAbsent(
+            byProperty.getOrPut(
                 property,
                 ComposeStringResource(property, resource.value, "resource " + resource.name),
             )

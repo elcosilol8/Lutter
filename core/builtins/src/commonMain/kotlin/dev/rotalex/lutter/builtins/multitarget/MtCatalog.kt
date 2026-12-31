@@ -81,7 +81,7 @@ public data class CatalogPropDef(
     public fun accepts(value: MtValue): Boolean {
         if (value is MtValue.Binding || value is MtValue.TokenRef) return true
         val typeOk =
-            when (type) {
+            when (val typeName = type) {
                 PropType.TEXT, PropType.ACTION, PropType.ENUM -> value is MtValue.Text
                 PropType.NUMBER, PropType.DIMENSION -> value is MtValue.Number
                 PropType.BOOLEAN -> value is MtValue.Bool
@@ -5245,7 +5245,7 @@ public object CatalogInspector {
      * Editor widget for a property definition.
      */
     public fun editorFor(def: CatalogPropDef): PropEditorKind =
-        when (def.type) {
+        when (val typeName = def.type) {
             PropType.TEXT -> {
                 PropEditorKind.TEXT_FIELD
             }
@@ -5431,7 +5431,7 @@ public object CatalogInspector {
         text: String,
     ): MtValue? {
         val trimmed = text.trim()
-        return when (def.type) {
+        return when (val typeName = def.type) {
             PropType.TEXT, PropType.ACTION, PropType.ENUM -> {
                 MtValue.Text(trimmed)
             }

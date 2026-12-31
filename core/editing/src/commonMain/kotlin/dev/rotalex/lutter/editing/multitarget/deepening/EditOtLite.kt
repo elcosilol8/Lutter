@@ -50,7 +50,7 @@ public data class EdVectorClock(
     /**
      * Component-wise maximum of two clocks: the merge of two histories.
      */
-    public fun merge(other: EdVectorClock): EdVectorClock {
+    public fun mergedWith(other: EdVectorClock): EdVectorClock {
         val keys = counters.keys + other.counters.keys
         return EdVectorClock(keys.associateWith { max(get(it), other.get(it)) })
     }
@@ -432,7 +432,7 @@ public class EdCollabSession(
         if (result is EdOpResult.Applied) {
             tree = result.tree
         }
-        clock = clock.merge(remote.clock)
+        clock = clock.mergedWith(remote.clock)
         val integrated = remote.copy(op = captured)
         history.add(integrated)
         seenOpIds.add(remote.opId)

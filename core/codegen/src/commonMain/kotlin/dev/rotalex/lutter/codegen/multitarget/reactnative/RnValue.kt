@@ -453,7 +453,7 @@ internal object RnValue {
 
     /** Default TypeScript literal for a declared parameter type. */
     fun defaultForType(type: String): String =
-        when (type.trim().lowercase()) {
+        when (val typeName = type.trim().lowercase()) {
             "string", "text" -> "''"
             "int", "integer", "long", "double", "float", "number" -> "0"
             "bool", "boolean" -> "false"

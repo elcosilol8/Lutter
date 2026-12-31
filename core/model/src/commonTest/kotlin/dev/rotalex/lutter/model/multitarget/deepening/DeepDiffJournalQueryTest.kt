@@ -161,7 +161,7 @@ class DeepDiffPatchTest {
             DeepTree.mapDocument(base) {
                 if (it.id == MtId("submit")) it.withProp("label", DeepFixtures.text("Theirs")) else it
             }
-        val outcome = DeepMerger.merge(base, ours, theirs)
+        val outcome = DeepMerger.merged(base, ours, theirs)
         assertTrue(outcome.clean)
         val contexts = DeepTree.documentContexts(outcome.document).associateBy { it.node.id }
         assertEquals("Ours", contexts.getValue(MtId("title")).node.textProp("text"))
@@ -179,11 +179,11 @@ class DeepDiffPatchTest {
             DeepTree.mapDocument(base) {
                 if (it.id == MtId("title")) it.withProp("text", DeepFixtures.text("Theirs")) else it
             }
-        val outcome = DeepMerger.merge(base, ours, theirs)
+        val outcome = DeepMerger.merged(base, ours, theirs)
         assertFalse(outcome.clean)
         assertEquals(1, outcome.conflicts.size)
         assertEquals("text", outcome.conflicts.first().propName)
-        val preferTheirs = DeepMerger.merge(base, ours, theirs, DeepMergeStrategy.PREFER_THEIRS)
+        val preferTheirs = DeepMerger.merged(base, ours, theirs, DeepMergeStrategy.PREFER_THEIRS)
         val title =
             DeepTree
                 .documentContexts(preferTheirs.document)
@@ -197,7 +197,7 @@ class DeepDiffPatchTest {
         val base = DeepFixtures.sampleDocument()
         val ours = base.copy(theme = base.theme.withToken("spacing.md", DeepFixtures.num(20.0)))
         val theirs = base.copy(theme = base.theme.withToken("spacing.lg", DeepFixtures.num(24.0)))
-        val outcome = DeepMerger.merge(base, ours, theirs)
+        val outcome = DeepMerger.merged(base, ours, theirs)
         assertTrue(outcome.clean)
         assertEquals(DeepFixtures.num(20.0), outcome.document.theme.token("spacing.md"))
         assertEquals(DeepFixtures.num(24.0), outcome.document.theme.token("spacing.lg"))

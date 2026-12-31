@@ -325,7 +325,7 @@ public object MtDocumentCodec {
                     json.entries.mapValues { (key, value) -> decodeValue(value, "$path.$key") },
                 )
         val reader = Reader(json, path)
-        return when (type) {
+        return when (val typeName = type) {
             "text" -> {
                 MtValue.Text(reader.requiredString("value"))
             }

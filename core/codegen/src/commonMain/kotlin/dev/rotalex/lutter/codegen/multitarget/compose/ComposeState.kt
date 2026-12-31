@@ -62,7 +62,7 @@ internal fun composeStateDefault(
             "enabled" -> node.composeBoolProp("enabled")
             else -> null
         }
-    return when (type) {
+    return when (val typeName = type) {
         "Boolean" -> {
             (sibling ?: false).toString()
         }
@@ -143,7 +143,7 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
         origin: String,
     ) {
         val safe = composeSafeIdentifier(name, "onAction")
-        methods.putIfAbsent(safe, ComposeCallbackMethod(safe, parameters, origin))
+        methods.getOrPut(safe, ComposeCallbackMethod(safe, parameters, origin))
     }
 
     fun visit(node: MtNode) {

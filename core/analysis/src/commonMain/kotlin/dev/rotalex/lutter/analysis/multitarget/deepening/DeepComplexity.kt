@@ -64,7 +64,7 @@ public data class DeepMetricSpec(
     /**
      * Metric value for [stats]; a zero denominator yields zero, not infinity.
      */
-    public fun compute(stats: DeepRawStats): Double {
+    public fun evaluate(stats: DeepRawStats): Double {
         val numerator = stats.get(numeratorKey)
         if (denominatorKey.isEmpty()) return numerator * scale
         val denominator = stats.get(denominatorKey)
@@ -543,7 +543,7 @@ public object DeepMetricCatalog {
     /**
      * Every metric value for [stats], keyed by metric identifier.
      */
-    public fun computeAll(stats: DeepRawStats): Map<String, Double> = all.associate { it.id to it.compute(stats) }
+    public fun computeAll(stats: DeepRawStats): Map<String, Double> = all.associate { it.id to it.evaluate(stats) }
 }
 
 /**
@@ -742,7 +742,7 @@ public data class DeepComplexityResult(
     public fun violations(): List<Pair<DeepMetricSpec, Double>> =
         DeepMetricCatalog
             .gated()
-            .map { spec -> spec to spec.compute(stats) }
+            .map { spec -> spec to spec.evaluate(stats) }
             .filter { (spec, value) -> spec.severityFor(value) != null }
             .sortedByDescending { (spec, value) ->
                 spec.severityFor(value)?.ordinal ?: 0

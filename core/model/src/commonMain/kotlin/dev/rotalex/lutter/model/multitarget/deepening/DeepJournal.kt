@@ -362,7 +362,7 @@ public class DeepBranchingHistory(
         strategy: DeepMergeStrategy = DeepMergeStrategy.REPORT_ONLY,
     ): DeepMergeOutcome? {
         val other = branches[name] ?: return null
-        val outcome = DeepMerger.merge(base, journal.document, other.document, strategy)
+        val outcome = DeepMerger.merged(base, journal.document, other.document, strategy)
         journal.transact("Merge " + name) { outcome.document }
         return outcome
     }

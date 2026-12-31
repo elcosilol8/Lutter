@@ -83,7 +83,7 @@ internal fun androidStateDefault(
             "enabled" -> node.androidBoolProp("enabled")
             else -> null
         }
-    return when (type) {
+    return when (val typeName = type) {
         "Boolean" -> {
             (sibling ?: false).toString()
         }
@@ -179,7 +179,7 @@ internal fun collectAndroidListenerMethods(root: MtNode): List<AndroidListenerMe
         origin: String,
     ) {
         val safe = if (name in androidReservedWords) name + "Action" else androidCamelCase(name, "onAction")
-        methods.putIfAbsent(safe, AndroidListenerMethod(safe, parameters, origin))
+        methods.getOrPut(safe, AndroidListenerMethod(safe, parameters, origin))
     }
 
     fun visit(node: MtNode) {

@@ -58,7 +58,7 @@ public class AndroidXmlBackend(
                     androidXmlFile(lines),
                 ),
             )
-            ctx.resources.strings.putIfAbsent(
+            ctx.resources.strings.getOrPut(
                 androidResourceName(screen.name, "screen") + "_title",
                 screen.name,
             )

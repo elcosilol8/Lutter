@@ -519,7 +519,7 @@ public class MtActionExecutor {
 
             "merge" -> {
                 run {
-                    state.merge(action.arg(0), parseKeyValues(action.args.drop(1), context), "action")
+                    state.mergedWith(action.arg(0), parseKeyValues(action.args.drop(1), context), "action")
                     true
                 }
             }

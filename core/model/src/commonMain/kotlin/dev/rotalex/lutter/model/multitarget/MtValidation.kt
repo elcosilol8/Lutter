@@ -289,7 +289,7 @@ public object MtValidator {
         type: String,
         value: MtValue,
     ): Boolean =
-        when (type) {
+        when (val typeName = type) {
             "text" -> {
                 value is MtValue.Text || value is MtValue.Binding
             }

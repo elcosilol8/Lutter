@@ -293,252 +293,252 @@ class DeepCatalogTest {
     fun metricNodeCount() {
         val spec = DeepMetricCatalog.spec("node-count")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("nodes" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("nodes" to 7.0))))
     }
 
     @Test
     fun metricMaxDepth() {
         val spec = DeepMetricCatalog.spec("max-depth")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("maxDepth" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("maxDepth" to 7.0))))
     }
 
     @Test
     fun metricMeanDepth() {
         val spec = DeepMetricCatalog.spec("mean-depth")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("depthSum" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("depthSum" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricBranchingFactor() {
         val spec = DeepMetricCatalog.spec("branching-factor")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("edges" to 10.0, "containers" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("edges" to 10.0, "containers" to 5.0))))
     }
 
     @Test
     fun metricMaxFanout() {
         val spec = DeepMetricCatalog.spec("max-fanout")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("maxFanout" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("maxFanout" to 7.0))))
     }
 
     @Test
     fun metricLeafRatio() {
         val spec = DeepMetricCatalog.spec("leaf-ratio")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("leaves" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("leaves" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricContainerRatio() {
         val spec = DeepMetricCatalog.spec("container-ratio")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("containers" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("containers" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricInteractiveDensity() {
         val spec = DeepMetricCatalog.spec("interactive-density")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("interactive" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("interactive" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricTextDensity() {
         val spec = DeepMetricCatalog.spec("text-density")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("textNodes" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("textNodes" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricPropDensity() {
         val spec = DeepMetricCatalog.spec("prop-density")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("props" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("props" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricBindingDensity() {
         val spec = DeepMetricCatalog.spec("binding-density")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("bindings" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("bindings" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricBindingCount() {
         val spec = DeepMetricCatalog.spec("binding-count")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("bindings" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("bindings" to 7.0))))
     }
 
     @Test
     fun metricDistinctBindingRoots() {
         val spec = DeepMetricCatalog.spec("distinct-binding-roots")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("bindingRoots" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("bindingRoots" to 7.0))))
     }
 
     @Test
     fun metricConditionalCount() {
         val spec = DeepMetricCatalog.spec("conditional-count")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("conditionals" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("conditionals" to 7.0))))
     }
 
     @Test
     fun metricRepeatCount() {
         val spec = DeepMetricCatalog.spec("repeat-count")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("repeats" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("repeats" to 7.0))))
     }
 
     @Test
     fun metricCyclomatic() {
         val spec = DeepMetricCatalog.spec("cyclomatic")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("cyclomatic" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("cyclomatic" to 7.0))))
     }
 
     @Test
     fun metricComponentInstances() {
         val spec = DeepMetricCatalog.spec("component-instances")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("instances" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("instances" to 7.0))))
     }
 
     @Test
     fun metricDistinctKinds() {
         val spec = DeepMetricCatalog.spec("distinct-kinds")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("distinctKinds" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("distinctKinds" to 7.0))))
     }
 
     @Test
     fun metricKindEntropy() {
         val spec = DeepMetricCatalog.spec("kind-entropy")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("kindEntropy" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("kindEntropy" to 7.0))))
     }
 
     @Test
     fun metricTokenRefs() {
         val spec = DeepMetricCatalog.spec("token-refs")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("tokenRefs" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("tokenRefs" to 7.0))))
     }
 
     @Test
     fun metricHardcodedColors() {
         val spec = DeepMetricCatalog.spec("hardcoded-colors")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("hardcodedColors" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("hardcodedColors" to 7.0))))
     }
 
     @Test
     fun metricHardcodedText() {
         val spec = DeepMetricCatalog.spec("hardcoded-text")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("hardcodedText" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("hardcodedText" to 7.0))))
     }
 
     @Test
     fun metricMagicNumbers() {
         val spec = DeepMetricCatalog.spec("magic-numbers")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("magicNumbers" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("magicNumbers" to 7.0))))
     }
 
     @Test
     fun metricPaintCost() {
         val spec = DeepMetricCatalog.spec("paint-cost")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("paintCost" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("paintCost" to 7.0))))
     }
 
     @Test
     fun metricLayoutCost() {
         val spec = DeepMetricCatalog.spec("layout-cost")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("layoutCost" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("layoutCost" to 7.0))))
     }
 
     @Test
     fun metricCostPerNode() {
         val spec = DeepMetricCatalog.spec("cost-per-node")
         assertNotNull(spec)
-        assertEquals(2.0, spec.compute(DeepRawStats(mapOf("totalCost" to 10.0, "nodes" to 5.0))))
+        assertEquals(2.0, spec.evaluate(DeepRawStats(mapOf("totalCost" to 10.0, "nodes" to 5.0))))
     }
 
     @Test
     fun metricShadowNodes() {
         val spec = DeepMetricCatalog.spec("shadow-nodes")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("shadowNodes" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("shadowNodes" to 7.0))))
     }
 
     @Test
     fun metricImageNodes() {
         val spec = DeepMetricCatalog.spec("image-nodes")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("images" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("images" to 7.0))))
     }
 
     @Test
     fun metricScrollRegions() {
         val spec = DeepMetricCatalog.spec("scroll-regions")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("scrolls" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("scrolls" to 7.0))))
     }
 
     @Test
     fun metricOverlayNodes() {
         val spec = DeepMetricCatalog.spec("overlay-nodes")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("overlays" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("overlays" to 7.0))))
     }
 
     @Test
     fun metricSlotCount() {
         val spec = DeepMetricCatalog.spec("slot-count")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("slots" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("slots" to 7.0))))
     }
 
     @Test
     fun metricEmptyContainers() {
         val spec = DeepMetricCatalog.spec("empty-containers")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("emptyContainers" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("emptyContainers" to 7.0))))
     }
 
     @Test
     fun metricSingleChildChains() {
         val spec = DeepMetricCatalog.spec("single-child-chains")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("singleChild" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("singleChild" to 7.0))))
     }
 
     @Test
     fun metricMaxTextLength() {
         val spec = DeepMetricCatalog.spec("max-text-length")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("maxTextLength" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("maxTextLength" to 7.0))))
     }
 
     @Test
     fun metricTotalTextLength() {
         val spec = DeepMetricCatalog.spec("total-text-length")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("totalTextLength" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("totalTextLength" to 7.0))))
     }
 
     @Test
     fun metricUnknownKinds() {
         val spec = DeepMetricCatalog.spec("unknown-kinds")
         assertNotNull(spec)
-        assertEquals(7.0, spec.compute(DeepRawStats(mapOf("unknownKinds" to 7.0))))
+        assertEquals(7.0, spec.evaluate(DeepRawStats(mapOf("unknownKinds" to 7.0))))
     }
 
     @Test

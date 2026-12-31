@@ -214,7 +214,7 @@ public class MtStateStore(
     /**
      * Merges [values] into the map at [path], shallowly.
      */
-    public fun merge(
+    public fun mergedWith(
         path: String,
         values: Map<String, MtValue>,
         origin: String = "",

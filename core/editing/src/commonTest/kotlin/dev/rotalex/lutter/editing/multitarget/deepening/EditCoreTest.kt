@@ -576,7 +576,7 @@ class EditCoreTest {
         assertTrue(first.happensBeforeOrEqual(second))
         val concurrent = EdVectorClock().tick("b")
         assertTrue(first.isConcurrentWith(concurrent))
-        val merged = first.merge(concurrent)
+        val merged = first.mergedWith(concurrent)
         assertEquals(1L, merged.get("a"))
         assertEquals(1L, merged.get("b"))
         assertEquals(merged, EdVectorClock.parse(merged.serialize()))

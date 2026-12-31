@@ -37,7 +37,7 @@ public data class DeepStateSpec(
     public fun declaration(): String {
         val safeName = deepSanitizeStateName(name)
         val factory =
-            when (type) {
+            when (val typeName = type) {
                 "Int" -> "mutableIntStateOf"
                 "Long" -> "mutableLongStateOf"
                 "Float" -> "mutableFloatStateOf"
@@ -85,7 +85,7 @@ public data class DeepStateSpec(
             imports += "androidx.compose.runtime.getValue"
             imports += "androidx.compose.runtime.setValue"
             imports +=
-                when (type) {
+                when (val typeName = type) {
                     "Int" -> "androidx.compose.runtime.mutableIntStateOf"
                     "Long" -> "androidx.compose.runtime.mutableLongStateOf"
                     "Float" -> "androidx.compose.runtime.mutableFloatStateOf"

@@ -90,7 +90,7 @@ internal fun composeDefaultForType(
     type: String,
     ctx: ComposeEmitContext,
 ): String =
-    when (composeCatalogKey(type)) {
+    when (val catalogKey = composeCatalogKey(type)) {
         "string", "text" -> {
             "\"\""
         }
@@ -126,7 +126,7 @@ internal fun composeParameterType(
     param: MtParam,
     ctx: ComposeEmitContext,
 ): String =
-    when (composeCatalogKey(param.type)) {
+    when (val catalogKey = composeCatalogKey(param.type)) {
         "string", "text" -> {
             "String"
         }
