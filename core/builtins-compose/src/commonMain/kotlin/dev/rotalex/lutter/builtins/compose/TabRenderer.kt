@@ -24,7 +24,10 @@ internal object TabRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = TabSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Tab(
             selected = props[TabSpec.selected] ?: false,

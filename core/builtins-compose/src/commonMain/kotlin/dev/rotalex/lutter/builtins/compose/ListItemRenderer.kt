@@ -19,7 +19,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object ListItemRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         ListItem(
             headlineContent = { scope.RenderSlot(node, ListItemSpec.headlineContent.name) },
             modifier = scope.modifierFor(node),

@@ -29,7 +29,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object LazyVerticalGridRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[LazyVerticalGridSpec.spacing]
         LazyVerticalGrid(

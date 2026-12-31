@@ -1,30 +1,30 @@
 package dev.rotalex.lutter.builtins.compose
 
+import dev.rotalex.lutter.builtins.AlignModifier
+import dev.rotalex.lutter.builtins.AlphaModifier
 import dev.rotalex.lutter.builtins.AspectRatioModifier
+import dev.rotalex.lutter.builtins.BackgroundModifier
+import dev.rotalex.lutter.builtins.BorderModifier
+import dev.rotalex.lutter.builtins.ClickableModifier
+import dev.rotalex.lutter.builtins.ClipModifier
+import dev.rotalex.lutter.builtins.FillMaxHeightModifier
+import dev.rotalex.lutter.builtins.FillMaxSizeModifier
+import dev.rotalex.lutter.builtins.FillMaxWidthModifier
 import dev.rotalex.lutter.builtins.HeightInModifier
+import dev.rotalex.lutter.builtins.HeightModifier
+import dev.rotalex.lutter.builtins.OffsetModifier
+import dev.rotalex.lutter.builtins.PaddingModifier
 import dev.rotalex.lutter.builtins.RotateModifier
 import dev.rotalex.lutter.builtins.ScaleModifier
 import dev.rotalex.lutter.builtins.ShadowModifier
+import dev.rotalex.lutter.builtins.SizeModifier
+import dev.rotalex.lutter.builtins.WeightModifier
 import dev.rotalex.lutter.builtins.WidthInModifier
+import dev.rotalex.lutter.builtins.WidthModifier
 import dev.rotalex.lutter.builtins.WrapContentHeightModifier
 import dev.rotalex.lutter.builtins.WrapContentSizeModifier
 import dev.rotalex.lutter.builtins.WrapContentWidthModifier
 import dev.rotalex.lutter.builtins.ZIndexModifier
-import dev.rotalex.lutter.builtins.AlignModifier
-import dev.rotalex.lutter.builtins.AlphaModifier
-import dev.rotalex.lutter.builtins.BackgroundModifier
-import dev.rotalex.lutter.builtins.BorderModifier
-import dev.rotalex.lutter.builtins.ClipModifier
-import dev.rotalex.lutter.builtins.ClickableModifier
-import dev.rotalex.lutter.builtins.FillMaxHeightModifier
-import dev.rotalex.lutter.builtins.FillMaxSizeModifier
-import dev.rotalex.lutter.builtins.FillMaxWidthModifier
-import dev.rotalex.lutter.builtins.HeightModifier
-import dev.rotalex.lutter.builtins.OffsetModifier
-import dev.rotalex.lutter.builtins.PaddingModifier
-import dev.rotalex.lutter.builtins.SizeModifier
-import dev.rotalex.lutter.builtins.WeightModifier
-import dev.rotalex.lutter.builtins.WidthModifier
 import dev.rotalex.lutter.runtime.ModifierApplierRegistryBuilder
 
 /**
@@ -34,7 +34,7 @@ import dev.rotalex.lutter.runtime.ModifierApplierRegistryBuilder
  * `spec.type` is the whole wiring — a modifier added to a family without an applier here is
  * what `RuntimeCoverage` refuses at runtime construction.
  */
-public fun ModifierApplierRegistryBuilder.registerBuiltinModifierAppliers(): Unit {
+public fun ModifierApplierRegistryBuilder.registerBuiltinModifierAppliers() {
     register(FillMaxSizeModifier.spec.type, FillMaxSizeApplier)
     register(FillMaxWidthModifier.spec.type, FillMaxWidthApplier)
     register(FillMaxHeightModifier.spec.type, FillMaxHeightApplier)

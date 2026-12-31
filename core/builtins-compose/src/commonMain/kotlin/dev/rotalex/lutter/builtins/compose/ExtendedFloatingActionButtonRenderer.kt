@@ -21,12 +21,14 @@ import dev.rotalex.lutter.runtime.RenderScope
  * Material 3 API so there is no opt-in to spell.
  */
 internal object ExtendedFloatingActionButtonRenderer : ComponentRenderer {
-
     /** The key [ExtendedFloatingActionButtonSpec] binds; read from the spec, not repeated. */
     private val ON_CLICK: EventKey = ExtendedFloatingActionButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         ExtendedFloatingActionButton(
             text = { scope.RenderSlot(node, ExtendedFloatingActionButtonSpec.text.name) },

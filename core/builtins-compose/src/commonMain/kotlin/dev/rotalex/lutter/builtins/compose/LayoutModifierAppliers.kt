@@ -15,26 +15,26 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.rotalex.lutter.builtins.AspectRatioModifier
-import dev.rotalex.lutter.builtins.HeightInModifier
-import dev.rotalex.lutter.builtins.WidthInModifier
-import dev.rotalex.lutter.builtins.WrapContentHeightModifier
-import dev.rotalex.lutter.builtins.WrapContentSizeModifier
-import dev.rotalex.lutter.builtins.WrapContentWidthModifier
-import dev.rotalex.lutter.builtins.ZIndexModifier
+import androidx.compose.ui.zIndex
 import dev.rotalex.lutter.builtins.AlignModifier
+import dev.rotalex.lutter.builtins.AspectRatioModifier
 import dev.rotalex.lutter.builtins.FillMaxHeightModifier
 import dev.rotalex.lutter.builtins.FillMaxSizeModifier
 import dev.rotalex.lutter.builtins.FillMaxWidthModifier
+import dev.rotalex.lutter.builtins.HeightInModifier
 import dev.rotalex.lutter.builtins.HeightModifier
 import dev.rotalex.lutter.builtins.OffsetModifier
 import dev.rotalex.lutter.builtins.PaddingModifier
 import dev.rotalex.lutter.builtins.SizeModifier
 import dev.rotalex.lutter.builtins.WeightModifier
+import dev.rotalex.lutter.builtins.WidthInModifier
 import dev.rotalex.lutter.builtins.WidthModifier
+import dev.rotalex.lutter.builtins.WrapContentHeightModifier
+import dev.rotalex.lutter.builtins.WrapContentSizeModifier
+import dev.rotalex.lutter.builtins.WrapContentWidthModifier
+import dev.rotalex.lutter.builtins.ZIndexModifier
 import dev.rotalex.lutter.runtime.ModifierApplier
 import dev.rotalex.lutter.runtime.ResolvedArgs
 import dev.rotalex.lutter.runtime.ScopeBag
@@ -48,22 +48,35 @@ import dev.rotalex.lutter.runtime.reader
  * a zero: a modifier with nothing to say should not sit in the chain at all.
  */
 internal object FillMaxSizeApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.fillMaxSize()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.fillMaxSize()
 }
 
 internal object FillMaxWidthApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.fillMaxWidth()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.fillMaxWidth()
 }
 
 internal object FillMaxHeightApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.fillMaxHeight()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.fillMaxHeight()
 }
 
 internal object PaddingApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val props = args.reader()
         val all = props[PaddingModifier.all]
         if (all != null) return modifier.padding(all.dp)
@@ -75,7 +88,11 @@ internal object PaddingApplier : ModifierApplier {
 }
 
 internal object SizeApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val props = args.reader()
         val width = props[SizeModifier.width] ?: return modifier
         val height = props[SizeModifier.height] ?: return modifier
@@ -84,21 +101,33 @@ internal object SizeApplier : ModifierApplier {
 }
 
 internal object WidthApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val width = args.reader()[WidthModifier.value] ?: return modifier
         return modifier.width(width.dp)
     }
 }
 
 internal object HeightApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val height = args.reader()[HeightModifier.value] ?: return modifier
         return modifier.height(height.dp)
     }
 }
 
 internal object OffsetApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val props = args.reader()
         val x = props[OffsetModifier.x] ?: return modifier
         val y = props[OffsetModifier.y] ?: return modifier
@@ -113,7 +142,11 @@ internal object OffsetApplier : ModifierApplier {
  * the gate already reported it, and applying against a receiver nobody has would crash.
  */
 internal object WeightApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val row = scopes.handle as? ScopeHandle.Row ?: return modifier
         val share = args.reader()[WeightModifier.weight] ?: return modifier
         return with(row.scope) { modifier.weight(share) }
@@ -122,7 +155,11 @@ internal object WeightApplier : ModifierApplier {
 
 /** The entry projects onto whichever axis the open scope aligns. */
 internal object AlignApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val entry = args.reader()[AlignModifier.alignment] ?: return modifier
         val handle = scopes.handle
 
@@ -130,7 +167,6 @@ internal object AlignApplier : ModifierApplier {
             is ScopeHandle.Row -> with(handle.scope) { modifier.align(AlignmentMaps.vertical(entry)) }
             is ScopeHandle.Column -> with(handle.scope) { modifier.align(AlignmentMaps.horizontal(entry)) }
             is ScopeHandle.Box -> with(handle.scope) { modifier.align(AlignmentMaps.box(entry)) }
-
             is ScopeHandle.BoxWithConstraints -> with(handle.scope) { modifier.align(AlignmentMaps.box(entry)) }
             null -> modifier
         }
@@ -139,7 +175,11 @@ internal object AlignApplier : ModifierApplier {
 
 /** The proportion is applied only when the document wrote one. */
 internal object AspectRatioApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val ratio = args.reader()[AspectRatioModifier.ratio] ?: return modifier
         return modifier.aspectRatio(ratio)
     }
@@ -147,7 +187,11 @@ internal object AspectRatioApplier : ModifierApplier {
 
 /** An unwritten bound is no bound, which is what `Dp.Unspecified` and infinity say. */
 internal object WidthInApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val props = args.reader()
         val min = props[WidthInModifier.min]
         val max = props[WidthInModifier.max]
@@ -158,7 +202,11 @@ internal object WidthInApplier : ModifierApplier {
 
 /** The vertical counterpart of [WidthInApplier]. */
 internal object HeightInApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val props = args.reader()
         val min = props[HeightInModifier.min]
         val max = props[HeightInModifier.max]
@@ -169,25 +217,38 @@ internal object HeightInApplier : ModifierApplier {
 
 /** Hugging is unconditional: the spec carries no arguments to read. */
 internal object WrapContentSizeApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.wrapContentSize()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.wrapContentSize()
 }
 
 /** The horizontal hug. */
 internal object WrapContentWidthApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.wrapContentWidth()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.wrapContentWidth()
 }
 
 /** The vertical hug. */
 internal object WrapContentHeightApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.wrapContentHeight()
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.wrapContentHeight()
 }
 
 /** Stacking order applies only when written. */
 internal object ZIndexApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val order = args.reader()[ZIndexModifier.zIndex] ?: return modifier
         return modifier.zIndex(order)
     }

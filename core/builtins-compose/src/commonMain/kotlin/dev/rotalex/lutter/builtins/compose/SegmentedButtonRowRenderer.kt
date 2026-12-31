@@ -20,7 +20,10 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object SegmentedButtonRowRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         SingleChoiceSegmentedButtonRow(modifier = scope.modifierFor(node)) {
             scope.withScope(ScopeHandle.Row(this)) {
                 RenderSlot(node, SegmentedButtonRowSpec.content.name)

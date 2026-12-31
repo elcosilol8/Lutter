@@ -27,8 +27,10 @@ class ChipsBadgeListItemSpecsTest :
             AssistChipSpec.spec.version shouldBe 1
             AssistChipSpec.spec.metadata.displayName shouldBe "Assist chip"
             AssistChipSpec.spec.metadata.category shouldBe Category.Basic
-            AssistChipSpec.spec.metadata.description.shouldNotBeBlank()
-            AssistChipSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            AssistChipSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            AssistChipSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             AssistChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
@@ -64,8 +66,10 @@ class ChipsBadgeListItemSpecsTest :
             FilterChipSpec.spec.version shouldBe 1
             FilterChipSpec.spec.metadata.displayName shouldBe "Filter chip"
             FilterChipSpec.spec.metadata.category shouldBe Category.Input
-            FilterChipSpec.spec.metadata.description.shouldNotBeBlank()
-            FilterChipSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            FilterChipSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            FilterChipSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             FilterChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
@@ -102,8 +106,10 @@ class ChipsBadgeListItemSpecsTest :
             InputChipSpec.spec.version shouldBe 1
             InputChipSpec.spec.metadata.displayName shouldBe "Input chip"
             InputChipSpec.spec.metadata.category shouldBe Category.Input
-            InputChipSpec.spec.metadata.description.shouldNotBeBlank()
-            InputChipSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            InputChipSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            InputChipSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             InputChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
@@ -148,8 +154,10 @@ class ChipsBadgeListItemSpecsTest :
             SuggestionChipSpec.spec.version shouldBe 1
             SuggestionChipSpec.spec.metadata.displayName shouldBe "Suggestion chip"
             SuggestionChipSpec.spec.metadata.category shouldBe Category.Basic
-            SuggestionChipSpec.spec.metadata.description.shouldNotBeBlank()
-            SuggestionChipSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            SuggestionChipSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            SuggestionChipSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             SuggestionChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
@@ -182,8 +190,10 @@ class ChipsBadgeListItemSpecsTest :
             BadgeSpec.spec.version shouldBe 1
             BadgeSpec.spec.metadata.displayName shouldBe "Badge"
             BadgeSpec.spec.metadata.category shouldBe Category.Basic
-            BadgeSpec.spec.metadata.description.shouldNotBeBlank()
-            BadgeSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            BadgeSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            BadgeSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             BadgeSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("a11yLabel"),
@@ -208,8 +218,10 @@ class ChipsBadgeListItemSpecsTest :
             ListItemSpec.spec.version shouldBe 1
             ListItemSpec.spec.metadata.displayName shouldBe "List item"
             ListItemSpec.spec.metadata.category shouldBe Category.Basic
-            ListItemSpec.spec.metadata.description.shouldNotBeBlank()
-            ListItemSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            ListItemSpec.spec.metadata.description
+                .shouldNotBeBlank()
+            ListItemSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             ListItemSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("a11yLabel"),

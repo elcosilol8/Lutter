@@ -31,8 +31,10 @@ class TopAppBarFabSpecsTest :
             TopAppBarSpec.spec.version shouldBe 1
             TopAppBarSpec.spec.metadata.displayName shouldBe "Top app bar"
             TopAppBarSpec.spec.metadata.category shouldBe Category.Layout
-            TopAppBarSpec.spec.metadata.description.shouldNotBeEmpty()
-            TopAppBarSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            TopAppBarSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            TopAppBarSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             TopAppBarSpec.spec.slots.map { it.name } shouldBe
                 listOf(SlotName("title"), SlotName("navigationIcon"), SlotName("actions"))
             TopAppBarSpec.title.cardinality shouldBe Cardinality.ExactlyOne
@@ -67,8 +69,10 @@ class TopAppBarFabSpecsTest :
             FloatingActionButtonSpec.spec.version shouldBe 1
             FloatingActionButtonSpec.spec.metadata.displayName shouldBe "Floating action button"
             FloatingActionButtonSpec.spec.metadata.category shouldBe Category.Basic
-            FloatingActionButtonSpec.spec.metadata.description.shouldNotBeEmpty()
-            FloatingActionButtonSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            FloatingActionButtonSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            FloatingActionButtonSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             FloatingActionButtonSpec.content.cardinality shouldBe Cardinality.ExactlyOne
             FloatingActionButtonSpec.spec.events.map { it.key } shouldBe listOf(EventKey("onClick"))
             FloatingActionButtonSpec.spec.properties.map { it.key } shouldBe
@@ -95,8 +99,10 @@ class TopAppBarFabSpecsTest :
             IconButtonSpec.spec.version shouldBe 1
             IconButtonSpec.spec.metadata.displayName shouldBe "Icon button"
             IconButtonSpec.spec.metadata.category shouldBe Category.Basic
-            IconButtonSpec.spec.metadata.description.shouldNotBeEmpty()
-            IconButtonSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            IconButtonSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            IconButtonSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             IconButtonSpec.enabled.default shouldBe Value.Bool(true)
             IconButtonSpec.content.cardinality shouldBe Cardinality.ExactlyOne
             IconButtonSpec.spec.events.map { it.key } shouldBe listOf(EventKey("onClick"))
@@ -127,8 +133,10 @@ class TopAppBarFabSpecsTest :
             ExtendedFloatingActionButtonSpec.spec.metadata.displayName shouldBe
                 "Extended floating action button"
             ExtendedFloatingActionButtonSpec.spec.metadata.category shouldBe Category.Basic
-            ExtendedFloatingActionButtonSpec.spec.metadata.description.shouldNotBeEmpty()
-            ExtendedFloatingActionButtonSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            ExtendedFloatingActionButtonSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            ExtendedFloatingActionButtonSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             ExtendedFloatingActionButtonSpec.expanded.default shouldBe Value.Bool(true)
             ExtendedFloatingActionButtonSpec.spec.slots.map { it.name } shouldBe
                 listOf(SlotName("text"), SlotName("icon"))

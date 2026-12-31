@@ -19,12 +19,14 @@ import dev.rotalex.lutter.runtime.RenderScope
  * `IconButton` is a stable Material 3 API so there is no opt-in to spell.
  */
 internal object IconButtonRenderer : ComponentRenderer {
-
     /** The key [IconButtonSpec] binds; read from the spec rather than repeated here. */
     private val ON_CLICK: EventKey = IconButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         IconButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },

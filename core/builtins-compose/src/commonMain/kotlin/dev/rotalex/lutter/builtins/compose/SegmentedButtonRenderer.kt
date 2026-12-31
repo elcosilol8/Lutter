@@ -33,38 +33,46 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = SegmentedButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val selected = props[SegmentedButtonSpec.selected] ?: false
         val count = (props[SegmentedButtonSpec.count] ?: 1).coerceAtLeast(1)
         val index = (props[SegmentedButtonSpec.index] ?: 0).coerceIn(0, count - 1)
         when (val opened = scope.handle) {
-            is ScopeHandle.Row -> with(opened.scope) {
-                SegmentedButton(
-                    selected = selected,
-                    onClick = { scope.Dispatch(node, ON_CLICK) },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
-                    modifier = scope.modifierFor(node),
-                    enabled = props[SegmentedButtonSpec.enabled] ?: true,
-                    icon =
-                        if (node.slots[SegmentedButtonSpec.icon.name].isNullOrEmpty()) {
-                            { SegmentedButtonDefaults.Icon(selected) }
-                        } else {
-                            { scope.RenderSlot(node, SegmentedButtonSpec.icon.name) }
-                        },
-                ) {
-                    scope.withScope(ScopeHandle.Row(this)) {
-                        RenderSlot(node, SegmentedButtonSpec.label.name)
+            is ScopeHandle.Row -> {
+                with(opened.scope) {
+                    SegmentedButton(
+                        selected = selected,
+                        onClick = { scope.Dispatch(node, ON_CLICK) },
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
+                        modifier = scope.modifierFor(node),
+                        enabled = props[SegmentedButtonSpec.enabled] ?: true,
+                        icon =
+                            if (node.slots[SegmentedButtonSpec.icon.name].isNullOrEmpty()) {
+                                { SegmentedButtonDefaults.Icon(selected) }
+                            } else {
+                                { scope.RenderSlot(node, SegmentedButtonSpec.icon.name) }
+                            },
+                    ) {
+                        scope.withScope(ScopeHandle.Row(this)) {
+                            RenderSlot(node, SegmentedButtonSpec.label.name)
+                        }
                     }
                 }
             }
-            else -> scope.environment.diagnostics(
-                RuntimeDiagnostic(
-                    "m3.SegmentedButton composes inside a m3.SegmentedButtonRow's " +
-                        "row scope and found none",
-                    node.id,
-                ),
-            )
+
+            else -> {
+                scope.environment.diagnostics(
+                    RuntimeDiagnostic(
+                        "m3.SegmentedButton composes inside a m3.SegmentedButtonRow's " +
+                            "row scope and found none",
+                        node.id,
+                    ),
+                )
+            }
         }
     }
 }

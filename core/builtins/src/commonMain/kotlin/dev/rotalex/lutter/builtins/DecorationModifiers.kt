@@ -102,7 +102,6 @@ public object AlphaModifier {
         )
 }
 
-
 /** `decoration.rotate`: turns the whole subtree by an angle, layout untouched. */
 public object RotateModifier {
     /** The angle in degrees, clockwise. */

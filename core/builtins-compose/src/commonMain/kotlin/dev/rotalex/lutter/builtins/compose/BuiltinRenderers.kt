@@ -1,5 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
+import dev.rotalex.lutter.builtins.AssistChipSpec
+import dev.rotalex.lutter.builtins.BadgeSpec
 import dev.rotalex.lutter.builtins.BottomSheetSpec
 import dev.rotalex.lutter.builtins.BoxSpec
 import dev.rotalex.lutter.builtins.BoxWithConstraintsSpec
@@ -8,43 +10,41 @@ import dev.rotalex.lutter.builtins.CardSpec
 import dev.rotalex.lutter.builtins.CheckboxSpec
 import dev.rotalex.lutter.builtins.ColumnSpec
 import dev.rotalex.lutter.builtins.DialogSpec
-import dev.rotalex.lutter.builtins.RadioButtonSpec
-import dev.rotalex.lutter.builtins.RowSpec
-import dev.rotalex.lutter.builtins.ScaffoldSpec
-import dev.rotalex.lutter.builtins.SlotOutletSpec
-import dev.rotalex.lutter.builtins.SurfaceSpec
 import dev.rotalex.lutter.builtins.DividerSpec
+import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.FilterChipSpec
+import dev.rotalex.lutter.builtins.FloatingActionButtonSpec
 import dev.rotalex.lutter.builtins.FlowColumnSpec
 import dev.rotalex.lutter.builtins.FlowRowSpec
+import dev.rotalex.lutter.builtins.IconButtonSpec
 import dev.rotalex.lutter.builtins.IconSpec
 import dev.rotalex.lutter.builtins.ImageSpec
+import dev.rotalex.lutter.builtins.InputChipSpec
 import dev.rotalex.lutter.builtins.LazyColumnSpec
 import dev.rotalex.lutter.builtins.LazyRowSpec
+import dev.rotalex.lutter.builtins.LazyVerticalGridSpec
+import dev.rotalex.lutter.builtins.ListItemSpec
 import dev.rotalex.lutter.builtins.NavigationBarSpec
 import dev.rotalex.lutter.builtins.NavigationDrawerSpec
 import dev.rotalex.lutter.builtins.NavigationItemSpec
 import dev.rotalex.lutter.builtins.NavigationRailSpec
 import dev.rotalex.lutter.builtins.ProgressIndicatorSpec
+import dev.rotalex.lutter.builtins.RadioButtonSpec
+import dev.rotalex.lutter.builtins.RowSpec
+import dev.rotalex.lutter.builtins.ScaffoldSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonRowSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonSpec
 import dev.rotalex.lutter.builtins.SliderSpec
+import dev.rotalex.lutter.builtins.SlotOutletSpec
 import dev.rotalex.lutter.builtins.SpacerSpec
+import dev.rotalex.lutter.builtins.SuggestionChipSpec
+import dev.rotalex.lutter.builtins.SurfaceSpec
 import dev.rotalex.lutter.builtins.SwitchSpec
+import dev.rotalex.lutter.builtins.TabRowSpec
+import dev.rotalex.lutter.builtins.TabSpec
 import dev.rotalex.lutter.builtins.TextFieldSpec
 import dev.rotalex.lutter.builtins.TextSpec
 import dev.rotalex.lutter.builtins.TopAppBarSpec
-import dev.rotalex.lutter.builtins.FloatingActionButtonSpec
-import dev.rotalex.lutter.builtins.IconButtonSpec
-import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
-import dev.rotalex.lutter.builtins.AssistChipSpec
-import dev.rotalex.lutter.builtins.FilterChipSpec
-import dev.rotalex.lutter.builtins.InputChipSpec
-import dev.rotalex.lutter.builtins.SuggestionChipSpec
-import dev.rotalex.lutter.builtins.BadgeSpec
-import dev.rotalex.lutter.builtins.ListItemSpec
-import dev.rotalex.lutter.builtins.TabRowSpec
-import dev.rotalex.lutter.builtins.TabSpec
-import dev.rotalex.lutter.builtins.SegmentedButtonRowSpec
-import dev.rotalex.lutter.builtins.SegmentedButtonSpec
-import dev.rotalex.lutter.builtins.LazyVerticalGridSpec
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
 
 /**
@@ -55,7 +55,7 @@ import dev.rotalex.lutter.runtime.RendererRegistryBuilder
  * none — and `core.SlotOutlet` is a schema component like any other, however intrinsic its
  * emission is.
  */
-public fun RendererRegistryBuilder.registerBuiltinRenderers(): Unit {
+public fun RendererRegistryBuilder.registerBuiltinRenderers() {
     register(ColumnSpec.spec.type, ColumnRenderer)
     register(RowSpec.spec.type, RowRenderer)
     register(BoxSpec.spec.type, BoxRenderer)

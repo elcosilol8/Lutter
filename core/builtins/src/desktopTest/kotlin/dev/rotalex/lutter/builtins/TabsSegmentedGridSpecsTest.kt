@@ -34,8 +34,10 @@ class TabsSegmentedGridSpecsTest :
             TabRowSpec.spec.version shouldBe 1
             TabRowSpec.spec.metadata.displayName shouldBe "Tab row"
             TabRowSpec.spec.metadata.category shouldBe Category.Layout
-            TabRowSpec.spec.metadata.description.shouldNotBeEmpty()
-            TabRowSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            TabRowSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            TabRowSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             TabRowSpec.spec.properties.map { it.key } shouldBe
                 listOf(PropertyKey("selectedTabIndex"))
             TabRowSpec.selectedTabIndex.type shouldBe TypeRef.Int32
@@ -62,8 +64,10 @@ class TabsSegmentedGridSpecsTest :
             TabSpec.spec.type shouldBe ComponentType("m3.Tab")
             TabSpec.spec.metadata.displayName shouldBe "Tab"
             TabSpec.spec.metadata.category shouldBe Category.Basic
-            TabSpec.spec.metadata.description.shouldNotBeEmpty()
-            TabSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            TabSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            TabSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             TabSpec.spec.properties.map { it.key } shouldBe
                 listOf(PropertyKey("selected"), PropertyKey("enabled")) +
                 listOf(
@@ -99,8 +103,10 @@ class TabsSegmentedGridSpecsTest :
             SegmentedButtonRowSpec.spec.type shouldBe ComponentType("m3.SegmentedButtonRow")
             SegmentedButtonRowSpec.spec.metadata.displayName shouldBe "Segmented button row"
             SegmentedButtonRowSpec.spec.metadata.category shouldBe Category.Layout
-            SegmentedButtonRowSpec.spec.metadata.description.shouldNotBeEmpty()
-            SegmentedButtonRowSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            SegmentedButtonRowSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            SegmentedButtonRowSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             SegmentedButtonRowSpec.spec.properties.map { it.key } shouldBe emptyList()
             SegmentedButtonRowSpec.content.cardinality shouldBe Cardinality.Many
             SegmentedButtonRowSpec.content.provides shouldBe setOf(LayoutScopes.Row)
@@ -122,8 +128,10 @@ class TabsSegmentedGridSpecsTest :
             SegmentedButtonSpec.spec.type shouldBe ComponentType("m3.SegmentedButton")
             SegmentedButtonSpec.spec.metadata.displayName shouldBe "Segmented button"
             SegmentedButtonSpec.spec.metadata.category shouldBe Category.Basic
-            SegmentedButtonSpec.spec.metadata.description.shouldNotBeEmpty()
-            SegmentedButtonSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            SegmentedButtonSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            SegmentedButtonSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             SegmentedButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
@@ -187,8 +195,10 @@ class TabsSegmentedGridSpecsTest :
             LazyVerticalGridSpec.spec.type shouldBe ComponentType("core.LazyVerticalGrid")
             LazyVerticalGridSpec.spec.metadata.displayName shouldBe "Lazy vertical grid"
             LazyVerticalGridSpec.spec.metadata.category shouldBe Category.Layout
-            LazyVerticalGridSpec.spec.metadata.description.shouldNotBeEmpty()
-            LazyVerticalGridSpec.spec.metadata.keywords.shouldNotBeEmpty()
+            LazyVerticalGridSpec.spec.metadata.description
+                .shouldNotBeEmpty()
+            LazyVerticalGridSpec.spec.metadata.keywords
+                .shouldNotBeEmpty()
             LazyVerticalGridSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("items"),

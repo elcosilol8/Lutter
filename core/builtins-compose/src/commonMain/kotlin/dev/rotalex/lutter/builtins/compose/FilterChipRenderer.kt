@@ -22,7 +22,10 @@ internal object FilterChipRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = FilterChipSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         FilterChip(
             selected = props[FilterChipSpec.selected] ?: false,

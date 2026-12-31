@@ -401,7 +401,6 @@ public object AlignModifier {
     private fun absolute(entry: String): KotlinSymbol = KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.$entry")
 }
 
-
 /** `layout.aspectRatio`: keeps width and height in a fixed proportion, like a photo frame. */
 public object AspectRatioModifier {
     /** Width divided by height. One is square, 1.78 is widescreen. */
