@@ -343,7 +343,7 @@ class DocumentGeneratorCoverageTest {
     }
 
     private companion object {
-        const val COVERAGE_SEED_COUNT: Int = 250
+        const val COVERAGE_SEED_COUNT: Int = 900
         const val REPORT_LIMIT: Int = 5
 
         /** The shape a counting generator would have produced, and this one must never write. */

@@ -78,6 +78,6 @@ class BuiltinRenderersTest {
         assertNotNull(registry[NavigationDrawerSpec.spec.type])
         assertNotNull(registry[NavigationItemSpec.spec.type])
 
-        assertEquals(30, registry.types().size)
+        assertEquals(45, registry.types().size)
     }
 }

@@ -15,7 +15,7 @@ dependencies {
 
     commonMainApi(rootLibs.jetbrains.compose.foundation)
 
-    commonMainImplementation(rootLibs.jetbrains.compose.material3)
+    commonMainApi(rootLibs.jetbrains.compose.material3)
 
     desktopTestImplementation(libs.kotest.runner.junit5)
 }

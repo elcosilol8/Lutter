@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.SingleChoiceSegmentedButtonRowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -60,6 +61,9 @@ public sealed interface ScopeHandle {
 
     /** Inside a BoxWithConstraints's content lambda: the box scope plus the constraint members. */
     public class BoxWithConstraints(public val scope: BoxWithConstraintsScope) : ScopeHandle
+
+    /** Inside a single-choice segmented row: the receiver `SegmentedButton` extends. */
+    public class SegmentedRow(public val scope: SingleChoiceSegmentedButtonRowScope) : ScopeHandle
 }
 
 /**

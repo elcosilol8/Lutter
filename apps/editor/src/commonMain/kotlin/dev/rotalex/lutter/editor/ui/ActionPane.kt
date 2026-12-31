@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -17,13 +22,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -34,9 +35,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.editing.command.Command
+import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editor.ActionChoice
 import dev.rotalex.lutter.editor.ActionGraph
 import dev.rotalex.lutter.editor.ActionNode
+import dev.rotalex.lutter.editor.ActionRecipe
 import dev.rotalex.lutter.editor.ActionRow
 import dev.rotalex.lutter.editor.ArgField
 import dev.rotalex.lutter.editor.ArgKind
@@ -44,25 +48,32 @@ import dev.rotalex.lutter.editor.EditorPreview
 import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.PropertyText
 import dev.rotalex.lutter.editor.PropertyWrite
+import dev.rotalex.lutter.editor.RecipeDraft
+import dev.rotalex.lutter.editor.RecipeKind
+import dev.rotalex.lutter.editor.RecipeResult
 import dev.rotalex.lutter.editor.actionChoices
 import dev.rotalex.lutter.editor.actionGraph
 import dev.rotalex.lutter.editor.argFields
-import dev.rotalex.lutter.editor.findings
-import dev.rotalex.lutter.editor.stateNamed
+import dev.rotalex.lutter.editor.availableRecipes
+import dev.rotalex.lutter.editor.buildRecipeStep
 import dev.rotalex.lutter.editor.calleeName
+import dev.rotalex.lutter.editor.findings
 import dev.rotalex.lutter.editor.literalValue
 import dev.rotalex.lutter.editor.positionalItems
 import dev.rotalex.lutter.editor.positionalValue
+import dev.rotalex.lutter.editor.recipeEventLabel
+import dev.rotalex.lutter.editor.recipeStates
+import dev.rotalex.lutter.editor.recipeValueHint
 import dev.rotalex.lutter.editor.rows
+import dev.rotalex.lutter.editor.stateNamed
 import dev.rotalex.lutter.editor.stateReference
 import dev.rotalex.lutter.editor.valueText
-import dev.rotalex.lutter.editing.command.Command
-import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.model.action.ActionSequence
 import dev.rotalex.lutter.model.action.ActionStep
 import dev.rotalex.lutter.model.diagnostic.Diagnostic
 import dev.rotalex.lutter.model.diagnostic.Severity
 import dev.rotalex.lutter.model.doc.Node
+import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -72,6 +83,7 @@ import dev.rotalex.lutter.model.ids.PropertyKey
 import dev.rotalex.lutter.model.ids.StateId
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.index.NodeOwner
+import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.action.ActionSpec
 
@@ -123,7 +135,11 @@ internal fun ActionPane(
         return
     }
 
-    val declared: List<EventKey> = session.schema.components[node.type]?.events?.map { it.key }.orEmpty()
+    val declared: List<EventKey> =
+        session.schema.components[node.type]
+            ?.events
+            ?.map { it.key }
+            .orEmpty()
     val events: List<EventKey> = (node.events.keys + declared).distinct()
     if (events.isEmpty()) {
         Text(
@@ -139,9 +155,10 @@ internal fun ActionPane(
     val event: EventKey = chosen?.takeIf { it in events } ?: events.first()
 
     var picked by remember(node.id, event) { mutableStateOf<String?>(null) }
-    val graph: ActionGraph = remember(node.id, event, document) {
-        actionGraph(event, node.events[event] ?: ActionSequence(emptyList()))
-    }.withSelection(picked)
+    val graph: ActionGraph =
+        remember(node.id, event, document) {
+            actionGraph(event, node.events[event] ?: ActionSequence(emptyList()))
+        }.withSelection(picked)
 
     val findings: Map<String, List<Diagnostic>> = graph.findings(previewState.findings(), node.id)
     val choices: List<ActionChoice> = remember(session.schema) { actionChoices(session.schema) }
@@ -170,53 +187,65 @@ internal fun ActionPane(
 
         graph.rows().forEach { row ->
             when (row) {
-                is ActionRow.Branch -> Text(
-                    text = row.name.value,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = theme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = (12 * row.depth).dp, top = 4.dp),
-                )
+                is ActionRow.Branch -> {
+                    Text(
+                        text = row.name.value,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = theme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = (12 * row.depth).dp, top = 4.dp),
+                    )
+                }
 
-                is ActionRow.Slot -> SlotRow(
-                    slot = row,
-                    choices = choices,
-                    onInsert = { choice ->
-                        dispatch(
-                            session,
-                            Command.InsertStep(node.id, event, row.slot.path, row.slot.index, ActionStep(choice.id)),
-                            "Insert ${choice.title}",
-                        ) { failure = it }
-                    },
-                )
+                is ActionRow.Slot -> {
+                    SlotRow(
+                        slot = row,
+                        choices = choices,
+                        onInsert = { choice ->
+                            dispatch(
+                                session,
+                                Command.InsertStep(
+                                    node.id,
+                                    event,
+                                    row.slot.path,
+                                    row.slot.index,
+                                    ActionStep(choice.id),
+                                ),
+                                "Insert ${choice.title}",
+                            ) { failure = it }
+                        },
+                    )
+                }
 
-                is ActionRow.Step -> StepRow(
-                    row = row,
-                    graph = graph,
-                    choices = choices,
-                    findings = findings[row.node.address].orEmpty(),
-                    selected = graph.selection == row.node.address,
-                    onSelect = { picked = if (picked == row.node.address) null else row.node.address },
-                    onMove = { target ->
-                        dispatch(
-                            session,
-                            Command.MoveStep(node.id, event, row.node.path, target.split('.')),
-                            "Move step",
-                        ) { failure = it }
-                    },
-                    onRemove = {
-                        dispatch(session, Command.RemoveStep(node.id, event, row.node.path), "Remove step") {
-                            failure = it
-                        }
-                    },
-                    onWrap = { choice ->
-                        val branch = choice.wrapBranch ?: return@StepRow
-                        dispatch(
-                            session,
-                            Command.WrapInBranch(node.id, event, row.node.path, 1, choice.id, branch),
-                            "Wrap in ${choice.title}",
-                        ) { failure = it }
-                    },
-                )
+                is ActionRow.Step -> {
+                    StepRow(
+                        row = row,
+                        graph = graph,
+                        choices = choices,
+                        findings = findings[row.node.address].orEmpty(),
+                        selected = graph.selection == row.node.address,
+                        onSelect = { picked = if (picked == row.node.address) null else row.node.address },
+                        onMove = { target ->
+                            dispatch(
+                                session,
+                                Command.MoveStep(node.id, event, row.node.path, target.split('.')),
+                                "Move step",
+                            ) { failure = it }
+                        },
+                        onRemove = {
+                            dispatch(session, Command.RemoveStep(node.id, event, row.node.path), "Remove step") {
+                                failure = it
+                            }
+                        },
+                        onWrap = { choice ->
+                            val branch = choice.wrapBranch ?: return@StepRow
+                            dispatch(
+                                session,
+                                Command.WrapInBranch(node.id, event, row.node.path, 1, choice.id, branch),
+                                "Wrap in ${choice.title}",
+                            ) { failure = it }
+                        },
+                    )
+                }
             }
         }
 
@@ -235,6 +264,20 @@ internal fun ActionPane(
                 )
             }
         }
+
+        RecipeSection(
+            owner = node.id,
+            recipes = availableRecipes(choices.map { it.id }.toSet()),
+            event = event,
+            pages = document.pages.values.sortedBy { it.name },
+            states = statesInScope(document, node.id),
+            onAdd = { step, summary ->
+                val at = node.events[event]?.steps?.size ?: 0
+                dispatch(session, Command.InsertStep(node.id, event, emptyList(), at, step), summary) {
+                    failure = it
+                }
+            },
+        )
 
         failure?.let { message ->
             Text(
@@ -322,43 +365,53 @@ private fun ArgumentSection(
         val address = step.address
         val tag = "action-arg:$address:${field.key.value}"
         when (field.kind) {
-            ArgKind.Literal -> LiteralArg(
-                tag = tag,
-                label = field.label(),
-                value = field.value,
-                clearable = !field.required && field.value != null,
-                onClear = {
-                    dispatch(session, Command.SetStepArg(node.id, event, step.path, field.key, null), "Clear argument") {
-                        onFailure(it)
-                    }
-                },
-                onCommit = { text -> commit(session, node.id, event, step.path, field.key, text, onFailure) },
-            )
+            ArgKind.Literal -> {
+                LiteralArg(
+                    tag = tag,
+                    label = field.label(),
+                    value = field.value,
+                    clearable = !field.required && field.value != null,
+                    onClear = {
+                        dispatch(
+                            session,
+                            Command.SetStepArg(node.id, event, step.path, field.key, null),
+                            "Clear argument",
+                        ) {
+                            onFailure(it)
+                        }
+                    },
+                    onCommit = { text -> commit(session, node.id, event, step.path, field.key, text, onFailure) },
+                )
+            }
 
-            ArgKind.State -> StateArg(
-                tag = tag,
-                label = field.label(),
-                states = states,
-                current = stateNamed(field.value),
-                onPick = { id ->
-                    dispatch(
-                        session,
-                        Command.SetStepArg(node.id, event, step.path, field.key, stateReference(id)),
-                        "Set ${field.key.value}",
-                    ) { onFailure(it) }
-                },
-            )
+            ArgKind.State -> {
+                StateArg(
+                    tag = tag,
+                    label = field.label(),
+                    states = states,
+                    current = stateNamed(field.value),
+                    onPick = { id ->
+                        dispatch(
+                            session,
+                            Command.SetStepArg(node.id, event, step.path, field.key, stateReference(id)),
+                            "Set ${field.key.value}",
+                        ) { onFailure(it) }
+                    },
+                )
+            }
 
-            ArgKind.Positional -> PositionalArgs(
-                session = session,
-                node = node,
-                event = event,
-                step = step,
-                field = field,
-                callee = field.callee?.let { calleeName(step.args, it) },
-                document = document,
-                onFailure = onFailure,
-            )
+            ArgKind.Positional -> {
+                PositionalArgs(
+                    session = session,
+                    node = node,
+                    event = event,
+                    step = step,
+                    field = field,
+                    callee = field.callee?.let { calleeName(step.args, it) },
+                    document = document,
+                    onFailure = onFailure,
+                )
+            }
         }
     }
 }
@@ -462,7 +515,9 @@ private fun PositionalArgs(
     val declaration = callee?.let { name -> document.hostFunctions.firstOrNull { it.name == name } }
     if (declaration == null) {
         Text(
-            text = "${field.key.value}: ${callee?.let { "'$it' is not declared by this document" } ?: "no callee named"}",
+            text = "${field.key.value}: ${callee?.let {
+                "'$it' is not declared by this document"
+            } ?: "no callee named"}",
             style = MaterialTheme.typography.bodySmall,
             color = theme.error,
         )
@@ -492,10 +547,10 @@ private fun PositionalArgs(
                 } else if (items.size < index) {
                     onFailure("fill '${declaration.params[index - 1].name.value}' before '${param.name.value}'")
                 } else {
-
-                    val next = (0..index).map { position ->
-                        if (position == index) written else items[position]
-                    }
+                    val next =
+                        (0..index).map { position ->
+                            if (position == index) written else items[position]
+                        }
                     dispatch(
                         session,
                         Command.SetStepArg(node.id, event, step.path, field.key, positionalValue(next)),
@@ -525,13 +580,17 @@ private fun commit(
 }
 
 /** The states a step in [node] may name: its page's own, then the app's. */
-private fun statesInScope(document: UiDocument, node: NodeId): List<StateDecl> {
+private fun statesInScope(
+    document: UiDocument,
+    node: NodeId,
+): List<StateDecl> {
     val owner = DocumentIndex(document).ownerOf(node)
-    val local: List<StateDecl> = when (owner) {
-        is NodeOwner.Page -> document.pages[owner.id]?.state.orEmpty()
-        is NodeOwner.Component -> document.components[owner.id]?.state.orEmpty()
-        null -> emptyList()
-    }
+    val local: List<StateDecl> =
+        when (owner) {
+            is NodeOwner.Page -> document.pages[owner.id]?.state.orEmpty()
+            is NodeOwner.Component -> document.components[owner.id]?.state.orEmpty()
+            null -> emptyList()
+        }
     return local + document.appState
 }
 
@@ -545,9 +604,10 @@ private fun SlotRow(
     var open by remember { mutableStateOf(false) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = (12 * slot.depth).dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(start = (12 * slot.depth).dp),
     ) {
         TextButton(
             onClick = { open = true },
@@ -592,44 +652,51 @@ private fun StepRow(
 ) {
     val theme = MaterialTheme.colorScheme
     val slot = graph.slot(row.node.address)
-    val up: String? = slot?.takeIf { it.index > 0 }?.let { current ->
-        graph.slots.firstOrNull { it.parent == current.parent && it.index == current.index - 1 }?.address
-    }
-    val down: String? = slot?.let { current ->
-        graph.slots.firstOrNull { it.parent == current.parent && it.index == current.index + 1 }?.address
-    }?.takeIf { graph.node(it) != null }
+    val up: String? =
+        slot?.takeIf { it.index > 0 }?.let { current ->
+            graph.slots.firstOrNull { it.parent == current.parent && it.index == current.index - 1 }?.address
+        }
+    val down: String? =
+        slot
+            ?.let { current ->
+                graph.slots.firstOrNull { it.parent == current.parent && it.index == current.index + 1 }?.address
+            }?.takeIf { graph.node(it) != null }
 
-    val wrapChoice: ActionChoice? = choices.firstOrNull { it.id.value == "flow.if" }
-        ?: choices.firstOrNull { it.wrapBranch != null }
+    val wrapChoice: ActionChoice? =
+        choices.firstOrNull { it.id.value == "flow.if" }
+            ?: choices.firstOrNull { it.wrapBranch != null }
 
     val failed = findings.any { it.severity == Severity.Error }
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(if (selected) theme.secondaryContainer else theme.surface),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(if (selected) theme.secondaryContainer else theme.surface),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onSelect)
-                .padding(start = (12 * row.node.depth).dp)
-                .testTag("action-step:${row.node.address}"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onSelect)
+                    .padding(start = (12 * row.node.depth).dp)
+                    .testTag("action-step:${row.node.address}"),
         ) {
-
             Text(
                 text = row.node.action.value,
                 style = MaterialTheme.typography.bodyMedium,
-                color = when {
-                    failed -> theme.error
-                    findings.isNotEmpty() -> theme.tertiary
-                    else -> LocalContentColor.current
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(onClick = onSelect)
-                    .testTag("action-step-select:${row.node.address}"),
+                color =
+                    when {
+                        failed -> theme.error
+                        findings.isNotEmpty() -> theme.tertiary
+                        else -> LocalContentColor.current
+                    },
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .clickable(onClick = onSelect)
+                        .testTag("action-step-select:${row.node.address}"),
             )
             IconButton(
                 onClick = { up?.let(onMove) },
@@ -666,10 +733,307 @@ private fun StepRow(
                 text = findings.joinToString("; ") { it.message },
                 color = if (failed) theme.error else theme.tertiary,
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier
-                    .padding(start = (12 * row.node.depth + 12).dp, bottom = 4.dp)
-                    .testTag("action-step-finding:${row.node.address}"),
+                modifier =
+                    Modifier
+                        .padding(start = (12 * row.node.depth + 12).dp, bottom = 4.dp)
+                        .testTag("action-step-finding:${row.node.address}"),
             )
+        }
+    }
+}
+
+/**
+ * The quick links: ready-made actions in plain words, above the steps they add to.
+ *
+ * ### Why this sits above the rows and not inside a slot
+ *
+ * A slot's `+` is where a step goes, and its picker names actions the way the engine does.
+ * A recipe answers a different question — "what should happen when this is tapped?" — so it
+ * is offered once, for the chosen event, and appends its step at the end of the handler.
+ * The rows below remain the truth about order: the added step can be moved, wrapped or
+ * removed there like any other, and its arguments edited in the section under them.
+ *
+ * ### The draft is the pane's, the step is the engine's
+ *
+ * Heading, message, page and value are held here while a person fills them in, and nothing
+ * is written until Add. `buildRecipeStep` turns the draft into an ordinary step or says in
+ * plain words what is missing; a ready step goes through [onAdd], which is the same
+ * `Command.InsertStep` dispatch the slot picker uses. There is no recipe mutation path.
+ */
+@Composable
+private fun RecipeSection(
+    owner: NodeId,
+    recipes: List<ActionRecipe>,
+    event: EventKey,
+    pages: List<Page>,
+    states: List<StateDecl>,
+    onAdd: (ActionStep, String) -> Unit,
+) {
+    if (recipes.isEmpty()) return
+    val theme = MaterialTheme.colorScheme
+    var draft by remember(owner, event) { mutableStateOf<RecipeDraft?>(null) }
+    var problem by remember(owner, event) { mutableStateOf<String?>(null) }
+    var open by remember(owner, event) { mutableStateOf(false) }
+
+    TextButton(
+        onClick = { open = !open },
+        modifier = Modifier.padding(top = 8.dp).testTag("action-recipes-toggle"),
+    ) {
+        Text(if (open) "Hide quick links" else "Quick links: dialog, page, value…")
+    }
+    if (!open) return
+    Text(
+        text = "When ${recipeEventLabel(event.value)}, it can:",
+        style = MaterialTheme.typography.bodySmall,
+        color = theme.onSurfaceVariant,
+    )
+
+    recipes.forEach { recipe ->
+        val selected = draft?.kind == recipe.kind
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(if (selected) theme.secondaryContainer else theme.surface)
+                    .clickable {
+                        problem = null
+                        val current = draft ?: RecipeDraft(recipe.kind)
+                        val eligible = recipeStates(recipe.kind, states).map { it.id }
+                        draft =
+                            current.copy(
+                                kind = recipe.kind,
+                                state = current.state?.takeIf { it in eligible },
+                            )
+                    }.padding(horizontal = 8.dp, vertical = 4.dp)
+                    .testTag("action-recipe:${recipe.kind.name}"),
+        ) {
+            Text(recipe.title, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = recipe.description,
+                style = MaterialTheme.typography.bodySmall,
+                color = theme.onSurfaceVariant,
+            )
+        }
+    }
+
+    val current = draft ?: return
+    RecipeFields(
+        draft = current,
+        pages = pages,
+        states = states,
+        onDraft = {
+            draft = it
+            problem = null
+        },
+    )
+    problem?.let { message ->
+        Text(
+            text = message,
+            color = theme.error,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.testTag("action-recipe-error").padding(top = 4.dp),
+        )
+    }
+    TextButton(
+        onClick = {
+            when (val result = buildRecipeStep(current, pages, states)) {
+                is RecipeResult.Ready -> {
+                    problem = null
+                    onAdd(result.step, result.summary)
+                }
+
+                is RecipeResult.Invalid -> {
+                    problem = result.message
+                }
+            }
+        },
+        modifier = Modifier.testTag("action-recipe-add"),
+    ) {
+        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+        Text("Add this action")
+    }
+}
+
+/**
+ * The fields one recipe asks for, and only those.
+ *
+ * A dialog asks for its heading and message here, before the step exists, so the words are
+ * written once in plain sight rather than hunted for in the arguments afterwards — where
+ * they remain editable, since the step they land in is an ordinary one.
+ */
+@Composable
+private fun RecipeFields(
+    draft: RecipeDraft,
+    pages: List<Page>,
+    states: List<StateDecl>,
+    onDraft: (RecipeDraft) -> Unit,
+) {
+    val theme = MaterialTheme.colorScheme
+    when (draft.kind) {
+        RecipeKind.ShowDialog, RecipeKind.ShowBottomSheet -> {
+            RecipeTextField(
+                tag = "action-recipe-title",
+                label = "Heading",
+                value = draft.title,
+                onValue = { onDraft(draft.copy(title = it)) },
+            )
+            RecipeTextField(
+                tag = "action-recipe-message",
+                label = "Message",
+                value = draft.message,
+                onValue = { onDraft(draft.copy(message = it)) },
+            )
+        }
+
+        RecipeKind.ShowMessage -> {
+            RecipeTextField(
+                tag = "action-recipe-message",
+                label = "Message",
+                value = draft.message,
+                onValue = { onDraft(draft.copy(message = it)) },
+            )
+        }
+
+        RecipeKind.GoToPage -> {
+            if (pages.isEmpty()) {
+                Text(
+                    text = "This app has no pages to open yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = theme.onSurfaceVariant,
+                )
+            } else {
+                RecipePicker(
+                    tag = "action-recipe-page",
+                    label = "Page",
+                    chosen = pages.firstOrNull { it.id == draft.page }?.name,
+                    options =
+                        pages.map { page ->
+                            val suffix = if (page.params.any { it.required }) " (needs extra info)" else ""
+                            page.id.value to page.name + suffix
+                        },
+                    onPick = { id -> onDraft(draft.copy(page = pages.first { it.id.value == id }.id)) },
+                )
+            }
+        }
+
+        RecipeKind.GoBack -> {
+            Text(
+                text = "Nothing else to choose: tapping goes back to the previous page.",
+                style = MaterialTheme.typography.bodySmall,
+                color = theme.onSurfaceVariant,
+            )
+        }
+
+        RecipeKind.ChangeValue, RecipeKind.FlipOnOff -> {
+            val eligible = recipeStates(draft.kind, states)
+            if (eligible.isEmpty()) {
+                Text(
+                    text =
+                        if (draft.kind == RecipeKind.FlipOnOff) {
+                            "This page remembers no on/off values yet. Add one under " +
+                                "\"Values this page remembers\", then come back."
+                        } else {
+                            "This page remembers no values that can be changed yet. Add one under " +
+                                "\"Values this page remembers\", then come back."
+                        },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.testTag("action-recipe-no-values"),
+                )
+            } else {
+                RecipePicker(
+                    tag = "action-recipe-state",
+                    label = "Value",
+                    chosen = eligible.firstOrNull { it.id == draft.state }?.name,
+                    options = eligible.map { it.id.value to it.name },
+                    onPick = { id -> onDraft(draft.copy(state = eligible.first { it.id.value == id }.id)) },
+                )
+                if (draft.kind == RecipeKind.ChangeValue) {
+                    val chosen = eligible.firstOrNull { it.id == draft.state }
+                    if (chosen != null) {
+                        Text(
+                            text = recipeValueHint(chosen),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = theme.onSurfaceVariant,
+                        )
+                        if (chosen.type == TypeRef.Bool) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOf("on", "off").forEach { word ->
+                                    FilterChip(
+                                        selected = draft.valueText == word,
+                                        onClick = { onDraft(draft.copy(valueText = word)) },
+                                        label = { Text(word.replaceFirstChar { it.uppercase() }) },
+                                        modifier = Modifier.testTag("action-recipe-value:$word"),
+                                    )
+                                }
+                            }
+                        } else {
+                            RecipeTextField(
+                                tag = "action-recipe-value",
+                                label = "New value",
+                                value = draft.valueText,
+                                onValue = { onDraft(draft.copy(valueText = it)) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** One plain-words field of a recipe draft, held locally until Add. */
+@Composable
+private fun RecipeTextField(
+    tag: String,
+    label: String,
+    value: String,
+    onValue: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValue,
+        label = { Text(label) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag(tag),
+    )
+}
+
+/**
+ * One choice among named things — a page, a value — picked from a list, never typed.
+ *
+ * The options carry their ids beside their names because two pages or values may share a
+ * name a person chose; the name is what is read, the id is what the step will name.
+ */
+@Composable
+private fun RecipePicker(
+    tag: String,
+    label: String,
+    chosen: String?,
+    options: List<Pair<String, String>>,
+    onPick: (String) -> Unit,
+) {
+    val theme = MaterialTheme.colorScheme
+    var open by remember(tag) { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        TextButton(onClick = { open = true }, modifier = Modifier.weight(1f).testTag(tag)) {
+            Text(
+                text = "$label: ${chosen ?: "choose one"}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (chosen == null) theme.error else theme.onSurface,
+            )
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            options.forEach { (id, name) ->
+                DropdownMenuItem(
+                    text = { Text(name) },
+                    onClick = {
+                        open = false
+                        onPick(id)
+                    },
+                    modifier = Modifier.testTag("$tag:$id"),
+                )
+            }
         }
     }
 }

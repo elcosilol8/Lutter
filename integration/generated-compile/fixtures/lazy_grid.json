@@ -1,0 +1,94 @@
+{
+  "format": "lutter.ui-document",
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "payload": {
+    "app": {
+      "packageName": "com.example.conformance",
+      "startPage": "p_home"
+    },
+    "components": {},
+    "meta": {
+      "name": "LazyGrid"
+    },
+    "nodes": {
+      "n_root": {
+        "id": "n_root",
+        "type": "core.LazyVerticalGrid",
+        "props": {
+          "items": {
+            "type": "expr",
+            "expr": {
+              "type": "ref",
+              "target": {
+                "type": "state",
+                "id": "s_teams"
+              }
+            }
+          },
+          "columns": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 3
+            }
+          }
+        },
+        "slots": {
+          "children": [
+            "n_cell"
+          ]
+        }
+      },
+      "n_cell": {
+        "id": "n_cell",
+        "props": {
+          "text": {
+            "type": "expr",
+            "expr": {
+              "type": "ref",
+              "target": {
+                "type": "item",
+                "name": "item"
+              }
+            }
+          }
+        },
+        "type": "m3.Text"
+      }
+    },
+    "pages": {
+      "p_home": {
+        "id": "p_home",
+        "name": "Home",
+        "root": "n_root",
+        "route": "home",
+        "state": [
+          {
+            "id": "s_teams",
+            "name": "teams",
+            "type": {
+              "type": "list",
+              "element": {
+                "type": "str"
+              }
+            },
+            "initial": {
+              "type": "list",
+              "items": [
+                {
+                  "type": "str",
+                  "v": "Alpha"
+                },
+                {
+                  "type": "str",
+                  "v": "Beta"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
