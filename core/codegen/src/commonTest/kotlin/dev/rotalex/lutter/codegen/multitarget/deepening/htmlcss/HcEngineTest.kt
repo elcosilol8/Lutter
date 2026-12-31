@@ -226,7 +226,7 @@ class HcEngineTest {
     fun expressionTranspilation() {
         val js = HcExpr.transpile("user.age >= 18 && user.active")
         assertTrue(js != null)
-        assertContains(js!!, "state?.user?.age")
+        assertContains(js, "state?.user?.age")
         assertContains(js, "&&")
     }
 
@@ -234,7 +234,7 @@ class HcEngineTest {
     fun expressionFunctions() {
         val js = HcExpr.transpile("len(name) > 0")
         assertTrue(js != null)
-        assertContains(js!!, "length")
+        assertContains(js, "length")
         assertEquals(null, HcExpr.transpile("((("))
     }
 

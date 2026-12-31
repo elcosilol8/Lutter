@@ -191,7 +191,7 @@ class ReactWebUnitsTest {
         assertEquals("border-radius", radius.single().property)
         val shadow = RwCss.elevationDecl(6.0)
         assertTrue(shadow != null && shadow.value.contains("box-shadow") == false)
-        assertTrue(shadow!!.value.startsWith("0 3px"))
+        assertTrue(shadow.value.startsWith("0 3px"))
         assertNull(RwCss.elevationDecl(0.0))
         assertEquals("600", RwCss.fontWeightCss(MtValue.Text("semibold")))
     }

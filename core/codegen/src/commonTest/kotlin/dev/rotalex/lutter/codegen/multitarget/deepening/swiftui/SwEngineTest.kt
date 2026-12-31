@@ -133,7 +133,7 @@ class SwEngineTest {
     fun expressionTranspilation() {
         val swift = SwExpr.transpile("user.age >= 18 && user.active")
         assertTrue(swift != null)
-        assertContains(swift!!, "user.age")
+        assertContains(swift, "user.age")
         assertContains(swift, "&&")
     }
 
@@ -141,7 +141,7 @@ class SwEngineTest {
     fun expressionFunctions() {
         val swift = SwExpr.transpile("upper(name)")
         assertTrue(swift != null)
-        assertContains(swift!!, "uppercased()")
+        assertContains(swift, "uppercased()")
         assertEquals(null, SwExpr.transpile("((("))
         val coalesce = SwExpr.transpile("coalesce(nickname, name)")
         assertContains(coalesce!!, "??")
@@ -157,7 +157,7 @@ class SwEngineTest {
             )
         val decl = SwState.declFor(node)
         assertTrue(decl != null)
-        assertEquals("State", decl!!.wrapper)
+        assertEquals("State", decl.wrapper)
         assertEquals("String", decl.type)
         assertContains(decl.render(), "@State")
         assertContains(decl.binding(), "$")

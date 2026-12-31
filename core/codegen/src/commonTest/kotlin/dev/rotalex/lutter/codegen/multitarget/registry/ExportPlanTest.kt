@@ -89,7 +89,7 @@ class ExportPlanTest {
         assertNotNull(plan.manifestEntry)
         assertEquals(
             "generated/lutter-export-manifest.json",
-            plan.manifestEntry?.destinationPath,
+            plan.manifestEntry.destinationPath,
         )
         for (entry in plan.entries) {
             assertTrue(entry.destinationPath.startsWith("generated/"), entry.destinationPath)
@@ -111,7 +111,7 @@ class ExportPlanTest {
         assertTrue(plan.directories.contains("generated"))
         assertTrue(plan.totalChars > 0)
         assertTrue(plan.summaryLine().contains("executable=true"))
-        val manifest = plan.manifestEntry!!.content
+        val manifest = plan.manifestEntry.content
         assertTrue(manifest.contains("\"document\": \"Shop\""))
         assertTrue(manifest.contains("\"sha256\""))
         assertTrue(manifest.contains("\"flutter\""))
@@ -278,7 +278,7 @@ class ExportPlanTest {
                 .entriesFor(MtTarget.FLUTTER)
                 .all { it.destinationPath.startsWith("out/mobile/flutter-app/") },
         )
-        assertTrue(plan.manifestEntry!!.content.contains("\"FAIL\""))
+        assertTrue(plan.manifestEntry.content.contains("\"FAIL\""))
         assertTrue(plan.directories.contains("out/mobile"))
         val text = MtReportRendering.exportPlanText(plan)
         assertTrue(text.contains("Overwrite policy: FAIL"))

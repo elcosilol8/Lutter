@@ -1137,8 +1137,8 @@ public object MtSchemas {
                     "props" to
                         cliJsonObj(
                             "type" to "object".toCliJson(),
-                            "description" to "Prop values: scalars, or tagged color, token, binding, list and map " +
-                                "objects".toCliJson(),
+                            "description" to ("Prop values: scalars, or tagged color, token, binding, list and map " +
+                                "objects").toCliJson(),
                         ),
                     "children" to
                         cliJsonObj(
