@@ -1721,6 +1721,13 @@ public fun InspectorPane(
     ) {
         Text(model.displayName, style = MaterialTheme.typography.titleMedium)
         Text(model.type.value, style = MaterialTheme.typography.labelSmall, color = theme.onSurfaceVariant)
+        if (model.description.isNotBlank()) {
+            Text(
+                model.description,
+                style = MaterialTheme.typography.bodySmall,
+                color = theme.onSurfaceVariant,
+            )
+        }
         model.properties.forEach { row ->
             PropertyField(session, model.node, row)
         }

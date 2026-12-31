@@ -1,0 +1,239 @@
+{
+  "format": "lutter.ui-document",
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "payload": {
+    "app": {
+      "packageName": "com.example.conformance",
+      "startPage": "p_home"
+    },
+    "components": {},
+    "meta": {
+      "name": "TabsSegmented"
+    },
+    "nodes": {
+      "n_root": {
+        "id": "n_root",
+        "type": "core.Column",
+        "slots": {
+          "children": [
+            "n_tabs",
+            "n_segmented"
+          ]
+        }
+      },
+      "n_tabs": {
+        "id": "n_tabs",
+        "type": "m3.TabRow",
+        "props": {
+          "selectedTabIndex": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 1
+            }
+          }
+        },
+        "slots": {
+          "content": [
+            "n_tab_a",
+            "n_tab_b"
+          ]
+        }
+      },
+      "n_tab_a": {
+        "id": "n_tab_a",
+        "type": "m3.Tab",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": false
+            }
+          }
+        },
+        "slots": {
+          "text": [
+            "n_tab_a_text"
+          ]
+        }
+      },
+      "n_tab_a_text": {
+        "id": "n_tab_a_text",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "First"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_tab_b": {
+        "id": "n_tab_b",
+        "type": "m3.Tab",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": true
+            }
+          }
+        },
+        "slots": {
+          "text": [
+            "n_tab_b_text"
+          ],
+          "icon": [
+            "n_tab_b_icon"
+          ]
+        }
+      },
+      "n_tab_b_text": {
+        "id": "n_tab_b_text",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Second"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_tab_b_icon": {
+        "id": "n_tab_b_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "star"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_segmented": {
+        "id": "n_segmented",
+        "type": "m3.SegmentedButtonRow",
+        "slots": {
+          "content": [
+            "n_seg_a",
+            "n_seg_b"
+          ]
+        }
+      },
+      "n_seg_a": {
+        "id": "n_seg_a",
+        "type": "m3.SegmentedButton",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": true
+            }
+          },
+          "index": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 0
+            }
+          },
+          "count": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 2
+            }
+          }
+        },
+        "slots": {
+          "label": [
+            "n_seg_a_label"
+          ]
+        }
+      },
+      "n_seg_a_label": {
+        "id": "n_seg_a_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Day"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_seg_b": {
+        "id": "n_seg_b",
+        "type": "m3.SegmentedButton",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": false
+            }
+          },
+          "index": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 1
+            }
+          },
+          "count": {
+            "type": "const",
+            "value": {
+              "type": "i32",
+              "v": 2
+            }
+          }
+        },
+        "slots": {
+          "label": [
+            "n_seg_b_label"
+          ]
+        }
+      },
+      "n_seg_b_label": {
+        "id": "n_seg_b_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Week"
+            }
+          }
+        },
+        "type": "m3.Text"
+      }
+    },
+    "pages": {
+      "p_home": {
+        "id": "p_home",
+        "name": "Home",
+        "root": "n_root",
+        "route": "home"
+      }
+    }
+  }
+}

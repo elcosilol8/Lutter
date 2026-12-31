@@ -11,3 +11,1498 @@ public final class dev/rotalex/lutter/mcp/McpHttpAuthKt {
 	public static final fun installMcpBearerAuth (Lio/ktor/server/application/Application;Lkotlin/jvm/functions/Function0;)V
 }
 
+public final class dev/rotalex/lutter/mcp/multitarget/FileMcpDocumentStore : dev/rotalex/lutter/mcp/multitarget/McpDocumentStore {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getRoot ()Ljava/lang/String;
+	public fun list ()Ljava/util/List;
+	public fun read (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/InMemoryMcpDocumentStore : dev/rotalex/lutter/mcp/multitarget/McpDocumentStore {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun list ()Ljava/util/List;
+	public final fun put (Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;)V
+	public final fun putDocument (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ljava/lang/String;)V
+	public static synthetic fun putDocument$default (Ldev/rotalex/lutter/mcp/multitarget/InMemoryMcpDocumentStore;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ljava/lang/String;ILjava/lang/Object;)V
+	public fun read (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpAllowlist {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/List;IIIII)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/List;IIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun allowsMethod (Ljava/lang/String;)Z
+	public final fun allowsPath (Ljava/lang/String;)Z
+	public final fun allowsTool (Ljava/lang/String;)Z
+	public final fun checkDocumentSize (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun checkRequestSize (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/List;IIIII)Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;IIIIIILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedMethods ()Ljava/util/Set;
+	public final fun getAllowedRoots ()Ljava/util/List;
+	public final fun getAllowedTools ()Ljava/util/Set;
+	public final fun getMaxDocumentChars ()I
+	public final fun getMaxGeneratedChars ()I
+	public final fun getMaxGeneratedFiles ()I
+	public final fun getMaxRequestChars ()I
+	public final fun getPageSize ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpArgSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpArgSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpArgSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpArgSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefault ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnumValues ()Ljava/util/List;
+	public final fun getItemType ()Ljava/lang/String;
+	public final fun getMaximum ()Ljava/lang/Double;
+	public final fun getMinimum ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toSchema ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpArgs {
+	public static final field Companion Ldev/rotalex/lutter/mcp/multitarget/McpArgs$Companion;
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;Ljava/util/Map;)V
+	public final fun bool (Ljava/lang/String;Z)Z
+	public static synthetic fun bool$default (Ldev/rotalex/lutter/mcp/multitarget/McpArgs;Ljava/lang/String;ZILjava/lang/Object;)Z
+	public final fun getSpec ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun has (Ljava/lang/String;)Z
+	public final fun int (Ljava/lang/String;I)I
+	public static synthetic fun int$default (Ldev/rotalex/lutter/mcp/multitarget/McpArgs;Ljava/lang/String;IILjava/lang/Object;)I
+	public final fun raw (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun requiredString (Ljava/lang/String;)Ljava/lang/String;
+	public final fun string (Ljava/lang/String;)Ljava/lang/String;
+	public final fun stringList (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpArgs$Companion {
+	public final fun validate (Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;)Ldev/rotalex/lutter/mcp/multitarget/McpArgs;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpBackendRegistry {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun backendOrNull (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/model/multitarget/MtBackend;
+	public final fun missing ()Ljava/util/List;
+	public final fun register (Ldev/rotalex/lutter/model/multitarget/MtBackend;)V
+	public final fun registered ()Ljava/util/List;
+	public final fun require (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/model/multitarget/MtBackend;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpChecksum {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpChecksum;
+	public final fun ofText (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpCursor {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpCursor;
+	public final fun decode (Ljava/lang/String;)I
+	public final fun encode (I)Ljava/lang/String;
+	public final fun page (Ljava/util/List;Ljava/lang/String;I)Lkotlin/Pair;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDiagnostic {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpDiagnostic;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpDiagnostic;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpDiagnostic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSeverity ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDiagnosticCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpDiagnosticCatalog;
+	public final fun getAll ()Ljava/util/List;
+	public final fun infoOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpDiagnosticInfo;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDiagnosticInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpDiagnosticInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpDiagnosticInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpDiagnosticInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getRemediation ()Ljava/lang/String;
+	public final fun getSeverity ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDocumentCodec {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpDocumentCodec;
+	public static final field MAX_NODE_DEPTH I
+	public static final field MAX_SCHEMA_VERSION I
+	public final fun decode (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+	public final fun decodeNode (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;I)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public static synthetic fun decodeNode$default (Ldev/rotalex/lutter/mcp/multitarget/McpDocumentCodec;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;IILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public final fun decodeText (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+	public final fun decodeValue (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun encode (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun encodeNode (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun encodeText (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/lang/String;
+	public final fun encodeValue (Ldev/rotalex/lutter/model/multitarget/MtValue;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun formatColor (J)Ljava/lang/String;
+	public final fun parseColorString (Ljava/lang/String;)Ljava/lang/Long;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDocumentDecodeException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpDocumentStats {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpDocumentStats;
+	public final fun countNodes (Ldev/rotalex/lutter/model/multitarget/MtNode;)I
+	public final fun of (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+}
+
+public abstract interface class dev/rotalex/lutter/mcp/multitarget/McpDocumentStore {
+	public abstract fun list ()Ljava/util/List;
+	public abstract fun read (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpErrorKind : java/lang/Enum {
+	public static final field BACKEND_UNAVAILABLE Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field DOCUMENT_INVALID Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field DOCUMENT_NOT_FOUND Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field INTERNAL_ERROR Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field INVALID_PARAMS Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field INVALID_REQUEST Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field LIMIT_EXCEEDED Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field METHOD_NOT_FOUND Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field NOT_INITIALIZED Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field PARSE_ERROR Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field PATH_NOT_ALLOWED Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field RESOURCE_NOT_FOUND Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static final field TOOL_NOT_FOUND Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getRpcCode ()I
+	public final fun label ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpException : java/lang/Exception {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getData ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun getKind ()Ldev/rotalex/lutter/mcp/multitarget/McpErrorKind;
+	public final fun toErrorJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpFramedTransport {
+	public static final field Companion Ldev/rotalex/lutter/mcp/multitarget/McpFramedTransport$Companion;
+	public fun <init> ()V
+	public final fun feed (Ljava/lang/String;)Ljava/util/List;
+	public final fun pendingChars ()I
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpFramedTransport$Companion {
+	public final fun frame (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class dev/rotalex/lutter/mcp/multitarget/McpJson {
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Arr : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Arr;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpJson$Arr;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Arr;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Bool : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Bool;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpJson$Bool;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Null : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpJson$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Num : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public fun <init> (DLjava/lang/String;)V
+	public final fun component1 ()D
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (DLjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Num;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpJson$Num;DLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Num;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Obj : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJson$Str : dev/rotalex/lutter/mcp/multitarget/McpJson {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Str;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpJson$Str;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Str;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJsonException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;III)V
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getOffset ()I
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJsonKt {
+	public static final fun asArrayOrEmpty (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/util/List;
+	public static final fun asBoolOrNull (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/Boolean;
+	public static final fun asDoubleOrNull (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/Double;
+	public static final fun asIntOrNull (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/Integer;
+	public static final fun asLongOrNull (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/Long;
+	public static final fun asObjectOrEmpty (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/util/Map;
+	public static final fun asStringOrNull (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/String;
+	public static final fun canonical (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun deepEquals (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Z
+	public static final fun field (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun mcpJsonObj ([Lkotlin/Pair;)Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;
+	public static final fun mcpJsonStrings (Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (D)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (I)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (J)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun toMcpJson (Z)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public static final fun typeName (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJsonParser {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpJsonParser;
+	public static final field MAX_DEPTH I
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun parseOrNull (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJsonRpc {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpJsonRpc;
+	public static final field VERSION Ljava/lang/String;
+	public final fun error (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ldev/rotalex/lutter/mcp/multitarget/McpException;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun notification (Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun parseRequest (Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ldev/rotalex/lutter/mcp/multitarget/McpRequest;
+	public final fun success (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ldev/rotalex/lutter/mcp/multitarget/McpJson;)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpJsonWriter {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpJsonWriter;
+	public final fun quote (Ljava/lang/String;)Ljava/lang/String;
+	public final fun write (Ldev/rotalex/lutter/mcp/multitarget/McpJson;ZZ)Ljava/lang/String;
+	public static synthetic fun write$default (Ldev/rotalex/lutter/mcp/multitarget/McpJsonWriter;Ldev/rotalex/lutter/mcp/multitarget/McpJson;ZZILjava/lang/Object;)Ljava/lang/String;
+	public final fun writeString (Ljava/lang/StringBuilder;Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpKindInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpKindInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpKindInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpKindInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ljava/lang/String;
+	public final fun getContainer ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getRequiredProps ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpPaths {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpPaths;
+	public final fun isSafeRelative (Ljava/lang/String;)Z
+	public final fun join ([Ljava/lang/String;)Ljava/lang/String;
+	public final fun name (Ljava/lang/String;)Ljava/lang/String;
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parent (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpPrompt {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpPrompt;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpPrompt;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArguments ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTemplate ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render (Ljava/util/Map;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpPrompts {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpPrompts;
+	public final fun find (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpPrompt;
+	public final fun getAll ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpRequest {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;Z)V
+	public final fun component1 ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;
+	public final fun component4 ()Z
+	public final fun copy (Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;Z)Ldev/rotalex/lutter/mcp/multitarget/McpRequest;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpRequest;Ldev/rotalex/lutter/mcp/multitarget/McpJson;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getParams ()Ldev/rotalex/lutter/mcp/multitarget/McpJson$Obj;
+	public fun hashCode ()I
+	public final fun idKey ()Ljava/lang/String;
+	public final fun isNotification ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpServerInfo {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProtocolVersions ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun negotiate (Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpServerKt {
+	public static final fun main ([Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpSession {
+	public fun <init> ()V
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun cancel (Ljava/lang/String;)V
+	public final fun countRequest ()V
+	public final fun getClientName ()Ljava/lang/String;
+	public final fun getClientVersion ()Ljava/lang/String;
+	public final fun getInfo ()Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;
+	public final fun getInitialized ()Z
+	public final fun getLogLevel ()Ljava/lang/String;
+	public final fun getProtocolVersion ()Ljava/lang/String;
+	public final fun getRequestCount ()I
+	public final fun isCancelled (Ljava/lang/String;)Z
+	public final fun markInitialized (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setLogLevel (Ljava/lang/String;)V
+	public final fun toJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpStdioTransport {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/MtMcpServer;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
+	public final fun getReadLine ()Lkotlin/jvm/functions/Function0;
+	public final fun getServer ()Ldev/rotalex/lutter/mcp/multitarget/MtMcpServer;
+	public final fun getWriteLine ()Lkotlin/jvm/functions/Function1;
+	public final fun serve ()I
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpStoredDocument {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpStoredDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpTargets {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpTargets;
+	public final fun allIds ()Ljava/util/List;
+	public final fun getAll ()Ljava/util/List;
+	public final fun idOf (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/lang/String;
+	public final fun infoOf (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/mcp/multitarget/McpTargets$Info;
+	public final fun lossesFor (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/util/Set;)Ljava/util/List;
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun parseOrNull (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtTarget;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpTargets$Info {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/McpTargets$Info;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpTargets$Info;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpTargets$Info;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAliases ()Ljava/util/List;
+	public final fun getCapabilities ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLimitations ()Ljava/util/List;
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public final fun toJson (Z)Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpToolCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpToolCatalog;
+	public final fun find (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getAll ()Ljava/util/List;
+	public final fun getDESCRIBE_TARGET ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getDIAGNOSE_DOCUMENT ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getDOCUMENT_STATS ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getEXPLAIN_DIAGNOSTIC ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getGENERATE_CODE ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getLIST_DOCUMENTS ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getLIST_KINDS ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getLIST_SCREENS ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getLIST_TARGETS ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getREAD_DOCUMENT ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getSEARCH_NODES ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun getVALIDATE_DOCUMENT ()Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public final fun names ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpToolSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Z)Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpToolSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getReadOnly ()Z
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun inputSchema ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public final fun toJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpValidationReport {
+	public fun <init> (Ljava/util/List;IIII)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy (Ljava/util/List;IIII)Ldev/rotalex/lutter/mcp/multitarget/McpValidationReport;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/McpValidationReport;Ljava/util/List;IIIIILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpValidationReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getErrors ()I
+	public final fun getInfos ()I
+	public final fun getNodeCount ()I
+	public final fun getWarnings ()I
+	public fun hashCode ()I
+	public final fun passes (Z)Z
+	public final fun summaryJson ()Ldev/rotalex/lutter/mcp/multitarget/McpJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/McpValidator {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/McpValidator;
+	public final fun getContainerKinds ()Ljava/util/Set;
+	public final fun getKinds ()Ljava/util/List;
+	public final fun getKnownProps ()Ljava/util/Set;
+	public final fun isBindingPath (Ljava/lang/String;)Z
+	public final fun isIdentifier (Ljava/lang/String;)Z
+	public final fun isRoute (Ljava/lang/String;)Z
+	public final fun validate (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/mcp/multitarget/McpValidationReport;
+	public static synthetic fun validate$default (Ldev/rotalex/lutter/mcp/multitarget/McpValidator;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/McpValidationReport;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/MtMcpServer {
+	public fun <init> ()V
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpDocumentStore;Ldev/rotalex/lutter/mcp/multitarget/McpBackendRegistry;Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;Ldev/rotalex/lutter/mcp/multitarget/McpSession;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/McpDocumentStore;Ldev/rotalex/lutter/mcp/multitarget/McpBackendRegistry;Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;Ldev/rotalex/lutter/mcp/multitarget/McpSession;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllowlist ()Ldev/rotalex/lutter/mcp/multitarget/McpAllowlist;
+	public final fun getBackends ()Ldev/rotalex/lutter/mcp/multitarget/McpBackendRegistry;
+	public final fun getInfo ()Ldev/rotalex/lutter/mcp/multitarget/McpServerInfo;
+	public final fun getMethods ()Ljava/util/List;
+	public final fun getSession ()Ldev/rotalex/lutter/mcp/multitarget/McpSession;
+	public final fun getStore ()Ldev/rotalex/lutter/mcp/multitarget/McpDocumentStore;
+	public final fun handle (Ljava/lang/String;)Ljava/lang/String;
+	public final fun loadDocument (Ljava/lang/String;)Lkotlin/Pair;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpBudgetTracker {
+	public fun <init> (I)V
+	public final fun fractionUsed ()D
+	public final fun getLimitTokens ()I
+	public final fun getResponseCount ()I
+	public final fun getUsedTokens ()I
+	public final fun record (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;)Z
+	public final fun recordText (Ljava/lang/String;)Z
+	public final fun remainingTokens ()I
+	public final fun reset ()V
+	public final fun wouldExceed (Ljava/lang/String;)Z
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentBlock {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;Ljava/lang/String;Z)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentBlock;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentBlock;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun estimatedTokens ()I
+	public final fun getKind ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTruncated ()Z
+	public fun hashCode ()I
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind : java/lang/Enum {
+	public static final field CODE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public static final field JSON Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public static final field MARKDOWN Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public static final field TEXT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog;
+	public final fun allTags ()Ljava/util/List;
+	public final fun byCategory (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;)Ljava/util/List;
+	public final fun byId (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;
+	public final fun byTitle (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;
+	public final fun countsByCategory ()Ljava/util/Map;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun page (II)Ljava/util/List;
+	public final fun pageCount (I)I
+	public final fun related (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun related$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public final fun renderPlain ()Ljava/lang/String;
+	public final fun requireById (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;
+	public final fun retryableErrors ()Ljava/util/List;
+	public final fun search (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByRpcCode (Z)Ljava/util/List;
+	public static synthetic fun sortedByRpcCode$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByTitle ()Ljava/util/List;
+	public final fun stats ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorStats;
+	public final fun suggest (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun suggest$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun tagIndex ()Ljava/util/Map;
+	public final fun topByRpcCode (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+	public final fun withTag (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory : java/lang/Enum {
+	public static final field BACKEND Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static final field DOCUMENT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static final field LIMITS Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static final field PROTOCOL Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static final field VALIDATION Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;Ljava/lang/String;Ljava/util/List;IZILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()I
+	public final fun component7 ()Z
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;Ljava/lang/String;Ljava/util/List;IZILjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;Ljava/lang/String;Ljava/util/List;IZILjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorCategory;
+	public final fun getClientAction ()Ljava/lang/String;
+	public final fun getHttpStatus ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getRetryable ()Z
+	public final fun getRpcCode ()I
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun searchText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorStats {
+	public fun <init> (ILjava/util/Map;DDDDIILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (ILjava/util/Map;DDDDIILjava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorStats;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorStats;ILjava/util/Map;DDDDIILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpErrorStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategoryCounts ()Ljava/util/Map;
+	public final fun getDistinctTags ()I
+	public final fun getFlaggedCount ()I
+	public final fun getNumericAverage ()D
+	public final fun getNumericMax ()D
+	public final fun getNumericMin ()D
+	public final fun getNumericTotal ()D
+	public final fun getTopTags ()Ljava/util/List;
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpFilePayload {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpFilePayload;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpFilePayload;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpFilePayload;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun estimatedTokens ()I
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSizeChars ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateBudget {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpTokenBucket;Ljava/util/List;JLdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpTokenBucket;Ljava/util/List;JLdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun authorize (Ljava/lang/String;IJ)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDecision;
+	public final fun callsInWindow (Ljava/lang/String;J)I
+	public final fun costModel (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;
+	public final fun estimateCost (Ljava/lang/String;I)I
+	public final fun getBucket ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpTokenBucket;
+	public final fun getCosts ()Ljava/util/List;
+	public final fun getDefaultCost ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;
+	public final fun getWindowMs ()J
+	public final fun remainingCalls (Ljava/lang/String;J)I
+	public final fun reset (J)V
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDecision {
+	public fun <init> (ZIJLjava/lang/String;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ZIJLjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDecision;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDecision;ZIJLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDecision;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowed ()Z
+	public final fun getCostTokens ()I
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getRetryAfterMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDefaults {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDefaults;
+	public final fun budget (IDJ)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateBudget;
+	public static synthetic fun budget$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateDefaults;IDJILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRateBudget;
+	public final fun getCosts ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind : java/lang/Enum {
+	public static final field BOOLEAN Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field DOUBLE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field ENUM Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field IDENTIFIER Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field INT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field PATH Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field STRING Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static final field STRING_LIST Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldKind;
+	public final fun getMaxLength ()I
+	public final fun getMaxValue ()Ljava/lang/Double;
+	public final fun getMinLength ()I
+	public final fun getMinValue ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestIssue {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestIssue;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestIssue;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getField ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity : java/lang/Enum {
+	public static final field ERROR Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+	public static final field WARNING Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestSeverity;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult {
+	public fun <init> (Ljava/util/Map;Ljava/util/List;)V
+	public final fun booleanValue (Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/Map;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun errors ()Ljava/util/List;
+	public final fun getIssues ()Ljava/util/List;
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun intValue (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun isValid ()Z
+	public final fun listValue (Ljava/lang/String;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+	public final fun warnings ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidator {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidator;
+	public final fun canonical (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;Ljava/lang/String;)Ljava/lang/String;
+	public final fun describe ()Ljava/lang/String;
+	public final fun example ()Ljava/util/Map;
+	public final fun fieldSpec (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getRequiredByGroup ()Ljava/util/Map;
+	public final fun knownGroups ()Ljava/util/List;
+	public final fun missingRequired (Ljava/util/Map;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun missingRequired$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidator;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun requiredFieldsFor (Ljava/lang/String;)Ljava/util/List;
+	public final fun unknownFields (Ljava/util/Map;)Ljava/util/List;
+	public final fun validate (Ljava/util/Map;Ljava/lang/String;Z)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult;
+	public static synthetic fun validate$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidator;Ljava/util/Map;Ljava/lang/String;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestValidationResult;
+	public final fun validateDeclarations ()Ljava/util/List;
+	public final fun validateField (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRequestFieldSpec;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper {
+	public static final field DEFAULT_BUDGET_TOKENS I
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper;
+	public final fun shapeError (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public final fun shapeFiles (Ljava/util/List;IZ)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public static synthetic fun shapeFiles$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper;Ljava/util/List;IZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public final fun shapeList (Ljava/util/List;ILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public static synthetic fun shapeList$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper;Ljava/util/List;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public final fun shapeMap (Ljava/util/Map;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public static synthetic fun shapeMap$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public final fun shapeTable (Ljava/util/List;Ljava/util/List;I)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public final fun shapeText (Ljava/lang/String;ILdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public static synthetic fun shapeText$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShaper;Ljava/lang/String;ILdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpContentKind;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpResponseShapingKt {
+	public static final fun pluralizeFiles (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpText;I)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/Double;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution {
+	public fun <init> (Ljava/lang/String;DDDD)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;DDDD)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution;Ljava/lang/String;DDDDILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCriterionId ()Ljava/lang/String;
+	public final fun getNormalized ()D
+	public final fun getPoints ()D
+	public final fun getRawValue ()D
+	public final fun getWeight ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getHigherIsBetter ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMaxValue ()D
+	public final fun getMinValue ()D
+	public final fun getUnit ()Ljava/lang/String;
+	public final fun getWeight ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;DLjava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;
+	public final fun component2 ()D
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;DLjava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;DLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCandidate ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;
+	public final fun getContributions ()Ljava/util/List;
+	public final fun getGrade ()Ljava/lang/String;
+	public final fun getScore ()D
+	public fun hashCode ()I
+	public final fun strongest ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution;
+	public fun toString ()Ljava/lang/String;
+	public final fun weakest ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingContribution;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScorer {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScorer;
+	public final fun candidateById (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;
+	public final fun compare (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun criterionAverages ()Ljava/util/Map;
+	public final fun criterionById (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion;
+	public final fun dominates (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;)Z
+	public final fun explain (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getCandidates ()Ljava/util/List;
+	public final fun getCriteria ()Ljava/util/List;
+	public final fun gradeFor (D)Ljava/lang/String;
+	public final fun normalized (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCriterion;D)D
+	public final fun paretoFrontier ()Ljava/util/List;
+	public final fun rank (Ljava/util/Map;D)Ljava/util/List;
+	public static synthetic fun rank$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScorer;Ljava/util/Map;DILjava/lang/Object;)Ljava/util/List;
+	public final fun rankedWithTag (Ljava/lang/String;)Ljava/util/List;
+	public final fun score (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;Ljava/util/Map;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored;
+	public static synthetic fun score$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScorer;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingCandidate;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpRoutingScored;
+	public final fun sensitivity (Ljava/lang/String;D)Ljava/util/List;
+	public final fun top (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerConfig {
+	public static final field COMMENT Ljava/lang/String;
+	public static final field DELIMITER Ljava/lang/String;
+	public static final field ENV_PREFIX Ljava/lang/String;
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerConfig;
+	public static final field SUPPORTS_SECTIONS Z
+	public final fun booleanOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)Z
+	public final fun completions (Ljava/lang/String;)Ljava/util/List;
+	public final fun defaults ()Ljava/util/Map;
+	public final fun describe (Ljava/lang/String;)Ljava/lang/String;
+	public final fun diff (Ljava/util/Map;Ljava/util/Map;)Ljava/util/List;
+	public final fun doubleOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)D
+	public final fun durationMsOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)J
+	public final fun effective (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;)Ljava/util/Map;
+	public final fun enumOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)Ljava/lang/String;
+	public final fun envNameFor (Ljava/lang/String;)Ljava/lang/String;
+	public final fun fromEnvironment (Ljava/util/Map;)Ljava/util/Map;
+	public final fun getKeys ()Ljava/util/List;
+	public final fun intOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)I
+	public final fun keySpec (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerKeySpec;
+	public final fun listOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)Ljava/util/List;
+	public final fun longOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)J
+	public final fun mergeLayers (Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;
+	public static synthetic fun parse$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerConfig;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;
+	public final fun percentOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)D
+	public final fun redact (Ljava/util/Map;)Ljava/util/Map;
+	public final fun serialize (Ljava/util/Map;Z)Ljava/lang/String;
+	public static synthetic fun serialize$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerConfig;Ljava/util/Map;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun sizeBytesOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)J
+	public final fun stringOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/lang/String;)Ljava/lang/String;
+	public final fun validateDeclarations ()Ljava/util/List;
+	public final fun validateValues (Ljava/util/Map;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerDiffEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerDiffEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerDiffEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerDiffEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfter ()Ljava/lang/String;
+	public final fun getBefore ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerKeySpec {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Z)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerKeySpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerKeySpec;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;ZILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerKeySpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public final fun getLeaf ()Ljava/lang/String;
+	public final fun getMaxValue ()Ljava/lang/Double;
+	public final fun getMinValue ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSecret ()Z
+	public final fun getSection ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseError {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseError;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseError;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult {
+	public fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerParseResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getProvenance ()Ljava/util/Map;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun getWarnings ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind : java/lang/Enum {
+	public static final field BOOLEAN Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field DOUBLE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field DURATION Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field ENUM Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field INT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field LONG Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field PERCENT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field SIZE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field STRING Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static final field STRING_LIST Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpServerValueKind;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent : java/lang/Enum {
+	public static final field CALL_FAILED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field CALL_FINISHED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field CALL_STARTED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field CLOSE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field HEALTH_DEGRADED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field HEALTH_RECOVERED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field INITIALIZE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field INITIALIZED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field RESET Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field SHUTDOWN Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static final field TIMEOUT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionFireResult {
+	public fun <init> (ZLdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component4 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (ZLdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ljava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionFireResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionFireResult;ZLdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionFireResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccepted ()Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getTo ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionHistoryEntry {
+	public fun <init> (ILdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun component4 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (ILdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionHistoryEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionHistoryEntry;ILdev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionHistoryEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun getSequence ()I
+	public final fun getTo ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionMachine {
+	public fun <init> ()V
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun allowedEvents ()Ljava/util/List;
+	public final fun canFire (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;)Z
+	public final fun clearFlag (Ljava/lang/String;)V
+	public final fun fire (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionFireResult;
+	public final fun fireAll (Ljava/util/List;)Ljava/util/List;
+	public final fun getFlags ()Ljava/util/Set;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getState ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun hasFlag (Ljava/lang/String;)Z
+	public final fun isTerminal ()Z
+	public final fun progress ()D
+	public final fun reset ()V
+	public final fun restore (Ljava/lang/String;)Z
+	public final fun setFlag (Ljava/lang/String;)V
+	public final fun snapshot ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState : java/lang/Enum {
+	public static final field BUSY Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field CLOSED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field CLOSING Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field DEGRADED Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field INITIALIZING Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field NEW Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static final field READY Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getTerminal ()Z
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTable {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTable;
+	public final fun allowedEvents (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)Ljava/util/List;
+	public final fun deadEndStates ()Ljava/util/List;
+	public final fun getInitial ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun getTransitions ()Ljava/util/List;
+	public final fun knownFlags ()Ljava/util/Set;
+	public final fun progressOf (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)D
+	public final fun reachableFrom (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)Ljava/util/Set;
+	public final fun shortestPath (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)Ljava/util/List;
+	public final fun terminalStates ()Ljava/util/List;
+	public final fun transitionFor (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTransition;
+	public final fun transitionsFrom (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)Ljava/util/List;
+	public final fun transitionsTo (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;)Ljava/util/List;
+	public final fun unreachableStates ()Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTransition {
+	public fun <init> (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component2 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTransition;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTransition;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionTransition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getRequiredFlag ()Ljava/lang/String;
+	public final fun getTo ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpSessionState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse {
+	public fun <init> (Ljava/util/List;IZILjava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;IZILjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;Ljava/util/List;IZILjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpShapedResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun fitsBudget (I)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getNextCursor ()Ljava/lang/String;
+	public final fun getOmittedItems ()I
+	public final fun getTotalTokens ()I
+	public final fun getTruncated ()Z
+	public fun hashCode ()I
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpText {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpText;
+	public final fun bulletList (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun bulletList$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpText;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun containsSecret (Ljava/lang/String;)Z
+	public final fun cursorDecode (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun cursorEncode (I)Ljava/lang/String;
+	public final fun estimateTokens (Ljava/lang/String;)I
+	public final fun formatScore (D)Ljava/lang/String;
+	public final fun humanBytes (J)Ljava/lang/String;
+	public final fun jsonEscape (Ljava/lang/String;)Ljava/lang/String;
+	public final fun jsonString (Ljava/lang/String;)Ljava/lang/String;
+	public final fun keyValues (Ljava/util/List;)Ljava/lang/String;
+	public final fun levenshtein (Ljava/lang/String;Ljava/lang/String;)I
+	public final fun percentLabel (II)Ljava/lang/String;
+	public final fun redactSecrets (Ljava/lang/String;)Ljava/lang/String;
+	public final fun slugify (Ljava/lang/String;)Ljava/lang/String;
+	public final fun summarizeLines (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun truncateMiddle (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun truncateTail (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun wrapText (Ljava/lang/String;I)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpTokenBucket {
+	public fun <init> (IDJ)V
+	public synthetic fun <init> (IDJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun available (J)D
+	public final fun getCapacity ()I
+	public final fun getRefillPerSecond ()D
+	public final fun reset (J)V
+	public final fun tryAcquire (IJ)Z
+	public final fun waitMs (IJ)J
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost {
+	public fun <init> (Ljava/lang/String;IIII)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;IIII)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;Ljava/lang/String;IIIIILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolCost;
+	public final fun costFor (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseTokens ()I
+	public final fun getMaxCallsPerWindow ()I
+	public final fun getMaxItems ()I
+	public final fun getPerItemTokens ()I
+	public final fun getTool ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog;
+	public final fun allTags ()Ljava/util/List;
+	public final fun byCategory (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;)Ljava/util/List;
+	public final fun byId (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;
+	public final fun byTitle (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;
+	public final fun countsByCategory ()Ljava/util/Map;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun page (II)Ljava/util/List;
+	public final fun pageCount (I)I
+	public final fun readOnlyTools ()Ljava/util/List;
+	public final fun related (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun related$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public final fun renderPlain ()Ljava/lang/String;
+	public final fun requireById (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;
+	public final fun search (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByCostTokens (Z)Ljava/util/List;
+	public static synthetic fun sortedByCostTokens$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByTitle ()Ljava/util/List;
+	public final fun stats ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtStats;
+	public final fun suggest (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun suggest$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun tagIndex ()Ljava/util/Map;
+	public final fun topByCostTokens (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+	public final fun withTag (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory : java/lang/Enum {
+	public static final field ANALYZE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static final field EXPORT Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static final field GENERATE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static final field READ Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static final field VALIDATE Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public static fun values ()[Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()Z
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtCategory;
+	public final fun getCostTokens ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getReadOnly ()Z
+	public final fun getResultKind ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getToolName ()Ljava/lang/String;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun searchText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtStats {
+	public fun <init> (ILjava/util/Map;DDDDIILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (ILjava/util/Map;DDDDIILjava/util/List;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtStats;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtStats;ILjava/util/Map;DDDDIILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/mcp/multitarget/deepening/DeepMcpToolExtStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategoryCounts ()Ljava/util/Map;
+	public final fun getDistinctTags ()I
+	public final fun getFlaggedCount ()I
+	public final fun getNumericAverage ()D
+	public final fun getNumericMax ()D
+	public final fun getNumericMin ()D
+	public final fun getNumericTotal ()D
+	public final fun getTopTags ()Ljava/util/List;
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
