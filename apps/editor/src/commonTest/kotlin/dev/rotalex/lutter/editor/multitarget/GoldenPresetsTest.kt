@@ -151,7 +151,7 @@ class LayoutPresetsTest {
                     .MtId("login-email"),
             )
         assertTrue(email != null)
-        assertEquals(312.0, email!!.width, 0.5)
+        assertEquals(312.0, email.width, 0.5)
     }
 
     @Test
@@ -226,7 +226,7 @@ class LayoutPresetsTest {
                     .MtId("setting-switch-0"),
             )
         assertTrue(switch != null)
-        assertEquals(344.0, switch!!.right, 0.5)
+        assertEquals(344.0, switch.right, 0.5)
     }
 }
 
