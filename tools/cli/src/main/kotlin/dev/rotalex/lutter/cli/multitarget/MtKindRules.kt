@@ -50,9 +50,22 @@ public data class MtKindInfo(
  */
 public object MtKindRules {
     /** Layout props accepted on every kind. */
-    public val commonProps: Set<String> = setOf("padding", "margin", "width", "height", "fillMaxWidth",
-        "fillMaxHeight", "alignment", "background", "cornerRadius", "elevation", "visible",
-            "contentDescription", "enabled")
+    public val commonProps: Set<String> =
+        setOf(
+            "padding",
+            "margin",
+            "width",
+            "height",
+            "fillMaxWidth",
+            "fillMaxHeight",
+            "alignment",
+            "background",
+            "cornerRadius",
+            "elevation",
+            "visible",
+            "contentDescription",
+            "enabled",
+        )
 
     /** Every known kind description in declaration order. */
     public val all: List<MtKindInfo> = listOf(

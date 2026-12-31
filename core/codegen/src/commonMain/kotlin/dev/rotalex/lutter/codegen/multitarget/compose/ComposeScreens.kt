@@ -1,4 +1,3 @@
-
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -6,6 +5,8 @@ import dev.rotalex.lutter.model.multitarget.MtGeneratedFile
 import dev.rotalex.lutter.model.multitarget.MtScreen
 
 /**
+ * Screen composable generation for the Compose backend.
+ *
  * Generates one screen file: the screen composable receiving immutable state
  * and callbacks, plus a preview wired with no-op callbacks.
  */
@@ -24,11 +25,7 @@ internal fun generateComposeScreenFile(
     }
     val function = composeScreenFunctionName(screen.name)
     val body = mutableListOf<String>()
-    body.add("/**
- * Screen composable generation for the Compose backend.
- *
- * Generated screen " + screen.name + ".
- */")
+    body.add("/** Generated screen " + screen.name + ". */")
     body.add("@Composable")
     body.add("fun $function(")
     if (options.generateState) {

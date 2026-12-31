@@ -331,10 +331,11 @@ public object McpDocumentCodec {
             "type" to "color".toMcpJson(),
             "value" to formatColor(value.argb).toMcpJson(),
         )
-        is MtValue.TokenRef -> mcpJsonObj(
-            "type" to "token".toMcpJson(),
-            "name" to value.name.toMcpJson(),
-        )
+        is MtValue.TokenRef ->
+            mcpJsonObj(
+                "type" to "token".toMcpJson(),
+                "name" to value.name.toMcpJson(),
+            )
         is MtValue.Binding -> mcpJsonObj(
             "type" to "binding".toMcpJson(),
             "path" to value.path.toMcpJson(),

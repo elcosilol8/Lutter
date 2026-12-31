@@ -311,8 +311,7 @@ public class MtLayoutEngine(
         val fillCross =
             (vertical && node.bool("fillMaxWidth")) ||
                 (!vertical && node.bool("fillMaxHeight")) ||
-                crossAlignment == "Stretch" &&
-                maxCross != MT_UNBOUNDED ||
+                (crossAlignment == "Stretch" && maxCross != MT_UNBOUNDED) ||
                 node.kind in setOf("TopBar", "BottomBar", "Tabs", "List")
         val crossSize =
             when {
