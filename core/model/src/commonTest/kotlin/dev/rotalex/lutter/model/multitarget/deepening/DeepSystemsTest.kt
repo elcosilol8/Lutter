@@ -497,7 +497,7 @@ class DeepTokensStateCapabilitiesTest {
             )
         val resolved = DeepTokens.resolve(theme, "color.primary")
         assertTrue(resolved is DeepTokenResult.Resolved)
-        assertEquals(listOf("color.primary", "color.base"), (resolved as DeepTokenResult.Resolved).chain)
+        assertEquals(listOf("color.primary", "color.base"), resolved.chain)
         assertTrue(DeepTokens.resolve(theme, "color.loop") is DeepTokenResult.Cycle)
         assertTrue(DeepTokens.resolve(theme, "missing") is DeepTokenResult.Missing)
         val flattened = DeepTokens.flatten(theme)

@@ -131,13 +131,13 @@ class PrototypePreviewTest {
         assertTrue(navigate is MtPrototypeTap.Result.Navigate)
         assertEquals(
             "details",
-            (navigate as MtPrototypeTap.Result.Navigate).route,
+            navigate.route,
         )
         val action = MtPrototypeTap.resolve(nodes, MtPoint(40.0, 100.0), lookup)
         assertTrue(action is MtPrototypeTap.Result.Action)
         assertEquals(
             "saveForm",
-            (action as MtPrototypeTap.Result.Action).name,
+            action.name,
         )
         val none = MtPrototypeTap.resolve(nodes, MtPoint(300.0, 500.0), lookup)
         assertEquals(MtPrototypeTap.Result.None, none)

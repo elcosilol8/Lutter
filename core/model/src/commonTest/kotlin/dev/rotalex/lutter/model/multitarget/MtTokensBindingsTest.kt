@@ -23,7 +23,7 @@ class MtTokensBindingsTest {
         assertTrue(resolution is MtTokenResolution.Resolved)
         assertEquals(
             listOf("button.background", "color.primary", "color.brand"),
-            (resolution as MtTokenResolution.Resolved).chain,
+            resolution.chain,
         )
         assertEquals(MtValue.Color(0xFF112233L), MtTokens.resolveOrNull(theme, "color.primary"))
     }
