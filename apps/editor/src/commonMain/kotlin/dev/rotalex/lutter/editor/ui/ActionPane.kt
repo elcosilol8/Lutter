@@ -915,7 +915,11 @@ private fun RecipeFields(
         }
 
         RecipeKind.GoBack -> {
-            Unit
+            Text(
+                text = "Nothing else to choose: tapping goes back to the previous page.",
+                style = MaterialTheme.typography.bodySmall,
+                color = theme.onSurfaceVariant,
+            )
         }
 
         RecipeKind.ChangeValue, RecipeKind.FlipOnOff -> {
