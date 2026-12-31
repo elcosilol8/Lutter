@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package dev.rotalex.lutter.mcp.multitarget
 
 import dev.rotalex.lutter.model.multitarget.MtComponent
