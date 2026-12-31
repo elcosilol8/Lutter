@@ -278,7 +278,7 @@ class ExportPlanTest {
                 .entriesFor(MtTarget.FLUTTER)
                 .all { it.destinationPath.startsWith("out/mobile/flutter-app/") },
         )
-        assertTrue(plan.manifestEntry.content.contains("\"FAIL\""))
+        assertTrue(plan.manifestEntry!!.content.contains("\"FAIL\""))
         assertTrue(plan.directories.contains("out/mobile"))
         val text = MtReportRendering.exportPlanText(plan)
         assertTrue(text.contains("Overwrite policy: FAIL"))
