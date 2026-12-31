@@ -1,6 +1,13 @@
 package dev.rotalex.lutter.model.multitarget.deepening
 
 import dev.rotalex.lutter.model.multitarget.MtId
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertNotNull
+import kotlin.test.assertFailsWith
 
 class DeepDiffPatchTest {
     @Test

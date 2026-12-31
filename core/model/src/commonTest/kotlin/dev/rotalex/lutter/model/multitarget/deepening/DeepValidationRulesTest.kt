@@ -2,6 +2,9 @@ package dev.rotalex.lutter.model.multitarget.deepening
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtId
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class DeepValidationRulesTest {
     @Test
