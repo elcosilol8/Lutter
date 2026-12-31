@@ -1,5 +1,15 @@
 package dev.rotalex.lutter.builtins.compose
 
+import dev.rotalex.lutter.builtins.AspectRatioModifier
+import dev.rotalex.lutter.builtins.HeightInModifier
+import dev.rotalex.lutter.builtins.RotateModifier
+import dev.rotalex.lutter.builtins.ScaleModifier
+import dev.rotalex.lutter.builtins.ShadowModifier
+import dev.rotalex.lutter.builtins.WidthInModifier
+import dev.rotalex.lutter.builtins.WrapContentHeightModifier
+import dev.rotalex.lutter.builtins.WrapContentSizeModifier
+import dev.rotalex.lutter.builtins.WrapContentWidthModifier
+import dev.rotalex.lutter.builtins.ZIndexModifier
 import dev.rotalex.lutter.builtins.AlignModifier
 import dev.rotalex.lutter.builtins.AlphaModifier
 import dev.rotalex.lutter.builtins.BackgroundModifier
@@ -39,5 +49,15 @@ public fun ModifierApplierRegistryBuilder.registerBuiltinModifierAppliers(): Uni
     register(ClipModifier.spec.type, ClipApplier)
     register(BorderModifier.spec.type, BorderApplier)
     register(AlphaModifier.spec.type, AlphaApplier)
+    register(AspectRatioModifier.spec.type, AspectRatioApplier)
+    register(WidthInModifier.spec.type, WidthInApplier)
+    register(HeightInModifier.spec.type, HeightInApplier)
+    register(WrapContentSizeModifier.spec.type, WrapContentSizeApplier)
+    register(WrapContentWidthModifier.spec.type, WrapContentWidthApplier)
+    register(WrapContentHeightModifier.spec.type, WrapContentHeightApplier)
+    register(ZIndexModifier.spec.type, ZIndexApplier)
+    register(RotateModifier.spec.type, RotateApplier)
+    register(ScaleModifier.spec.type, ScaleApplier)
+    register(ShadowModifier.spec.type, ShadowApplier)
     register(ClickableModifier.spec.type, ClickableApplier)
 }

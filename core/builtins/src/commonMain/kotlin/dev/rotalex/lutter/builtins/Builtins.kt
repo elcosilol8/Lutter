@@ -67,6 +67,21 @@ public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, 
     component(NavigationRailSpec.spec)
     component(NavigationDrawerSpec.spec)
     component(NavigationItemSpec.spec)
+    component(TopAppBarSpec.spec)
+    component(FloatingActionButtonSpec.spec)
+    component(IconButtonSpec.spec)
+    component(ExtendedFloatingActionButtonSpec.spec)
+    component(AssistChipSpec.spec)
+    component(FilterChipSpec.spec)
+    component(InputChipSpec.spec)
+    component(SuggestionChipSpec.spec)
+    component(BadgeSpec.spec)
+    component(ListItemSpec.spec)
+    component(TabRowSpec.spec)
+    component(TabSpec.spec)
+    component(SegmentedButtonRowSpec.spec)
+    component(SegmentedButtonSpec.spec)
+    component(LazyVerticalGridSpec.spec)
 }
 
 /** Registers every builtin modifier. The applier half is `registerBuiltinModifierAppliers`. */

@@ -1,0 +1,290 @@
+{
+  "format": "lutter.ui-document",
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "payload": {
+    "app": {
+      "packageName": "com.example.conformance",
+      "startPage": "p_home"
+    },
+    "components": {},
+    "meta": {
+      "name": "ChipsBadgeList"
+    },
+    "nodes": {
+      "n_root": {
+        "id": "n_root",
+        "type": "core.Column",
+        "slots": {
+          "children": [
+            "n_assist",
+            "n_filter",
+            "n_input",
+            "n_suggestion",
+            "n_badge",
+            "n_item"
+          ]
+        }
+      },
+      "n_assist": {
+        "id": "n_assist",
+        "type": "m3.AssistChip",
+        "slots": {
+          "label": [
+            "n_assist_label"
+          ],
+          "leadingIcon": [
+            "n_assist_icon"
+          ]
+        }
+      },
+      "n_assist_label": {
+        "id": "n_assist_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Assist"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_assist_icon": {
+        "id": "n_assist_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "star"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_filter": {
+        "id": "n_filter",
+        "type": "m3.FilterChip",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": true
+            }
+          }
+        },
+        "slots": {
+          "label": [
+            "n_filter_label"
+          ]
+        }
+      },
+      "n_filter_label": {
+        "id": "n_filter_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Filter"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_input": {
+        "id": "n_input",
+        "type": "m3.InputChip",
+        "props": {
+          "selected": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": false
+            }
+          }
+        },
+        "slots": {
+          "label": [
+            "n_input_label"
+          ]
+        }
+      },
+      "n_input_label": {
+        "id": "n_input_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Input"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_suggestion": {
+        "id": "n_suggestion",
+        "type": "m3.SuggestionChip",
+        "slots": {
+          "label": [
+            "n_suggestion_label"
+          ],
+          "icon": [
+            "n_suggestion_icon"
+          ]
+        }
+      },
+      "n_suggestion_label": {
+        "id": "n_suggestion_label",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Suggestion"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_suggestion_icon": {
+        "id": "n_suggestion_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "lightbulb"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_badge": {
+        "id": "n_badge",
+        "type": "m3.Badge",
+        "slots": {
+          "content": [
+            "n_badge_text"
+          ]
+        }
+      },
+      "n_badge_text": {
+        "id": "n_badge_text",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "3"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_item": {
+        "id": "n_item",
+        "type": "m3.ListItem",
+        "slots": {
+          "headlineContent": [
+            "n_headline"
+          ],
+          "supportingContent": [
+            "n_supporting"
+          ],
+          "leadingContent": [
+            "n_leading"
+          ],
+          "trailingContent": [
+            "n_trailing"
+          ]
+        }
+      },
+      "n_headline": {
+        "id": "n_headline",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Headline"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_supporting": {
+        "id": "n_supporting",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Supporting"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_leading": {
+        "id": "n_leading",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "person"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_trailing": {
+        "id": "n_trailing",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "12:00"
+            }
+          }
+        },
+        "type": "m3.Text"
+      }
+    },
+    "pages": {
+      "p_home": {
+        "id": "p_home",
+        "name": "Home",
+        "root": "n_root",
+        "route": "home"
+      }
+    }
+  }
+}

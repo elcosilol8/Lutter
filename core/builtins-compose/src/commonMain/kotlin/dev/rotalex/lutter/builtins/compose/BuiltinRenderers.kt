@@ -30,6 +30,21 @@ import dev.rotalex.lutter.builtins.SpacerSpec
 import dev.rotalex.lutter.builtins.SwitchSpec
 import dev.rotalex.lutter.builtins.TextFieldSpec
 import dev.rotalex.lutter.builtins.TextSpec
+import dev.rotalex.lutter.builtins.TopAppBarSpec
+import dev.rotalex.lutter.builtins.FloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.IconButtonSpec
+import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.AssistChipSpec
+import dev.rotalex.lutter.builtins.FilterChipSpec
+import dev.rotalex.lutter.builtins.InputChipSpec
+import dev.rotalex.lutter.builtins.SuggestionChipSpec
+import dev.rotalex.lutter.builtins.BadgeSpec
+import dev.rotalex.lutter.builtins.ListItemSpec
+import dev.rotalex.lutter.builtins.TabRowSpec
+import dev.rotalex.lutter.builtins.TabSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonRowSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonSpec
+import dev.rotalex.lutter.builtins.LazyVerticalGridSpec
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
 
 /**
@@ -71,4 +86,19 @@ public fun RendererRegistryBuilder.registerBuiltinRenderers(): Unit {
     register(NavigationRailSpec.spec.type, NavigationRailRenderer)
     register(NavigationDrawerSpec.spec.type, NavigationDrawerRenderer)
     register(NavigationItemSpec.spec.type, NavigationItemRenderer)
+    register(TopAppBarSpec.spec.type, TopAppBarRenderer)
+    register(FloatingActionButtonSpec.spec.type, FloatingActionButtonRenderer)
+    register(IconButtonSpec.spec.type, IconButtonRenderer)
+    register(ExtendedFloatingActionButtonSpec.spec.type, ExtendedFloatingActionButtonRenderer)
+    register(AssistChipSpec.spec.type, AssistChipRenderer)
+    register(FilterChipSpec.spec.type, FilterChipRenderer)
+    register(InputChipSpec.spec.type, InputChipRenderer)
+    register(SuggestionChipSpec.spec.type, SuggestionChipRenderer)
+    register(BadgeSpec.spec.type, BadgeRenderer)
+    register(ListItemSpec.spec.type, ListItemRenderer)
+    register(TabRowSpec.spec.type, TabRowRenderer)
+    register(TabSpec.spec.type, TabRenderer)
+    register(SegmentedButtonRowSpec.spec.type, SegmentedButtonRowRenderer)
+    register(SegmentedButtonSpec.spec.type, SegmentedButtonRenderer)
+    register(LazyVerticalGridSpec.spec.type, LazyVerticalGridRenderer)
 }

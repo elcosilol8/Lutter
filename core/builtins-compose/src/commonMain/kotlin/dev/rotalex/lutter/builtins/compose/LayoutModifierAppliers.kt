@@ -1,15 +1,30 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.builtins.AspectRatioModifier
+import dev.rotalex.lutter.builtins.HeightInModifier
+import dev.rotalex.lutter.builtins.WidthInModifier
+import dev.rotalex.lutter.builtins.WrapContentHeightModifier
+import dev.rotalex.lutter.builtins.WrapContentSizeModifier
+import dev.rotalex.lutter.builtins.WrapContentWidthModifier
+import dev.rotalex.lutter.builtins.ZIndexModifier
 import dev.rotalex.lutter.builtins.AlignModifier
 import dev.rotalex.lutter.builtins.FillMaxHeightModifier
 import dev.rotalex.lutter.builtins.FillMaxSizeModifier
@@ -119,5 +134,61 @@ internal object AlignApplier : ModifierApplier {
             is ScopeHandle.BoxWithConstraints -> with(handle.scope) { modifier.align(AlignmentMaps.box(entry)) }
             null -> modifier
         }
+    }
+}
+
+/** The proportion is applied only when the document wrote one. */
+internal object AspectRatioApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+        val ratio = args.reader()[AspectRatioModifier.ratio] ?: return modifier
+        return modifier.aspectRatio(ratio)
+    }
+}
+
+/** An unwritten bound is no bound, which is what `Dp.Unspecified` and infinity say. */
+internal object WidthInApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+        val props = args.reader()
+        val min = props[WidthInModifier.min]
+        val max = props[WidthInModifier.max]
+        if (min == null && max == null) return modifier
+        return modifier.widthIn(min = min?.dp ?: Dp.Unspecified, max = max?.dp ?: Dp.Infinity)
+    }
+}
+
+/** The vertical counterpart of [WidthInApplier]. */
+internal object HeightInApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+        val props = args.reader()
+        val min = props[HeightInModifier.min]
+        val max = props[HeightInModifier.max]
+        if (min == null && max == null) return modifier
+        return modifier.heightIn(min = min?.dp ?: Dp.Unspecified, max = max?.dp ?: Dp.Infinity)
+    }
+}
+
+/** Hugging is unconditional: the spec carries no arguments to read. */
+internal object WrapContentSizeApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
+        modifier.wrapContentSize()
+}
+
+/** The horizontal hug. */
+internal object WrapContentWidthApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
+        modifier.wrapContentWidth()
+}
+
+/** The vertical hug. */
+internal object WrapContentHeightApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
+        modifier.wrapContentHeight()
+}
+
+/** Stacking order applies only when written. */
+internal object ZIndexApplier : ModifierApplier {
+    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+        val order = args.reader()[ZIndexModifier.zIndex] ?: return modifier
+        return modifier.zIndex(order)
     }
 }
