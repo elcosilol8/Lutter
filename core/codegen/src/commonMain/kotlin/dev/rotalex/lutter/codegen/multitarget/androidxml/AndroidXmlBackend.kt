@@ -58,10 +58,9 @@ public class AndroidXmlBackend(
                     androidXmlFile(lines),
                 ),
             )
-            ctx.resources.strings.getOrPut(
-                androidResourceName(screen.name, "screen") + "_title",
-                screen.name,
-            )
+            ctx.resources.strings.getOrPut(androidResourceName(screen.name, "screen") + "_title") {
+                screen.name
+            }
         }
         for (extra in ctx.extraFiles.values) {
             files.add(MtGeneratedFile(extra.path, extra.content))

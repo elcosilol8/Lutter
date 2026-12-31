@@ -179,7 +179,7 @@ internal fun collectAndroidListenerMethods(root: MtNode): List<AndroidListenerMe
         origin: String,
     ) {
         val safe = if (name in androidReservedWords) name + "Action" else androidCamelCase(name, "onAction")
-        methods.getOrPut(safe, AndroidListenerMethod(safe, parameters, origin))
+        methods.getOrPut(safe) { AndroidListenerMethod(safe, parameters, origin) }
     }
 
     fun visit(node: MtNode) {

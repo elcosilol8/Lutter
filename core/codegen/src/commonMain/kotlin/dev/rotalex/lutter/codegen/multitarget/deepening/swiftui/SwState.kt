@@ -105,7 +105,7 @@ public object SwState {
     public fun declsForTree(root: MtNode): List<SwStateDecl> {
         val out = linkedMapOf<String, SwStateDecl>()
         swWalk(root) { node, _ ->
-            declFor(node)?.let { decl -> out.getOrPut(decl.name, decl) }
+            declFor(node)?.let { decl -> out.getOrPut(decl.name) { decl } }
         }
         return out.values.toList()
     }

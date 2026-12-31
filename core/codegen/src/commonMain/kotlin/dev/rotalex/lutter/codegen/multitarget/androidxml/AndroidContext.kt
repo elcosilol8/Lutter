@@ -59,11 +59,11 @@ internal class AndroidResourceCollector(
             val resource = androidResourceName(unscoped, "token")
             when (value) {
                 is MtValue.Color -> {
-                    if (!androidIsDarkToken(name)) colors.getOrPut(resource, value.argb)
+                    if (!androidIsDarkToken(name)) colors.getOrPut(resource) { value.argb }
                 }
 
                 is MtValue.Number -> {
-                    dimens.getOrPut(resource, value.value)
+                    dimens.getOrPut(resource) { value.value }
                 }
 
                 else -> {
@@ -74,8 +74,8 @@ internal class AndroidResourceCollector(
             when (resource.kind) {
                 "string", "text", "label" -> {
                     val name = allocator.claim(androidResourceName(resource.name, "string"))
-                    strings.getOrPut(name, resource.value)
-                    stringNamesByValue.getOrPut(resource.value, name)
+                    strings.getOrPut(name) { resource.value }
+                    stringNamesByValue.getOrPut(resource.value) { name }
                 }
 
                 "image", "drawable" -> {
@@ -106,7 +106,7 @@ internal class AndroidResourceCollector(
     fun colorRef(argb: Long): String {
         val hex = (argb and 0xFFFFFFFFL).toString(16).uppercase().padStart(8, '0')
         val name = "lutter_color_" + hex.lowercase()
-        colors.getOrPut(name, argb)
+        colors.getOrPut(name) { argb }
         return "@color/$name"
     }
 
@@ -212,7 +212,7 @@ internal class AndroidEmitContext(
         path: String,
         content: String,
     ) {
-        extraFiles.getOrPut(path, AndroidExtraFile(path, content))
+        extraFiles.getOrPut(path) { AndroidExtraFile(path, content) }
     }
 
     /** Finds a document component by name or identifier. */

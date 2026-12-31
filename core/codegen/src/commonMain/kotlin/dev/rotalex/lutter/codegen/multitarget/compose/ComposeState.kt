@@ -143,7 +143,7 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
         origin: String,
     ) {
         val safe = composeSafeIdentifier(name, "onAction")
-        methods.getOrPut(safe, ComposeCallbackMethod(safe, parameters, origin))
+        methods.getOrPut(safe) { ComposeCallbackMethod(safe, parameters, origin) }
     }
 
     fun visit(node: MtNode) {

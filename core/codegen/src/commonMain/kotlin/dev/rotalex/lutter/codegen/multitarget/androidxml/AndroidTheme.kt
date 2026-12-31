@@ -59,7 +59,7 @@ internal fun generateAndroidDimensFile(
             "lutter_corner_lg" to 16.0,
             "lutter_touch_target" to 48.0,
         )
-    for ((name, value) in defaults) dimens.getOrPut(name, value)
+    for ((name, value) in defaults) dimens.getOrPut(name) { value }
     val children =
         dimens.entries.sortedBy { it.key }.map { entry ->
             "    <dimen name=\"" + entry.key + "\">" + androidDp(entry.value) + "</dimen>"
@@ -79,11 +79,10 @@ internal fun generateAndroidStringsFile(
 ): MtGeneratedFile {
     val strings = linkedMapOf<String, String>()
     strings.putAll(ctx.resources.strings)
-    strings.getOrPut("app_name", document.name.ifBlank { "Lutter" })
-    strings.getOrPut(
-        "appbar_scrolling_view_behavior",
-        "com.google.android.material.appbar.AppBarLayout\$ScrollingViewBehavior",
-    )
+    strings.getOrPut("app_name") { document.name.ifBlank { "Lutter" } }
+    strings.getOrPut("appbar_scrolling_view_behavior") {
+        "com.google.android.material.appbar.AppBarLayout\$ScrollingViewBehavior"
+    }
     val children =
         strings.entries.sortedBy { it.key }.map { entry ->
             "    <string name=\"" + entry.key + "\">" +
