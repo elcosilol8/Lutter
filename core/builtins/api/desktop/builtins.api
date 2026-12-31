@@ -478,3 +478,364 @@ public final class dev/rotalex/lutter/builtins/functions/StringFunctions {
 	public final fun isBlank ()Ldev/rotalex/lutter/schema/function/FunctionSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogCategory : java/lang/Enum {
+	public static final field ACTION Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field CONTENT Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field FEEDBACK Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field INPUT Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field LAYOUT Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field LOGIC Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field MEDIA Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field NAVIGATION Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static final field STRUCTURE Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public static fun values ()[Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogCoverage {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;IIIII)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;IIIII)Ldev/rotalex/lutter/builtins/multitarget/CatalogCoverage;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogCoverage;Ldev/rotalex/lutter/model/multitarget/MtTarget;IIIIIILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/CatalogCoverage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun generatablePercent ()I
+	public final fun getEmulated ()I
+	public final fun getFull ()I
+	public final fun getPartial ()I
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun getTotal ()I
+	public final fun getUnsupported ()I
+	public fun hashCode ()I
+	public final fun losslessPercent ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun weightedScore ()I
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun blockedTargets ()Ljava/util/List;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;
+	public final fun getChildPolicy ()Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getFallbackKind ()Ljava/lang/String;
+	public final fun getKeywords ()Ljava/util/List;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getProps ()Ljava/util/List;
+	public final fun getSupports ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isContainer ()Z
+	public final fun level (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public final fun losslessTargets ()Ljava/util/List;
+	public final fun portabilityScore ()I
+	public final fun prop (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;
+	public final fun requiredProps ()Ljava/util/List;
+	public final fun support (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/builtins/multitarget/TargetSupport;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogInspector {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/multitarget/CatalogInspector;
+	public final fun editorFor (Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;)Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public final fun formatValue (Ldev/rotalex/lutter/model/multitarget/MtValue;)Ljava/lang/String;
+	public final fun groupedRows (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ljava/util/Map;
+	public final fun labelFor (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseValue (Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun rowsFor (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ljava/util/List;
+	public final fun sectionFor (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogPalette {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/multitarget/CatalogPalette;
+	public final fun frequent (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public static synthetic fun frequent$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogPalette;Ldev/rotalex/lutter/model/multitarget/MtTarget;ILjava/lang/Object;)Ljava/util/List;
+	public final fun getFrequentKinds ()Ljava/util/List;
+	public final fun sections (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/Map;
+	public static synthetic fun sections$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogPalette;Ldev/rotalex/lutter/model/multitarget/MtTarget;ILjava/lang/Object;)Ljava/util/Map;
+	public final fun withRecents (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogPropDef {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropType;ZLdev/rotalex/lutter/model/multitarget/MtValue;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropType;ZLdev/rotalex/lutter/model/multitarget/MtValue;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun accepts (Ldev/rotalex/lutter/model/multitarget/MtValue;)Z
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public final fun component3 ()Z
+	public final fun component4 ()Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropType;ZLdev/rotalex/lutter/model/multitarget/MtValue;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropType;ZLdev/rotalex/lutter/model/multitarget/MtValue;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/CatalogPropDef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun expectation ()Ljava/lang/String;
+	public final fun getAllowedValues ()Ljava/util/List;
+	public final fun getDefaultValue ()Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getMaxValue ()Ljava/lang/Double;
+	public final fun getMinValue ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getType ()Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogReadiness {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/multitarget/CatalogReadiness;
+	public final fun allTargets (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/util/List;
+	public final fun forTarget (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;I)Ldev/rotalex/lutter/builtins/multitarget/TargetReadiness;
+	public static synthetic fun forTarget$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogReadiness;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/TargetReadiness;
+	public final fun shippableTargets (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/util/List;
+	public final fun summary (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/CatalogSearchResult {
+	public fun <init> (Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;ILjava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;ILjava/util/List;)Ldev/rotalex/lutter/builtins/multitarget/CatalogSearchResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/CatalogSearchResult;Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;ILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/CatalogSearchResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntry ()Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;
+	public final fun getReasons ()Ljava/util/List;
+	public final fun getScore ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/ChildPolicy : java/lang/Enum {
+	public static final field MULTIPLE Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public static final field NONE Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public static final field SINGLE Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public static final field SLOTS Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+	public static fun values ()[Ldev/rotalex/lutter/builtins/multitarget/ChildPolicy;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/EmulationStep {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtId;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component4 ()Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/EmulationStep;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/EmulationStep;Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/EmulationStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFallbackKind ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getLevel ()Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public final fun getLoss ()Ljava/lang/String;
+	public final fun getNativeName ()Ljava/lang/String;
+	public final fun getNodeId ()Ldev/rotalex/lutter/model/multitarget/MtId;
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/MtCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;
+	public final fun audit ()Ljava/util/List;
+	public final fun bestTargetFor (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun blockingNodes (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public final fun byCategory (Ldev/rotalex/lutter/builtins/multitarget/CatalogCategory;)Ljava/util/List;
+	public final fun byKind (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/CatalogEntry;
+	public final fun categoryCounts ()Ljava/util/Map;
+	public final fun compareTargets (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/builtins/multitarget/TargetComparison;
+	public final fun contains (Ljava/lang/String;)Z
+	public final fun coverage (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/builtins/multitarget/CatalogCoverage;
+	public final fun coverageRanking ()Ljava/util/List;
+	public final fun createContainer (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public static synthetic fun createContainer$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public final fun createNode (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/util/List;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public static synthetic fun createNode$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtId;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public final fun defaultProps (Ljava/lang/String;)Ljava/util/List;
+	public final fun documentLosses (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public final fun documentScore (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;)I
+	public final fun emulationPlan (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public final fun fallbackFor (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/lang/String;
+	public final fun flatten (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ljava/util/List;
+	public final fun forTarget (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;)Ljava/util/List;
+	public static synthetic fun forTarget$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;ILjava/lang/Object;)Ljava/util/List;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun kindHistogram (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/util/Map;
+	public final fun kinds ()Ljava/util/List;
+	public final fun leastPortable (I)Ljava/util/List;
+	public static synthetic fun leastPortable$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;IILjava/lang/Object;)Ljava/util/List;
+	public final fun lossFor (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/lang/String;
+	public final fun losslessOnAll (Ljava/util/List;)Ljava/util/List;
+	public final fun markdownMatrix ()Ljava/lang/String;
+	public final fun mostPortable (I)Ljava/util/List;
+	public static synthetic fun mostPortable$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;IILjava/lang/Object;)Ljava/util/List;
+	public final fun nativeName (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/lang/String;
+	public final fun rankTargetsFor (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/util/List;
+	public final fun relatedTo (Ljava/lang/String;)Ljava/util/List;
+	public final fun search (Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/lang/Object;)Ljava/util/List;
+	public final fun summary ()Ljava/lang/String;
+	public final fun supportMatrix ()Ljava/util/Map;
+	public final fun validateDocument (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public static synthetic fun validateDocument$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtTarget;ILjava/lang/Object;)Ljava/util/List;
+	public final fun validateNode (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/List;
+	public static synthetic fun validateNode$default (Ldev/rotalex/lutter/builtins/multitarget/MtCatalog;Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtTarget;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/PropEditorKind : java/lang/Enum {
+	public static final field ACTION_PICKER Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field BINDING_PICKER Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field COLOR_PICKER Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field DROPDOWN Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field LIST_EDITOR Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field MAP_EDITOR Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field NUMBER_FIELD Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field SLIDER Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field TEXT_FIELD Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field TOGGLE Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static final field TOKEN_PICKER Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public static fun values ()[Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/PropEditorRow {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;Ljava/lang/String;ZLdev/rotalex/lutter/model/multitarget/MtValue;ZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;Ljava/lang/String;ZLdev/rotalex/lutter/model/multitarget/MtValue;ZLjava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/PropEditorRow;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/PropEditorRow;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;Ljava/lang/String;ZLdev/rotalex/lutter/model/multitarget/MtValue;ZLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/PropEditorRow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentValue ()Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun getEditor ()Ldev/rotalex/lutter/builtins/multitarget/PropEditorKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getProblem ()Ljava/lang/String;
+	public final fun getPropName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getSection ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDefault ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/PropType : java/lang/Enum {
+	public static final field ACTION Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field BINDING Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field BOOLEAN Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field COLOR Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field DIMENSION Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field ENUM Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field LIST Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field MAP Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field NUMBER Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field TEXT Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static final field TOKEN Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/PropType;
+	public static fun values ()[Ldev/rotalex/lutter/builtins/multitarget/PropType;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/SupportLevel : java/lang/Enum {
+	public static final field EMULATED Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public static final field FULL Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public static final field PARTIAL Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public static final field UNSUPPORTED Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getScore ()I
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public static fun values ()[Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/TargetComparison {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/builtins/multitarget/TargetComparison;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/TargetComparison;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/TargetComparison;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFirst ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun getFirstLosses ()Ljava/util/List;
+	public final fun getFirstScore ()I
+	public final fun getSecond ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun getSecondLosses ()Ljava/util/List;
+	public final fun getSecondScore ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun winner ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/TargetReadiness {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;Z)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;Z)Ldev/rotalex/lutter/builtins/multitarget/TargetReadiness;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/TargetReadiness;Ldev/rotalex/lutter/model/multitarget/MtTarget;IILjava/util/List;ZILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/TargetReadiness;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocking ()I
+	public final fun getLosses ()Ljava/util/List;
+	public final fun getReady ()Z
+	public final fun getScore ()I
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/builtins/multitarget/TargetSupport {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/builtins/multitarget/TargetSupport;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/builtins/multitarget/TargetSupport;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/builtins/multitarget/TargetSupport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGeneratable ()Z
+	public final fun getLevel ()Ldev/rotalex/lutter/builtins/multitarget/SupportLevel;
+	public final fun getLoss ()Ljava/lang/String;
+	public final fun getLossless ()Z
+	public final fun getNativeName ()Ljava/lang/String;
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun getWorkaround ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

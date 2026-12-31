@@ -7,3 +7,2016 @@ public final class dev/rotalex/lutter/cli/MainKt {
 	public static final fun main ([Ljava/lang/String;)V
 }
 
+public final class dev/rotalex/lutter/cli/multitarget/CliArgParser {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliArgParser;
+	public final fun closest (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public final fun editDistance (Ljava/lang/String;Ljava/lang/String;)I
+	public final fun getGlobalOptions ()Ljava/util/List;
+	public final fun parse (Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/List;Ljava/util/Map;)Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;
+	public static synthetic fun parse$default (Ldev/rotalex/lutter/cli/multitarget/CliArgParser;Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;
+	public final fun resolveCommand (Ljava/util/List;Ljava/util/List;)Lkotlin/Pair;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliCommandSpec {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAliases ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExamples ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getPath ()Ljava/util/List;
+	public final fun getPositionals ()Ljava/util/List;
+	public final fun getSummary ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun usageLine (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliDiagnostic {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliDiagnostic;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliDiagnostic;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliSeverity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliDiagnostic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSeverity ()Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public fun hashCode ()I
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliException : java/lang/Exception {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getExitCode ()I
+	public final fun getHint ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliExitCodes {
+	public static final field BACKEND I
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliExitCodes;
+	public static final field INTERNAL I
+	public static final field IO I
+	public static final field SUCCESS I
+	public static final field USAGE I
+	public static final field VALIDATION I
+	public final fun name (I)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliHelp {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliHelp;
+	public final fun renderCommand (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;)Ljava/lang/String;
+	public final fun renderIndex (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public final fun wrap (Ljava/lang/String;I)Ljava/lang/String;
+}
+
+public abstract interface class dev/rotalex/lutter/cli/multitarget/CliJson {
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Arr : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Arr;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliJson$Arr;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Arr;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Bool : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/rotalex/lutter/cli/multitarget/CliJson$Bool;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliJson$Bool;ZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Null : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliJson$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Num : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public fun <init> (DLjava/lang/String;)V
+	public final fun component1 ()D
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (DLjava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Num;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliJson$Num;DLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Num;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Obj : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Obj;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliJson$Obj;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Obj;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJson$Str : dev/rotalex/lutter/cli/multitarget/CliJson {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Str;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliJson$Str;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Str;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJsonException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;III)V
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getOffset ()I
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJsonKt {
+	public static final fun asArrayOrEmpty (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/util/List;
+	public static final fun asBoolOrNull (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/Boolean;
+	public static final fun asDoubleOrNull (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/Double;
+	public static final fun asIntOrNull (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/Integer;
+	public static final fun asLongOrNull (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/Long;
+	public static final fun asObjectOrEmpty (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/util/Map;
+	public static final fun asStringOrNull (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/String;
+	public static final fun canonical (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun cliJsonObj ([Lkotlin/Pair;)Ldev/rotalex/lutter/cli/multitarget/CliJson$Obj;
+	public static final fun cliJsonStrings (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun deepEquals (Ldev/rotalex/lutter/cli/multitarget/CliJson;Ldev/rotalex/lutter/cli/multitarget/CliJson;)Z
+	public static final fun field (Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (D)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (I)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (J)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun toCliJson (Z)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static final fun typeName (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJsonParser {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliJsonParser;
+	public static final field MAX_DEPTH I
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun parseOrNull (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliJsonWriter {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliJsonWriter;
+	public final fun quote (Ljava/lang/String;)Ljava/lang/String;
+	public final fun write (Ldev/rotalex/lutter/cli/multitarget/CliJson;ZZ)Ljava/lang/String;
+	public static synthetic fun write$default (Ldev/rotalex/lutter/cli/multitarget/CliJsonWriter;Ldev/rotalex/lutter/cli/multitarget/CliJson;ZZILjava/lang/Object;)Ljava/lang/String;
+	public final fun writeString (Ljava/lang/StringBuilder;Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliOptionKind : java/lang/Enum {
+	public static final field BOOLEAN Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public static final field CSV Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public static final field MULTI Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public static final field VALUE Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliOptionSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Z)Ldev/rotalex/lutter/cli/multitarget/CliOptionSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliOptionSpec;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliOptionSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDefault ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnvVar ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/cli/multitarget/CliOptionKind;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getShort ()Ljava/lang/String;
+	public final fun getValueName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun usage ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliOutputFormat : java/lang/Enum {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat$Companion;
+	public static final field HUMAN Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;
+	public static final field JSON Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliOutputFormat$Companion {
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliParsedArgs {
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/Map;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/Map;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun flag (Ljava/lang/String;)Z
+	public final fun getOptions ()Ljava/util/Map;
+	public final fun getPositionals ()Ljava/util/List;
+	public final fun getSpec ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public fun hashCode ()I
+	public final fun positional (I)Ljava/lang/String;
+	public final fun requiredPositional (ILjava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+	public final fun values (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliPositionalSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZ)Ldev/rotalex/lutter/cli/multitarget/CliPositionalSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliPositionalSpec;Ljava/lang/String;Ljava/lang/String;ZZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliPositionalSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getVariadic ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun usage ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliResult {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/CliResult;ILjava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommand ()Ljava/lang/String;
+	public final fun getData ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getExitCode ()I
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getHuman ()Ljava/lang/String;
+	public final fun getOk ()Z
+	public fun hashCode ()I
+	public final fun render (Ldev/rotalex/lutter/cli/multitarget/CliOutputFormat;)Ljava/lang/String;
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliSeverity : java/lang/Enum {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/CliSeverity$Companion;
+	public static final field ERROR Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public static final field INFO Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public static final field WARNING Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun label ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliSeverity$Companion {
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliSeverity;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliTable {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/CliTable;
+	public final fun keyValues (Ljava/util/List;)Ljava/lang/String;
+	public final fun render (Ljava/util/List;Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/CliUsageException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getHint ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/InMemoryMtFileSystem : dev/rotalex/lutter/cli/multitarget/MtFileSystem {
+	public fun <init> ()V
+	public fun delete (Ljava/lang/String;)Z
+	public fun exists (Ljava/lang/String;)Z
+	public fun isDirectory (Ljava/lang/String;)Z
+	public fun list (Ljava/lang/String;)Ljava/util/List;
+	public fun mkdirs (Ljava/lang/String;)V
+	public final fun paths ()Ljava/util/List;
+	public fun readText (Ljava/lang/String;)Ljava/lang/String;
+	public fun size (Ljava/lang/String;)J
+	public fun writeBytes (Ljava/lang/String;[B)V
+	public fun writeText (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/LocalMtFileSystem : dev/rotalex/lutter/cli/multitarget/MtFileSystem {
+	public fun <init> ()V
+	public fun delete (Ljava/lang/String;)Z
+	public fun exists (Ljava/lang/String;)Z
+	public fun isDirectory (Ljava/lang/String;)Z
+	public fun list (Ljava/lang/String;)Ljava/util/List;
+	public fun mkdirs (Ljava/lang/String;)V
+	public fun readText (Ljava/lang/String;)Ljava/lang/String;
+	public fun size (Ljava/lang/String;)J
+	public fun writeBytes (Ljava/lang/String;[B)V
+	public fun writeText (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtBackendRegistry {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun backendOrNull (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/model/multitarget/MtBackend;
+	public final fun isEmpty ()Z
+	public final fun missing ()Ljava/util/List;
+	public final fun register (Ldev/rotalex/lutter/model/multitarget/MtBackend;)V
+	public final fun registered ()Ljava/util/List;
+	public final fun require (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/model/multitarget/MtBackend;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtBundleFile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtBundleFile;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtBundleFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtBundleFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtChecksum {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtChecksum;
+	public final fun ofBytes ([B)Ljava/lang/String;
+	public final fun ofText (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtCliCommands {
+	public static final field CLI_VERSION Ljava/lang/String;
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtCliCommands;
+	public static final field PROGRAM Ljava/lang/String;
+	public final fun commandSchema (Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun find (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getAll ()Ljava/util/List;
+	public final fun getCOMPLETION ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getCONFIG_GET ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getCONFIG_SET ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getCONFIG_SHOW ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getCONFIG_VALIDATE ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDIAGNOSTICS_LIST ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDIAGNOSTICS_SHOW ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDIFF ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCTOR ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCUMENT_LIST ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCUMENT_SCREENS ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCUMENT_SHOW ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCUMENT_STATS ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getDOCUMENT_TREE ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getEXPORT ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getGENERATE ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getHELP ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getKINDS_LIST ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getKINDS_SHOW ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getPROJECT_INFO ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getPROJECT_INIT ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getPROPS_LIST ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getSCHEMA ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getTARGETS_LIST ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getTARGETS_SHOW ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getVALIDATE ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+	public final fun getVERSION ()Ldev/rotalex/lutter/cli/multitarget/CliCommandSpec;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtCliEngine {
+	public fun <init> ()V
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/MtBackendRegistry;Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;Ljava/util/Map;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/cli/multitarget/MtBackendRegistry;Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBackends ()Ldev/rotalex/lutter/cli/multitarget/MtBackendRegistry;
+	public final fun getCwd ()Ljava/lang/String;
+	public final fun getEnv ()Ljava/util/Map;
+	public final fun getFs ()Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;
+	public final fun loadConfig (Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public final fun loadDocument (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+	public final fun resolveDocumentPath (Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;)Ljava/lang/String;
+	public final fun run (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/CliResult;
+	public final fun runRendered (Ljava/util/List;)Lkotlin/Pair;
+	public final fun selectTargets (Ldev/rotalex/lutter/cli/multitarget/CliParsedArgs;Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtCliSupportKt {
+	public static final fun main ([Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtCompletion {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtCompletion;
+	public final fun script (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDiagnosticCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtDiagnosticCatalog;
+	public final fun bySeverity (Ljava/lang/String;)Ljava/util/List;
+	public final fun codes ()Ljava/util/List;
+	public final fun getAll ()Ljava/util/List;
+	public final fun infoOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDiagnosticInfo;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDiagnosticInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDiagnosticInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtDiagnosticInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtDiagnosticInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getExplanation ()Ljava/lang/String;
+	public final fun getRemediation ()Ljava/lang/String;
+	public final fun getSeverity ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDiffEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDiffEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtDiffEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtDiffEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChange ()Ljava/lang/String;
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDoctor {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtDoctor;
+	public final fun run (Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/cli/multitarget/MtBackendRegistry;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorReport;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDoctorCheck {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorCheck;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtDoctorCheck;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorCheck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStatus ()Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDoctorReport {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorReport;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtDoctorReport;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecks ()Ljava/util/List;
+	public final fun getFailures ()I
+	public final fun getWarnings ()I
+	public fun hashCode ()I
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDoctorStatus : java/lang/Enum {
+	public static final field FAIL Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public static final field PASS Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public static final field WARN Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun label ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/MtDoctorStatus;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentCodec {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtDocumentCodec;
+	public static final field MAX_NODE_DEPTH I
+	public static final field MAX_SCHEMA_VERSION I
+	public final fun decode (Ldev/rotalex/lutter/cli/multitarget/CliJson;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+	public final fun decodeNode (Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;I)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public static synthetic fun decodeNode$default (Ldev/rotalex/lutter/cli/multitarget/MtDocumentCodec;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;IILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public final fun decodeText (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+	public final fun decodeValue (Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtValue;
+	public final fun encode (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun encodeNode (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun encodeText (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/lang/String;
+	public final fun encodeValue (Ldev/rotalex/lutter/model/multitarget/MtValue;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun formatColor (J)Ljava/lang/String;
+	public final fun parseColorString (Ljava/lang/String;)Ljava/lang/Long;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentCodecKt {
+	public static final fun countNodes (Ldev/rotalex/lutter/model/multitarget/MtNode;)I
+	public static final fun findById (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtNode;
+	public static final fun kindsUsed (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ljava/util/Set;
+	public static final fun maxDepth (Ldev/rotalex/lutter/model/multitarget/MtNode;)I
+	public static final fun walk (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun walk$default (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentDecodeException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentDiff {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtDocumentDiff;
+	public final fun describeValue (Ldev/rotalex/lutter/model/multitarget/MtValue;)Ljava/lang/String;
+	public final fun diff (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentStats {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/MtDocumentStats$Companion;
+	public fun <init> (IIIIILjava/util/Map;Ljava/util/List;I)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()I
+	public final fun copy (IIIIILjava/util/Map;Ljava/util/List;I)Ldev/rotalex/lutter/cli/multitarget/MtDocumentStats;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtDocumentStats;IIIIILjava/util/Map;Ljava/util/List;IILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtDocumentStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComponents ()I
+	public final fun getKinds ()Ljava/util/Map;
+	public final fun getMaxDepth ()I
+	public final fun getNodes ()I
+	public final fun getResources ()I
+	public final fun getRoutes ()Ljava/util/List;
+	public final fun getScreens ()I
+	public final fun getTokens ()I
+	public fun hashCode ()I
+	public final fun renderHuman ()Ljava/lang/String;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtDocumentStats$Companion {
+	public final fun of (Ldev/rotalex/lutter/model/multitarget/MtDocument;)Ldev/rotalex/lutter/cli/multitarget/MtDocumentStats;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtExportBundle {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/MtExportBundle$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/MtExportBundle;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtExportBundle;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtExportBundle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiles ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtExportBundle$Companion {
+	public final fun build (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ljava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/MtExportBundle;
+}
+
+public abstract interface class dev/rotalex/lutter/cli/multitarget/MtFileSystem {
+	public abstract fun delete (Ljava/lang/String;)Z
+	public abstract fun exists (Ljava/lang/String;)Z
+	public abstract fun isDirectory (Ljava/lang/String;)Z
+	public abstract fun list (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun mkdirs (Ljava/lang/String;)V
+	public abstract fun readText (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun size (Ljava/lang/String;)J
+	public abstract fun writeBytes (Ljava/lang/String;[B)V
+	public abstract fun writeText (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtGenerationPlan {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan$Companion;
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getOutDir ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun staleFiles (Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;)Ljava/util/List;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+	public final fun writeTo (Ldev/rotalex/lutter/cli/multitarget/MtFileSystem;)V
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtGenerationPlan$Companion {
+	public final fun build (Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtKindInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;IILjava/lang/String;Ljava/lang/String;)V
+	public final fun allowedProps ()Ljava/util/Set;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;IILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtKindInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtKindInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;IILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtKindInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ljava/lang/String;
+	public final fun getContainer ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExtraProps ()Ljava/util/List;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMaxChildren ()I
+	public final fun getMinChildren ()I
+	public final fun getRequiredProps ()Ljava/util/List;
+	public final fun getTextProp ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtKindRules {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtKindRules;
+	public final fun check (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkAvatar (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkBadge (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkBottomBar (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkBox (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkButton (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkCard (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkCheckbox (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkChip (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkColumn (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkComponentInstance (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkConditional (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkDialog (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkDivider (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkFab (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkGrid (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkIcon (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkImage (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkList (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkListItem (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkProgress (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkRepeat (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkRow (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkScaffold (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkScroll (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkSlider (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkSpacer (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkSwitch (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkTabs (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkText (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkTextField (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkTopBar (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun getAll ()Ljava/util/List;
+	public final fun getCommonProps ()Ljava/util/Set;
+	public final fun infoOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtKindInfo;
+	public final fun isKnown (Ljava/lang/String;)Z
+	public final fun kindsInCategory (Ljava/lang/String;)Ljava/util/List;
+	public final fun knownKinds ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtManifest {
+	public static final field FILE_NAME Ljava/lang/String;
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtManifest;
+	public final fun build (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ljava/lang/String;Ljava/util/List;Ldev/rotalex/lutter/cli/multitarget/MtGenerationPlan;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtPaths {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtPaths;
+	public final fun extension (Ljava/lang/String;)Ljava/lang/String;
+	public final fun isSafeRelative (Ljava/lang/String;)Z
+	public final fun join ([Ljava/lang/String;)Ljava/lang/String;
+	public final fun name (Ljava/lang/String;)Ljava/lang/String;
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parent (Ljava/lang/String;)Ljava/lang/String;
+	public final fun relativize (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun stem (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtPlannedFile {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtPlannedFile;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtPlannedFile;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtPlannedFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()I
+	public final fun getChecksum ()Ljava/lang/String;
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getRelativePath ()Ljava/lang/String;
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtProjectConfig {
+	public static final field Companion Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig$Companion;
+	public static final field FILE_NAME Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Ljava/lang/String;
+	public final fun getDocuments ()Ljava/util/List;
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOutputDir ()Ljava/lang/String;
+	public final fun getRoot ()Ljava/lang/String;
+	public final fun getStrict ()Z
+	public final fun getTargetOptions ()Ljava/util/Map;
+	public final fun getTargets ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun problems ()Ljava/util/List;
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+	public final fun toText ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtProjectConfig$Companion {
+	public final fun decode (Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public static synthetic fun decode$default (Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig$Companion;Ldev/rotalex/lutter/cli/multitarget/CliJson;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public final fun decodeText (Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+	public static synthetic fun decodeText$default (Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtProjectConfig;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtPropInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtPropInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtPropInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtPropInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getMax ()Ljava/lang/Double;
+	public final fun getMin ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtPropRules {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtPropRules;
+	public final fun check (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkAlignment (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkArrangement (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkBackground (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkChecked (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkColor (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkContentDescription (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkCornerRadius (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkElevation (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkEnabled (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkFillMaxHeight (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkFillMaxWidth (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkFontSize (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkFontWeight (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkGap (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkHeight (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkIcon (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkLabel (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkMargin (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkMax (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkMin (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkNode (Ldev/rotalex/lutter/model/multitarget/MtNode;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkOnClick (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkPadding (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkPlaceholder (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkRoute (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkSrc (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkText (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkValue (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkVisible (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun checkWidth (Ldev/rotalex/lutter/model/multitarget/MtNode;Ldev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;Ljava/util/List;)V
+	public final fun getAll ()Ljava/util/List;
+	public final fun infoOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/MtPropInfo;
+	public final fun isIdentifier (Ljava/lang/String;)Z
+	public final fun isKnown (Ljava/lang/String;)Z
+	public final fun isRoute (Ljava/lang/String;)Z
+	public final fun knownProps ()Ljava/util/List;
+	public final fun valueName (Ldev/rotalex/lutter/model/multitarget/MtValue;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtSampleDocument {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtSampleDocument;
+	public final fun create (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtDocument;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtSchemas {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtSchemas;
+	public final fun configSchema ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public final fun documentSchema ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtTargetInfo {
+	public fun <init> (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAliases ()Ljava/util/List;
+	public final fun getCapabilities ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLimitations ()Ljava/util/List;
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public final fun toJson (Z)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtTargetLosses {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtTargetLosses;
+	public final fun allFor (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/util/Map;
+	public final fun lossesFor (Ldev/rotalex/lutter/model/multitarget/MtTarget;Ljava/util/Set;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtTargets {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtTargets;
+	public final fun allIds ()Ljava/util/List;
+	public final fun getANDROID_XML ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getAll ()Ljava/util/List;
+	public final fun getCOMPOSE_MP ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getFLUTTER ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getHTML_CSS ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getREACT_NATIVE ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getREACT_WEB ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun getSWIFTUI ()Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun idOf (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ljava/lang/String;
+	public final fun infoOf (Ldev/rotalex/lutter/model/multitarget/MtTarget;)Ldev/rotalex/lutter/cli/multitarget/MtTargetInfo;
+	public final fun parse (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun parseList (Ljava/lang/String;)Ljava/util/List;
+	public final fun parseOrNull (Ljava/lang/String;)Ldev/rotalex/lutter/model/multitarget/MtTarget;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtTreePrinter {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtTreePrinter;
+	public final fun describe (Ldev/rotalex/lutter/model/multitarget/MtNode;)Ljava/lang/String;
+	public final fun render (Ldev/rotalex/lutter/model/multitarget/MtNode;I)Ljava/lang/String;
+	public static synthetic fun render$default (Ldev/rotalex/lutter/cli/multitarget/MtTreePrinter;Ldev/rotalex/lutter/model/multitarget/MtNode;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun toJson (Ldev/rotalex/lutter/model/multitarget/MtNode;II)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public static synthetic fun toJson$default (Ldev/rotalex/lutter/cli/multitarget/MtTreePrinter;Ldev/rotalex/lutter/model/multitarget/MtNode;IIILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/CliJson;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtValidationOptions {
+	public fun <init> ()V
+	public fun <init> (ZLdev/rotalex/lutter/model/multitarget/MtTarget;IIZ)V
+	public synthetic fun <init> (ZLdev/rotalex/lutter/model/multitarget/MtTarget;IIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Z
+	public final fun copy (ZLdev/rotalex/lutter/model/multitarget/MtTarget;IIZ)Ldev/rotalex/lutter/cli/multitarget/MtValidationOptions;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtValidationOptions;ZLdev/rotalex/lutter/model/multitarget/MtTarget;IIZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtValidationOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxDepth ()I
+	public final fun getMaxNodes ()I
+	public final fun getRequireScreens ()Z
+	public final fun getStrict ()Z
+	public final fun getTarget ()Ldev/rotalex/lutter/model/multitarget/MtTarget;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtValidationReport {
+	public fun <init> (Ljava/util/List;IIIII)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (Ljava/util/List;IIIII)Ldev/rotalex/lutter/cli/multitarget/MtValidationReport;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/MtValidationReport;Ljava/util/List;IIIIIILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtValidationReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getErrors ()I
+	public final fun getInfos ()I
+	public final fun getNodeCount ()I
+	public final fun getScreenCount ()I
+	public final fun getWarnings ()I
+	public fun hashCode ()I
+	public final fun passes (Z)Z
+	public final fun summaryJson ()Ldev/rotalex/lutter/cli/multitarget/CliJson;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtValidator {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtValidator;
+	public final fun isBindingPath (Ljava/lang/String;)Z
+	public final fun isTokenName (Ljava/lang/String;)Z
+	public final fun validate (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/cli/multitarget/MtValidationOptions;)Ldev/rotalex/lutter/cli/multitarget/MtValidationReport;
+	public static synthetic fun validate$default (Ldev/rotalex/lutter/cli/multitarget/MtValidator;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/cli/multitarget/MtValidationOptions;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/MtValidationReport;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/MtZipWriter {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/MtZipWriter;
+	public final fun crc32 ([B)J
+	public final fun write (Ljava/util/List;)[B
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind : java/lang/Enum {
+	public static final field BOOLEAN Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field DOUBLE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field ENUM Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field IDENTIFIER Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field INT Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field PATH Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field STRING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static final field STRING_LIST Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;ZLjava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldKind;
+	public final fun getMaxLength ()I
+	public final fun getMaxValue ()Ljava/lang/Double;
+	public final fun getMinLength ()I
+	public final fun getMinValue ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgIssue {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgIssue;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgIssue;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getField ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity : java/lang/Enum {
+	public static final field ERROR Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+	public static final field WARNING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgSeverity;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult {
+	public fun <init> (Ljava/util/Map;Ljava/util/List;)V
+	public final fun booleanValue (Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/Map;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun errors ()Ljava/util/List;
+	public final fun getIssues ()Ljava/util/List;
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun intValue (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun isValid ()Z
+	public final fun listValue (Ljava/lang/String;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+	public final fun warnings ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidator {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidator;
+	public final fun canonical (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;Ljava/lang/String;)Ljava/lang/String;
+	public final fun describe ()Ljava/lang/String;
+	public final fun example ()Ljava/util/Map;
+	public final fun fieldSpec (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getRequiredByGroup ()Ljava/util/Map;
+	public final fun knownGroups ()Ljava/util/List;
+	public final fun missingRequired (Ljava/util/Map;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun missingRequired$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidator;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun requiredFieldsFor (Ljava/lang/String;)Ljava/util/List;
+	public final fun unknownFields (Ljava/util/Map;)Ljava/util/List;
+	public final fun validate (Ljava/util/Map;Ljava/lang/String;Z)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult;
+	public static synthetic fun validate$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidator;Ljava/util/Map;Ljava/lang/String;ZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgValidationResult;
+	public final fun validateDeclarations ()Ljava/util/List;
+	public final fun validateField (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliArgFieldSpec;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind : java/lang/Enum {
+	public static final field CREATED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public static final field DELETED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public static final field MODIFIED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public static final field RENAMED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog;
+	public final fun allTags ()Ljava/util/List;
+	public final fun autoFixableEntries ()Ljava/util/List;
+	public final fun byCategory (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;)Ljava/util/List;
+	public final fun byId (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;
+	public final fun byTitle (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;
+	public final fun countsByCategory ()Ljava/util/Map;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun page (II)Ljava/util/List;
+	public final fun pageCount (I)I
+	public final fun related (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun related$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public final fun renderPlain ()Ljava/lang/String;
+	public final fun requireById (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;
+	public final fun search (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedBySeverityRank (Z)Ljava/util/List;
+	public static synthetic fun sortedBySeverityRank$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByTitle ()Ljava/util/List;
+	public final fun stats ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticStats;
+	public final fun suggest (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun suggest$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun tagIndex ()Ljava/util/Map;
+	public final fun topBySeverityRank (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+	public final fun withTag (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory : java/lang/Enum {
+	public static final field ACCESSIBILITY Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static final field PERFORMANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static final field REFERENCES Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static final field STRUCTURE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static final field TARGET_FIT Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static final field VALUES Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()Z
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArea ()Ljava/lang/String;
+	public final fun getAutoFixable ()Z
+	public final fun getCategory ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticCategory;
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSeverityRank ()I
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun searchText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticStats {
+	public fun <init> (ILjava/util/Map;DDDDIILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (ILjava/util/Map;DDDDIILjava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticStats;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticStats;ILjava/util/Map;DDDDIILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliDiagnosticStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategoryCounts ()Ljava/util/Map;
+	public final fun getDistinctTags ()I
+	public final fun getFlaggedCount ()I
+	public final fun getNumericAverage ()D
+	public final fun getNumericMax ()D
+	public final fun getNumericMin ()D
+	public final fun getNumericTotal ()D
+	public final fun getTopTags ()Ljava/util/List;
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportCatalog;
+	public final fun byId (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportStep;
+	public final fun dependents (Ljava/lang/String;)Ljava/util/Set;
+	public final fun failureImpact (Ljava/lang/String;)Ljava/util/Set;
+	public final fun findCycle ()Ljava/util/List;
+	public final fun getSteps ()Ljava/util/List;
+	public final fun knownTargets ()Ljava/util/List;
+	public final fun plan (Ljava/lang/String;ZLjava/util/Set;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;
+	public static synthetic fun plan$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportCatalog;Ljava/lang/String;ZLjava/util/Set;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;
+	public final fun prerequisites (Ljava/lang/String;)Ljava/util/Set;
+	public final fun resources ()Ljava/util/Map;
+	public final fun stepsForTarget (Ljava/lang/String;)Ljava/util/List;
+	public final fun totalEstimateMs (Ljava/lang/String;)I
+	public static synthetic fun totalEstimateMs$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportCatalog;Ljava/lang/String;ILjava/lang/Object;)I
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan {
+	public fun <init> (Ljava/util/List;Ljava/util/List;ILjava/util/List;IILjava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;ILjava/util/List;IILjava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;Ljava/util/List;Ljava/util/List;ILjava/util/List;IILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCriticalPath ()Ljava/util/List;
+	public final fun getCriticalPathMs ()I
+	public final fun getParallelEstimateMs ()I
+	public final fun getSkipped ()Ljava/util/List;
+	public final fun getSteps ()Ljava/util/List;
+	public final fun getTotalEstimateMs ()I
+	public final fun getWaves ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public final fun stepIds ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportProgress {
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;)V
+	public final fun getBlocked ()Ljava/util/Set;
+	public final fun getCompleted ()Ljava/util/Set;
+	public final fun getFailed ()Ljava/util/Set;
+	public final fun getPlan ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportPlan;
+	public final fun isComplete ()Z
+	public final fun markDone (Ljava/lang/String;)Z
+	public final fun markFailed (Ljava/lang/String;)Ljava/util/List;
+	public final fun percentComplete ()D
+	public final fun readySteps ()Ljava/util/List;
+	public final fun remainingEstimateMs ()I
+	public final fun statusOf (Ljava/lang/String;)Ljava/lang/String;
+	public final fun succeeded ()Z
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportStep {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;IZZLjava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public final fun appliesTo (Ljava/lang/String;)Z
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()I
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;IZZLjava/lang/String;Ljava/util/List;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportStep;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportStep;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;IZZLjava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliExportStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependsOn ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEstimateMs ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputs ()Ljava/util/List;
+	public final fun getOptional ()Z
+	public final fun getOutputs ()Ljava/util/List;
+	public final fun getResource ()Ljava/lang/String;
+	public final fun getRetryable ()Z
+	public final fun getTargets ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliFileChange {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;JJ)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;JJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;JJ)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliFileChange;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliFileChange;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;JJILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliFileChange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAtMs ()J
+	public final fun getKind ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliChangeKind;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlob {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlob;
+	public static final field MAX_BRACE_EXPANSIONS I
+	public final fun expandBraces (Ljava/lang/String;)Ljava/util/List;
+	public final fun filterIgnored (Ljava/util/List;Ljava/util/List;Ljava/util/Set;)Ljava/util/List;
+	public static synthetic fun filterIgnored$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlob;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Ljava/util/List;
+	public final fun isIgnored (Ljava/util/List;Ljava/lang/String;Z)Z
+	public final fun matches (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun matchesAny (Ljava/util/List;Ljava/lang/String;)Z
+	public final fun normalizePath (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parsePattern (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlobPattern;
+	public final fun segmentMatches (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun sortBySpecificity (Ljava/util/List;)Ljava/util/List;
+	public final fun specificity (Ljava/lang/String;)I
+	public final fun staticPrefix (Ljava/lang/String;)Ljava/lang/String;
+	public final fun validate (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlobPattern {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZZ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZZ)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlobPattern;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlobPattern;Ljava/lang/String;Ljava/lang/String;ZZZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliGlobPattern;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnchored ()Z
+	public final fun getDirectoryOnly ()Z
+	public final fun getNegated ()Z
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getRaw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectConfig {
+	public static final field COMMENT Ljava/lang/String;
+	public static final field DELIMITER Ljava/lang/String;
+	public static final field ENV_PREFIX Ljava/lang/String;
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectConfig;
+	public static final field SUPPORTS_SECTIONS Z
+	public final fun booleanOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)Z
+	public final fun completions (Ljava/lang/String;)Ljava/util/List;
+	public final fun defaults ()Ljava/util/Map;
+	public final fun describe (Ljava/lang/String;)Ljava/lang/String;
+	public final fun diff (Ljava/util/Map;Ljava/util/Map;)Ljava/util/List;
+	public final fun doubleOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)D
+	public final fun durationMsOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)J
+	public final fun effective (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;)Ljava/util/Map;
+	public final fun enumOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)Ljava/lang/String;
+	public final fun envNameFor (Ljava/lang/String;)Ljava/lang/String;
+	public final fun fromEnvironment (Ljava/util/Map;)Ljava/util/Map;
+	public final fun getKeys ()Ljava/util/List;
+	public final fun intOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)I
+	public final fun keySpec (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectKeySpec;
+	public final fun listOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)Ljava/util/List;
+	public final fun longOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)J
+	public final fun mergeLayers (Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;
+	public static synthetic fun parse$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectConfig;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;
+	public final fun percentOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)D
+	public final fun redact (Ljava/util/Map;)Ljava/util/Map;
+	public final fun serialize (Ljava/util/Map;Z)Ljava/lang/String;
+	public static synthetic fun serialize$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectConfig;Ljava/util/Map;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun sizeBytesOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)J
+	public final fun stringOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/lang/String;)Ljava/lang/String;
+	public final fun validateDeclarations ()Ljava/util/List;
+	public final fun validateValues (Ljava/util/Map;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectDiffEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectDiffEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectDiffEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectDiffEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfter ()Ljava/lang/String;
+	public final fun getBefore ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectKeySpec {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;Z)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectKeySpec;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectKeySpec;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;ZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectKeySpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public final fun getLeaf ()Ljava/lang/String;
+	public final fun getMaxValue ()Ljava/lang/Double;
+	public final fun getMinValue ()Ljava/lang/Double;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSecret ()Z
+	public final fun getSection ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseError {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseError;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseError;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult {
+	public fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectParseResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getProvenance ()Ljava/util/Map;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun getWarnings ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind : java/lang/Enum {
+	public static final field BOOLEAN Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field DOUBLE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field DURATION Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field ENUM Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field INT Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field LONG Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field PERCENT Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field SIZE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field STRING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static final field STRING_LIST Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliProjectValueKind;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan {
+	public fun <init> (Ljava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/util/List;ZJJ)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun component6 ()J
+	public final fun component7 ()J
+	public final fun copy (Ljava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/util/List;ZJJ)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan;Ljava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/util/List;ZJJILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChanges ()Ljava/util/List;
+	public final fun getEarliestMs ()J
+	public final fun getFullRebuild ()Z
+	public final fun getIgnoredPaths ()Ljava/util/List;
+	public final fun getLatestMs ()J
+	public final fun getReasons ()Ljava/util/Map;
+	public final fun getTargets ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun summary ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog;
+	public final fun allTags ()Ljava/util/List;
+	public final fun byCategory (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;)Ljava/util/List;
+	public final fun byId (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;
+	public final fun byTitle (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;
+	public final fun countsByCategory ()Ljava/util/Map;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun includesTestsEntries ()Ljava/util/List;
+	public final fun page (II)Ljava/util/List;
+	public final fun pageCount (I)I
+	public final fun related (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun related$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun renderMarkdown ()Ljava/lang/String;
+	public final fun renderPlain ()Ljava/lang/String;
+	public final fun requireById (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;
+	public final fun search (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun search$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByFileCount (Z)Ljava/util/List;
+	public static synthetic fun sortedByFileCount$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun sortedByTitle ()Ljava/util/List;
+	public final fun stats ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldStats;
+	public final fun suggest (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun suggest$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCatalog;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+	public final fun tagIndex ()Ljava/util/Map;
+	public final fun topByFileCount (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+	public final fun withTag (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory : java/lang/Enum {
+	public static final field DESKTOP Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static final field LIBRARY Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static final field MOBILE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static final field SHOWCASE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static final field WEB Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()Z
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;I)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;IILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldCategory;
+	public final fun getDifficulty ()Ljava/lang/String;
+	public final fun getFileCount ()I
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIncludesTests ()Z
+	public final fun getSetupMinutes ()I
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun searchText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldStats {
+	public fun <init> (ILjava/util/Map;DDDDIILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (ILjava/util/Map;DDDDIILjava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldStats;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldStats;ILjava/util/Map;DDDDIILjava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliScaffoldStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategoryCounts ()Ljava/util/Map;
+	public final fun getDistinctTags ()I
+	public final fun getFlaggedCount ()I
+	public final fun getNumericAverage ()D
+	public final fun getNumericMax ()D
+	public final fun getNumericMin ()D
+	public final fun getNumericTotal ()D
+	public final fun getTopTags ()Ljava/util/List;
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell : java/lang/Enum {
+	public static final field BASH Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static final field CMD Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static final field FISH Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static final field POWERSHELL Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static final field ZSH Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPosixLike ()Z
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellSegment {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellSegment;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellSegment;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellSegment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOperatorBefore ()Ljava/lang/String;
+	public final fun getWords ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellWords {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShellWords;
+	public final fun escapeForCompletion (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/lang/String;
+	public final fun expandAll (Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/util/List;
+	public final fun expandEnv (Ljava/lang/String;Ljava/util/Map;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/lang/String;
+	public final fun expandTilde (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun join (Ljava/util/List;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/lang/String;
+	public final fun needsQuoting (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Z
+	public final fun quote (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/lang/String;
+	public final fun roundTrips (Ljava/util/List;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Z
+	public final fun splitChain (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/util/List;
+	public final fun tokenize (Ljava/lang/String;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliShell;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun hasTag (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun value (Ljava/lang/String;)Ljava/lang/Double;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution {
+	public fun <init> (Ljava/lang/String;DDDD)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;DDDD)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution;Ljava/lang/String;DDDDILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCriterionId ()Ljava/lang/String;
+	public final fun getNormalized ()D
+	public final fun getPoints ()D
+	public final fun getRawValue ()D
+	public final fun getWeight ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZLjava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getHigherIsBetter ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMaxValue ()D
+	public final fun getMinValue ()D
+	public final fun getUnit ()Ljava/lang/String;
+	public final fun getWeight ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored {
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;DLjava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;
+	public final fun component2 ()D
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;DLjava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;DLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCandidate ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;
+	public final fun getContributions ()Ljava/util/List;
+	public final fun getGrade ()Ljava/lang/String;
+	public final fun getScore ()D
+	public fun hashCode ()I
+	public final fun strongest ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution;
+	public fun toString ()Ljava/lang/String;
+	public final fun weakest ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitContribution;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScorer {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScorer;
+	public final fun candidateById (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;
+	public final fun compare (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun criterionAverages ()Ljava/util/Map;
+	public final fun criterionById (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion;
+	public final fun dominates (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;)Z
+	public final fun explain (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getCandidates ()Ljava/util/List;
+	public final fun getCriteria ()Ljava/util/List;
+	public final fun gradeFor (D)Ljava/lang/String;
+	public final fun normalized (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCriterion;D)D
+	public final fun paretoFrontier ()Ljava/util/List;
+	public final fun rank (Ljava/util/Map;D)Ljava/util/List;
+	public static synthetic fun rank$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScorer;Ljava/util/Map;DILjava/lang/Object;)Ljava/util/List;
+	public final fun rankedWithTag (Ljava/lang/String;)Ljava/util/List;
+	public final fun score (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;Ljava/util/Map;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored;
+	public static synthetic fun score$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScorer;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitCandidate;Ljava/util/Map;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliTargetFitScored;
+	public final fun sensitivity (Ljava/lang/String;D)Ljava/util/List;
+	public final fun top (I)Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliText {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;
+	public final fun bulletList (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun bulletList$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun camelToKebab (Ljava/lang/String;)Ljava/lang/String;
+	public final fun colorize (Ljava/lang/String;IZ)Ljava/lang/String;
+	public final fun formatCount (J)Ljava/lang/String;
+	public final fun humanBytes (J)Ljava/lang/String;
+	public final fun humanDurationMs (J)Ljava/lang/String;
+	public final fun kebabToCamel (Ljava/lang/String;)Ljava/lang/String;
+	public final fun keyValues (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun keyValues$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun levenshtein (Ljava/lang/String;Ljava/lang/String;)I
+	public final fun padVisible (Ljava/lang/String;IZ)Ljava/lang/String;
+	public static synthetic fun padVisible$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;Ljava/lang/String;IZILjava/lang/Object;)Ljava/lang/String;
+	public final fun percentLabel (II)Ljava/lang/String;
+	public final fun pluralize (ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun pluralize$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun progressBar (DI)Ljava/lang/String;
+	public static synthetic fun progressBar$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;DIILjava/lang/Object;)Ljava/lang/String;
+	public final fun similarity (Ljava/lang/String;Ljava/lang/String;)D
+	public final fun slugify (Ljava/lang/String;)Ljava/lang/String;
+	public final fun spinnerFrame (I)Ljava/lang/String;
+	public final fun stripAnsi (Ljava/lang/String;)Ljava/lang/String;
+	public final fun table (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ljava/lang/String;
+	public static synthetic fun table$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun titleCase (Ljava/lang/String;)Ljava/lang/String;
+	public final fun treeLines (Ljava/util/List;)Ljava/lang/String;
+	public final fun truncateEnd (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun truncateMiddle (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun visibleLength (Ljava/lang/String;)I
+	public final fun wrapText (Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun wrapText$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliText;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchDefaults {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchDefaults;
+	public final fun getIgnorePatterns ()Ljava/util/List;
+	public final fun planner (Ljava/util/List;JJ)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchPlanner;
+	public static synthetic fun planner$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchDefaults;Ljava/util/List;JJILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchPlanner;
+	public final fun rules (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent : java/lang/Enum {
+	public static final field CHANGE_DETECTED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field FAILURE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field GENERATION_DONE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field MAX_WAIT_ELAPSED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field PAUSE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field PLAN_READY Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field QUIET_ELAPSED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field REPORT_DONE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field RESET Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field RESUME Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field RETRY Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static final field STOP Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchFireResult {
+	public fun <init> (ZLdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component4 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (ZLdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ljava/lang/String;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchFireResult;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchFireResult;ZLdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchFireResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccepted ()Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getTo ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchHistoryEntry {
+	public fun <init> (ILdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun component4 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (ILdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/util/List;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchHistoryEntry;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchHistoryEntry;ILdev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchHistoryEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun getSequence ()I
+	public final fun getTo ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchMachine {
+	public fun <init> ()V
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun allowedEvents ()Ljava/util/List;
+	public final fun canFire (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;)Z
+	public final fun clearFlag (Ljava/lang/String;)V
+	public final fun fire (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchFireResult;
+	public final fun fireAll (Ljava/util/List;)Ljava/util/List;
+	public final fun getFlags ()Ljava/util/Set;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getState ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun hasFlag (Ljava/lang/String;)Z
+	public final fun isTerminal ()Z
+	public final fun progress ()D
+	public final fun reset ()V
+	public final fun restore (Ljava/lang/String;)Z
+	public final fun setFlag (Ljava/lang/String;)V
+	public final fun snapshot ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchPlanner {
+	public fun <init> (Ljava/util/List;Ljava/util/List;JJLjava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;JJLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun drain (JZ)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan;
+	public static synthetic fun drain$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchPlanner;JZILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliRebuildPlan;
+	public final fun dueAtMs ()Ljava/lang/Long;
+	public final fun getAllTargets ()Ljava/util/List;
+	public final fun getDebounceMs ()J
+	public final fun getIgnorePatterns ()Ljava/util/List;
+	public final fun getMaxWaitMs ()J
+	public final fun getOfferedCount ()I
+	public final fun getPlanCount ()I
+	public final fun getRules ()Ljava/util/List;
+	public final fun isDue (J)Z
+	public final fun offer (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliFileChange;)Z
+	public final fun offerAll (Ljava/util/List;)I
+	public final fun pendingCount ()I
+	public final fun pendingPaths ()Ljava/util/List;
+	public final fun rulesFor (Ljava/lang/String;)Ljava/util/List;
+	public final fun targetsFor (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchRule {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZI)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Z
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZI)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchRule;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchRule;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZIILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchRule;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFullRebuild ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPatterns ()Ljava/util/List;
+	public final fun getPriority ()I
+	public final fun getTargets ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState : java/lang/Enum {
+	public static final field DEBOUNCING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field FAILED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field GENERATING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field IDLE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field PAUSED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field PLANNING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field REPORTING Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static final field STOPPED Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getTerminal ()Z
+	public final fun slug ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public static fun values ()[Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTable {
+	public static final field INSTANCE Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTable;
+	public final fun allowedEvents (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)Ljava/util/List;
+	public final fun deadEndStates ()Ljava/util/List;
+	public final fun getInitial ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun getTransitions ()Ljava/util/List;
+	public final fun knownFlags ()Ljava/util/Set;
+	public final fun progressOf (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)D
+	public final fun reachableFrom (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)Ljava/util/Set;
+	public final fun shortestPath (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)Ljava/util/List;
+	public final fun terminalStates ()Ljava/util/List;
+	public final fun transitionFor (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTransition;
+	public final fun transitionsFrom (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)Ljava/util/List;
+	public final fun transitionsTo (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;)Ljava/util/List;
+	public final fun unreachableStates ()Ljava/util/List;
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTransition {
+	public fun <init> (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component2 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun component3 ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTransition;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTransition;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchTransition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffects ()Ljava/util/List;
+	public final fun getEvent ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchEvent;
+	public final fun getFrom ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getRequiredFlag ()Ljava/lang/String;
+	public final fun getTo ()Ldev/rotalex/lutter/cli/multitarget/deepening/DeepCliWatchState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
