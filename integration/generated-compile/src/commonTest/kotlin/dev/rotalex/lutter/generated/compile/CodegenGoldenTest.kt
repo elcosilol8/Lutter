@@ -354,6 +354,31 @@ class CodegenGoldenTest {
  * about it, and saying so is cheaper than reflection in a test about goldens.
  */
     @Test
+    fun `chips_badge_list generates the committed golden`() {
+        fixture("chips_badge_list")
+    }
+
+    @Test
+    fun `lazy_grid generates the committed golden`() {
+        fixture("lazy_grid")
+    }
+
+    @Test
+    fun `modifiers_new generates the committed golden`() {
+        fixture("modifiers_new")
+    }
+
+    @Test
+    fun `tabs_segmented generates the committed golden`() {
+        fixture("tabs_segmented")
+    }
+
+    @Test
+    fun `top_app_bar_fab generates the committed golden`() {
+        fixture("top_app_bar_fab")
+    }
+
+    @Test
     fun `a row exists for every fixture on disk, and every fixture has one golden`() {
         val onDisk = (FixtureDocuments.ids + NavigatingFixtureDocuments.ids).sorted()
 
@@ -615,6 +640,11 @@ class CodegenGoldenTest {
             "theme_dark",
             "async_host",
             "flow_await",
+            "chips_badge_list",
+            "lazy_grid",
+            "modifiers_new",
+            "tabs_segmented",
+            "top_app_bar_fab",
         )
     }
 }
