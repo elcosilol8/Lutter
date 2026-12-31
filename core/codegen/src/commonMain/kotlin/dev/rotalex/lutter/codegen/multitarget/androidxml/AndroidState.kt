@@ -1,6 +1,4 @@
-/**
- * State field and listener extraction plus state generation.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -9,7 +7,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtScreen
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** One immutable UI state field inferred from bindings in a screen. */
+/**
+ * State field and listener extraction plus state generation.
+ *
+ * One immutable UI state field inferred from bindings in a screen.
+ */
 internal data class AndroidStateField(
     val name: String,
     val path: String,

@@ -1,12 +1,14 @@
-/**
- * Dispatch and shared helpers for Android layout emission.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits one node as Android layout XML lines. */
+/**
+ * Dispatch and shared helpers for Android layout emission.
+ *
+ * Emits one node as Android layout XML lines.
+ */
 internal fun emitAndroidNode(
     node: MtNode,
     ctx: AndroidEmitContext,

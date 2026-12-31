@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for inputs widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -68,7 +66,11 @@ public data class EditTextDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the EditText widget: Platform editable text field. */
+/**
+ * Deepening Android XML emitters for inputs widgets.
+ *
+ * Emitter for the EditText widget: Platform editable text field.
+ */
 public object EditTextDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "EditText"

@@ -89,8 +89,7 @@ public fun analyzeChangeImpact(
         targets.map { target ->
             val regenerates =
                 categories.any { categoryForcesRegeneration(it, target) } ||
-                    dirtyScreens.isNotEmpty() &&
-                    categories.isEmpty()
+                    (dirtyScreens.isNotEmpty() && categories.isEmpty())
             TargetImpact(
                 target = target,
                 screensToRegenerate = if (regenerates) dirtyScreens else emptySet(),

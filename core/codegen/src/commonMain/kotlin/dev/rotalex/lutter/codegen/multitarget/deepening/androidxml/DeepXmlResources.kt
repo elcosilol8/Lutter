@@ -1,9 +1,11 @@
-/**
- * Android resource reference parsing, validation and values file emission.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** Resource types understood by the deepening emitters. */
+/**
+ * Android resource reference parsing, validation and values file emission.
+ *
+ * Resource types understood by the deepening emitters.
+ */
 public val deepXmlResourceTypes: Set<String> =
     setOf(
         "anim",

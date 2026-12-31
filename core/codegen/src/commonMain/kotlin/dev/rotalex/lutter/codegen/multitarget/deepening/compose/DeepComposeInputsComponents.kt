@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for inputs components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -52,7 +50,11 @@ public data class TextFieldDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the TextField composable: Filled Material 3 text field. */
+/**
+ * Deepening Compose emitters for inputs components.
+ *
+ * Emitter for the TextField composable: Filled Material 3 text field.
+ */
 public object TextFieldDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "TextField"

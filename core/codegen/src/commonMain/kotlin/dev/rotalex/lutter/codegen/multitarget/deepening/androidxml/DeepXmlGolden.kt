@@ -1,6 +1,4 @@
-/**
- * Deterministic ordering and golden file comparison for generated Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -19,7 +17,11 @@ public data class DeepXmlGoldenResult(
     val actualLine: String = "",
     val diff: String = "",
 ) {
-    /** Human readable summary suitable for a test failure message. */
+    /**
+ * Deterministic ordering and golden file comparison for generated Android XML.
+ *
+ * Human readable summary suitable for a test failure message.
+ */
     public fun describe(): String =
         if (matches) {
             "Golden XML matches."

@@ -1,9 +1,11 @@
-/**
- * Deterministic XML writer for generated Android layouts and resources.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
-/** One XML attribute in declaration order. */
+/**
+ * Deterministic XML writer for generated Android layouts and resources.
+ *
+ * One XML attribute in declaration order.
+ */
 internal data class AndroidXmlAttribute(
     val name: String,
     val value: String,

@@ -1,6 +1,4 @@
-/**
- * Style, theme, shape drawable and selector drawable emission for Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -15,7 +13,11 @@ public data class DeepXmlStyle(
     val parent: String = "",
     val items: Map<String, String> = emptyMap(),
 ) {
-    /** Parent implied by the dotted name, for example `Widget.Button` implies `Widget`. */
+    /**
+ * Style, theme, shape drawable and selector drawable emission for Android XML.
+ *
+ * Parent implied by the dotted name, for example `Widget.Button` implies `Widget`.
+ */
     val impliedParent: String
         get() = name.substringBeforeLast('.', "")
 

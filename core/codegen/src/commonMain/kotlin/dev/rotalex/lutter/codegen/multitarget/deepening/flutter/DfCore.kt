@@ -283,7 +283,7 @@ public object DfState {
      * Overall decision for one component root.
      */
     public fun needsState(node: MtNode): Boolean =
-        isStatefulKind(node.kind) || hasBinding(node) && hasStatefulDescendant(node)
+        isStatefulKind(node.kind) || (hasBinding(node) && hasStatefulDescendant(node))
 
     /**
      * Explanation of the decision, for generated comments and reports.

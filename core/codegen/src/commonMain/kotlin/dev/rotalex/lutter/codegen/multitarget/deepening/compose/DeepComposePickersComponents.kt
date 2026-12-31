@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for pickers components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -26,7 +24,11 @@ public data class DatePickerDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the DatePicker composable: Material 3 date picker with calendar and input modes. */
+/**
+ * Deepening Compose emitters for pickers components.
+ *
+ * Emitter for the DatePicker composable: Material 3 date picker with calendar and input modes.
+ */
 public object DatePickerDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "DatePicker"

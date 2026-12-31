@@ -1,6 +1,4 @@
-/**
- * Node, property, icon and theme catalogs used by the Compose backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 /**
@@ -24,7 +22,11 @@ internal data class ComposePropSpec(
     val description: String,
 )
 
-/** Every node kind understood by the Compose backend. */
+/**
+ * Node, property, icon and theme catalogs used by the Compose backend.
+ *
+ * Every node kind understood by the Compose backend.
+ */
 internal val composeNodeSpecs: Map<String, ComposeNodeSpec> =
     mapOf(
         "Column" to

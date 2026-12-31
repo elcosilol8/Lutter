@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for buttons widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -58,7 +56,11 @@ public data class ButtonDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the Button widget: Platform button. */
+/**
+ * Deepening Android XML emitters for buttons widgets.
+ *
+ * Emitter for the Button widget: Platform button.
+ */
 public object ButtonDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "Button"

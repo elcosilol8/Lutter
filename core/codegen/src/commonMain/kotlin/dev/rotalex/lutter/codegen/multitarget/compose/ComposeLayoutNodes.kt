@@ -1,12 +1,14 @@
-/**
- * Layout, container and collection node emission for Compose.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits a vertical stack. */
+/**
+ * Layout, container and collection node emission for Compose.
+ *
+ * Emits a vertical stack.
+ */
 internal fun emitComposeColumn(
     node: MtNode,
     ctx: ComposeEmitContext,

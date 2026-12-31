@@ -1,9 +1,11 @@
-/**
- * Identifier sanitization and Kotlin reserved word handling for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Kotlin hard keywords that can never be used as plain identifiers. */
+/**
+ * Identifier sanitization and Kotlin reserved word handling for generated Compose code.
+ *
+ * Kotlin hard keywords that can never be used as plain identifiers.
+ */
 public val deepKotlinHardKeywords: Set<String> =
     setOf(
         "as",

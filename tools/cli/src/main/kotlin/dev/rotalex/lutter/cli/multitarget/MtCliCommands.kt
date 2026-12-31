@@ -48,7 +48,8 @@ public object MtCliCommands {
         CliCommandSpec(
             path = listOf("targets", "list"),
             summary = "List generation targets",
-            description = "Lists every known target with its language and whether a backend is registered in this build.",
+            description =
+                "Lists every known target with its language and whether a backend is registered in this build.",
             options =
                 listOf(
                     CliOptionSpec(

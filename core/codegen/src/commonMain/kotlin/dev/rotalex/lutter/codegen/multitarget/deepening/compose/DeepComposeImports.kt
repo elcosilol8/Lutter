@@ -1,9 +1,11 @@
-/**
- * Import collection, sorting, conflict resolution and unused import removal.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** One parsed import directive with an optional alias. */
+/**
+ * Import collection, sorting, conflict resolution and unused import removal.
+ *
+ * One parsed import directive with an optional alias.
+ */
 public data class DeepImport(
     val path: String,
     val alias: String = "",

@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for navigation components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -30,7 +28,11 @@ public data class ScaffoldDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Scaffold composable: Material 3 scaffold with bars, fab and content slots. */
+/**
+ * Deepening Compose emitters for navigation components.
+ *
+ * Emitter for the Scaffold composable: Material 3 scaffold with bars, fab and content slots.
+ */
 public object ScaffoldDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Scaffold"

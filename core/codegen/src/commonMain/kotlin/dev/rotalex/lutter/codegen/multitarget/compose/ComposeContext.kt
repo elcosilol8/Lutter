@@ -1,6 +1,4 @@
-/**
- * Emission context shared by the Compose node emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtComponent
@@ -22,7 +20,11 @@ internal class ComposeEmitContext(
     val screen: MtScreen? = null,
     val component: MtComponent? = null,
 ) {
-    /** Imports requested while emitting the current file. */
+    /**
+ * Emission context shared by the Compose node emitters.
+ *
+ * Imports requested while emitting the current file.
+ */
     val imports = ComposeImportCollector()
 
     /** Allocator for local variable names inside the current function. */

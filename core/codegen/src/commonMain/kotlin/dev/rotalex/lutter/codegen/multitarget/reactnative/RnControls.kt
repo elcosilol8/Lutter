@@ -653,8 +653,7 @@ internal fun rnEmitProgress(
 ): String {
     val indeterminate =
         RnValue.nodeBool(node, "indeterminate", false) ||
-            node.prop("value") == null &&
-            node.prop("progress") == null
+            (node.prop("value") == null && node.prop("progress") == null)
     if (indeterminate) {
         val attrs = RnAttrs()
         attrs.exprIf("style", ctx.styleExpr(node))

@@ -1,9 +1,11 @@
-/**
- * Material 3 theme attribute, typography and shape appearance emission for Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** Material 3 color roles mapped to their theme attribute names. */
+/**
+ * Material 3 theme attribute, typography and shape appearance emission for Android XML.
+ *
+ * Material 3 color roles mapped to their theme attribute names.
+ */
 public val deepXmlColorRoleAttrs: Map<String, String> =
     mapOf(
         "primary" to "colorPrimary",

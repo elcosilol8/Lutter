@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose inputs emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the TextField emitter. */
+/**
+ * Golden tests for deepening Compose inputs emitters.
+ *
+ * Golden and validation tests for the TextField emitter.
+ */
 class TextFieldDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

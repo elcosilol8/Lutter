@@ -1,9 +1,11 @@
-/**
- * Options controlling the Android Views XML backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
-/** Host strategy for generated Android screens. */
+/**
+ * Options controlling the Android Views XML backend.
+ *
+ * Host strategy for generated Android screens.
+ */
 public enum class AndroidHostType {
     SINGLE_ACTIVITY_FRAGMENTS,
     ACTIVITY_PER_SCREEN,

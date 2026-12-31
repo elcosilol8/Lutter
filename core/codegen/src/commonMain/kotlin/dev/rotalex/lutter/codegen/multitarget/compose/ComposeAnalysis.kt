@@ -1,6 +1,4 @@
-/**
- * Diagnostics and declared losses for the Compose backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtDiagnostic
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Result of analyzing a document for the Compose backend. */
+/**
+ * Diagnostics and declared losses for the Compose backend.
+ *
+ * Result of analyzing a document for the Compose backend.
+ */
 internal data class ComposeAnalysis(
     val diagnostics: List<MtDiagnostic>,
     val losses: List<String>,

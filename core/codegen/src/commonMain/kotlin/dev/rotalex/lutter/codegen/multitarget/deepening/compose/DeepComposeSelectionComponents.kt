@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for selection components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -30,7 +28,11 @@ public data class CheckboxDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Checkbox composable: Material 3 checkbox with optional label row. */
+/**
+ * Deepening Compose emitters for selection components.
+ *
+ * Emitter for the Checkbox composable: Material 3 checkbox with optional label row.
+ */
 public object CheckboxDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Checkbox"

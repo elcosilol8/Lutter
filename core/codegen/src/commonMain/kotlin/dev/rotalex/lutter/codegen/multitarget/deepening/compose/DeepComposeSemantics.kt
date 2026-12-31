@@ -1,9 +1,11 @@
-/**
- * Accessibility semantics emission for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Semantics roles understood by the deepening emitters and their Compose member names. */
+/**
+ * Accessibility semantics emission for generated Compose code.
+ *
+ * Semantics roles understood by the deepening emitters and their Compose member names.
+ */
 public val deepSemanticsRoles: Map<String, String> =
     mapOf(
         "button" to "Button",

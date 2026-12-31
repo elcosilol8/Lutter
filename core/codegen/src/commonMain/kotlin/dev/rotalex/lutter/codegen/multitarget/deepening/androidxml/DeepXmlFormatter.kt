@@ -1,9 +1,11 @@
-/**
- * Indentation, attribute layout and normalization engine for generated Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** One parsed XML element with its attributes, children and text. */
+/**
+ * Indentation, attribute layout and normalization engine for generated Android XML.
+ *
+ * One parsed XML element with its attributes, children and text.
+ */
 public data class DeepXmlElement(
     val tag: String,
     val attrs: List<Pair<String, String>> = emptyList(),

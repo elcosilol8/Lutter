@@ -1,12 +1,14 @@
-/**
- * Input, selection and chrome node emission for Compose.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits a Material text field with label, hint, icons and error state. */
+/**
+ * Input, selection and chrome node emission for Compose.
+ *
+ * Emits a Material text field with label, hint, icons and error state.
+ */
 internal fun emitComposeTextField(
     node: MtNode,
     ctx: ComposeEmitContext,

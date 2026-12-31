@@ -1,9 +1,11 @@
-/**
- * Node, property, icon and theme catalogs used by the Android XML backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
-/** Static description of one IR node kind and its Android view realization. */
+/**
+ * Node, property, icon and theme catalogs used by the Android XML backend.
+ *
+ * Static description of one IR node kind and its Android view realization.
+ */
 internal data class AndroidNodeSpec(
     val kind: String,
     val viewTag: String,

@@ -1,6 +1,4 @@
-/**
- * Text, button, image, icon and feedback node emission for Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtId
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits a text view with typography attributes. */
+/**
+ * Text, button, image, icon and feedback node emission for Android XML.
+ *
+ * Emits a text view with typography attributes.
+ */
 internal fun emitAndroidText(
     node: MtNode,
     ctx: AndroidEmitContext,

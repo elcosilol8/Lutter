@@ -1,6 +1,4 @@
-/**
- * Behavior tests for the Android Views XML backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget
 
 import dev.rotalex.lutter.codegen.multitarget.androidxml.AndroidHostType
@@ -14,7 +12,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Returns the content of the generated file whose path ends with a suffix. */
+/**
+ * Behavior tests for the Android Views XML backend.
+ *
+ * Returns the content of the generated file whose path ends with a suffix.
+ */
 internal fun androidFile(
     result: MtGenerationResult,
     suffix: String,

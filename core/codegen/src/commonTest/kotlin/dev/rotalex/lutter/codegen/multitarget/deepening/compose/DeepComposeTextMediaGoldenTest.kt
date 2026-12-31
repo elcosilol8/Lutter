@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose textmedia emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the Text emitter. */
+/**
+ * Golden tests for deepening Compose textmedia emitters.
+ *
+ * Golden and validation tests for the Text emitter.
+ */
 class TextDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

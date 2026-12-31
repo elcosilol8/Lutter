@@ -189,7 +189,7 @@ public object SwiftFormRenderer {
             SwiftValues.bool(node, "multiline") ||
                 SwiftValues.string(node, "inputType").lowercase() in setOf("multiline", "textarea")
         val binding = SwiftState.controlBinding(node, ctx)
-        val needsWrapper = label.isNotEmpty() && placeholder != label || hint.isNotEmpty() || error.isNotEmpty()
+        val needsWrapper = (label.isNotEmpty() && placeholder != label) || hint.isNotEmpty() || error.isNotEmpty()
         val renderField: () -> Unit = {
             if (secure) {
                 writer.line(

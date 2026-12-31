@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose pickers emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the DatePicker emitter. */
+/**
+ * Golden tests for deepening Compose pickers emitters.
+ *
+ * Golden and validation tests for the DatePicker emitter.
+ */
 class DatePickerDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

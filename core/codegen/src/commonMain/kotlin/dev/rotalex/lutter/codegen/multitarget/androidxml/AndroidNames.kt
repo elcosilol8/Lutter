@@ -1,9 +1,11 @@
-/**
- * Identifier and resource naming for generated Android code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
-/** Kotlin words that cannot be used as plain generated identifiers. */
+/**
+ * Identifier and resource naming for generated Android code.
+ *
+ * Kotlin words that cannot be used as plain generated identifiers.
+ */
 internal val androidReservedWords: Set<String> =
     setOf(
         "as",

@@ -1,13 +1,15 @@
-/**
- * Navigation graph, fragment and activity generation for Android.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtGeneratedFile
 import dev.rotalex.lutter.model.multitarget.MtScreen
 
-/** Route pattern for a screen, deriving one from its name when absent. */
+/**
+ * Navigation graph, fragment and activity generation for Android.
+ *
+ * Route pattern for a screen, deriving one from its name when absent.
+ */
 internal fun androidScreenRoute(screen: MtScreen): String {
     if (screen.route.isNotBlank()) return screen.route.trim().trim('/')
     return androidResourceName(screen.name, "screen").replace('_', '-')

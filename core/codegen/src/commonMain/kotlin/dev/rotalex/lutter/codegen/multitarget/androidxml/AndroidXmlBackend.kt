@@ -1,6 +1,4 @@
-/**
- * Android Views XML backend entry point.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtBackend
@@ -21,7 +19,11 @@ public class AndroidXmlBackend(
 ) : MtBackend {
     override val target: MtTarget = MtTarget.ANDROID_XML
 
-    /** Generates every Android file for a document. */
+    /**
+ * Android Views XML backend entry point.
+ *
+ * Generates every Android file for a document.
+ */
     override fun generate(document: MtDocument): MtGenerationResult {
         val normalized = options.normalized()
         val analysis = analyzeAndroidDocument(document, normalized)

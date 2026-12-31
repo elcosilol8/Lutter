@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose lists emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the LazyColumn emitter. */
+/**
+ * Golden tests for deepening Compose lists emitters.
+ *
+ * Golden and validation tests for the LazyColumn emitter.
+ */
 class LazyColumnDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

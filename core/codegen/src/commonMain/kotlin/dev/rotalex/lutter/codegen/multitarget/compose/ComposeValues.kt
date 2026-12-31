@@ -1,6 +1,4 @@
-/**
- * Translation of IR values, bindings and tokens to Compose expressions.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
@@ -35,7 +33,11 @@ internal fun composeValueExpr(
         MtValue.Null -> "null"
     }
 
-/** Resolves a binding path to a Kotlin expression. */
+/**
+ * Translation of IR values, bindings and tokens to Compose expressions.
+ *
+ * Resolves a binding path to a Kotlin expression.
+ */
 internal fun composeBindingExpr(
     path: String,
     ctx: ComposeEmitContext,

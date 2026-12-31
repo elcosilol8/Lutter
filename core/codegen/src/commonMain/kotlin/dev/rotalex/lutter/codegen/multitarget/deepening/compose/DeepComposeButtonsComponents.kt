@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for buttons components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -38,7 +36,11 @@ public data class ButtonDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Button composable: Filled Material 3 button with optional leading icon. */
+/**
+ * Deepening Compose emitters for buttons components.
+ *
+ * Emitter for the Button composable: Filled Material 3 button with optional leading icon.
+ */
 public object ButtonDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Button"

@@ -1,6 +1,4 @@
-/**
- * Deterministic source writer and import collection for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 /**
@@ -9,7 +7,11 @@ package dev.rotalex.lutter.codegen.multitarget.compose
 internal class ComposeImportCollector {
     private val imports = linkedSetOf<String>()
 
-    /** Adds one or more fully qualified imports. */
+    /**
+ * Deterministic source writer and import collection for generated Compose code.
+ *
+ * Adds one or more fully qualified imports.
+ */
     fun add(vararg values: String) {
         for (value in values) if (value.isNotBlank()) imports.add(value)
     }

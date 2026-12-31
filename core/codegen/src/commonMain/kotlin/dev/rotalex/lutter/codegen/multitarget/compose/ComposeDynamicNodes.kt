@@ -1,6 +1,4 @@
-/**
- * Component instance, conditional and repeat emission for Compose.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtComponent
@@ -11,7 +9,11 @@ import dev.rotalex.lutter.model.multitarget.MtParam
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Property names consumed by layout rather than passed to components. */
+/**
+ * Component instance, conditional and repeat emission for Compose.
+ *
+ * Property names consumed by layout rather than passed to components.
+ */
 internal val composeInstanceReservedProps: Set<String> =
     setOf(
         "component",

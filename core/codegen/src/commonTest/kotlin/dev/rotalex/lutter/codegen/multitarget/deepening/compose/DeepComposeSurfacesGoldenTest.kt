@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose surfaces emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the Card emitter. */
+/**
+ * Golden tests for deepening Compose surfaces emitters.
+ *
+ * Golden and validation tests for the Card emitter.
+ */
 class CardDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

@@ -155,8 +155,7 @@ public object SwiftTheme {
             lower.contains("corner") ||
             lower.contains("height") ||
             lower.contains("width") ||
-            lower.contains("size") &&
-            !lower.contains("font")
+            (lower.contains("size") && !lower.contains("font"))
     }
 
     /** Colour palettes for a theme: member name to ARGB for light and dark. */

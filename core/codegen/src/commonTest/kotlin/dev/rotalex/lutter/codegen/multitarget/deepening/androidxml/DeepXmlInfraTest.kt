@@ -1,6 +1,4 @@
-/**
- * Infrastructure tests for the deepening Android XML emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 import kotlin.test.Test
@@ -8,7 +6,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Core XML emission tests. */
+/**
+ * Infrastructure tests for the deepening Android XML emitters.
+ *
+ * Core XML emission tests.
+ */
 class DeepXmlCoreTest {
     /** Attribute values escape markup characters. */
     @Test

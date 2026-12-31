@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for textmedia components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -44,7 +42,11 @@ public data class TextDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Text composable: Material 3 text with style, overflow and line limits. */
+/**
+ * Deepening Compose emitters for textmedia components.
+ *
+ * Emitter for the Text composable: Material 3 text with style, overflow and line limits.
+ */
 public object TextDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Text"

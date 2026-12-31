@@ -1,13 +1,15 @@
-/**
- * Values resources, themes, styles and drawable generation.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtGeneratedFile
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Generates colors.xml from theme tokens and collected literal colors. */
+/**
+ * Values resources, themes, styles and drawable generation.
+ *
+ * Generates colors.xml from theme tokens and collected literal colors.
+ */
 internal fun generateAndroidColorsFile(
     document: MtDocument,
     options: AndroidXmlBackendOptions,

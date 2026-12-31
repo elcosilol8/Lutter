@@ -1,6 +1,4 @@
-/**
- * Catalog of every deepening Android XML widget emitter.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -22,7 +20,11 @@ public data class DeepXmlCatalogEntry(
     val styleParent: String,
 )
 
-/** Every deepening Android XML emitter, in catalog declaration order. */
+/**
+ * Catalog of every deepening Android XML widget emitter.
+ *
+ * Every deepening Android XML emitter, in catalog declaration order.
+ */
 public val deepXmlCatalog: List<DeepXmlCatalogEntry> =
     listOf(
         DeepXmlCatalogEntry(

@@ -1,6 +1,4 @@
-/**
- * Input, selection and chrome node emission for Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtId
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits a Material text input layout wrapping an edit text. */
+/**
+ * Input, selection and chrome node emission for Android XML.
+ *
+ * Emits a Material text input layout wrapping an edit text.
+ */
 internal fun emitAndroidTextField(
     node: MtNode,
     ctx: AndroidEmitContext,

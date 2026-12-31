@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for text widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -76,7 +74,11 @@ public data class TextViewDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the TextView widget: Platform text view with typography and ellipsize control. */
+/**
+ * Deepening Android XML emitters for text widgets.
+ *
+ * Emitter for the TextView widget: Platform text view with typography and ellipsize control.
+ */
 public object TextViewDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "TextView"

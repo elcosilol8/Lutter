@@ -1,6 +1,4 @@
-/**
- * Shared representative documents for codegen backend tests.
- */
+
 package dev.rotalex.lutter.codegen.multitarget
 
 import dev.rotalex.lutter.model.multitarget.MtComponent
@@ -15,7 +13,11 @@ import dev.rotalex.lutter.model.multitarget.MtTheme
 import dev.rotalex.lutter.model.multitarget.MtValue
 import dev.rotalex.lutter.model.multitarget.mtNode
 
-/** Builds a node with the given properties and children. */
+/**
+ * Shared representative documents for codegen backend tests.
+ *
+ * Builds a node with the given properties and children.
+ */
 internal fun mtNode(
     id: String,
     kind: String,

@@ -1,9 +1,11 @@
-/**
- * Modifier chain construction with canonical ordering and conflict detection.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Modifier categories in the order they should appear in a chain. */
+/**
+ * Modifier chain construction with canonical ordering and conflict detection.
+ *
+ * Modifier categories in the order they should appear in a chain.
+ */
 public enum class DeepModifierKind(
     public val rank: Int,
 ) {

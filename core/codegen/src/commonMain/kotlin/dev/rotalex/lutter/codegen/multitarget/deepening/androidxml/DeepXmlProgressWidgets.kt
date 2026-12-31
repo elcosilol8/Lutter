@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for progress widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -64,7 +62,11 @@ public data class ProgressBarDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the ProgressBar widget: Platform progress bar, horizontal or circular. */
+/**
+ * Deepening Android XML emitters for progress widgets.
+ *
+ * Emitter for the ProgressBar widget: Platform progress bar, horizontal or circular.
+ */
 public object ProgressBarDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "ProgressBar"

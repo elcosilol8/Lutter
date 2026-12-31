@@ -1,6 +1,4 @@
-/**
- * Behavior tests for the Compose Multiplatform backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget
 
 import dev.rotalex.lutter.codegen.multitarget.compose.ComposeBackendOptions
@@ -18,7 +16,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Returns the content of the generated file whose path ends with a suffix. */
+/**
+ * Behavior tests for the Compose Multiplatform backend.
+ *
+ * Returns the content of the generated file whose path ends with a suffix.
+ */
 internal fun composeFile(
     result: MtGenerationResult,
     suffix: String,

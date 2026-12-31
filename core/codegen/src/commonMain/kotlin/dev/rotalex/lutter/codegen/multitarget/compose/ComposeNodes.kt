@@ -1,6 +1,4 @@
-/**
- * Dispatch and shared helpers for Compose node emission.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
@@ -63,7 +61,11 @@ internal fun emitComposeNode(
     return composeGuarded(level, condition, lines)
 }
 
-/** Emits children of a node, optionally restricted to one slot. */
+/**
+ * Dispatch and shared helpers for Compose node emission.
+ *
+ * Emits children of a node, optionally restricted to one slot.
+ */
 internal fun emitComposeChildren(
     node: MtNode,
     ctx: ComposeEmitContext,

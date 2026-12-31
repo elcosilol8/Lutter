@@ -1,6 +1,4 @@
-/**
- * Golden file comparison utilities for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -19,7 +17,11 @@ public data class DeepGoldenResult(
     val actualLine: String = "",
     val diff: String = "",
 ) {
-    /** Human readable summary suitable for a test failure message. */
+    /**
+ * Golden file comparison utilities for generated Compose code.
+ *
+ * Human readable summary suitable for a test failure message.
+ */
     public fun describe(): String =
         if (matches) {
             "Golden output matches."

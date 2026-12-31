@@ -1,6 +1,4 @@
-/**
- * Infrastructure tests for the deepening Compose emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
@@ -8,7 +6,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Literal, name and formatting infrastructure tests. */
+/**
+ * Infrastructure tests for the deepening Compose emitters.
+ *
+ * Literal, name and formatting infrastructure tests.
+ */
 class DeepComposeCoreTest {
     /** String literals escape quotes, dollars and newlines. */
     @Test

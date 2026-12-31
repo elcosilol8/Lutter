@@ -1,12 +1,14 @@
-/**
- * Translation of IR values to Android attribute values.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Formats a density pixel dimension. */
+/**
+ * Translation of IR values to Android attribute values.
+ *
+ * Formats a density pixel dimension.
+ */
 internal fun androidDp(value: Double): String = androidFormatNumber(value) + "dp"
 
 /** Formats a scalable pixel dimension. */

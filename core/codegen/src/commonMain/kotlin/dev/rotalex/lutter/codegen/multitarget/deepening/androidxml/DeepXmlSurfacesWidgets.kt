@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for surfaces widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -62,7 +60,11 @@ public data class CardViewDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the CardView widget: Card with corner radius and shadow elevation. */
+/**
+ * Deepening Android XML emitters for surfaces widgets.
+ *
+ * Emitter for the CardView widget: Card with corner radius and shadow elevation.
+ */
 public object CardViewDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "CardView"

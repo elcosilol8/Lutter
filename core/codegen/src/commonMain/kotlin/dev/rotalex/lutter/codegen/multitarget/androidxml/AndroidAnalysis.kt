@@ -1,6 +1,4 @@
-/**
- * Diagnostics and declared losses for the Android XML backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtDiagnostic
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Result of analyzing a document for the Android XML backend. */
+/**
+ * Diagnostics and declared losses for the Android XML backend.
+ *
+ * Result of analyzing a document for the Android XML backend.
+ */
 internal data class AndroidAnalysis(
     val diagnostics: List<MtDiagnostic>,
     val losses: List<String>,

@@ -1,6 +1,4 @@
-/**
- * String, drawable and font resource generation for Compose Multiplatform.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -9,7 +7,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtResource
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** One extracted string resource ready for generation. */
+/**
+ * String, drawable and font resource generation for Compose Multiplatform.
+ *
+ * One extracted string resource ready for generation.
+ */
 internal data class ComposeStringResource(
     val property: String,
     val text: String,

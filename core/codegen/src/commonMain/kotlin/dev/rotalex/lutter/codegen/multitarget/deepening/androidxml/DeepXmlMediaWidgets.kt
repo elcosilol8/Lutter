@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for media widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -62,7 +60,11 @@ public data class ImageViewDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the ImageView widget: Platform image view. */
+/**
+ * Deepening Android XML emitters for media widgets.
+ *
+ * Emitter for the ImageView widget: Platform image view.
+ */
 public object ImageViewDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "ImageView"

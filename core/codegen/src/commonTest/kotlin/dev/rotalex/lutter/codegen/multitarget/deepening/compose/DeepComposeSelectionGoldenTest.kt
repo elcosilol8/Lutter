@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Compose selection emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the Checkbox emitter. */
+/**
+ * Golden tests for deepening Compose selection emitters.
+ *
+ * Golden and validation tests for the Checkbox emitter.
+ */
 class CheckboxDeepEmitterTest {
     /** Sample emission matches the golden Compose code and imports. */
     @Test

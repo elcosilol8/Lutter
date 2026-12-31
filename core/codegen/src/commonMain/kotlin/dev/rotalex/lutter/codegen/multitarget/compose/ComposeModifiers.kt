@@ -1,6 +1,4 @@
-/**
- * Modifier chain construction from layout and appearance properties.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
@@ -37,7 +35,11 @@ internal fun composeModifierExpr(
     return parts.joinToString(".", "Modifier.")
 }
 
-/** Adds fill, fixed size, weight and aspect ratio modifier parts. */
+/**
+ * Modifier chain construction from layout and appearance properties.
+ *
+ * Adds fill, fixed size, weight and aspect ratio modifier parts.
+ */
 internal fun composeSizeParts(
     node: MtNode,
     ctx: ComposeEmitContext,

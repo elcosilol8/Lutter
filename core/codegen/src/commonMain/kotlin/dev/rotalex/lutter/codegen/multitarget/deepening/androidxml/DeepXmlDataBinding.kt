@@ -1,6 +1,4 @@
-/**
- * Data binding layout wrapper, expression and binding adapter emission.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -16,7 +14,11 @@ public data class DeepXmlBindingVariable(
     val defaultValue: String = "",
 )
 
-/** Sanitizes a binding variable name, avoiding Java and Kotlin keywords. */
+/**
+ * Data binding layout wrapper, expression and binding adapter emission.
+ *
+ * Sanitizes a binding variable name, avoiding Java and Kotlin keywords.
+ */
 public fun deepXmlSanitizeBindingName(
     raw: String,
     fallback: String = "viewModel",

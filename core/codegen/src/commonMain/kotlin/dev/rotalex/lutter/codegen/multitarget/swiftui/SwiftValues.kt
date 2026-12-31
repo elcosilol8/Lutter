@@ -216,8 +216,7 @@ public object SwiftValues {
             lower.contains("spacing") ||
                 lower.contains("radius") ||
                 lower.contains("corner") ||
-                lower.contains("size") &&
-                !lower.contains("font") -> "Theme." + member
+                (lower.contains("size") && !lower.contains("font")) -> "Theme." + member
             lower.contains("font") -> "Theme." + member
             else -> "theme." + member
         }

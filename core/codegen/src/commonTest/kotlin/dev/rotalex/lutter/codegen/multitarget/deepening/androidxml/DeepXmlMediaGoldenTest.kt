@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Android XML media emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the ImageView emitter. */
+/**
+ * Golden tests for deepening Android XML media emitters.
+ *
+ * Golden and validation tests for the ImageView emitter.
+ */
 class ImageViewDeepEmitterTest {
     /** Sample emission matches the golden Android XML. */
     @Test

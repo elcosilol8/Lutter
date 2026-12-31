@@ -1,9 +1,11 @@
-/**
- * ConstraintLayout constraint attribute construction for generated layouts.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** Sides a constraint can attach to. */
+/**
+ * ConstraintLayout constraint attribute construction for generated layouts.
+ *
+ * Sides a constraint can attach to.
+ */
 public enum class DeepXmlConstraintSide {
     START,
     END,

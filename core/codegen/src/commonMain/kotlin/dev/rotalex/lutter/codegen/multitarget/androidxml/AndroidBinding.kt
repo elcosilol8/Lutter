@@ -1,6 +1,4 @@
-/**
- * Kotlin binding, listener, adapter and dialog generation for Android.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -9,7 +7,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtScreen
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Simple class name for a fully qualified Android view class. */
+/**
+ * Kotlin binding, listener, adapter and dialog generation for Android.
+ *
+ * Simple class name for a fully qualified Android view class.
+ */
 internal fun androidSimpleClassName(viewClass: String): String = viewClass.substringAfterLast('.')
 
 /** Property name for a view identifier inside a binding class. */

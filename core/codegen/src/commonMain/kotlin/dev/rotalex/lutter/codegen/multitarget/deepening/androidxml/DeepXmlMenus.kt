@@ -1,6 +1,4 @@
-/**
- * Menu, navigation graph and preference screen XML emission.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -32,7 +30,11 @@ public data class DeepXmlMenuItem(
     val children: List<DeepXmlMenuItem> = emptyList(),
 )
 
-/** Show as action values understood by the menu emitters. */
+/**
+ * Menu, navigation graph and preference screen XML emission.
+ *
+ * Show as action values understood by the menu emitters.
+ */
 public val deepXmlShowAsActionValues: Set<String> =
     setOf(
         "never",

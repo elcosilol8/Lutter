@@ -1,6 +1,4 @@
-/**
- * Emission context and resource collection for Android XML generation.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtComponent
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** One generated view that the Kotlin binding needs to reference. */
+/**
+ * Emission context and resource collection for Android XML generation.
+ *
+ * One generated view that the Kotlin binding needs to reference.
+ */
 internal data class AndroidViewRef(
     val id: String,
     val viewClass: String,

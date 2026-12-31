@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for feedback components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -40,7 +38,11 @@ public data class AlertDialogDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the AlertDialog composable: Modal alert dialog with confirm and dismiss actions. */
+/**
+ * Deepening Compose emitters for feedback components.
+ *
+ * Emitter for the AlertDialog composable: Modal alert dialog with confirm and dismiss actions.
+ */
 public object AlertDialogDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "AlertDialog"

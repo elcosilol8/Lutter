@@ -1,6 +1,4 @@
-/**
- * Additive Compose Multiplatform backend entry point.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtBackend
@@ -21,7 +19,11 @@ public class ComposeMpBackend(
 ) : MtBackend {
     override val target: MtTarget = MtTarget.COMPOSE_MP
 
-    /** Generates every Compose file for a document. */
+    /**
+ * Additive Compose Multiplatform backend entry point.
+ *
+ * Generates every Compose file for a document.
+ */
     override fun generate(document: MtDocument): MtGenerationResult {
         val normalized = options.normalized()
         val analysis = analyzeComposeDocument(document, normalized)

@@ -1,12 +1,14 @@
-/**
- * Common layout attribute construction for Android views.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Default layout width for a node kind when nothing is declared. */
+/**
+ * Common layout attribute construction for Android views.
+ *
+ * Default layout width for a node kind when nothing is declared.
+ */
 internal fun androidDefaultWidth(node: MtNode): String =
     when (node.kind) {
         "Column", "Row", "Box", "Card", "List", "ListItem", "TopBar", "BottomBar",

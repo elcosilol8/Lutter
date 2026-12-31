@@ -1,13 +1,15 @@
-/**
- * Node kind coverage tests for the Compose backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget
 
 import dev.rotalex.lutter.codegen.multitarget.compose.ComposeMpBackend
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-/** Node kind coverage for the Compose backend. */
+/**
+ * Node kind coverage tests for the Compose backend.
+ *
+ * Node kind coverage for the Compose backend.
+ */
 class ComposeKindCoverageTest {
     /** Column nodes generate their Compose realization. */
     @Test

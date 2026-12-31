@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for surfaces components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -30,7 +28,11 @@ public data class CardDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Card composable: Filled Material 3 card grouping content. */
+/**
+ * Deepening Compose emitters for surfaces components.
+ *
+ * Emitter for the Card composable: Filled Material 3 card grouping content.
+ */
 public object CardDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Card"

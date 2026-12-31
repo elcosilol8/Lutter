@@ -286,9 +286,9 @@ public object MtHashing {
         a: MtNode,
         b: MtNode,
     ): Boolean =
-        hashNode(a, includeIds = false) == hashNode(b, includeIds = false) &&
+        (hashNode(a, includeIds = false) == hashNode(b, includeIds = false) &&
             MtNormalization.normalizeNode(a).copy(id = b.id) ==
-            MtNormalization.normalizeNode(b).copy(id = b.id) ||
+            MtNormalization.normalizeNode(b).copy(id = b.id)) ||
             shapeEquals(a, b)
 
     private fun shapeEquals(

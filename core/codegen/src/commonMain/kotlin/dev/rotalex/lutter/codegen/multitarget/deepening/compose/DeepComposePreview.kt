@@ -1,9 +1,11 @@
-/**
- * Preview annotation and preview function emission for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Device specifications usable in preview annotations. */
+/**
+ * Preview annotation and preview function emission for generated Compose code.
+ *
+ * Device specifications usable in preview annotations.
+ */
 public val deepPreviewDevices: Map<String, String> =
     mapOf(
         "pixel7" to "spec:width=412dp,height=915dp,dpi=420",

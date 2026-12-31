@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for layouts widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -64,7 +62,11 @@ public data class LinearLayoutDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the LinearLayout widget: Linear stack of children with weights and dividers. */
+/**
+ * Deepening Android XML emitters for layouts widgets.
+ *
+ * Emitter for the LinearLayout widget: Linear stack of children with weights and dividers.
+ */
 public object LinearLayoutDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "LinearLayout"

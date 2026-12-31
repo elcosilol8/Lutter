@@ -1,6 +1,4 @@
-/**
- * Accessibility attribute emission for generated Android layouts.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -27,7 +25,11 @@ public data class DeepXmlAccessibilitySpec(
     val nextFocusId: String = "",
     val screenReaderFocusable: Boolean = false,
 ) {
-    /** Emits the accessibility attributes for this spec in canonical order. */
+    /**
+ * Accessibility attribute emission for generated Android layouts.
+ *
+ * Emits the accessibility attributes for this spec in canonical order.
+ */
     public fun emitAttrs(): List<Pair<String, String>> {
         val attrs = mutableListOf<Pair<String, String>>()
         if (contentDescription.isNotEmpty()) {

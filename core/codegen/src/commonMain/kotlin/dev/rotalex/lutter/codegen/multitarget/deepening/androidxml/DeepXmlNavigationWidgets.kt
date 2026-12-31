@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for navigation widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -70,7 +68,11 @@ public data class MaterialToolbarDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the MaterialToolbar widget: Material top app bar with title, navigation icon and menu. */
+/**
+ * Deepening Android XML emitters for navigation widgets.
+ *
+ * Emitter for the MaterialToolbar widget: Material top app bar with title, navigation icon and menu.
+ */
 public object MaterialToolbarDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "MaterialToolbar"

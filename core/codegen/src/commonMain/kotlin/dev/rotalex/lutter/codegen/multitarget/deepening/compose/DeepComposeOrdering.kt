@@ -1,9 +1,11 @@
-/**
- * Deterministic ordering of properties, components and emitted fragments.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Canonical property emission order shared by every component emitter. */
+/**
+ * Deterministic ordering of properties, components and emitted fragments.
+ *
+ * Canonical property emission order shared by every component emitter.
+ */
 public val deepCanonicalPropOrder: List<String> =
     listOf(
         "value",

@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Android XML navigation emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the MaterialToolbar emitter. */
+/**
+ * Golden tests for deepening Android XML navigation emitters.
+ *
+ * Golden and validation tests for the MaterialToolbar emitter.
+ */
 class MaterialToolbarDeepEmitterTest {
     /** Sample emission matches the golden Android XML. */
     @Test

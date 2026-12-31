@@ -1,13 +1,15 @@
-/**
- * Node kind coverage tests for the Android backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget
 
 import dev.rotalex.lutter.codegen.multitarget.androidxml.AndroidXmlBackend
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-/** Node kind coverage for the Android backend. */
+/**
+ * Node kind coverage tests for the Android backend.
+ *
+ * Node kind coverage for the Android backend.
+ */
 class AndroidKindCoverageTest {
     /** Column nodes generate their Android realization. */
     @Test

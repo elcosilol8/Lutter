@@ -1,9 +1,11 @@
-/**
- * Identifier, literal and binding path formatting for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
-/** Kotlin words that cannot be used as plain generated identifiers. */
+/**
+ * Identifier, literal and binding path formatting for generated Compose code.
+ *
+ * Kotlin words that cannot be used as plain generated identifiers.
+ */
 internal val composeReservedWords: Set<String> =
     setOf(
         "as",

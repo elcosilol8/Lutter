@@ -1,9 +1,11 @@
-/**
- * Material 3 color scheme, typography and shape emission for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Material 3 color roles in canonical emission order. */
+/**
+ * Material 3 color scheme, typography and shape emission for generated Compose code.
+ *
+ * Material 3 color roles in canonical emission order.
+ */
 public val deepColorRoles: List<String> =
     listOf(
         "primary",

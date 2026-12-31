@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for collections widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -64,7 +62,11 @@ public data class RecyclerViewDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the RecyclerView widget: Recycling list or grid with a layout manager. */
+/**
+ * Deepening Android XML emitters for collections widgets.
+ *
+ * Emitter for the RecyclerView widget: Recycling list or grid with a layout manager.
+ */
 public object RecyclerViewDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "RecyclerView"

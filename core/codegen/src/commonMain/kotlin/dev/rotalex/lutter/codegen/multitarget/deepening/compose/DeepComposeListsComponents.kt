@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for lists components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -30,7 +28,11 @@ public data class LazyColumnDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the LazyColumn composable: Vertically scrolling lazy list of items. */
+/**
+ * Deepening Compose emitters for lists components.
+ *
+ * Emitter for the LazyColumn composable: Vertically scrolling lazy list of items.
+ */
 public object LazyColumnDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "LazyColumn"

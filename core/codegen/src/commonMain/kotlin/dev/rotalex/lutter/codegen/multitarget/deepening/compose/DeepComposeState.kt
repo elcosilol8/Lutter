@@ -1,9 +1,11 @@
-/**
- * State hoisting, remember and effect emission patterns for generated Compose code.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** How a piece of generated state survives recomposition and configuration changes. */
+/**
+ * State hoisting, remember and effect emission patterns for generated Compose code.
+ *
+ * How a piece of generated state survives recomposition and configuration changes.
+ */
 public enum class DeepStateStorage {
     REMEMBER,
     REMEMBER_SAVEABLE,

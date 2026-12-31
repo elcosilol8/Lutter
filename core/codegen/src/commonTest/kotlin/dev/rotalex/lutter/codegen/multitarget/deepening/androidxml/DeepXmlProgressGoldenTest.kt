@@ -1,13 +1,15 @@
-/**
- * Golden tests for deepening Android XML progress emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Golden and validation tests for the ProgressBar emitter. */
+/**
+ * Golden tests for deepening Android XML progress emitters.
+ *
+ * Golden and validation tests for the ProgressBar emitter.
+ */
 class ProgressBarDeepEmitterTest {
     /** Sample emission matches the golden Android XML. */
     @Test

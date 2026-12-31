@@ -202,7 +202,7 @@ public data class DeepA11yRule(
     /**
      * True when this rule applies to [kind]; a single star means every kind.
      */
-    public fun appliesTo(kind: String): Boolean = kinds.size == 1 && kinds.first() == "*" || kind in kinds
+    public fun appliesTo(kind: String): Boolean = (kinds.size == 1 && kinds.first() == "*") || kind in kinds
 }
 
 /**

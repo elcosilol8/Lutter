@@ -1,6 +1,4 @@
-/**
- * Deepening Android XML emitters for selection widgets.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
 /**
@@ -56,7 +54,11 @@ public data class CheckBoxDeepProps(
     val childrenXml: String = "",
 )
 
-/** Emitter for the CheckBox widget: Platform checkbox with label. */
+/**
+ * Deepening Android XML emitters for selection widgets.
+ *
+ * Emitter for the CheckBox widget: Platform checkbox with label.
+ */
 public object CheckBoxDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "CheckBox"

@@ -1,13 +1,15 @@
-/**
- * Text, button, image, icon and feedback node emission for Compose.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits a text node with style, alignment and overflow handling. */
+/**
+ * Text, button, image, icon and feedback node emission for Compose.
+ *
+ * Emits a text node with style, alignment and overflow handling.
+ */
 internal fun emitComposeText(
     node: MtNode,
     ctx: ComposeEmitContext,

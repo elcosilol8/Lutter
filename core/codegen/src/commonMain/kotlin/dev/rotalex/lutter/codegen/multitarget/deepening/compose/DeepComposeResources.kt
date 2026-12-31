@@ -1,9 +1,11 @@
-/**
- * Android resource reference resolution into Compose resource calls.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Kinds of Android resources the Compose emitters can reference. */
+/**
+ * Android resource reference resolution into Compose resource calls.
+ *
+ * Kinds of Android resources the Compose emitters can reference.
+ */
 public enum class DeepResourceKind {
     STRING,
     PLURALS,

@@ -1,6 +1,4 @@
-/**
- * Material 3 theme, typography, shapes and token generation.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -10,7 +8,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Classification of a theme token for code generation. */
+/**
+ * Material 3 theme, typography, shapes and token generation.
+ *
+ * Classification of a theme token for code generation.
+ */
 internal enum class ComposeTokenKind {
     COLOR_ROLE,
     COLOR,

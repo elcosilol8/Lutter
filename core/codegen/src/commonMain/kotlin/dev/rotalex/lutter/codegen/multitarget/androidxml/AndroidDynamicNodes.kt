@@ -1,6 +1,4 @@
-/**
- * Component include, conditional and repeat emission for Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.androidxml
 
 import dev.rotalex.lutter.model.multitarget.MtId
@@ -8,7 +6,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtProp
 import dev.rotalex.lutter.model.multitarget.MtValue
 
-/** Emits an include of a component layout. */
+/**
+ * Component include, conditional and repeat emission for Android XML.
+ *
+ * Emits an include of a component layout.
+ */
 internal fun emitAndroidComponentInstance(
     node: MtNode,
     ctx: AndroidEmitContext,

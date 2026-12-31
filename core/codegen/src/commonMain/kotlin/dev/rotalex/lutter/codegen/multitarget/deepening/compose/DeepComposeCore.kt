@@ -1,9 +1,11 @@
-/**
- * Core value types and literal emitters shared by the deepening Compose emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
-/** Severity of a diagnostic produced while emitting Compose code. */
+/**
+ * Core value types and literal emitters shared by the deepening Compose emitters.
+ *
+ * Severity of a diagnostic produced while emitting Compose code.
+ */
 public enum class DeepSeverity {
     INFO,
     WARNING,

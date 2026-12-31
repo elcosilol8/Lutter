@@ -1,6 +1,4 @@
-/**
- * Indentation and wrapping engine for generated Kotlin Compose source.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -30,7 +28,11 @@ public fun deepReindentKotlin(
     return result.joinToString("\n")
 }
 
-/** Net bracket depth change of one line, ignoring brackets inside literals. */
+/**
+ * Indentation and wrapping engine for generated Kotlin Compose source.
+ *
+ * Net bracket depth change of one line, ignoring brackets inside literals.
+ */
 public fun deepBracketDelta(line: String): Int {
     var delta = 0
     var index = 0

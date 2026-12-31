@@ -190,8 +190,7 @@ public object DpTextLayouter {
         for (word in words) {
             val candidate = if (current.isEmpty()) word else current.toString() + " " + word
             if (metrics.measure(candidate) <= maxWidth ||
-                current.isEmpty() &&
-                metrics.measure(word) <= maxWidth
+                (current.isEmpty() && metrics.measure(word) <= maxWidth)
             ) {
                 current = StringBuilder(candidate)
             } else if (metrics.measure(word) > maxWidth) {

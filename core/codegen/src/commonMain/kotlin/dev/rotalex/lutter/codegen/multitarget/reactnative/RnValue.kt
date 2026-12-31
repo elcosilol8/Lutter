@@ -27,9 +27,7 @@ internal object RnValue {
                 lower.contains("primary") ||
                 lower.contains("secondary") ||
                 lower.contains("background") ||
-                lower.contains("on") &&
-                lower.length > 2 &&
-                lower[2].isUpperCase() -> TokenGroup.COLORS
+                (lower.contains("on") && lower.length > 2 && lower[2].isUpperCase()) -> TokenGroup.COLORS
             lower.startsWith("spacing") ||
                 lower.startsWith("space") ||
                 lower.startsWith("gap") ||

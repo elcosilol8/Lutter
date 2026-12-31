@@ -1,6 +1,4 @@
-/**
- * Catalog of every deepening Compose component emitter.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -22,7 +20,11 @@ public data class DeepComposeCatalogEntry(
     val stateful: Boolean,
 )
 
-/** Every deepening Compose emitter, in catalog declaration order. */
+/**
+ * Catalog of every deepening Compose component emitter.
+ *
+ * Every deepening Compose emitter, in catalog declaration order.
+ */
 public val deepComposeCatalog: List<DeepComposeCatalogEntry> =
     listOf(
         DeepComposeCatalogEntry(

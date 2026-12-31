@@ -1,6 +1,4 @@
-/**
- * Navigation host and route generation for the Compose backend.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 import dev.rotalex.lutter.model.multitarget.MtDocument
@@ -37,7 +35,11 @@ internal fun generateComposeAppFile(
     return MtGeneratedFile(options.filePath("", options.appFunctionName + ".kt"), content)
 }
 
-/** Route constants object lines. */
+/**
+ * Navigation host and route generation for the Compose backend.
+ *
+ * Route constants object lines.
+ */
 internal fun composeRoutesObjectLines(document: MtDocument): List<String> {
     val lines = mutableListOf<String>()
     lines.add("/** Navigation routes for every generated screen. */")

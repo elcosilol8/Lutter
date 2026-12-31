@@ -1,9 +1,11 @@
-/**
- * Resource, id, style and binding name sanitization for generated Android XML.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** Java keywords that cannot name generated binding fields or classes. */
+/**
+ * Resource, id, style and binding name sanitization for generated Android XML.
+ *
+ * Java keywords that cannot name generated binding fields or classes.
+ */
 public val deepXmlJavaKeywords: Set<String> =
     setOf(
         "abstract",

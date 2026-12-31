@@ -1,9 +1,11 @@
-/**
- * Core value types and element emission shared by the deepening Android XML emitters.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.androidxml
 
-/** Severity of a diagnostic produced while emitting Android XML. */
+/**
+ * Core value types and element emission shared by the deepening Android XML emitters.
+ *
+ * Severity of a diagnostic produced while emitting Android XML.
+ */
 public enum class DeepXmlSeverity {
     INFO,
     WARNING,

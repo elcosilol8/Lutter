@@ -1,6 +1,4 @@
-/**
- * Deepening Compose emitters for layout components.
- */
+
 package dev.rotalex.lutter.codegen.multitarget.deepening.compose
 
 /**
@@ -26,7 +24,11 @@ public data class ColumnDeepProps(
     val contentDescription: String = "",
 )
 
-/** Emitter for the Column composable: Vertical stack of children with arrangement and alignment. */
+/**
+ * Deepening Compose emitters for layout components.
+ *
+ * Emitter for the Column composable: Vertical stack of children with arrangement and alignment.
+ */
 public object ColumnDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "Column"
