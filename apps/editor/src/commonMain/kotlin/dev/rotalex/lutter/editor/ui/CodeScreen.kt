@@ -112,7 +112,6 @@ public fun CodeScreen(
     FollowPreview(preview)
 
     Column(modifier.fillMaxSize().background(theme.surfaceVariant).padding(12.dp)) {
-        Text("Generated Kotlin", style = MaterialTheme.typography.titleMedium)
         when (val current = state) {
             PreviewState.Empty -> {
                 Text(
@@ -148,7 +147,7 @@ public fun CodeScreen(
                         modifier =
                             Modifier
                                 .padding(bottom = 8.dp)
-                                .heightIn(max = 72.dp)
+                                .heightIn(max = 48.dp)
                                 .verticalScroll(rememberScrollState())
                                 .testTag("code-failure"),
                     )
@@ -161,7 +160,7 @@ public fun CodeScreen(
                         modifier =
                             Modifier
                                 .padding(bottom = 8.dp)
-                                .heightIn(max = 72.dp)
+                                .heightIn(max = 48.dp)
                                 .verticalScroll(rememberScrollState())
                                 .testTag("code-diagnostics"),
                     )
@@ -277,7 +276,7 @@ private fun CodeFileView(
     ) {
         TextButton(
             onClick = { toolsOpen = !toolsOpen },
-            modifier = Modifier.testTag("code-tools-toggle"),
+            modifier = Modifier.heightIn(max = 32.dp).testTag("code-tools-toggle"),
         ) {
             Text(if (toolsOpen) "Hide outline and search" else "Outline and search")
         }
