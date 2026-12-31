@@ -42,7 +42,7 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
         val count = (props[SegmentedButtonSpec.count] ?: 1).coerceAtLeast(1)
         val index = (props[SegmentedButtonSpec.index] ?: 0).coerceIn(0, count - 1)
         when (val opened = scope.handle) {
-            is ScopeHandle.Row -> {
+            is ScopeHandle.SegmentedRow -> {
                 with(opened.scope) {
                     SegmentedButton(
                         selected = selected,

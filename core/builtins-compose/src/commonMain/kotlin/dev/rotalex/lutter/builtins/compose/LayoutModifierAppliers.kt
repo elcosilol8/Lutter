@@ -147,9 +147,12 @@ internal object WeightApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val row = scopes.handle as? ScopeHandle.Row ?: return modifier
         val share = args.reader()[WeightModifier.weight] ?: return modifier
-        return with(row.scope) { modifier.weight(share) }
+        return when (val handle = scopes.handle) {
+            is ScopeHandle.Row -> with(handle.scope) { modifier.weight(share) }
+            is ScopeHandle.SegmentedRow -> with(handle.scope) { modifier.weight(share) }
+            else -> modifier
+        }
     }
 }
 
@@ -168,6 +171,7 @@ internal object AlignApplier : ModifierApplier {
             is ScopeHandle.Column -> with(handle.scope) { modifier.align(AlignmentMaps.horizontal(entry)) }
             is ScopeHandle.Box -> with(handle.scope) { modifier.align(AlignmentMaps.box(entry)) }
             is ScopeHandle.BoxWithConstraints -> with(handle.scope) { modifier.align(AlignmentMaps.box(entry)) }
+            is ScopeHandle.SegmentedRow -> with(handle.scope) { modifier.align(AlignmentMaps.vertical(entry)) }
             null -> modifier
         }
     }

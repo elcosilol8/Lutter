@@ -25,7 +25,7 @@ internal object SegmentedButtonRowRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         SingleChoiceSegmentedButtonRow(modifier = scope.modifierFor(node)) {
-            scope.withScope(ScopeHandle.Row(this)) {
+            scope.withScope(ScopeHandle.SegmentedRow(this)) {
                 RenderSlot(node, SegmentedButtonRowSpec.content.name)
             }
         }
