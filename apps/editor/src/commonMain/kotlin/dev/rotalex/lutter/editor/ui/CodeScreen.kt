@@ -203,7 +203,7 @@ private fun CodeBrowser(
         files
             .indexOfFirst { it.path == selectedPath }
             .takeIf { it >= 0 }
-            ?: files.indexOfFirst { it.path.endsWith(".kt") }.coerceAtLeast(0)
+            ?: files.indexOfFirst { it.content.contains("package ") }.coerceAtLeast(0)
     val active: GeneratedFile = files[activeIndex]
 
     Column(modifier.fillMaxSize()) {
@@ -219,19 +219,11 @@ private fun CodeBrowser(
                     onClick = { selectedPath = file.path },
                     modifier = Modifier.testTag("code-tab:${file.path}"),
                     text = {
-                        Column {
-                            Text(
-                                text = codeFileShortName(file.path),
-                                style = MaterialTheme.typography.labelLarge,
-                                maxLines = 1,
-                            )
-                            Text(
-                                text = file.path,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = theme.onSurfaceVariant,
-                                maxLines = 1,
-                            )
-                        }
+                        Text(
+                            text = codeFileShortName(file.path),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                        )
                     },
                 )
             }
