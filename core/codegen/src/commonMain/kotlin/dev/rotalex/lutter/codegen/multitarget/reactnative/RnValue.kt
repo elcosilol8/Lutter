@@ -36,8 +36,7 @@ internal object RnValue {
             lower.startsWith("font") ||
                 lower.startsWith("text") ||
                 lower.startsWith("type") ||
-                lower.contains("size") &&
-                lower.contains("font") -> TokenGroup.TYPOGRAPHY
+                (lower.contains("size") && lower.contains("font")) -> TokenGroup.TYPOGRAPHY
             lower.startsWith("radius") ||
                 lower.startsWith("corner") ||
                 lower.startsWith("shape") -> TokenGroup.RADII

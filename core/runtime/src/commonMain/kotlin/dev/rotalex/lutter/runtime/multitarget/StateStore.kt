@@ -1,15 +1,13 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import dev.rotalex.lutter.model.multitarget.MtValue
+
 /**
  * Observable state store for the runtime. State is one nested
  * IR value tree addressed by dotted paths. Listeners subscribe to a
  * path prefix and fire when a change touches that subtree or an
  * ancestor of it. Transactions batch notifications.
- */
-
-import dev.rotalex.lutter.model.multitarget.MtValue
-
-/**
+ *
  * One state change: path, previous value, new value, origin tag.
  */
 public data class MtStateChange(

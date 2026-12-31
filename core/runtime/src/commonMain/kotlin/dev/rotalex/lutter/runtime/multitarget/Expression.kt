@@ -1,14 +1,5 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Simple expression language for bindings and conditions.
- * Grammar, lowest to highest precedence: ternary, or, and, equality,
- * comparison, addition, multiplication, unary, postfix path access,
- * primary. Primaries are literals, paths, function calls and
- * parenthesized expressions. Evaluation never throws: unknown paths
- * yield null and unknown functions yield null with a diagnostic.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtValue
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -20,6 +11,13 @@ import kotlin.math.round
 import kotlin.math.sqrt
 
 /**
+ * Simple expression language for bindings and conditions.
+ * Grammar, lowest to highest precedence: ternary, or, and, equality,
+ * comparison, addition, multiplication, unary, postfix path access,
+ * primary. Primaries are literals, paths, function calls and
+ * parenthesized expressions. Evaluation never throws: unknown paths
+ * yield null and unknown functions yield null with a diagnostic.
+ *
  * Binary operators supported by the expression language.
  */
 public enum class MtBinaryOp {

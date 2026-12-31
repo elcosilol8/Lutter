@@ -143,15 +143,17 @@ public class DeepConstraintSolver {
                 if (coefficient == 0.0) continue
                 val limit = constraint.bound / coefficient
                 val current = domains.getValue(variable)
+                val upperBound = constraint.op == DeepCompareOp.LTE || constraint.op == DeepCompareOp.LT
+                val lowerBound = constraint.op == DeepCompareOp.GTE || constraint.op == DeepCompareOp.GT
                 val narrowed =
                     when {
-                        coefficient > 0 && (constraint.op == DeepCompareOp.LTE || constraint.op == DeepCompareOp.LT) ->
+                        coefficient > 0 && upperBound ->
                             current.intersect(DeepInterval(Double.NEGATIVE_INFINITY, limit))
-                        coefficient > 0 && (constraint.op == DeepCompareOp.GTE || constraint.op == DeepCompareOp.GT) ->
+                        coefficient > 0 && lowerBound ->
                             current.intersect(DeepInterval(limit, Double.POSITIVE_INFINITY))
-                        coefficient < 0 && (constraint.op == DeepCompareOp.LTE || constraint.op == DeepCompareOp.LT) ->
+                        coefficient < 0 && upperBound ->
                             current.intersect(DeepInterval(limit, Double.POSITIVE_INFINITY))
-                        coefficient < 0 && (constraint.op == DeepCompareOp.GTE || constraint.op == DeepCompareOp.GT) ->
+                        coefficient < 0 && lowerBound ->
                             current.intersect(DeepInterval(Double.NEGATIVE_INFINITY, limit))
                         constraint.op == DeepCompareOp.EQ ->
                             current.intersect(DeepInterval(limit, limit))

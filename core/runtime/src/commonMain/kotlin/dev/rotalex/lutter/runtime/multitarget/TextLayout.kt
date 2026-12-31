@@ -1,17 +1,15 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import kotlin.math.max
+import kotlin.math.min
+
 /**
  * Deterministic text measurement and line layout. The runtime
  * cannot ask a platform for glyph metrics and stay target-agnostic,
  * so it measures with a character-class width model calibrated to a
  * typical sans font. Hosts may inject a real measurer through
  * [MtTextMeasurer] without changing layout code.
- */
-
-import kotlin.math.max
-import kotlin.math.min
-
-/**
+ *
  * Font weight buckets that affect advance width.
  */
 public enum class MtFontWeight {

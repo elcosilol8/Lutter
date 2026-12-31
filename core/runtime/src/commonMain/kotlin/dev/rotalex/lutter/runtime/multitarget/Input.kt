@@ -1,12 +1,5 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Text input editing, form validation, focus management and
- * keyboard shortcuts. The editing model is the same one every target
- * needs: text plus selection plus IME composition range, with word
- * operations and undo.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtId
 import dev.rotalex.lutter.model.multitarget.MtValue
 import kotlin.math.abs
@@ -14,6 +7,11 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
+ * Text input editing, form validation, focus management and
+ * keyboard shortcuts. The editing model is the same one every target
+ * needs: text plus selection plus IME composition range, with word
+ * operations and undo.
+ *
  * Selection range in a text field, anchor and active end.
  */
 public data class MtTextSelection(

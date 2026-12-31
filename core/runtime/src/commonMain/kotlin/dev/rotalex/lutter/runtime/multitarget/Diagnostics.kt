@@ -1,17 +1,15 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Runtime diagnostics and snapshot persistence. Diagnostics
- * cross-check the resolved tree against the document: unknown kinds
- * and actions, unresolved routes, duplicate ids and missing tokens.
- * Snapshots encode state plus navigation in a stable line format.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtDiagnostic
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtValue
 
 /**
+ * Runtime diagnostics and snapshot persistence. Diagnostics
+ * cross-check the resolved tree against the document: unknown kinds
+ * and actions, unresolved routes, duplicate ids and missing tokens.
+ * Snapshots encode state plus navigation in a stable line format.
+ *
  * Static checks over a resolved tree in document context.
  * Severity strings match the IR diagnostic convention.
  */

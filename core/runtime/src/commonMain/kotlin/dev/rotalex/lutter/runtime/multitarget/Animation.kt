@@ -1,11 +1,5 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Deterministic animation: easing curves, tweens, spring
- * physics and keyframe tracks advanced by an explicit clock. No wall
- * time is read, so previews and tests reproduce frame for frame.
- */
-
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -14,6 +8,10 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
+ * Deterministic animation: easing curves, tweens, spring
+ * physics and keyframe tracks advanced by an explicit clock. No wall
+ * time is read, so previews and tests reproduce frame for frame.
+ *
  * Easing curves mapping linear progress to eased progress.
  */
 public enum class MtEasing {

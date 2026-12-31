@@ -1,17 +1,15 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Scroll physics and lazy windowing: offset state with
- * clamping, fling friction, overscroll resistance, snap points,
- * scrollbar geometry and visible-range computation for lists and
- * grids. All simulation steps are explicit and deterministic.
- */
-
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
 /**
+ * Scroll physics and lazy windowing: offset state with
+ * clamping, fling friction, overscroll resistance, snap points,
+ * scrollbar geometry and visible-range computation for lists and
+ * grids. All simulation steps are explicit and deterministic.
+ *
  * Scroll position for one axis. Offset is clamped to the
  * content unless overscroll is being simulated.
  */

@@ -1,14 +1,12 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import dev.rotalex.lutter.model.multitarget.MtId
+
 /**
  * Placed node tree produced by the layout solver. Rectangles
  * are absolute in viewport coordinates. Scroll containers keep their
  * content size and offset so hosts can clip and hit-test correctly.
- */
-
-import dev.rotalex.lutter.model.multitarget.MtId
-
-/**
+ *
  * One node after layout, with absolute bounds and placed children.
  */
 public data class MtPlacedNode(

@@ -1,18 +1,16 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Operations over IR values shared by binding, expressions,
- * actions and theming. Coercion rules are deliberately small and total:
- * every operation returns a value instead of throwing, so a broken
- * binding degrades the preview instead of crashing the runtime.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtValue
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.round
 
 /**
+ * Operations over IR values shared by binding, expressions,
+ * actions and theming. Coercion rules are deliberately small and total:
+ * every operation returns a value instead of throwing, so a broken
+ * binding degrades the preview instead of crashing the runtime.
+ *
  * Type name of a value, used in diagnostics and expression errors.
  */
 public fun MtValue.typeName(): String =

@@ -322,7 +322,8 @@ public object McpDocumentCodec {
         "#" + (argb and 0xFFFFFFFFL).toString(16).uppercase().padStart(8, '0')
 
     /** Encodes a value, using shorthand scalars where they round-trip exactly. */
-    public fun encodeValue(value: MtValue): McpJson = when (value) {
+    public fun encodeValue(value: MtValue): McpJson =
+        when (value) {
         is MtValue.Text -> McpJson.Str(value.value)
         is MtValue.Number -> value.value.toMcpJson()
         is MtValue.Bool -> McpJson.Bool(value.value)

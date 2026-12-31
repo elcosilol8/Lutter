@@ -1,17 +1,15 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Navigation between screens: route table built from the
- * document, a back stack with arguments and results, deep link
- * parsing, guards, per-tab stacks and transition derivation. The
- * navigator is pure state; the runtime renders whatever it points at.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtScreen
 import dev.rotalex.lutter.model.multitarget.MtValue
 
 /**
+ * Navigation between screens: route table built from the
+ * document, a back stack with arguments and results, deep link
+ * parsing, guards, per-tab stacks and transition derivation. The
+ * navigator is pure state; the runtime renders whatever it points at.
+ *
  * One entry on the back stack.
  */
 public data class MtNavEntry(

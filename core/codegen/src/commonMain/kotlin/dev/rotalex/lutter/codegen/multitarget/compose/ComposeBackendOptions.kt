@@ -1,6 +1,3 @@
-/**
- * Options controlling the additive Compose Multiplatform backend.
- */
 package dev.rotalex.lutter.codegen.multitarget.compose
 
 /**
@@ -25,7 +22,11 @@ public data class ComposeBackendOptions(
     val themeFunctionName: String = "LutterTheme",
     val startScreenName: String? = null,
 ) {
-    /** Returns a copy with normalized package and path separators. */
+    /**
+ * Options controlling the additive Compose Multiplatform backend.
+ *
+ * Returns a copy with normalized package and path separators.
+ */
     public fun normalized(): ComposeBackendOptions =
         copy(
             packageName = packageName.trim().trim('.').ifBlank { "dev.rotalex.lutter.generated" },

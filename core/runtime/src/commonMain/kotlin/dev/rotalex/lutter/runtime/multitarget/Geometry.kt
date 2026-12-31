@@ -1,18 +1,16 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Geometry primitives for the target-agnostic runtime.
- * All values are in density-independent units unless a density conversion
- * is applied explicitly. Coordinates grow right and down, matching every
- * supported target's screen space.
- */
-
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
+ * Geometry primitives for the target-agnostic runtime.
+ * All values are in density-independent units unless a density conversion
+ * is applied explicitly. Coordinates grow right and down, matching every
+ * supported target's screen space.
+ *
  * Unbounded dimension sentinel used by constraints.
  */
 public const val MT_UNBOUNDED: Double = Double.POSITIVE_INFINITY

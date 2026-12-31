@@ -1,12 +1,5 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Resolved node tree: the IR after state binding, expression
- * evaluation, conditional and repeat expansion and component
- * instantiation. Layout, painting and accessibility only ever see
- * resolved nodes, so every target renders the same tree.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtComponent
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtId
@@ -14,6 +7,11 @@ import dev.rotalex.lutter.model.multitarget.MtNode
 import dev.rotalex.lutter.model.multitarget.MtValue
 
 /**
+ * Resolved node tree: the IR after state binding, expression
+ * evaluation, conditional and repeat expansion and component
+ * instantiation. Layout, painting and accessibility only ever see
+ * resolved nodes, so every target renders the same tree.
+ *
  * One node with concrete prop values. Binding and token
  * references are already resolved except tokens, which stay symbolic
  * until painting so a theme switch repaints without relayout.

@@ -1,5 +1,8 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import kotlin.math.max
+import kotlin.math.min
+
 /**
  * Layout solver. Measures a resolved tree under constraints
  * and places every node, implementing column, row, box, grid, scroll,
@@ -7,12 +10,7 @@ package dev.rotalex.lutter.runtime.multitarget
  * kind. The algorithm is two-phase per node: measure children, then
  * assign offsets. Flex weights distribute leftover main-axis space;
  * arrangement distributes what remains after that.
- */
-
-import kotlin.math.max
-import kotlin.math.min
-
-/**
+ *
  * Measured child with its offset relative to the parent origin.
  */
 public data class MtMeasuredChild(

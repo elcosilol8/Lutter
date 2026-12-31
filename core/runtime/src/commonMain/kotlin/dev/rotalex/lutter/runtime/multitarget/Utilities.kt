@@ -1,16 +1,14 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import dev.rotalex.lutter.model.multitarget.MtValue
+import kotlin.math.min
+
 /**
  * Typography scale resolution, image content-scale geometry
  * and a measure cache for incremental relayout. These are the small
  * shared utilities hosts and code generators reuse so every target
  * picks the same sizes.
- */
-
-import dev.rotalex.lutter.model.multitarget.MtValue
-import kotlin.math.min
-
-/**
+ *
  * One step of the type scale.
  */
 public data class MtTypeStyle(

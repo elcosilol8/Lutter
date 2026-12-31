@@ -1,16 +1,14 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import dev.rotalex.lutter.model.multitarget.MtId
+
 /**
  * Semantic accessibility tree derived from the placed tree.
  * Hosts map roles, labels, values and actions onto platform
  * accessibility APIs. Decorative nodes are pruned, interactive
  * containers merge descendant text into one label, and traversal
  * order follows reading order.
- */
-
-import dev.rotalex.lutter.model.multitarget.MtId
-
-/**
+ *
  * Accessibility roles, named after the web and platform vocabularies.
  */
 public enum class MtA11yRole {

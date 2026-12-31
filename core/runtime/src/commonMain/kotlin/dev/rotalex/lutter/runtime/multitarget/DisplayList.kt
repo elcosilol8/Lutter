@@ -1,16 +1,14 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import kotlin.math.max
+import kotlin.math.min
+
 /**
  * Display list generation: the placed tree plus theme becomes
  * a flat list of paint commands any host can execute on canvas, DOM
  * or a native view layer. Interaction state layers for pressed,
  * hovered and focused nodes are baked in here.
- */
-
-import kotlin.math.max
-import kotlin.math.min
-
-/**
+ *
  * One paint operation. Commands execute in list order.
  */
 public sealed interface MtPaintCommand {

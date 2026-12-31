@@ -1,17 +1,15 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import dev.rotalex.lutter.model.multitarget.MtId
+import dev.rotalex.lutter.model.multitarget.MtValue
+
 /**
  * Events and actions. Pointer, key and value events dispatch
  * through the placed tree in capture and bubble phases. Activation
  * runs an action string from the onClick prop: a small verb language
  * covering navigation, state writes and host effects, plus custom
  * handlers registered by the host.
- */
-
-import dev.rotalex.lutter.model.multitarget.MtId
-import dev.rotalex.lutter.model.multitarget.MtValue
-
-/**
+ *
  * Pointer phases reported by hosts.
  */
 public enum class MtPointerPhase { Down, Move, Up, Cancel, Enter, Exit, Hover }

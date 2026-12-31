@@ -1,16 +1,14 @@
 package dev.rotalex.lutter.runtime.multitarget
 
+import kotlin.math.max
+import kotlin.math.min
+
 /**
  * Headless preview renderers for the display list: SVG export
  * for documentation and golden images, and an ASCII canvas for
  * terminal previews and snapshot tests. Both are pure functions of
  * the display list.
- */
-
-import kotlin.math.max
-import kotlin.math.min
-
-/**
+ *
  * Exports a display list as a standalone SVG document.
  */
 public object MtSvgExporter {

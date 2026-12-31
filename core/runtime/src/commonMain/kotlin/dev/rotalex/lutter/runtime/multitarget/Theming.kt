@@ -1,12 +1,5 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Color math and theme token resolution. Colors are packed
- * alpha-red-green-blue longs, matching the IR color value. Token
- * resolution follows reference chains with cycle detection and falls
- * back through a parent theme, then to built-in defaults.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtTheme
 import dev.rotalex.lutter.model.multitarget.MtValue
 import kotlin.math.abs
@@ -16,6 +9,11 @@ import kotlin.math.pow
 import kotlin.math.round
 
 /**
+ * Color math and theme token resolution. Colors are packed
+ * alpha-red-green-blue longs, matching the IR color value. Token
+ * resolution follows reference chains with cycle detection and falls
+ * back through a parent theme, then to built-in defaults.
+ *
  * An sRGB color with 8-bit channels. Conversions to and from
  * HSL and relative luminance follow the WCAG definitions.
  */

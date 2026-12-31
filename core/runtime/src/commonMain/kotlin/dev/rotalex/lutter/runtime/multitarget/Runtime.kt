@@ -1,18 +1,16 @@
 package dev.rotalex.lutter.runtime.multitarget
 
-/**
- * Runtime facade tying everything together: document, state,
- * navigator, theme, layout, painting, accessibility and input. A
- * host mounts a document, forwards pointer and key events, and draws
- * the display list from each frame snapshot.
- */
-
 import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtId
 import dev.rotalex.lutter.model.multitarget.MtTheme
 import dev.rotalex.lutter.model.multitarget.MtValue
 
 /**
+ * Runtime facade tying everything together: document, state,
+ * navigator, theme, layout, painting, accessibility and input. A
+ * host mounts a document, forwards pointer and key events, and draws
+ * the display list from each frame snapshot.
+ *
  * One rendered frame: resolved tree, layout, display list,
  * accessibility tree, effects produced since the last frame and
  * diagnostics. Hosts draw commands and expose the a11y tree.
