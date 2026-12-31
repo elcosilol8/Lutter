@@ -297,12 +297,11 @@ public class MtLayoutEngine(
         val fillMain =
             (vertical && node.bool("fillMaxHeight")) ||
                 (!vertical && node.bool("fillMaxWidth")) ||
-                (
+                ((
                     arrangement == MtArrangement.SpaceBetween ||
                         arrangement == MtArrangement.SpaceAround ||
                         arrangement == MtArrangement.SpaceEvenly
-                ) &&
-                maxMain != MT_UNBOUNDED ||
+                ) && maxMain != MT_UNBOUNDED) ||
                 node.kind in setOf("TopBar", "BottomBar", "Tabs", "List")
         val mainSize =
             when {

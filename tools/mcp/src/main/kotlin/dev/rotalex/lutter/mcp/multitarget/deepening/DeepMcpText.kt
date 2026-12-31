@@ -6,8 +6,9 @@ package dev.rotalex.lutter.mcp.multitarget.deepening
  * Pure functions for JSON escaping, token estimation, truncation, pagination cursors and
  * secret redaction. Response shaping uses these to keep tool output bounded and safe for
  * model consumption.
+ *
+ * Text helpers shared by deepening MCP tools.
  */
-/** Text helpers shared by deepening MCP tools. */
 public object DeepMcpText {
 
     /** Lowercase kebab-case slug built from arbitrary text. */

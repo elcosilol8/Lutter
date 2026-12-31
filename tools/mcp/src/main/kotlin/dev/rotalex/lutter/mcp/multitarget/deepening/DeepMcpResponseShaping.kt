@@ -6,8 +6,9 @@ package dev.rotalex.lutter.mcp.multitarget.deepening
  * Tool results compete for a finite model context. This module shapes text, file payloads,
  * lists and tables into bounded content blocks with explicit truncation markers,
  * pagination cursors and token accounting, so nothing is silently dropped.
+ *
+ * Kind of one shaped content block.
  */
-/** Kind of one shaped content block. */
 public enum class DeepMcpContentKind {
     /** Plain text block. */
     TEXT,

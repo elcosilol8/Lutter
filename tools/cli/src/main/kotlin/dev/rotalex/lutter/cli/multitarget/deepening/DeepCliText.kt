@@ -6,8 +6,9 @@ package dev.rotalex.lutter.cli.multitarget.deepening
  * Pure functions for slugs, edit distance, wrapping, tables, trees, progress rendering and
  * human readable quantities. Everything here is deterministic and free of terminal state
  * so command output can be snapshot tested.
+ *
+ * Text helpers shared by deepening CLI commands.
  */
-/** Text helpers shared by deepening CLI commands. */
 public object DeepCliText {
 
     /** Lowercase kebab-case slug built from arbitrary text. */

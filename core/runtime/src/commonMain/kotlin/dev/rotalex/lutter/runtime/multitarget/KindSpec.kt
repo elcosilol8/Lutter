@@ -5,9 +5,7 @@ package dev.rotalex.lutter.runtime.multitarget
  * category, intrinsic size, interactivity, accessibility role and
  * touch target floor. Layout, painting and accessibility all read
  * this table instead of hard-coding kind names in several places.
- */
-
-/**
+ *
  * Facts about one node kind.
  */
 public data class MtKindSpec(

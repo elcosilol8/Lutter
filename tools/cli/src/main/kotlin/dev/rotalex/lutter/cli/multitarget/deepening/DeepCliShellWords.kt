@@ -6,8 +6,9 @@ package dev.rotalex.lutter.cli.multitarget.deepening
  * Command examples, completion scripts and copy-pasteable invocations must survive the
  * shell they target. This module implements the quoting rules that differ between POSIX
  * shells, fish, PowerShell and cmd as pure functions over strings.
+ *
+ * Shell dialect whose quoting rules apply.
  */
-/** Shell dialect whose quoting rules apply. */
 public enum class DeepCliShell(
     /** Human readable shell name. */
     public val label: String,

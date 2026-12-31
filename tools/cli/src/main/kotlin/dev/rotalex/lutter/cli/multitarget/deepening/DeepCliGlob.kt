@@ -6,8 +6,9 @@ package dev.rotalex.lutter.cli.multitarget.deepening
  * Watch mode, export file filtering and project scanning all need the same pattern
  * language: star, question mark, character classes, brace expansion, double star segments
  * and negation with last match wins, as in ignore files.
+ *
+ * One parsed ignore style glob pattern.
  */
-/** One parsed ignore style glob pattern. */
 public data class DeepCliGlobPattern(
     /** Original pattern text. */
     val raw: String,

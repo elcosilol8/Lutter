@@ -6,8 +6,9 @@ package dev.rotalex.lutter.mcp.multitarget.deepening
  * Generate-only tools still cost time and context. A token bucket bounds burst cost, per
  * tool sliding windows bound call frequency, and every denial carries a retry delay the
  * client can honor.
+ *
+ * Cost model for one MCP tool.
  */
-/** Cost model for one MCP tool. */
 public data class DeepMcpToolCost(
     /** Tool name. */
     val tool: String,

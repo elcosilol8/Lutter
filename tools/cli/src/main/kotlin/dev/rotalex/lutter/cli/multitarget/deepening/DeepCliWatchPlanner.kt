@@ -6,8 +6,9 @@ package dev.rotalex.lutter.cli.multitarget.deepening
  * File system events arrive in bursts and editors save through temporary files. The
  * planner coalesces events per path, applies ignore rules, debounces with a maximum wait
  * cap and maps surviving changes to the targets that must regenerate.
+ *
+ * Kind of file system change observed by watch mode.
  */
-/** Kind of file system change observed by watch mode. */
 public enum class DeepCliChangeKind {
     /** File appeared. */
     CREATED,
