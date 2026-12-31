@@ -222,7 +222,7 @@ public class DeepCliWatchPlanner(
         }
         if (fullRebuild) {
             for (target in targets) {
-                reasons.getOrPut(target) { mutableListOf() }
+                if (target !in reasons) reasons[target] = mutableListOf()
             }
         }
         planCount++
