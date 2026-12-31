@@ -199,7 +199,10 @@ private fun CodeBrowser(
 ) {
     val theme = MaterialTheme.colorScheme
     var selectedPath: String? by remember { mutableStateOf(null) }
-    val activeIndex: Int = files.indexOfFirst { it.path == selectedPath }.coerceAtLeast(0)
+    val activeIndex: Int =
+        files.indexOfFirst { it.path == selectedPath }
+            .takeIf { it >= 0 }
+            ?: files.indexOfFirst { it.path.endsWith(".kt") }.coerceAtLeast(0)
     val active: GeneratedFile = files[activeIndex]
 
     Column(modifier.fillMaxWidth()) {

@@ -185,20 +185,6 @@ internal fun ActionPane(
             }
         }
 
-        RecipeSection(
-            owner = node.id,
-            recipes = availableRecipes(choices.map { it.id }.toSet()),
-            event = event,
-            pages = document.pages.values.sortedBy { it.name },
-            states = statesInScope(document, node.id),
-            onAdd = { step, summary ->
-                val at = node.events[event]?.steps?.size ?: 0
-                dispatch(session, Command.InsertStep(node.id, event, emptyList(), at, step), summary) {
-                    failure = it
-                }
-            },
-        )
-
         graph.rows().forEach { row ->
             when (row) {
                 is ActionRow.Branch -> {
@@ -278,6 +264,20 @@ internal fun ActionPane(
                 )
             }
         }
+
+        RecipeSection(
+            owner = node.id,
+            recipes = availableRecipes(choices.map { it.id }.toSet()),
+            event = event,
+            pages = document.pages.values.sortedBy { it.name },
+            states = statesInScope(document, node.id),
+            onAdd = { step, summary ->
+                val at = node.events[event]?.steps?.size ?: 0
+                dispatch(session, Command.InsertStep(node.id, event, emptyList(), at, step), summary) {
+                    failure = it
+                }
+            },
+        )
 
         failure?.let { message ->
             Text(
@@ -773,13 +773,15 @@ private fun RecipeSection(
     val theme = MaterialTheme.colorScheme
     var draft by remember(owner, event) { mutableStateOf<RecipeDraft?>(null) }
     var problem by remember(owner, event) { mutableStateOf<String?>(null) }
+    var open by remember(owner, event) { mutableStateOf(false) }
 
-    Text(
-        text = "Quick links",
-        style = MaterialTheme.typography.labelLarge,
-        color = theme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp),
-    )
+    TextButton(
+        onClick = { open = !open },
+        modifier = Modifier.padding(top = 8.dp).testTag("action-recipes-toggle"),
+    ) {
+        Text(if (open) "Hide quick links" else "Quick links: dialog, page, value…")
+    }
+    if (!open) return
     Text(
         text = "When ${recipeEventLabel(event.value)}, it can:",
         style = MaterialTheme.typography.bodySmall,
