@@ -7474,9 +7474,9 @@ public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$ActionPaneK
 	public fun <init> ()V
 	public final fun getLambda$-1114232827$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-165236761$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1699186927$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1576431631$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$260213830$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$8181192$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$CodeScreenKt {
