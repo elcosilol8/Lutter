@@ -1,0 +1,362 @@
+name: nightly
+
+# Installable builds of the editor, published from `main`, verdicted by `dev`.
+#
+# Adapted from RotaBlock's release.yml, whose split is the right one: HEAD is never the
+# versioning input, the integration line is. Two channels:
+#
+#   * **nightly** — the default and the daily driver. Cron (04:00 UTC), manual
+#     dispatch, or a push to `main` rebuild the tip of `dev` (never `main` itself), tag it
+#     `X.Y.Z-nightly` (no date, ever), and publish it as the one pre-release, deleting
+#     every other `*-nightly` release first so exactly one nightly ever exists. No
+#     version or commit count in the file names — they are the same every day
+#     (`LutterEditor.msi`, `lutter-editor_amd64.deb`, `lutter-editor-debug.apk`); the
+#     date lives only in the tag, and the body names the `dev` commit it was built from.
+#   * **stable** — only from an explicit manual dispatch with `mode: stable` while on
+#     `main`, never from a push: promoting `dev` to `main` refreshes nightly and nothing
+#     else, so a promotion cannot mint a release nobody decided to cut. The dispatch
+#     still requires the tree to match a `dev` commit (by tree hash) and to not already
+#     be released; the version is bumped from the last stable tag over the conventional
+#     subjects in between, and published as the latest stable release.
+#
+# jpackage cannot cross-build: the `.msi` needs Windows and WiX, the `.deb` needs Linux
+# and dpkg. So the release waits on all three legs (`needs`), because a "nightly"
+# without the installer somebody came for is worse than no nightly at all.
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "nightly (default) refreshes the rolling pre-release from dev; stable publishes the semver release for the main tree. A push to main is always nightly."
+        type: choice
+        options: [ nightly, stable ]
+        default: nightly
+        required: true
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # (the publish job re-declares contents: write for the release upload itself)
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.derive.outputs.version }}
+      range: ${{ steps.derive.outputs.range }}
+      version_code: ${{ steps.derive.outputs.version_code }}
+      tag: ${{ steps.derive.outputs.tag }}
+      channel: ${{ steps.derive.outputs.channel }}
+      target: ${{ steps.derive.outputs.target }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Derive the version
+        id: derive
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin dev --force --tags
+          channel=nightly
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$REF" = "refs/heads/main" ] && [ "${{ inputs.mode }}" = "stable" ]; then
+            channel=stable
+          fi
+          last_tag=$(git tag --list 'v*' --sort=-v:refname | grep -Ex 'v[0-9]+\.[0-9]+\.[0-9]+' | awk 'NR == 1' || true)
+          base=0.0.0
+          start=""
+          if [ -n "$last_tag" ]; then
+            base=${last_tag#v}
+            tag_tree=$(git rev-parse "$last_tag^{tree}")
+            start=$(git log --format='%H %T' origin/dev | awk -v t="$tag_tree" '$2 == t && !found { print $1; found = 1 }')
+          fi
+          if [ "$channel" = "stable" ]; then
+            end_tree=$(git rev-parse 'HEAD^{tree}')
+            end=$(git log --format='%H %T' origin/dev | awk -v t="$end_tree" '$2 == t && !found { print $1; found = 1 }')
+            if [ -z "$end" ]; then
+              echo "::error::The release tree does not match any dev commit."
+              exit 1
+            fi
+            if [ -n "$start" ] && [ "$start" = "$end" ]; then
+              echo "::error::The release tree was already released as $last_tag."
+              exit 1
+            fi
+            target=$(git rev-parse HEAD)
+            range=${start:+$start..}$end
+            channel_args=(--channel stable)
+          else
+            target=$(git rev-parse origin/dev)
+            range=${start:+$start..}origin/dev
+            channel_args=(--channel nightly)
+          fi
+          git log --format=%s "$range" | bash scripts/release-version.sh --base "$base" "${channel_args[@]}" --format actions >> "$GITHUB_OUTPUT"
+          # The stable body (only): subjects of the same `dev` range the version came
+          # from, grouped by kind. Nightly never reads this file.
+          if [ "$channel" = "stable" ]; then
+            source scripts/changelog.sh < /dev/null
+            check_against_file CHANGELOG.md || exit 1
+            git log --format=%s "$range" | bash scripts/changelog.sh > changelog-body.md
+            stable_version=$(grep '^version=' "$GITHUB_OUTPUT" | tail -n1 | cut -d= -f2-)
+            git log --format=%s "$range" | bash scripts/changelog-file.sh "$stable_version"
+          fi
+          version=$(grep '^version=' "$GITHUB_OUTPUT" | tail -n1 | cut -d= -f2-)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      # The section generated above travels to the publish job as an artifact
+      # (notes body + the updated CHANGELOG.md). It reaches `dev` inside the next
+      # promotion's tree, which is the only write path `dev`'s protection allows
+      # without a human PR — the release itself never pushes to a protected branch.
+      - name: Upload the stable changelog
+        if: steps.derive.outputs.channel == 'stable'
+        uses: actions/upload-artifact@v7
+        with:
+          name: changelog
+          path: |
+            changelog-body.md
+            CHANGELOG.md
+          if-no-files-found: ignore
+
+      # The changelog commit: exactly one docs commit on `main` per stable cut,
+      # pushed with the fine-grained PAT in CHANGELOG_TOKEN (Contents: Read & Write
+      # on this repo only). `main` is the release branch and its CHANGELOG.md is the
+      # source of truth; `dev` receives the section with the next promotion, so
+      # there is exactly one changelog commit per release and never a cherry-pick
+      # to collide. Without the secret this fails loudly instead of skipping.
+      - name: Commit the changelog section to main
+        if: steps.derive.outputs.channel == 'stable'
+        env:
+          GH_TOKEN: ${{ secrets.CHANGELOG_TOKEN }}
+          VERSION: ${{ steps.derive.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error title=CHANGELOG_TOKEN is not set::Create a fine-grained PAT (Contents: Read & Write on this repo) and save it as the CHANGELOG_TOKEN secret."
+            exit 1
+          fi
+          if grep -q "^## \[$VERSION\]" CHANGELOG.md; then
+            echo "changelog already carries $VERSION; nothing to commit"
+            exit 0
+          fi
+          git config user.name "lutter-changelog[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          git log --format=%s "${{ steps.derive.outputs.range }}" | bash scripts/changelog-file.sh "$VERSION"
+          git add CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "no changelog change for $VERSION"
+            exit 0
+          fi
+          git commit -m "docs: changelog section for $VERSION"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c credential.helper= -c http.https://github.com/.extraheader="$auth_header" push origin main
+
+  desktop:
+    name: Editor on ${{ matrix.os }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.target }}
+
+      - name: Apply the CI-only Gradle properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.5.0'
+
+      # WiX 3.14 ships on the Windows image without its `bin` on PATH, and the JDK 21 here
+      # knows WiX v3 only: put it on before packaging, never after.
+      - name: Put WiX on the PATH for jpackage
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $wix = Get-ChildItem 'C:\Program Files (x86)\WiX Toolset v3.*\bin' -Directory -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path (Join-Path $_.FullName 'candle.exe') } |
+            Select-Object -First 1
+          if ($wix) {
+            "$($wix.FullName)" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+            Write-Host "WiX found at $($wix.FullName)"
+          } else {
+            Write-Host "::warning::WiX v3 not found under Program Files; the MSI step decides"
+          }
+
+      # jpackage's MSI version is numeric or nothing, so the desktop leg takes the
+      # base semver of the computed version (the date suffix never reaches it). The
+      # comment sits above the command, not inside its line continuation.
+      - name: Package the editor for this operating system
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gradle :apps:desktop:createDistributable :apps:desktop:packageDistributionForCurrentOS \
+            -PpackageVersion="${VERSION%%-*}" -PpackageVersionSuffix="${VERSION#*-}"
+
+      # The only step that executes the launcher. An incomplete jlink image fails here rather than
+      # in somebody's hands.
+      - name: Probe the packaged editor
+        run: scripts/probe-desktop-package.sh LutterEditor apps/desktop editor-probe
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            apps/desktop/build/compose/binaries/main/msi/
+            apps/desktop/build/compose/binaries/main/deb/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload the launch log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: launch-log-${{ matrix.os }}
+          path: 'editor-probe/'
+          if-no-files-found: ignore
+          retention-days: 7
+
+  android:
+    name: Android APK
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.target }}
+
+      - name: Apply the CI-only Gradle properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.5.0'
+
+      # Debug, and universal on purpose: there is no keystore in this repository, so a "release"
+      # APK would be unsigned and uninstallable, and an arm64-only split fails with "app not
+      # compatible" on the emulator somebody checks it on. A nightly is handed to a person to
+      # install; this is the build that installs.
+      - name: Assemble the debug APK
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          VERSION_CODE: ${{ needs.version.outputs.version_code }}
+        run: |
+          gradle :apps:android:assembleDebug \
+            -PversionCode="$VERSION_CODE" -PversionName="$VERSION"
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: apps/android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish the nightly
+    needs: [ version, desktop, android ]
+    # Nightly publishes on its own schedule/dispatch/push — nothing here needs a push
+    # to `main` to exist. Stable additionally requires the dispatch to have asked for
+    # it (the version job already encoded that decision in the channel output).
+    if: needs.version.outputs.channel == 'nightly' || needs.version.outputs.channel == 'stable'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Fetch the stable changelog
+        if: needs.version.outputs.channel == 'stable'
+        uses: actions/download-artifact@v8
+        with:
+          name: changelog
+          path: .
+      - name: Name the files
+        run: |
+          set -euo pipefail
+          mkdir -p publish
+          msi=$(find dist -name '*.msi' | head -1)
+          deb=$(find dist -name '*.deb' | head -1)
+          apk=$(find dist -name '*.apk' | head -1)
+          test -n "$msi" || { echo '::error::no .msi in the windows leg'; exit 1; }
+          test -n "$deb" || { echo '::error::no .deb in the linux leg'; exit 1; }
+          test -n "$apk" || { echo '::error::no .apk in the android leg'; exit 1; }
+          cp "$msi" publish/LutterEditor.msi
+          cp "$deb" publish/lutter-editor_amd64.deb
+          cp "$apk" publish/lutter-editor-debug.apk
+          ls -l publish
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.version }}
+          CHANNEL: ${{ needs.version.outputs.channel }}
+          TARGET: ${{ needs.version.outputs.target }}
+        run: |
+          set -euo pipefail
+          ls -l publish
+          if [ "$CHANNEL" = "nightly" ]; then
+            # The nightly tag never changes, so the release is replaced in place: the
+            # previous nightly's tag is deleted (with its release) and this run creates
+            # the tag fresh — same name, fresh assets, no accumulation, no republication
+            # of the release identity itself. The legacy bare `nightly` tag from the old
+            # workflow is retired the same way, once.
+            gh release list --limit 100 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName | select(endswith("-nightly"))' | while IFS= read -r old_tag; do
+              gh release delete "$old_tag" --yes --cleanup-tag
+            done
+            if gh release view nightly >/dev/null 2>&1; then
+              gh release delete nightly --yes --cleanup-tag
+            fi
+          fi
+          release_args=()
+          if [ "$CHANNEL" = "nightly" ]; then
+            release_args+=(--prerelease)
+          else
+            release_args+=(--latest)
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" publish/* --clobber
+          elif [ "$CHANNEL" = "stable" ] && [ -f changelog-body.md ]; then
+            # Stable notes come from the `dev` subject range above, not from GitHub's
+            # --generate-notes (which would only see the squash commit on `main`).
+            gh release create "$TAG" publish/* CHANGELOG.md --target "$TARGET" --title "$VERSION" --notes-file changelog-body.md
+          else
+            gh release create "$TAG" publish/* --target "$TARGET" --title "$VERSION" --generate-notes "${release_args[@]}"
+          fi

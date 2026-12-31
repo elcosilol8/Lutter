@@ -1,0 +1,151 @@
+# NOT a project catalog.
+#
+# This project takes every version from the shared, org-wide catalog published at
+# io.github.alexanderrotela20.catalog:version-catalog, consumed in settings.gradle.kts as
+# `rootLibs`. This file exists only to carry the coordinates that catalog does not have yet,
+# and it exists to be deleted.
+#
+# Nothing here may duplicate a version that `rootLibs` already owns: Kotlin, AGP, Compose
+# Multiplatform, kotlinx-serialization, kotlinx-coroutines and the Android SDK levels all
+# belong to the shared catalog, and a second copy of any of them is a second thing to luttert
+# to update.
+#
+# Add the entries below to the shared catalog and delete this file. Until then, keep it
+# to the smallest possible gap.
+
+[versions]
+# The official MCP Kotlin SDK and the Ktor engines it builds on, absent from rootLibs 1.2.7.
+# Ktor is pinned to the version the SDK's own POM compiles against (0.16.0 -> ktor 3.5.2), so
+# the server's SSE/HTTP transport and this module's embedded engine are one Ktor, not two.
+kotlin-sdk = "0.16.0"
+# Dokka (JetBrains' API doc generator), absent from rootLibs 1.2.7. 2.3.1 is the current
+# stable line; the docs workflow consumes it through this gap-filler like the SDK above.
+dokka = "2.3.1"
+spotless = "8.11.0"
+kover = "0.9.11"
+turbine = "1.2.1"
+mockk = "1.14.13"
+kotest = "6.2.7"
+pitest-android = "0.3.0"
+paparazzi = "2.0.0-alpha05.1"
+roborazzi = "1.81.0"
+# FileKit (native open/save dialogs for Kotlin Multiplatform), absent from rootLibs 1.2.7.
+filekit = "0.17.1"
+ktor = "3.5.2"
+# Test-only, absent from rootLibs 1.2.7, and covered by the upstream pull request that
+# will retire this file.
+junit = "5.14.0"
+
+# `androidx.activity:activity-compose`, absent from rootLibs 1.2.7. The Android host needs
+# `ComponentActivity` and `setContent`; 1.13.0 is the stable release that matches the
+# compileSdk 37 the shared catalog pins.
+activity-compose = "1.13.0"
+
+# The Android host UI-test stack for PLAN §36.1 bullet 7 (`RuntimeSemanticsTest`), absent from
+# rootLibs 1.2.7. Robolectric boots an Android runtime for the unit runner without a device.
+# The compose test version is the one the Compose Multiplatform android artifacts themselves
+# resolve to (`org.jetbrains.compose.ui:ui` 1.11.1's android variant depends on
+# `androidx.compose.ui:ui` 1.11.2), so the runtime and the test rule see exactly one compose
+# version rather than the BOM's answer to a different release line.
+androidx-compose = "1.11.2"
+
+# The navigation and lifecycle lines a *generated* project may pin, absent from rootLibs 1.2.7
+# for the same reason as the two above: the shared catalog carries no entry yet. They live here
+# because `:core:scaffold` reads its emitted versions from a catalog this build resolved
+# against (§32 Phase 14), and a number typed into the generator would be the second source of
+# truth that rule exists to prevent. Only a project generated with a non-default strategy ever
+# resolves one of them; the default generated app still depends on nothing.
+#
+# Versions verified against Maven Central's metadata on 2026-11-19:
+# org.jetbrains.androidx.navigation:navigation-compose 2.10.0,
+# org.jetbrains.androidx.navigation3:navigation3-ui 1.2.0 (it brings navigation3-runtime, where
+# `NavKey` and `NavEntry` live), org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose
+# 2.11.0.
+navigationCompose = "2.10.0"
+navigation3 = "1.2.0"
+lifecycleViewmodelCompose = "2.11.0"
+# An external state declaration arrives as a `Flow` (see `ExternalStateDecl`), so a generated
+# project under the ViewModel state strategy names kotlinx-coroutines in a public signature.
+# Pinned here for the reason the three above are: the scaffold reads versions from a catalog it
+# resolved against, and a number typed into the generator would be a second source of truth.
+coroutines = "1.10.2"
+# Koin 4.2.2 (Maven Central metadata, 2026-11-20), the newest stable: `koin-compose-viewmodel`
+# carries `koin-compose`, `koin-core-viewmodel` and lifecycle-viewmodel-compose 2.9.6, so a
+# generated project resolves one ViewModel API at the newer lifecycleViewmodelCompose above.
+koin = "4.2.2"
+metro = "1.4.5"
+hilt = "2.60.1"
+hiltNavigationCompose = "1.4.0"
+robolectric = "4.17"
+
+# `androidx.datastore:datastore-preferences-core`, absent from rootLibs 1.2.7. The editor's
+# settings are a handful of typed values that outlive a restart, and this is the artifact both
+# hosts can share: no Android dependency, so the desktop window reads the same file format.
+datastore = "1.3.0"
+
+# `androidx.window:window-core`, absent from rootLibs 1.2.7. The editor's shell decides between
+# three layouts, and this is the official derivation of the breakpoints Material publishes:
+# common, JVM and AndroidJvm variants, and no Compose coupling, so `EditorWindowClass` reads it in
+# `commonMain` on both hosts.
+windowCore = "1.5.1"
+
+[libraries]
+kotlin-sdk-server = { module = "io.modelcontextprotocol:kotlin-sdk-server", version.ref = "kotlin-sdk" }
+kotlin-sdk-client = { module = "io.modelcontextprotocol:kotlin-sdk-client", version.ref = "kotlin-sdk" }
+ktor-server-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
+# The three artifacts a *generated* project may pin, and the reason `:integration:generated-compile`
+# can compile the code `--navigation`/`--state` select. Same gap as the versions above: rootLibs
+# 1.2.7 carries none of them.
+navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
+androidx-window-core = { module = "androidx.window:window-core", version.ref = "windowCore" }
+navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+roborazzi-compose-desktop = { module = "io.github.takahirom.roborazzi:roborazzi-compose-desktop", version.ref = "roborazzi" }
+roborazzi-core = { module = "io.github.takahirom.roborazzi:roborazzi-core", version.ref = "roborazzi" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
+filekit-dialogs = { module = "io.github.vinceglb:filekit-dialogs", version.ref = "filekit" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel", version.ref = "koin" }
+# Metro 1.4.5 (Maven Central, 2026-11-20): one version line for the runtime, the plugin and the
+# metrox ViewModel artifacts. 1.5+/1.6 pull lifecycle-viewmodel-compose 2.11.0, whose Compose
+# Multiplatform lands on 1.12.0-beta01 and fights this catalog's 1.11.1; 1.4.5 pins 2.10.0 and
+# resolves inside the line the engine already builds and tests against.
+metro-runtime = { module = "dev.zacsweers.metro:runtime", version.ref = "metro" }
+metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+junit-jupiter = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+androidx-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "androidx-compose" }
+# `RuntimeSemanticsTest` composes under Robolectric, and the test rule launches the
+# `TestActivity` this manifest-only artifact registers. `ui-test-junit4` needs it to exist but
+# does not carry it, so declaring it is required, not redundant.
+androidx-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "androidx-compose" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
+# `NodeTable`'s backing persistent map, PLAN §33.1. The version is on the library line rather
+# than in `[versions]` only because a `version.ref` here does not fit in 120 columns.
+#
+# PLAN §33.1:2405 says this version must come from `rootLibs`; catalog 1.2.7 carries no such
+# entry, so that requirement cannot be met and this file — whose stated purpose is
+# "coordinates that catalog does not have yet" — is where it goes meanwhile. The *coordinate*
+# is the thing that must not drift, and it is spelled the shared catalog's way.
+kotlinx-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version = "0.5.2" }
+
+[plugins]
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+pitest = { id = "pl.droidsonroids.pitest", version.ref = "pitest-android" }
+paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
+# Metro's compiler plugin: the graph `--injection metro` emits is an interface this implements.
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }

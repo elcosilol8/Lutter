@@ -1,0 +1,54 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# The wrapper JAR is intentionally absent: this workspace is not allowed to
+# download Gradle binaries. CI provisions Gradle via gradle/actions/setup-gradle
+# with an explicit gradle-version. See README.md.
+!gradle/wrapper/gradle-wrapper.properties
+
+# Kotlin
+.kotlin/
+kotlin-js-store/
+.kotlin-js-store/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/extensions.json
+
+# Local agent tooling (not part of the Kotlin project)
+opencode.json
+.gentle-ai-default-agent.json
+.atl/
+
+# Organic Driven Development working documents.
+#
+# `odd/tasks/<feature>.md` is a process artifact: which work unit is in
+# flight, what is blocked, what the next session should do. It is written
+# and read constantly and it changes on every work unit, so committing it
+# puts churn in the diff that says nothing about the product.
+#
+# The authoritative copy is the Engram observation at
+# `odd/<feature>/tasks`, which holds the FULL document, not a summary.
+# Engram already outlives a session and a compaction; a file in the working
+# tree does not.
+#
+# The reasoning is not lost. A "why" belongs next to the code it explains,
+# where it cannot drift, so it lives in KDoc — see
+# `core/model/.../value/CanonicalNumbers.kt` for the canonical-numerics
+# rationale as the worked example. PLAN.md stays committed because it is
+# the spec, not the process.
+odd/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local scratch
+*.log
+/tmp/
