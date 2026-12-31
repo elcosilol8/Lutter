@@ -10,14 +10,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -146,7 +146,8 @@ public fun CodeScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = theme.error,
                         modifier =
-                            Modifier.padding(bottom = 8.dp)
+                            Modifier
+                                .padding(bottom = 8.dp)
                                 .heightIn(max = 72.dp)
                                 .verticalScroll(rememberScrollState())
                                 .testTag("code-failure"),
@@ -158,7 +159,8 @@ public fun CodeScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = theme.error,
                         modifier =
-                            Modifier.padding(bottom = 8.dp)
+                            Modifier
+                                .padding(bottom = 8.dp)
                                 .heightIn(max = 72.dp)
                                 .verticalScroll(rememberScrollState())
                                 .testTag("code-diagnostics"),
