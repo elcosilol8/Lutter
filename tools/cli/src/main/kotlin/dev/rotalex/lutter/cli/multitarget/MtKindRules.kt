@@ -74,7 +74,10 @@ public object MtKindRules {
             category = "layout",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("gap", "arrangement"),
+extraProps = listOf(
+                "gap",
+                "arrangement",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -85,7 +88,10 @@ public object MtKindRules {
             category = "layout",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("gap", "arrangement"),
+extraProps = listOf(
+                "gap",
+                "arrangement",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -96,7 +102,9 @@ public object MtKindRules {
             category = "layout",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("alignment"),
+extraProps = listOf(
+                "alignment",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -106,8 +114,14 @@ public object MtKindRules {
             kind = "Text",
             category = "content",
             container = false,
-            requiredProps = listOf("text"),
-            extraProps = listOf("color", "fontSize", "fontWeight"),
+requiredProps = listOf(
+                "text",
+            ),
+extraProps = listOf(
+                "color",
+                "fontSize",
+                "fontWeight",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "text",
@@ -117,8 +131,15 @@ public object MtKindRules {
             kind = "Button",
             category = "action",
             container = false,
-            requiredProps = listOf("label"),
-            extraProps = listOf("color", "onClick", "route", "icon"),
+requiredProps = listOf(
+                "label",
+            ),
+extraProps = listOf(
+                "color",
+                "onClick",
+                "route",
+                "icon",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -128,8 +149,12 @@ public object MtKindRules {
             kind = "Image",
             category = "content",
             container = false,
-            requiredProps = listOf("src"),
-            extraProps = listOf("cornerRadius"),
+requiredProps = listOf(
+                "src",
+            ),
+extraProps = listOf(
+                "cornerRadius",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -139,8 +164,13 @@ public object MtKindRules {
             kind = "Icon",
             category = "content",
             container = false,
-            requiredProps = listOf("icon"),
-            extraProps = listOf("color", "fontSize"),
+requiredProps = listOf(
+                "icon",
+            ),
+extraProps = listOf(
+                "color",
+                "fontSize",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -151,7 +181,12 @@ public object MtKindRules {
             category = "input",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "placeholder", "value", "onClick"),
+extraProps = listOf(
+                "label",
+                "placeholder",
+                "value",
+                "onClick",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -162,7 +197,12 @@ public object MtKindRules {
             category = "input",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "checked", "onClick", "color"),
+extraProps = listOf(
+                "label",
+                "checked",
+                "onClick",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -173,7 +213,12 @@ public object MtKindRules {
             category = "input",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "checked", "onClick", "color"),
+extraProps = listOf(
+                "label",
+                "checked",
+                "onClick",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -184,7 +229,13 @@ public object MtKindRules {
             category = "input",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("value", "min", "max", "onClick", "color"),
+extraProps = listOf(
+                "value",
+                "min",
+                "max",
+                "onClick",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -195,7 +246,10 @@ public object MtKindRules {
             category = "container",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("onClick", "route"),
+extraProps = listOf(
+                "onClick",
+                "route",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -206,7 +260,9 @@ public object MtKindRules {
             category = "container",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("gap"),
+extraProps = listOf(
+                "gap",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -217,7 +273,13 @@ public object MtKindRules {
             category = "container",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "text", "icon", "onClick", "route"),
+extraProps = listOf(
+                "label",
+                "text",
+                "icon",
+                "onClick",
+                "route",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "label",
@@ -228,7 +290,11 @@ public object MtKindRules {
             category = "chrome",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "color", "background"),
+extraProps = listOf(
+                "label",
+                "color",
+                "background",
+            ),
             minChildren = 0,
             maxChildren = 4,
             textProp = "label",
@@ -239,7 +305,10 @@ public object MtKindRules {
             category = "chrome",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("color", "background"),
+extraProps = listOf(
+                "color",
+                "background",
+            ),
             minChildren = 0,
             maxChildren = 6,
             textProp = "",
@@ -250,7 +319,11 @@ public object MtKindRules {
             category = "chrome",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "value", "onClick"),
+extraProps = listOf(
+                "label",
+                "value",
+                "onClick",
+            ),
             minChildren = 1,
             maxChildren = 8,
             textProp = "label",
@@ -260,8 +333,15 @@ public object MtKindRules {
             kind = "Chip",
             category = "action",
             container = false,
-            requiredProps = listOf("label"),
-            extraProps = listOf("color", "checked", "onClick", "icon"),
+requiredProps = listOf(
+                "label",
+            ),
+extraProps = listOf(
+                "color",
+                "checked",
+                "onClick",
+                "icon",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -272,7 +352,13 @@ public object MtKindRules {
             category = "action",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("icon", "label", "onClick", "route", "color"),
+extraProps = listOf(
+                "icon",
+                "label",
+                "onClick",
+                "route",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -283,7 +369,10 @@ public object MtKindRules {
             category = "overlay",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "text"),
+extraProps = listOf(
+                "label",
+                "text",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "label",
@@ -294,7 +383,10 @@ public object MtKindRules {
             category = "layout",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("width", "height"),
+extraProps = listOf(
+                "width",
+                "height",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -305,7 +397,10 @@ public object MtKindRules {
             category = "content",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("color", "height"),
+extraProps = listOf(
+                "color",
+                "height",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -316,7 +411,12 @@ public object MtKindRules {
             category = "content",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("value", "min", "max", "color"),
+extraProps = listOf(
+                "value",
+                "min",
+                "max",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "",
@@ -327,7 +427,11 @@ public object MtKindRules {
             category = "content",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("src", "label", "color"),
+extraProps = listOf(
+                "src",
+                "label",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -338,7 +442,11 @@ public object MtKindRules {
             category = "content",
             container = false,
             requiredProps = emptyList(),
-            extraProps = listOf("label", "text", "color"),
+extraProps = listOf(
+                "label",
+                "text",
+                "color",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -349,7 +457,9 @@ public object MtKindRules {
             category = "chrome",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("background"),
+extraProps = listOf(
+                "background",
+            ),
             minChildren = 1,
             maxChildren = -1,
             textProp = "",
@@ -360,7 +470,10 @@ public object MtKindRules {
             category = "container",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("gap", "arrangement"),
+extraProps = listOf(
+                "gap",
+                "arrangement",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -371,7 +484,10 @@ public object MtKindRules {
             category = "layout",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("gap", "arrangement"),
+extraProps = listOf(
+                "gap",
+                "arrangement",
+            ),
             minChildren = 0,
             maxChildren = -1,
             textProp = "",
@@ -381,8 +497,12 @@ public object MtKindRules {
             kind = "ComponentInstance",
             category = "component",
             container = false,
-            requiredProps = listOf("label"),
-            extraProps = listOf("value"),
+requiredProps = listOf(
+                "label",
+            ),
+extraProps = listOf(
+                "value",
+            ),
             minChildren = 0,
             maxChildren = 0,
             textProp = "label",
@@ -393,7 +513,9 @@ public object MtKindRules {
             category = "logic",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("value"),
+extraProps = listOf(
+                "value",
+            ),
             minChildren = 1,
             maxChildren = 2,
             textProp = "",
@@ -404,7 +526,10 @@ public object MtKindRules {
             category = "logic",
             container = true,
             requiredProps = emptyList(),
-            extraProps = listOf("value", "gap"),
+extraProps = listOf(
+                "value",
+                "gap",
+            ),
             minChildren = 1,
             maxChildren = 1,
             textProp = "",
@@ -472,9 +597,23 @@ public object MtKindRules {
 
     /** Validates a Column node: Vertical stack of children. */
     public fun checkColumn(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "arrangement", "background", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "arrangement",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -499,9 +638,23 @@ public object MtKindRules {
 
     /** Validates a Row node: Horizontal stack of children. */
     public fun checkRow(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "arrangement", "background", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "arrangement",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -526,8 +679,21 @@ public object MtKindRules {
 
     /** Validates a Box node: Overlapping stack aligned inside a box. */
     public fun checkBox(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -552,9 +718,25 @@ public object MtKindRules {
 
     /** Validates a Text node: Static or bound text. */
     public fun checkText(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "fontSize", "fontWeight", "height",
-                "margin", "padding", "text", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "fontSize",
+            "fontWeight",
+            "height",
+            "margin",
+            "padding",
+            "text",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -598,9 +780,26 @@ public object MtKindRules {
 
     /** Validates a Button node: Tappable button with a label. */
     public fun checkButton(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "icon", "label", "margin",
-                "onClick", "padding", "route", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "icon",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "route",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -655,8 +854,22 @@ public object MtKindRules {
 
     /** Validates a Image node: Raster or vector image from a source. */
     public fun checkImage(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "src", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "src",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -699,9 +912,24 @@ public object MtKindRules {
 
     /** Validates a Icon node: Named icon glyph. */
     public fun checkIcon(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "fontSize", "height", "icon", "margin",
-                "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "fontSize",
+            "height",
+            "icon",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -735,9 +963,25 @@ public object MtKindRules {
 
     /** Validates a TextField node: Single or multi line text input. */
     public fun checkTextField(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "onClick", "padding",
-                "placeholder", "value", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "placeholder",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -783,9 +1027,25 @@ public object MtKindRules {
 
     /** Validates a Switch node: Boolean switch control. */
     public fun checkSwitch(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "checked", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "onClick",
-                "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "checked",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -831,9 +1091,25 @@ public object MtKindRules {
 
     /** Validates a Checkbox node: Boolean checkbox control. */
     public fun checkCheckbox(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "checked", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "onClick",
-                "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "checked",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -879,9 +1155,26 @@ public object MtKindRules {
 
     /** Validates a Slider node: Numeric range slider. */
     public fun checkSlider(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "max", "min",
-                "onClick", "padding", "value", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "max",
+            "min",
+            "onClick",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -947,9 +1240,23 @@ public object MtKindRules {
 
     /** Validates a Card node: Elevated surface grouping children. */
     public fun checkCard(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "onClick", "padding", "route",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "onClick",
+            "padding",
+            "route",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -974,8 +1281,22 @@ public object MtKindRules {
 
     /** Validates a List node: Scrollable vertical list. */
     public fun checkList(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1000,9 +1321,26 @@ public object MtKindRules {
 
     /** Validates a ListItem node: One row inside a list. */
     public fun checkListItem(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "icon", "label", "margin", "onClick",
-                "padding", "route", "text", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "icon",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "route",
+            "text",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1048,9 +1386,23 @@ public object MtKindRules {
 
     /** Validates a TopBar node: Top application bar. */
     public fun checkTopBar(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "padding",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1094,8 +1446,22 @@ public object MtKindRules {
 
     /** Validates a BottomBar node: Bottom navigation bar. */
     public fun checkBottomBar(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1129,9 +1495,24 @@ public object MtKindRules {
 
     /** Validates a Tabs node: Tab strip selecting a section. */
     public fun checkTabs(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "onClick", "padding",
-                "value", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1175,9 +1556,26 @@ public object MtKindRules {
 
     /** Validates a Chip node: Compact selectable chip. */
     public fun checkChip(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "checked", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "icon", "label", "margin",
-                "onClick", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "checked",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "icon",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1232,9 +1630,26 @@ public object MtKindRules {
 
     /** Validates a Fab node: Floating action button. */
     public fun checkFab(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "icon", "label", "margin",
-                "onClick", "padding", "route", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "icon",
+            "label",
+            "margin",
+            "onClick",
+            "padding",
+            "route",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1280,9 +1695,23 @@ public object MtKindRules {
 
     /** Validates a Dialog node: Modal dialog surface. */
     public fun checkDialog(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "padding", "text",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "padding",
+            "text",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1317,8 +1746,21 @@ public object MtKindRules {
 
     /** Validates a Spacer node: Fixed empty space. */
     public fun checkSpacer(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1343,8 +1785,22 @@ public object MtKindRules {
 
     /** Validates a Divider node: Thin separating line. */
     public fun checkDivider(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1369,9 +1825,25 @@ public object MtKindRules {
 
     /** Validates a Progress node: Progress indicator. */
     public fun checkProgress(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "max", "min",
-                "padding", "value", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "max",
+            "min",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1426,9 +1898,24 @@ public object MtKindRules {
 
     /** Validates a Avatar node: Circular user avatar. */
     public fun checkAvatar(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "padding",
-                "src", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "padding",
+            "src",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1472,9 +1959,24 @@ public object MtKindRules {
 
     /** Validates a Badge node: Small count or status badge. */
     public fun checkBadge(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "color", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "padding",
-                "text", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "color",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "padding",
+            "text",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1509,8 +2011,21 @@ public object MtKindRules {
 
     /** Validates a Scaffold node: Screen scaffold with named slots. */
     public fun checkScaffold(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1535,9 +2050,23 @@ public object MtKindRules {
 
     /** Validates a Scroll node: Scrollable region. */
     public fun checkScroll(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "arrangement", "background", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "arrangement",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1562,9 +2091,23 @@ public object MtKindRules {
 
     /** Validates a Grid node: Two dimensional grid. */
     public fun checkGrid(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "arrangement", "background", "contentDescription", "cornerRadius",
-            "elevation", "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "arrangement",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1589,9 +2132,23 @@ public object MtKindRules {
 
     /** Validates a ComponentInstance node: Instance of a declared component. */
     public fun checkComponentInstance(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "label", "margin", "padding", "value",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "label",
+            "margin",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1644,8 +2201,22 @@ public object MtKindRules {
 
     /** Validates a Conditional node: Renders a branch when a condition holds. */
     public fun checkConditional(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "height", "margin", "padding", "value", "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "height",
+            "margin",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(
@@ -1688,9 +2259,23 @@ public object MtKindRules {
 
     /** Validates a Repeat node: Repeats a template for each item. */
     public fun checkRepeat(node: MtNode, path: String, out: MutableList<CliDiagnostic>) {
-        val allowed = setOf("alignment", "background", "contentDescription", "cornerRadius", "elevation",
-            "enabled", "fillMaxHeight", "fillMaxWidth", "gap", "height", "margin", "padding", "value",
-                "visible", "width")
+val allowed = setOf(
+            "alignment",
+            "background",
+            "contentDescription",
+            "cornerRadius",
+            "elevation",
+            "enabled",
+            "fillMaxHeight",
+            "fillMaxWidth",
+            "gap",
+            "height",
+            "margin",
+            "padding",
+            "value",
+            "visible",
+            "width",
+        )
         for (prop in node.props) {
             if (prop.name !in allowed) {
                 out += CliDiagnostic(

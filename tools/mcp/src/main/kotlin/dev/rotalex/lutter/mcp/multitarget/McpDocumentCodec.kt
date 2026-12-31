@@ -43,7 +43,15 @@ public object McpDocumentCodec {
         val reader = Reader(json, "$")
         reader.requireObject()
         reader.rejectUnknown(
-            setOf("id", "name", "schemaVersion", "screens", "theme", "components", "resources"),
+setOf(
+                "id",
+                "name",
+                "schemaVersion",
+                "screens",
+                "theme",
+                "components",
+                "resources",
+            ),
         )
         val schemaVersion = reader.optionalInt("schemaVersion", 1)
         if (schemaVersion < 1 || schemaVersion > MAX_SCHEMA_VERSION) {

@@ -506,9 +506,7 @@ public class MtLayoutEngine(
             children.map { child ->
                 val childConstraints =
                     if (child.bool("matchParent") ||
-                        child.bool("fillMaxWidth") &&
-                        child
-                            .bool("fillMaxHeight")
+                        (child.bool("fillMaxWidth") && child.bool("fillMaxHeight"))
                     ) {
                         constraints.deflate(padding)
                     } else {
