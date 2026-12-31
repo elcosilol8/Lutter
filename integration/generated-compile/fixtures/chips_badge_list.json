@@ -172,7 +172,7 @@
             "type": "const",
             "value": {
               "type": "str",
-              "v": "lightbulb"
+              "v": "star"
             }
           }
         },
@@ -258,7 +258,7 @@
             "type": "const",
             "value": {
               "type": "str",
-              "v": "person"
+              "v": "favorite"
             }
           }
         },

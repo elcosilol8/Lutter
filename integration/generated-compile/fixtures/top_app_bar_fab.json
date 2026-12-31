@@ -178,7 +178,7 @@
             "type": "const",
             "value": {
               "type": "str",
-              "v": "edit"
+              "v": "check"
             }
           }
         },
