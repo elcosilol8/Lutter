@@ -7879,8 +7879,8 @@ public final class dev/rotalex/lutter/model/multitarget/deepening/DeepMergeStrat
 
 public final class dev/rotalex/lutter/model/multitarget/deepening/DeepMerger {
 	public static final field INSTANCE Ldev/rotalex/lutter/model/multitarget/deepening/DeepMerger;
-	public final fun merge (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeStrategy;)Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeOutcome;
-	public static synthetic fun merge$default (Ldev/rotalex/lutter/model/multitarget/deepening/DeepMerger;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeStrategy;ILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeOutcome;
+	public final fun merged (Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeStrategy;)Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeOutcome;
+	public static synthetic fun merged$default (Ldev/rotalex/lutter/model/multitarget/deepening/DeepMerger;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/MtDocument;Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeStrategy;ILjava/lang/Object;)Ldev/rotalex/lutter/model/multitarget/deepening/DeepMergeOutcome;
 }
 
 public final class dev/rotalex/lutter/model/multitarget/deepening/DeepMigrationOutcome {

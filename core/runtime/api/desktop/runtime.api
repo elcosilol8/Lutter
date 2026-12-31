@@ -2788,8 +2788,8 @@ public final class dev/rotalex/lutter/runtime/multitarget/MtStateStore {
 	public static synthetic fun insert$default (Ldev/rotalex/lutter/runtime/multitarget/MtStateStore;Ljava/lang/String;ILdev/rotalex/lutter/model/multitarget/MtValue;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun keys ()Ljava/util/Set;
 	public final fun listenerCount ()I
-	public final fun merge (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V
-	public static synthetic fun merge$default (Ldev/rotalex/lutter/runtime/multitarget/MtStateStore;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun mergedWith (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V
+	public static synthetic fun mergedWith$default (Ldev/rotalex/lutter/runtime/multitarget/MtStateStore;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun redo ()Z
 	public final fun remove (Ljava/lang/String;Ljava/lang/String;)V
 	public static synthetic fun remove$default (Ldev/rotalex/lutter/runtime/multitarget/MtStateStore;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V

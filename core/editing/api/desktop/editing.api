@@ -4259,7 +4259,7 @@ public final class dev/rotalex/lutter/editing/multitarget/deepening/EdVectorCloc
 	public final fun happensBeforeOrEqual (Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;)Z
 	public fun hashCode ()I
 	public final fun isConcurrentWith (Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;)Z
-	public final fun merge (Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;)Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;
+	public final fun mergedWith (Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;)Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;
 	public final fun serialize ()Ljava/lang/String;
 	public final fun tick (Ljava/lang/String;)Ldev/rotalex/lutter/editing/multitarget/deepening/EdVectorClock;
 	public fun toString ()Ljava/lang/String;
