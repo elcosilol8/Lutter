@@ -289,12 +289,6 @@ public final class dev/rotalex/lutter/runtime/ScopeHandle$Row : dev/rotalex/lutt
 	public final fun getScope ()Landroidx/compose/foundation/layout/RowScope;
 }
 
-public final class dev/rotalex/lutter/runtime/ScopeHandle$SegmentedRow : dev/rotalex/lutter/runtime/ScopeHandle {
-	public static final field $stable I
-	public fun <init> (Landroidx/compose/material3/SingleChoiceSegmentedButtonRowScope;)V
-	public final fun getScope ()Landroidx/compose/material3/SingleChoiceSegmentedButtonRowScope;
-}
-
 public final class dev/rotalex/lutter/runtime/ScreenActionEnv : dev/rotalex/lutter/interpreter/action/ActionEnv {
 	public static final field $stable I
 	public fun <init> (Ldev/rotalex/lutter/interpreter/EvalScope;Ldev/rotalex/lutter/interpreter/StateWriter;Ldev/rotalex/lutter/runtime/RuntimeEnvironment;Ljava/util/Map;)V
