@@ -6,14 +6,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +28,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -143,7 +145,11 @@ public fun CodeScreen(
                         text = "This is a bug in the generator, not in your document: $reason",
                         style = MaterialTheme.typography.bodyMedium,
                         color = theme.error,
-                        modifier = Modifier.padding(bottom = 8.dp).testTag("code-failure"),
+                        modifier =
+                            Modifier.padding(bottom = 8.dp)
+                                .heightIn(max = 72.dp)
+                                .verticalScroll(rememberScrollState())
+                                .testTag("code-failure"),
                     )
                 }
                 if (view.diagnostics.isNotEmpty()) {
@@ -151,7 +157,11 @@ public fun CodeScreen(
                         text = view.diagnostics.joinToString("\n") { "${it.code.value}: ${it.message}" },
                         style = MaterialTheme.typography.bodySmall,
                         color = theme.error,
-                        modifier = Modifier.padding(bottom = 8.dp).testTag("code-diagnostics"),
+                        modifier =
+                            Modifier.padding(bottom = 8.dp)
+                                .heightIn(max = 72.dp)
+                                .verticalScroll(rememberScrollState())
+                                .testTag("code-diagnostics"),
                     )
                 }
                 if (view.isEmpty && view.failure == null) {
@@ -216,13 +226,11 @@ private fun CodeBrowser(
                 )
             }
         }
-        key(active.path) {
-            CodeFileView(
-                file = active,
-                codeStyle = codeStyle,
-                modifier = Modifier.weight(1f).padding(top = 8.dp),
-            )
-        }
+        CodeFileView(
+            file = active,
+            codeStyle = codeStyle,
+            modifier = Modifier.weight(1f).padding(top = 8.dp),
+        )
     }
 }
 
@@ -243,11 +251,11 @@ private fun CodeFileView(
     val theme = MaterialTheme.colorScheme
     val lines: List<String> = remember(file.path, file.content) { codeLines(file.content) }
     val outline = remember(file.path, file.content) { codeOutline(file.content) }
-    val listState = rememberLazyListState()
+    val listState = remember(file.path) { LazyListState() }
     val scope = rememberCoroutineScope()
-    var query: String by remember { mutableStateOf("") }
-    var highlightLine: Int? by remember { mutableStateOf(null) }
-    var toolsOpen: Boolean by remember { mutableStateOf(false) }
+    var query: String by remember(file.path) { mutableStateOf("") }
+    var highlightLine: Int? by remember(file.path) { mutableStateOf(null) }
+    var toolsOpen: Boolean by remember(file.path) { mutableStateOf(false) }
     val matches: List<Int> = remember(lines, query) { codeSearchMatches(lines, query) }
     val matchedLines: Set<Int> = remember(matches) { matches.toSet() }
 
