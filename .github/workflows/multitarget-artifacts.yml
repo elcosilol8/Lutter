@@ -35,7 +35,7 @@ jobs:
 
       - name: Build CLI distribution, debug APK and API site
         run: |
-          gradle :tools:cli:installDist :apps:android:assembleDebug dokkaHtml
+          gradle :tools:cli:installDist :apps:android:assembleDebug dokkaHtml --no-configuration-cache
 
       - name: Upload the CLI distribution
         uses: actions/upload-artifact@v7
