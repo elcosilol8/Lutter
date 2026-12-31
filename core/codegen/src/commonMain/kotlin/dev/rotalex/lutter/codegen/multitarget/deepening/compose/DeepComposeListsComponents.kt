@@ -1814,7 +1814,7 @@ public data class HorizontalMultiBrowseCarouselDeepProps(
 )
 
 /** Emitter for the HorizontalMultiBrowseCarousel composable: Material 3 multi browse carousel with variable item
-* widths.
+ * widths. */
 public object HorizontalMultiBrowseCarouselDeepEmitter {
     /** Component name in the deepening catalog. */
     public val componentName: String = "HorizontalMultiBrowseCarousel"

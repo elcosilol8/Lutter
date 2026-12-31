@@ -609,7 +609,7 @@ public data class MaterialButtonToggleGroupDeepProps(
 )
 
 /** Emitter for the MaterialButtonToggleGroup widget: Group of checkable material buttons with single or multiple
-* selection.
+ * selection. */
 public object MaterialButtonToggleGroupDeepEmitter {
     /** Widget name in the deepening catalog. */
     public val componentName: String = "MaterialButtonToggleGroup"
