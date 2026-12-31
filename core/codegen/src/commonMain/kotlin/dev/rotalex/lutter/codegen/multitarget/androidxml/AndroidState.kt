@@ -83,7 +83,8 @@ internal fun androidStateDefault(
             "enabled" -> node.androidBoolProp("enabled")
             else -> null
         }
-    return when (val typeName = type) {
+    val typeName = type
+    return when (typeName) {
         "Boolean" -> {
             (sibling ?: false).toString()
         }

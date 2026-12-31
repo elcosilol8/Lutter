@@ -103,7 +103,8 @@ public object MtJsonCodec {
                     )
                 } else {
                     val payload = json.entries["value"]
-                    when (val typeName = type) {
+                    val typeName = type
+                    when (typeName) {
                         "text" -> {
                             MtValue.Text(requireString(payload, path))
                         }

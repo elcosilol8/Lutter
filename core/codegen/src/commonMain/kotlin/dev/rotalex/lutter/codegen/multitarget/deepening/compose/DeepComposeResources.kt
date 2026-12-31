@@ -49,8 +49,9 @@ public data class DeepResourceRef(
 }
 
 /** Maps a raw resource type segment to its [DeepResourceKind]. */
-public fun deepResourceKindOf(type: String): DeepResourceKind =
-    when (val typeName = type) {
+public fun deepResourceKindOf(type: String): DeepResourceKind {
+    val typeName = type
+    return when (typeName) {
         "string" -> DeepResourceKind.STRING
         "plurals" -> DeepResourceKind.PLURALS
         "array" -> DeepResourceKind.STRING_ARRAY
@@ -64,6 +65,7 @@ public fun deepResourceKindOf(type: String): DeepResourceKind =
         "id" -> DeepResourceKind.ID
         else -> DeepResourceKind.UNKNOWN
     }
+}
 
 /**
  * Parses a resource reference in `@type/name`, `@+id/name`, `?attr/name` or `R.type.name`

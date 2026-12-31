@@ -380,8 +380,9 @@ internal object RwValue {
     }
 
     /** Default literal for a declared parameter type. */
-    fun defaultForType(type: String): String =
-        when (val typeName = type.trim().lowercase()) {
+    fun defaultForType(type: String): String {
+        val typeName = type.trim().lowercase()
+        return when (typeName) {
             "string", "text" -> "''"
             "int", "integer", "long", "double", "float", "number" -> "0"
             "bool", "boolean" -> "false"
@@ -390,6 +391,7 @@ internal object RwValue {
             "map", "object" -> "{}"
             else -> "undefined"
         }
+    }
 
     /** Numeric node prop with a default. */
     fun nodeNumber(

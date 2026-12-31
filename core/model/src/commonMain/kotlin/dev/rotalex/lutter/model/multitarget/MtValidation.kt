@@ -288,8 +288,9 @@ public object MtValidator {
     private fun paramTypeAccepts(
         type: String,
         value: MtValue,
-    ): Boolean =
-        when (val typeName = type) {
+    ): Boolean {
+        val typeName = type
+        return when (typeName) {
             "text" -> {
                 value is MtValue.Text || value is MtValue.Binding
             }
@@ -320,6 +321,7 @@ public object MtValidator {
                 true
             }
         }
+    }
 
     private fun validateReferences(
         document: MtDocument,

@@ -36,8 +36,9 @@ public data class DeepStateSpec(
     /** Delegated property declaration for remember based storage. */
     public fun declaration(): String {
         val safeName = deepSanitizeStateName(name)
+        val typeName = type
         val factory =
-            when (val typeName = type) {
+            when (typeName) {
                 "Int" -> "mutableIntStateOf"
                 "Long" -> "mutableLongStateOf"
                 "Float" -> "mutableFloatStateOf"
@@ -84,8 +85,9 @@ public data class DeepStateSpec(
         ) {
             imports += "androidx.compose.runtime.getValue"
             imports += "androidx.compose.runtime.setValue"
+            val typeName = type
             imports +=
-                when (val typeName = type) {
+                when (typeName) {
                     "Int" -> "androidx.compose.runtime.mutableIntStateOf"
                     "Long" -> "androidx.compose.runtime.mutableLongStateOf"
                     "Float" -> "androidx.compose.runtime.mutableFloatStateOf"

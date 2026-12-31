@@ -327,8 +327,9 @@ public class DpRoutePattern2(
     private fun validArg(
         value: String,
         type: DpArgType,
-    ): Boolean =
-        when (val typeName = type) {
+    ): Boolean {
+        val typeName = type
+        return when (typeName) {
             DpArgType.Text -> {
                 value.isNotEmpty()
             }
@@ -360,6 +361,7 @@ public class DpRoutePattern2(
                     value.all { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' || it == '-' }
             }
         }
+    }
 }
 
 /**

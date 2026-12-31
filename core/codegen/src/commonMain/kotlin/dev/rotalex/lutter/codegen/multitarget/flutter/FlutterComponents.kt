@@ -63,7 +63,8 @@ public object FlutterComponents {
     public fun defaultLiteral(param: MtParam): String? {
         val default = param.default ?: return null
         if (!DartLiteral.isConst(default)) return null
-        return when (dartType(typeName = param.type)) {
+        val dart = dartType(typeName = param.type)
+        return when (dart) {
             "Color" -> {
                 when (default) {
                     is MtValue.Color -> {

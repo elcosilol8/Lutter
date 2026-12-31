@@ -44,11 +44,13 @@ public data class ConventionalCommit(
     /**
      * Returns true when the commit belongs in user facing notes.
      */
-    public fun isUserFacing(): Boolean =
-        when (val typeName = type) {
+    public fun isUserFacing(): Boolean {
+        val typeName = type
+        return when (typeName) {
             CommitType.FEAT, CommitType.FIX, CommitType.PERF, CommitType.REVERT -> true
             else -> breaking
         }
+    }
 }
 
 /**

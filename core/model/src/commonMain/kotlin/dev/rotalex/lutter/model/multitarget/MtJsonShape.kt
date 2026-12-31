@@ -239,8 +239,9 @@ public object MtValueSchema {
     public fun matchesType(
         value: MtValue,
         type: String,
-    ): Boolean =
-        when (val typeName = type) {
+    ): Boolean {
+        val typeName = type
+        return when (typeName) {
             "text" -> {
                 value is MtValue.Text || value is MtValue.Binding
             }
@@ -275,6 +276,7 @@ public object MtValueSchema {
                 false
             }
         }
+    }
 
     /**
      * Validates instance arguments against component params.

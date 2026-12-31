@@ -321,7 +321,8 @@ public object FlutterStateGenerator {
                     line("notifyListeners();")
                 }
                 line()
-                when (val typeName = field.type) {
+                val typeName = field.type
+                when (typeName) {
                     FlutterStateType.BOOL -> {
                         doc("Flips `${field.name}`.")
                         braced("void toggle${DartNames.className(field.name)}()") {

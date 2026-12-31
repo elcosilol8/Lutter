@@ -452,8 +452,9 @@ internal object RnValue {
     }
 
     /** Default TypeScript literal for a declared parameter type. */
-    fun defaultForType(type: String): String =
-        when (val typeName = type.trim().lowercase()) {
+    fun defaultForType(type: String): String {
+        val typeName = type.trim().lowercase()
+        return when (typeName) {
             "string", "text" -> "''"
             "int", "integer", "long", "double", "float", "number" -> "0"
             "bool", "boolean" -> "false"
@@ -462,6 +463,7 @@ internal object RnValue {
             "map", "object" -> "{}"
             else -> "undefined"
         }
+    }
 
     /** Reads a numeric prop from a node with a default. */
     fun nodeNumber(

@@ -89,8 +89,9 @@ internal fun composeComponentArgumentExpr(
 internal fun composeDefaultForType(
     type: String,
     ctx: ComposeEmitContext,
-): String =
-    when (val catalogKey = composeCatalogKey(type)) {
+): String {
+    val catalogKey = composeCatalogKey(type)
+    return when (catalogKey) {
         "string", "text" -> {
             "\"\""
         }
@@ -120,13 +121,15 @@ internal fun composeDefaultForType(
             "\"\""
         }
     }
+}
 
 /** Kotlin type for a component parameter declaration. */
 internal fun composeParameterType(
     param: MtParam,
     ctx: ComposeEmitContext,
-): String =
-    when (val catalogKey = composeCatalogKey(param.type)) {
+): String {
+    val catalogKey = composeCatalogKey(param.type)
+    return when (catalogKey) {
         "string", "text" -> {
             "String"
         }
@@ -178,6 +181,7 @@ internal fun composeParameterType(
             param.type.ifBlank { "String" }
         }
     }
+}
 
 /** Emits conditional children with an optional else branch. */
 internal fun emitComposeConditional(
