@@ -48,15 +48,20 @@ public object DrnStyle {
     ): List<String> {
         if (elevation <= 0) return emptyList()
         return when (ctx.options.platform) {
-            DrnPlatform.IOS ->
+            DrnPlatform.IOS -> {
                 listOf(
                     "shadowColor: '#000000'",
                     "shadowOpacity: " + (0.1 + elevation * 0.02),
                     "shadowRadius: " + elevation,
                     "shadowOffset: { width: 0, height: " + (elevation / 2) + " }",
                 )
-            DrnPlatform.ANDROID -> listOf("elevation: " + elevation)
-            DrnPlatform.BOTH ->
+            }
+
+            DrnPlatform.ANDROID -> {
+                listOf("elevation: " + elevation)
+            }
+
+            DrnPlatform.BOTH -> {
                 listOf(
                     "...Platform.select({",
                     "  ios: { shadowColor: '#000000', shadowOpacity: " +
@@ -66,6 +71,7 @@ public object DrnStyle {
                     "  default: {},",
                     "})",
                 )
+            }
         }
     }
 
@@ -139,12 +145,16 @@ public object DrnStyle {
         ctx: DrnContext,
     ): String =
         when (value) {
-            is MtValue.Text ->
+            is MtValue.Text -> {
                 if (value.value.trim().endsWith("%")) {
                     DrnValues.stringLiteral(value.value.trim())
                 } else {
                     DrnValues.number(value, ctx)
                 }
-            else -> DrnValues.number(value, ctx)
+            }
+
+            else -> {
+                DrnValues.number(value, ctx)
+            }
         }
 }

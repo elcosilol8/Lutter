@@ -136,12 +136,14 @@ internal fun emitComposeImage(
             ctx.imports.add("androidx.compose.ui.graphics.painter.Painter")
             arguments.add("painter = " + composeBindingExpr(binding.path, ctx))
         }
+
         src != null -> {
             val drawable = composeDrawableName(src)
             ctx.imports.add(ctx.options.packageName + ".generated.resources.Res")
             ctx.imports.add("org.jetbrains.compose.resources.painterResource")
             arguments.add("painter = painterResource(Res.drawable.$drawable)")
         }
+
         else -> {
             ctx.imports.add("androidx.compose.material.icons.Icons")
             ctx.imports.add("androidx.compose.material.icons.filled.Image")
@@ -345,6 +347,7 @@ internal fun emitComposeBadge(
                     ),
                 )
             }
+
             text != null -> {
                 ctx.imports.add("androidx.compose.material3.Text")
                 composeCallLines(
@@ -353,7 +356,10 @@ internal fun emitComposeBadge(
                     listOf("text = " + composeTextExpr(node, ctx, "text", "label")),
                 )
             }
-            else -> emptyList()
+
+            else -> {
+                emptyList()
+            }
         }
     if (children.isEmpty()) {
         val arguments = badgeArguments + composeModifierArgument(node, ctx)
@@ -400,11 +406,15 @@ internal fun emitComposeProgress(
                             composeFloatLiteral(max - min) + ").coerceIn(0f, 1f)"
                     }
                 }
+
                 value != null -> {
                     val fraction = if (max > min) (value - min) / (max - min) else 0.0
                     composeFloatLiteral(fraction.coerceIn(0.0, 1.0))
                 }
-                else -> "0f"
+
+                else -> {
+                    "0f"
+                }
             }
         arguments.add("progress = { $progress }")
     }
@@ -452,12 +462,14 @@ internal fun emitComposeChip(
                     click ?: "{ }"
                 }
         }
+
         composable == "FilterChip" || composable == "InputChip" -> {
             val initial = node.composeBoolProp("checked") ?: node.composeBoolProp("selected") ?: false
             val local = composeLocalState(node, ctx, level, "selected", initial.toString(), lines)
             selectedExpr = local
             onClickExpr = click ?: "{ $local = !$local }"
         }
+
         else -> {
             selectedExpr = "false"
             onClickExpr = click ?: "{ }"

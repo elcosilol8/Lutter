@@ -38,12 +38,20 @@ public data class DeepMcpContentBlock(
     public fun estimatedTokens(): Int = DeepMcpText.estimateTokens(text)
 
     /** Markdown rendering with a fenced code block when applicable. */
-    public fun renderMarkdown(): String = when (kind) {
-        DeepMcpContentKind.CODE ->
-            "```" + (language ?: "") + "\n" + text + "\n```"
-        DeepMcpContentKind.JSON -> "```json\n" + text + "\n```"
-        else -> text
-    }
+    public fun renderMarkdown(): String =
+        when (kind) {
+            DeepMcpContentKind.CODE -> {
+                "```" + (language ?: "") + "\n" + text + "\n```"
+            }
+
+            DeepMcpContentKind.JSON -> {
+                "```json\n" + text + "\n```"
+            }
+
+            else -> {
+                text
+            }
+        }
 }
 
 /** Shaped response with token accounting and pagination state. */
@@ -84,7 +92,6 @@ public data class DeepMcpFilePayload(
 
 /** Shapes tool output into bounded, explicitly truncated responses. */
 public object DeepMcpResponseShaper {
-
     /** Default token budget for one tool response. */
     public const val DEFAULT_BUDGET_TOKENS: Int = 6000
 
@@ -106,11 +113,12 @@ public object DeepMcpResponseShaper {
     ): DeepMcpShapedResponse {
         val maxChars = (budgetTokens * CHARS_PER_TOKEN).coerceAtLeast(0)
         val truncated = text.length > maxChars
-        val shaped = if (truncated) {
-            DeepMcpText.truncateMiddle(text, maxChars)
-        } else {
-            text
-        }
+        val shaped =
+            if (truncated) {
+                DeepMcpText.truncateMiddle(text, maxChars)
+            } else {
+                text
+            }
         val block = DeepMcpContentBlock(kind, shaped, language, truncated)
         return DeepMcpShapedResponse(
             blocks = listOf(block),
@@ -137,14 +145,16 @@ public object DeepMcpResponseShaper {
     ): DeepMcpShapedResponse {
         val ordered = files.sortedBy { it.path }
         if (!includeContent) {
-            val lines = ordered.map { file ->
-                file.path + " (" + DeepMcpText.humanBytes(file.sizeChars.toLong()) +
-                    ", " + file.language + ")"
-            }
-            val block = DeepMcpContentBlock(
-                DeepMcpContentKind.TEXT,
-                lines.joinToString("\n"),
-            )
+            val lines =
+                ordered.map { file ->
+                    file.path + " (" + DeepMcpText.humanBytes(file.sizeChars.toLong()) +
+                        ", " + file.language + ")"
+                }
+            val block =
+                DeepMcpContentBlock(
+                    DeepMcpContentKind.TEXT,
+                    lines.joinToString("\n"),
+                )
             return DeepMcpShapedResponse(
                 blocks = listOf(block),
                 totalTokens = block.estimatedTokens(),
@@ -161,30 +171,37 @@ public object DeepMcpResponseShaper {
             val cost = file.estimatedTokens() + 8
             when {
                 cost <= remaining -> {
-                    blocks += DeepMcpContentBlock(
-                        kind = DeepMcpContentKind.CODE,
-                        text = "File: " + file.path + "\n" + file.content,
-                        language = file.language,
-                    )
+                    blocks +=
+                        DeepMcpContentBlock(
+                            kind = DeepMcpContentKind.CODE,
+                            text = "File: " + file.path + "\n" + file.content,
+                            language = file.language,
+                        )
                     remaining -= cost
                 }
+
                 remaining >= 64 && omitted.isEmpty() -> {
                     val maxChars = (remaining - 8) * CHARS_PER_TOKEN
                     val header = "File: " + file.path + "\n"
-                    val body = DeepMcpText.truncateMiddle(
-                        file.content,
-                        (maxChars - header.length).coerceAtLeast(0),
-                    )
-                    blocks += DeepMcpContentBlock(
-                        kind = DeepMcpContentKind.CODE,
-                        text = header + body,
-                        language = file.language,
-                        truncated = true,
-                    )
+                    val body =
+                        DeepMcpText.truncateMiddle(
+                            file.content,
+                            (maxChars - header.length).coerceAtLeast(0),
+                        )
+                    blocks +=
+                        DeepMcpContentBlock(
+                            kind = DeepMcpContentKind.CODE,
+                            text = header + body,
+                            language = file.language,
+                            truncated = true,
+                        )
                     truncated = true
                     remaining = 0
                 }
-                else -> omitted += file
+
+                else -> {
+                    omitted += file
+                }
             }
         }
         if (omitted.isNotEmpty()) {
@@ -196,10 +213,11 @@ public object DeepMcpResponseShaper {
                 lines += "- " + file.path + " (" +
                     DeepMcpText.humanBytes(file.sizeChars.toLong()) + ")"
             }
-            blocks += DeepMcpContentBlock(
-                DeepMcpContentKind.TEXT,
-                lines.joinToString("\n"),
-            )
+            blocks +=
+                DeepMcpContentBlock(
+                    DeepMcpContentKind.TEXT,
+                    lines.joinToString("\n"),
+                )
         }
         return DeepMcpShapedResponse(
             blocks = blocks,
@@ -235,17 +253,19 @@ public object DeepMcpResponseShaper {
         }
         val page = items.drop(offset).take(safePageSize)
         val nextOffset = offset + page.size
-        val nextCursor = if (nextOffset < items.size) {
-            DeepMcpText.cursorEncode(nextOffset)
-        } else {
-            null
-        }
+        val nextCursor =
+            if (nextOffset < items.size) {
+                DeepMcpText.cursorEncode(nextOffset)
+            } else {
+                null
+            }
         val blocks = mutableListOf<DeepMcpContentBlock>()
         if (cursorInvalid) {
-            blocks += DeepMcpContentBlock(
-                DeepMcpContentKind.TEXT,
-                "Note: the supplied cursor was invalid; showing the first page.",
-            )
+            blocks +=
+                DeepMcpContentBlock(
+                    DeepMcpContentKind.TEXT,
+                    "Note: the supplied cursor was invalid; showing the first page.",
+                )
         }
         val lines = mutableListOf<String>()
         if (title != null) lines += title
@@ -275,9 +295,10 @@ public object DeepMcpResponseShaper {
         lines += "| " + headers.joinToString(" | ") { escapeCell(it) } + " |"
         lines += "| " + headers.joinToString(" | ") { "---" } + " |"
         for (row in shown) {
-            val cells = headers.indices.map { index ->
-                escapeCell(row.getOrElse(index) { "" })
-            }
+            val cells =
+                headers.indices.map { index ->
+                    escapeCell(row.getOrElse(index) { "" })
+                }
             lines += "| " + cells.joinToString(" | ") + " |"
         }
         val omitted = rows.size - shown.size
@@ -285,10 +306,11 @@ public object DeepMcpResponseShaper {
             lines += ""
             lines += "Omitted " + omitted + " more rows."
         }
-        val block = DeepMcpContentBlock(
-            DeepMcpContentKind.MARKDOWN,
-            lines.joinToString("\n"),
-        )
+        val block =
+            DeepMcpContentBlock(
+                DeepMcpContentKind.MARKDOWN,
+                lines.joinToString("\n"),
+            )
         return DeepMcpShapedResponse(
             blocks = listOf(block),
             totalTokens = block.estimatedTokens(),
@@ -299,14 +321,19 @@ public object DeepMcpResponseShaper {
     }
 
     /** Shapes a key value map as sorted aligned lines with redaction. */
-    public fun shapeMap(values: Map<String, String>, title: String? = null): DeepMcpShapedResponse {
-        val pairs = values.entries
-            .sortedBy { it.key }
-            .map { it.key to DeepMcpText.redactSecrets(it.value) }
-        val text = buildString {
-            if (title != null) append(title).append("\n")
-            append(DeepMcpText.keyValues(pairs))
-        }
+    public fun shapeMap(
+        values: Map<String, String>,
+        title: String? = null,
+    ): DeepMcpShapedResponse {
+        val pairs =
+            values.entries
+                .sortedBy { it.key }
+                .map { it.key to DeepMcpText.redactSecrets(it.value) }
+        val text =
+            buildString {
+                if (title != null) append(title).append("\n")
+                append(DeepMcpText.keyValues(pairs))
+            }
         val block = DeepMcpContentBlock(DeepMcpContentKind.TEXT, text)
         return DeepMcpShapedResponse(
             blocks = listOf(block),
@@ -318,7 +345,11 @@ public object DeepMcpResponseShaper {
     }
 
     /** Shapes an error with a stable code and an actionable hint. */
-    public fun shapeError(code: String, message: String, hint: String?): DeepMcpShapedResponse {
+    public fun shapeError(
+        code: String,
+        message: String,
+        hint: String?,
+    ): DeepMcpShapedResponse {
         val lines = mutableListOf<String>()
         lines += "Error [" + code + "]: " + DeepMcpText.redactSecrets(message)
         if (!hint.isNullOrBlank()) lines += "Hint: " + hint
@@ -332,13 +363,11 @@ public object DeepMcpResponseShaper {
         )
     }
 
-    private fun escapeCell(text: String): String =
-        text.replace("|", "\\|").replace("\n", " ")
+    private fun escapeCell(text: String): String = text.replace("|", "\\|").replace("\n", " ")
 }
 
 /** File count phrase used in omission summaries. */
-public fun DeepMcpText.pluralizeFiles(count: Int): String =
-    count.toString() + if (count == 1) " file" else " files"
+public fun DeepMcpText.pluralizeFiles(count: Int): String = count.toString() + if (count == 1) " file" else " files"
 
 /**
  * Tracks token consumption across a sequence of tool responses.
@@ -363,12 +392,14 @@ public class DeepMcpBudgetTracker(
 
     /** Fraction of the budget consumed, between 0.0 and 1.0. */
     public fun fractionUsed(): Double =
-        if (limitTokens <= 0) 1.0
-        else (usedTokens.toDouble() / limitTokens.toDouble()).coerceIn(0.0, 1.0)
+        if (limitTokens <= 0) {
+            1.0
+        } else {
+            (usedTokens.toDouble() / limitTokens.toDouble()).coerceIn(0.0, 1.0)
+        }
 
     /** True when recording the text would exceed the budget. */
-    public fun wouldExceed(text: String): Boolean =
-        usedTokens + DeepMcpText.estimateTokens(text) > limitTokens
+    public fun wouldExceed(text: String): Boolean = usedTokens + DeepMcpText.estimateTokens(text) > limitTokens
 
     /** Records one response; false when it exceeds the budget. */
     public fun record(response: DeepMcpShapedResponse): Boolean {

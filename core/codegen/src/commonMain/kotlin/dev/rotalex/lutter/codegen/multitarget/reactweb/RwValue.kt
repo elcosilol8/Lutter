@@ -76,24 +76,39 @@ internal object RwValue {
         val first = segments.first()
         val root =
             when {
-                first in setOf("props", "item", "index", "event") -> first
-                segments.size == 1 && first in params ->
+                first in setOf("props", "item", "index", "event") -> {
+                    first
+                }
+
+                segments.size == 1 && first in params -> {
                     return "props." + RwNames.identifier(first)
-                first in params -> "props." + RwNames.identifier(first)
-                else -> RwNames.identifier(first)
+                }
+
+                first in params -> {
+                    "props." + RwNames.identifier(first)
+                }
+
+                else -> {
+                    RwNames.identifier(first)
+                }
             }
         val builder = StringBuilder(root)
         for (segment in segments.drop(1)) {
             val optional = segment.endsWith("?")
             val cleaned = segment.removeSuffix("?")
             when {
-                cleaned.isNotEmpty() && cleaned.all { it.isDigit() } ->
+                cleaned.isNotEmpty() && cleaned.all { it.isDigit() } -> {
                     builder.append("[").append(cleaned).append("]")
+                }
+
                 RwNames.isIdentifier(cleaned) -> {
                     if (optional) builder.append("?")
                     builder.append(".").append(RwNames.avoidReserved(cleaned))
                 }
-                else -> builder.append(".").append(RwNames.camel(cleaned))
+
+                else -> {
+                    builder.append(".").append(RwNames.camel(cleaned))
+                }
             }
         }
         return builder.toString()
@@ -147,29 +162,46 @@ internal object RwValue {
     /** Numeric value of a prop, accepting unit-suffixed text. */
     fun numberOrNull(value: MtValue?): Double? =
         when (value) {
-            is MtValue.Number -> value.value
-            is MtValue.Text ->
+            is MtValue.Number -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 value.value
                     .trim()
                     .removeSuffix("px")
                     .removeSuffix("dp")
                     .removeSuffix("rem")
                     .toDoubleOrNull()
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Boolean value of a prop. */
     fun boolOrNull(value: MtValue?): Boolean? =
         when (value) {
-            is MtValue.Bool -> value.value
-            is MtValue.Text ->
+            is MtValue.Bool -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 when (value.value.trim().lowercase()) {
                     "true", "yes", "1" -> true
                     "false", "no", "0" -> false
                     else -> null
                 }
-            is MtValue.Number -> value.value != 0.0
-            else -> null
+            }
+
+            is MtValue.Number -> {
+                value.value != 0.0
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Literal text of a prop. */
@@ -178,21 +210,34 @@ internal object RwValue {
     /** CSS color value for a prop, or null. */
     fun colorCss(value: MtValue?): String? =
         when (value) {
-            is MtValue.Color -> colorString(value.argb)
-            is MtValue.TokenRef -> tokenCss(value.name)
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                colorString(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                tokenCss(value.name)
+            }
+
+            is MtValue.Text -> {
                 if (isHexColor(value.value)) {
                     normalizeHexColor(value.value)
                 } else {
                     value.value.trim().takeIf { it.isNotEmpty() }
                 }
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** CSS length value for a dimension prop, or null. */
     fun dimensionCss(value: MtValue?): String? =
         when (value) {
-            is MtValue.Number -> RwFormat.px(value.value)
+            is MtValue.Number -> {
+                RwFormat.px(value.value)
+            }
+
             is MtValue.Text -> {
                 val trimmed = value.value.trim()
                 when {
@@ -202,14 +247,24 @@ internal object RwValue {
                         trimmed.endsWith("em") ||
                         trimmed.endsWith("vw") ||
                         trimmed.endsWith("vh") -> trimmed
+
                     trimmed == "auto" || trimmed == "wrap" -> "auto"
+
                     trimmed == "fill" || trimmed == "max" -> "100%"
+
                     trimmed == "min" -> "min-content"
+
                     else -> numberOrNull(value)?.let { RwFormat.px(it) }
                 }
             }
-            is MtValue.TokenRef -> tokenCss(value.name)
-            else -> null
+
+            is MtValue.TokenRef -> {
+                tokenCss(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Inline style expression when a value is bound at runtime. */
@@ -237,24 +292,45 @@ internal object RwValue {
         params: Set<String> = emptySet(),
     ): String =
         when (value) {
-            is MtValue.Bool -> if (value.value) "true" else "false"
+            is MtValue.Bool -> {
+                if (value.value) "true" else "false"
+            }
+
             is MtValue.Text -> {
                 val trimmed = value.value.trim()
                 when {
-                    trimmed == "true" || trimmed == "false" -> trimmed
-                    trimmed.startsWith("!") ->
+                    trimmed == "true" || trimmed == "false" -> {
+                        trimmed
+                    }
+
+                    trimmed.startsWith("!") -> {
                         "!" + bindingExpr(trimmed.removePrefix("!"), params)
+                    }
+
                     trimmed.contains("==") ||
                         trimmed.contains("!=") ||
                         trimmed.contains(">=") ||
-                        trimmed.contains("<=") ->
+                        trimmed.contains("<=") -> {
                         sanitizeComparison(trimmed, params)
-                    else -> bindingExpr(trimmed, params)
+                    }
+
+                    else -> {
+                        bindingExpr(trimmed, params)
+                    }
                 }
             }
-            is MtValue.Binding -> bindingExpr(value.path, params)
-            null, MtValue.Null -> "true"
-            else -> expr(value, params)
+
+            is MtValue.Binding -> {
+                bindingExpr(value.path, params)
+            }
+
+            null, MtValue.Null -> {
+                "true"
+            }
+
+            else -> {
+                expr(value, params)
+            }
         }
 
     /** Sanitizes a simple comparison written as text. */
@@ -275,11 +351,21 @@ internal object RwValue {
                     }
                 val rightExpr =
                     when {
-                        right.toDoubleOrNull() != null -> right
-                        right == "true" || right == "false" || right == "null" -> right
-                        right.startsWith("'") || right.startsWith("\"") ->
+                        right.toDoubleOrNull() != null -> {
+                            right
+                        }
+
+                        right == "true" || right == "false" || right == "null" -> {
+                            right
+                        }
+
+                        right.startsWith("'") || right.startsWith("\"") -> {
                             RwFormat.stringLiteral(right.trim('\'', '"'))
-                        else -> bindingExpr(right, params)
+                        }
+
+                        else -> {
+                            bindingExpr(right, params)
+                        }
                     }
                 val jsOperator =
                     when (operator) {

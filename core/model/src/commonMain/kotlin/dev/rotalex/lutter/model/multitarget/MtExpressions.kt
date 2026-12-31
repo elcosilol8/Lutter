@@ -103,7 +103,10 @@ public object MtExpressions {
         while (index < source.length) {
             val ch = source[index]
             when {
-                ch.isWhitespace() -> index++
+                ch.isWhitespace() -> {
+                    index++
+                }
+
                 ch.isDigit() || (ch == '.' && index + 1 < source.length && source[index + 1].isDigit()) -> {
                     val start = index
                     while (index < source.length && (source[index].isDigit() || source[index] == '.')) index++
@@ -113,6 +116,7 @@ public object MtExpressions {
                             ?: throw MtExpressionException("Bad number " + text, start)
                     tokens.add(Token.NumberToken(value))
                 }
+
                 ch == '"' || ch == '\'' -> {
                     val quote = ch
                     index++
@@ -141,6 +145,7 @@ public object MtExpressions {
                     if (!closed) throw MtExpressionException("Unterminated string", index)
                     tokens.add(Token.TextToken(builder.toString()))
                 }
+
                 ch.isLetter() || ch == '_' -> {
                     val start = index
                     while (index < source.length &&
@@ -169,6 +174,7 @@ public object MtExpressions {
                     }
                     tokens.add(Token.NameToken(name))
                 }
+
                 else -> {
                     val two = if (index + 1 < source.length) source.substring(index, index + 2) else ""
                     if (two in listOf("==", "!=", ">=", "<=", "&&", "||")) {
@@ -283,16 +289,27 @@ public object MtExpressions {
                     position++
                     MtExpr.Literal(MtValue.Number(token.value))
                 }
+
                 is Token.TextToken -> {
                     position++
                     MtExpr.Literal(MtValue.Text(token.value))
                 }
+
                 is Token.NameToken -> {
                     position++
                     when {
-                        token.value == "true" -> MtExpr.Literal(MtValue.Bool(true))
-                        token.value == "false" -> MtExpr.Literal(MtValue.Bool(false))
-                        token.value == "null" -> MtExpr.Literal(MtValue.Null)
+                        token.value == "true" -> {
+                            MtExpr.Literal(MtValue.Bool(true))
+                        }
+
+                        token.value == "false" -> {
+                            MtExpr.Literal(MtValue.Bool(false))
+                        }
+
+                        token.value == "null" -> {
+                            MtExpr.Literal(MtValue.Null)
+                        }
+
                         peekSymbol() == "(" -> {
                             position++
                             val arguments = mutableListOf<MtExpr>()
@@ -303,9 +320,13 @@ public object MtExpressions {
                             }
                             MtExpr.Call(token.value, arguments)
                         }
-                        else -> MtExpr.Reference(token.value)
+
+                        else -> {
+                            MtExpr.Reference(token.value)
+                        }
                     }
                 }
+
                 is Token.SymbolToken -> {
                     if (token.value == "(") {
                         position++
@@ -428,12 +449,31 @@ public object MtExpressions {
                     MtValue.Text(left.display() + right.display())
                 }
             }
-            "-" -> numeric(left, right) { a, b -> a - b }
-            "*" -> numeric(left, right) { a, b -> a * b }
-            "/" -> numeric(left, right) { a, b -> if (b == 0.0) Double.NaN else a / b }
-            "%" -> numeric(left, right) { a, b -> if (b == 0.0) Double.NaN else a % b }
-            "==" -> MtValue.Bool(valuesEqual(left, right))
-            "!=" -> MtValue.Bool(!valuesEqual(left, right))
+
+            "-" -> {
+                numeric(left, right) { a, b -> a - b }
+            }
+
+            "*" -> {
+                numeric(left, right) { a, b -> a * b }
+            }
+
+            "/" -> {
+                numeric(left, right) { a, b -> if (b == 0.0) Double.NaN else a / b }
+            }
+
+            "%" -> {
+                numeric(left, right) { a, b -> if (b == 0.0) Double.NaN else a % b }
+            }
+
+            "==" -> {
+                MtValue.Bool(valuesEqual(left, right))
+            }
+
+            "!=" -> {
+                MtValue.Bool(!valuesEqual(left, right))
+            }
+
             ">", "<", ">=", "<=" -> {
                 val comparison = compareMtValues(left, right)
                 MtValue.Bool(
@@ -445,7 +485,10 @@ public object MtExpressions {
                     },
                 )
             }
-            else -> MtValue.Null
+
+            else -> {
+                MtValue.Null
+            }
         }
     }
 
@@ -481,7 +524,7 @@ public object MtExpressions {
 
         fun number(index: Int): Double = args.getOrNull(index)?.asNumberOrNull() ?: 0.0
         return when (expr.function) {
-            "len" ->
+            "len" -> {
                 MtValue.Number(
                     when (val first = args.firstOrNull()) {
                         is MtValue.Text -> first.value.length.toDouble()
@@ -490,16 +533,45 @@ public object MtExpressions {
                         else -> 0.0
                     },
                 )
-            "upper" -> MtValue.Text(text(0).uppercase())
-            "lower" -> MtValue.Text(text(0).lowercase())
-            "trim" -> MtValue.Text(text(0).trim())
-            "abs" -> MtValue.Number(kotlin.math.abs(number(0)))
-            "min" -> MtValue.Number(args.mapNotNull { it.asNumberOrNull() }.minOrNull() ?: 0.0)
-            "max" -> MtValue.Number(args.mapNotNull { it.asNumberOrNull() }.maxOrNull() ?: 0.0)
-            "round" -> MtValue.Number(kotlin.math.round(number(0)))
-            "floor" -> MtValue.Number(kotlin.math.floor(number(0)))
-            "ceil" -> MtValue.Number(kotlin.math.ceil(number(0)))
-            "empty" ->
+            }
+
+            "upper" -> {
+                MtValue.Text(text(0).uppercase())
+            }
+
+            "lower" -> {
+                MtValue.Text(text(0).lowercase())
+            }
+
+            "trim" -> {
+                MtValue.Text(text(0).trim())
+            }
+
+            "abs" -> {
+                MtValue.Number(kotlin.math.abs(number(0)))
+            }
+
+            "min" -> {
+                MtValue.Number(args.mapNotNull { it.asNumberOrNull() }.minOrNull() ?: 0.0)
+            }
+
+            "max" -> {
+                MtValue.Number(args.mapNotNull { it.asNumberOrNull() }.maxOrNull() ?: 0.0)
+            }
+
+            "round" -> {
+                MtValue.Number(kotlin.math.round(number(0)))
+            }
+
+            "floor" -> {
+                MtValue.Number(kotlin.math.floor(number(0)))
+            }
+
+            "ceil" -> {
+                MtValue.Number(kotlin.math.ceil(number(0)))
+            }
+
+            "empty" -> {
                 MtValue.Bool(
                     when (val first = args.firstOrNull()) {
                         null, MtValue.Null -> true
@@ -509,11 +581,27 @@ public object MtExpressions {
                         else -> false
                     },
                 )
-            "contains" -> MtValue.Bool(text(0).contains(text(1)))
-            "startsWith" -> MtValue.Bool(text(0).startsWith(text(1)))
-            "endsWith" -> MtValue.Bool(text(0).endsWith(text(1)))
-            "coalesce" -> args.firstOrNull { it != MtValue.Null } ?: MtValue.Null
-            else -> MtValue.Null
+            }
+
+            "contains" -> {
+                MtValue.Bool(text(0).contains(text(1)))
+            }
+
+            "startsWith" -> {
+                MtValue.Bool(text(0).startsWith(text(1)))
+            }
+
+            "endsWith" -> {
+                MtValue.Bool(text(0).endsWith(text(1)))
+            }
+
+            "coalesce" -> {
+                args.firstOrNull { it != MtValue.Null } ?: MtValue.Null
+            }
+
+            else -> {
+                MtValue.Null
+            }
         }
     }
 
@@ -522,14 +610,27 @@ public object MtExpressions {
      */
     public fun render(expr: MtExpr): String =
         when (expr) {
-            is MtExpr.Literal ->
+            is MtExpr.Literal -> {
                 when (val value = expr.value) {
                     is MtValue.Text -> "\"" + value.value + "\""
                     else -> value.display()
                 }
-            is MtExpr.Reference -> expr.path
-            is MtExpr.Unary -> expr.operator + render(expr.operand)
-            is MtExpr.Binary -> "(" + render(expr.left) + " " + expr.operator + " " + render(expr.right) + ")"
-            is MtExpr.Call -> expr.function + "(" + expr.arguments.joinToString(", ") { render(it) } + ")"
+            }
+
+            is MtExpr.Reference -> {
+                expr.path
+            }
+
+            is MtExpr.Unary -> {
+                expr.operator + render(expr.operand)
+            }
+
+            is MtExpr.Binary -> {
+                "(" + render(expr.left) + " " + expr.operator + " " + render(expr.right) + ")"
+            }
+
+            is MtExpr.Call -> {
+                expr.function + "(" + expr.arguments.joinToString(", ") { render(it) } + ")"
+            }
         }
 }

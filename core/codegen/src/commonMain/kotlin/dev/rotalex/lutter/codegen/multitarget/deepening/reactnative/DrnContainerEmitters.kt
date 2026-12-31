@@ -203,9 +203,18 @@ public object DrnCardEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "'visible'"
-                    "antialias" -> "'hidden'"
-                    "hardedge" -> "'hidden'"
+                    "none" -> {
+                        "'visible'"
+                    }
+
+                    "antialias" -> {
+                        "'hidden'"
+                    }
+
+                    "hardedge" -> {
+                        "'hidden'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -462,10 +471,22 @@ public object DrnListEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "true"
-                    "never" -> "false"
-                    "bouncing" -> "true"
-                    "clamping" -> "true"
+                    "scrollable" -> {
+                        "true"
+                    }
+
+                    "never" -> {
+                        "false"
+                    }
+
+                    "bouncing" -> {
+                        "true"
+                    }
+
+                    "clamping" -> {
+                        "true"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -522,8 +543,14 @@ public object DrnListEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "manual" -> "'none'"
-                    "ondrag" -> "'on-drag'"
+                    "manual" -> {
+                        "'none'"
+                    }
+
+                    "ondrag" -> {
+                        "'on-drag'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -841,9 +868,18 @@ public object DrnListItemEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "rectangle" -> "0"
-                    "rounded" -> "12"
-                    "stadium" -> "999"
+                    "rectangle" -> {
+                        "0"
+                    }
+
+                    "rounded" -> {
+                        "12"
+                    }
+
+                    "stadium" -> {
+                        "999"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -1182,9 +1218,18 @@ public object DrnDialogEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "'none'"
-                    "slide" -> "'slide'"
-                    "fade" -> "'fade'"
+                    "none" -> {
+                        "'none'"
+                    }
+
+                    "slide" -> {
+                        "'slide'"
+                    }
+
+                    "fade" -> {
+                        "'fade'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -1738,10 +1783,22 @@ public object DrnScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "true"
-                    "never" -> "false"
-                    "bouncing" -> "true"
-                    "clamping" -> "true"
+                    "scrollable" -> {
+                        "true"
+                    }
+
+                    "never" -> {
+                        "false"
+                    }
+
+                    "bouncing" -> {
+                        "true"
+                    }
+
+                    "clamping" -> {
+                        "true"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -1774,8 +1831,14 @@ public object DrnScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "manual" -> "'none'"
-                    "ondrag" -> "'on-drag'"
+                    "manual" -> {
+                        "'none'"
+                    }
+
+                    "ondrag" -> {
+                        "'on-drag'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -2122,9 +2185,18 @@ public object DrnGridEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "true"
-                    "never" -> "false"
-                    "bouncing" -> "true"
+                    "scrollable" -> {
+                        "true"
+                    }
+
+                    "never" -> {
+                        "false"
+                    }
+
+                    "bouncing" -> {
+                        "true"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

@@ -142,11 +142,17 @@ public object SwiftLayout {
         val minItem = SwiftValues.lengthExpr(node.prop("minItemWidth"))
         val gap = SwiftValues.lengthExpr(node.prop("gap")) ?: "16"
         return when {
-            columns != null && columns > 0 ->
+            columns != null && columns > 0 -> {
                 "Array(repeating: GridItem(.flexible(), spacing: $gap), count: $columns)"
-            minItem != null ->
+            }
+
+            minItem != null -> {
                 "[GridItem(.adaptive(minimum: $minItem), spacing: $gap)]"
-            else -> "[GridItem(.adaptive(minimum: 160), spacing: $gap)]"
+            }
+
+            else -> {
+                "[GridItem(.adaptive(minimum: 160), spacing: $gap)]"
+            }
         }
     }
 
@@ -175,7 +181,10 @@ public object SwiftLayout {
                 ctx.loss(SwiftLosses.ACTION_STUB)
                 if (ctx.usesModel) "model.$method()" else "$method()"
             }
-            else -> ""
+
+            else -> {
+                ""
+            }
         }
     }
 

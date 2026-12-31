@@ -33,8 +33,7 @@ public data class DeepCliExportStep(
     val outputs: List<String>,
 ) {
     /** True when the step applies to the given target slug. */
-    public fun appliesTo(target: String?): Boolean =
-        target == null || targets.isEmpty() || target in targets
+    public fun appliesTo(target: String?): Boolean = target == null || targets.isEmpty() || target in targets
 }
 
 /**
@@ -73,11 +72,12 @@ public data class DeepCliExportPlan(
         for ((index, wave) in waves.withIndex()) {
             lines += "Wave " + (index + 1) + ":"
             for (step in wave) {
-                val deps = if (step.dependsOn.isEmpty()) {
-                    ""
-                } else {
-                    " after " + step.dependsOn.joinToString(", ")
-                }
+                val deps =
+                    if (step.dependsOn.isEmpty()) {
+                        ""
+                    } else {
+                        " after " + step.dependsOn.joinToString(", ")
+                    }
                 lines += "  " + step.id + " (" + step.estimateMs + " ms)" + deps
             }
         }
@@ -93,358 +93,365 @@ public data class DeepCliExportPlan(
  */
 public object DeepCliExportCatalog {
     /** Every pipeline step, in declaration order. */
-    public val steps: List<DeepCliExportStep> = listOf(
-        DeepCliExportStep(
-            id = "load-config",
-            title = "Load configuration",
-            description = "Read and validate the project configuration file.",
-            dependsOn = emptyList(),
-            targets = emptyList(),
-            estimateMs = 40,
-            optional = false,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("lutter.json"),
-            outputs = listOf("config"),
-        ),
-        DeepCliExportStep(
-            id = "discover-documents",
-            title = "Discover documents",
-            description = "Find document files configured or present in the project.",
-            dependsOn = listOf("load-config"),
-            targets = emptyList(),
-            estimateMs = 60,
-            optional = false,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("config"),
-            outputs = listOf("document-paths"),
-        ),
-        DeepCliExportStep(
-            id = "parse-documents",
-            title = "Parse documents",
-            description = "Decode every document into the multi-target model.",
-            dependsOn = listOf("discover-documents"),
-            targets = emptyList(),
-            estimateMs = 180,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("document-paths"),
-            outputs = listOf("documents"),
-        ),
-        DeepCliExportStep(
-            id = "validate-documents",
-            title = "Validate documents",
-            description = "Run structural and value validation over all documents.",
-            dependsOn = listOf("parse-documents"),
-            targets = emptyList(),
-            estimateMs = 150,
-            optional = false,
-            retryable = false,
-            resource = "cpu",
-            inputs = listOf("documents"),
-            outputs = listOf("validation-report"),
-        ),
-        DeepCliExportStep(
-            id = "resolve-references",
-            title = "Resolve references",
-            description = "Resolve component, token and route references between documents.",
-            dependsOn = listOf("parse-documents"),
-            targets = emptyList(),
-            estimateMs = 120,
-            optional = false,
-            retryable = false,
-            resource = "cpu",
-            inputs = listOf("documents"),
-            outputs = listOf("resolved-documents"),
-        ),
-        DeepCliExportStep(
-            id = "plan-targets",
-            title = "Plan targets",
-            description = "Decide which targets and screens this export includes.",
-            dependsOn = listOf("load-config", "validate-documents"),
-            targets = emptyList(),
-            estimateMs = 50,
-            optional = false,
-            retryable = true,
-            resource = "",
-            inputs = listOf("config", "validation-report"),
-            outputs = listOf("target-plan"),
-        ),
-        DeepCliExportStep(
-            id = "generate-compose",
-            title = "Generate Compose",
-            description = "Generate Compose Multiplatform sources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("compose-mp"),
-            estimateMs = 420,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("compose-sources"),
-        ),
-        DeepCliExportStep(
-            id = "generate-flutter",
-            title = "Generate Flutter",
-            description = "Generate Flutter Dart sources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("flutter"),
-            estimateMs = 380,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("flutter-sources"),
-        ),
-        DeepCliExportStep(
-            id = "generate-react-native",
-            title = "Generate React Native",
-            description = "Generate React Native TypeScript sources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("react-native"),
-            estimateMs = 360,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("react-native-sources"),
-        ),
-        DeepCliExportStep(
-            id = "generate-react-web",
-            title = "Generate React Web",
-            description = "Generate React web TypeScript sources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("react-web"),
-            estimateMs = 340,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("react-web-sources"),
-        ),
-        DeepCliExportStep(
-            id = "generate-html",
-            title = "Generate HTML",
-            description = "Generate HTML and CSS files for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("html-css"),
-            estimateMs = 220,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("html-files"),
-        ),
-        DeepCliExportStep(
-            id = "generate-swiftui",
-            title = "Generate SwiftUI",
-            description = "Generate SwiftUI sources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("swiftui"),
-            estimateMs = 390,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("swiftui-sources"),
-        ),
-        DeepCliExportStep(
-            id = "generate-android-xml",
-            title = "Generate Android XML",
-            description = "Generate Android XML layouts and resources for planned screens.",
-            dependsOn = listOf("resolve-references", "plan-targets"),
-            targets = listOf("android-xml"),
-            estimateMs = 300,
-            optional = false,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("resolved-documents", "target-plan"),
-            outputs = listOf("android-xml-files"),
-        ),
-        DeepCliExportStep(
-            id = "format-kotlin",
-            title = "Format Kotlin",
-            description = "Apply Kotlin formatting to generated Compose sources.",
-            dependsOn = listOf("generate-compose"),
-            targets = listOf("compose-mp"),
-            estimateMs = 140,
-            optional = true,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("compose-sources"),
-            outputs = listOf("formatted-compose"),
-        ),
-        DeepCliExportStep(
-            id = "format-dart",
-            title = "Format Dart",
-            description = "Apply Dart formatting to generated Flutter sources.",
-            dependsOn = listOf("generate-flutter"),
-            targets = listOf("flutter"),
-            estimateMs = 120,
-            optional = true,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("flutter-sources"),
-            outputs = listOf("formatted-flutter"),
-        ),
-        DeepCliExportStep(
-            id = "format-typescript",
-            title = "Format TypeScript",
-            description = "Apply TypeScript formatting to generated React sources.",
-            dependsOn = listOf("generate-react-native", "generate-react-web"),
-            targets = listOf("react-native", "react-web"),
-            estimateMs = 160,
-            optional = true,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("react-sources"),
-            outputs = listOf("formatted-typescript"),
-        ),
-        DeepCliExportStep(
-            id = "check-generated",
-            title = "Check generated output",
-            description = "Verify generated files parse and match declared losses.",
-            dependsOn = listOf("generate-compose", "generate-flutter", "generate-react-native",
-                "generate-react-web", "generate-html", "generate-swiftui", "generate-android-xml"),
-            targets = emptyList(),
-            estimateMs = 260,
-            optional = false,
-            retryable = false,
-            resource = "cpu",
-            inputs = listOf("generated-files"),
-            outputs = listOf("check-report"),
-        ),
-        DeepCliExportStep(
-            id = "collect-assets",
-            title = "Collect assets",
-            description = "Copy shared and target specific assets into the export tree.",
-            dependsOn = listOf("plan-targets"),
-            targets = emptyList(),
-            estimateMs = 200,
-            optional = true,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("target-plan"),
-            outputs = listOf("export-assets"),
-        ),
-        DeepCliExportStep(
-            id = "write-manifest",
-            title = "Write manifest",
-            description = "Write the export manifest listing files, targets and losses.",
-            dependsOn = listOf("check-generated", "collect-assets"),
-            targets = emptyList(),
-            estimateMs = 60,
-            optional = false,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("check-report", "export-assets"),
-            outputs = listOf("manifest"),
-        ),
-        DeepCliExportStep(
-            id = "compute-checksums",
-            title = "Compute checksums",
-            description = "Hash every exported file for integrity verification.",
-            dependsOn = listOf("write-manifest"),
-            targets = emptyList(),
-            estimateMs = 110,
-            optional = true,
-            retryable = true,
-            resource = "cpu",
-            inputs = listOf("manifest"),
-            outputs = listOf("checksums"),
-        ),
-        DeepCliExportStep(
-            id = "bundle-archive",
-            title = "Bundle archive",
-            description = "Pack the export tree into a distributable archive file.",
-            dependsOn = listOf("compute-checksums"),
-            targets = emptyList(),
-            estimateMs = 320,
-            optional = true,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("checksums"),
-            outputs = listOf("archive"),
-        ),
-        DeepCliExportStep(
-            id = "write-report",
-            title = "Write export report",
-            description = "Write the human readable export summary and diagnostics.",
-            dependsOn = listOf("check-generated"),
-            targets = emptyList(),
-            estimateMs = 70,
-            optional = true,
-            retryable = true,
-            resource = "disk",
-            inputs = listOf("check-report"),
-            outputs = listOf("export-report"),
-        ),
-        DeepCliExportStep(
-            id = "prune-stale",
-            title = "Prune stale files",
-            description = "Remove previously generated files that no longer exist.",
-            dependsOn = listOf("check-generated"),
-            targets = emptyList(),
-            estimateMs = 90,
-            optional = true,
-            retryable = false,
-            resource = "disk",
-            inputs = listOf("check-report"),
-            outputs = listOf("pruned-tree"),
-        ),
-        DeepCliExportStep(
-            id = "verify-bundle",
-            title = "Verify bundle",
-            description = "Reopen the archive and verify manifest and checksums match.",
-            dependsOn = listOf("bundle-archive"),
-            targets = emptyList(),
-            estimateMs = 150,
-            optional = true,
-            retryable = false,
-            resource = "disk",
-            inputs = listOf("archive"),
-            outputs = listOf("bundle-verification"),
-        ),
-        DeepCliExportStep(
-            id = "publish-artifacts",
-            title = "Publish artifacts",
-            description = "Upload the verified bundle to the configured artifact store.",
-            dependsOn = listOf("verify-bundle"),
-            targets = emptyList(),
-            estimateMs = 800,
-            optional = true,
-            retryable = true,
-            resource = "network",
-            inputs = listOf("archive", "bundle-verification"),
-            outputs = listOf("published-artifacts"),
-        ),
-        DeepCliExportStep(
-            id = "notify-complete",
-            title = "Notify completion",
-            description = "Send the completion notification with the export summary.",
-            dependsOn = listOf("write-report", "publish-artifacts"),
-            targets = emptyList(),
-            estimateMs = 120,
-            optional = true,
-            retryable = true,
-            resource = "network",
-            inputs = listOf("export-report", "published-artifacts"),
-            outputs = listOf("notification"),
-        ),
-    )
+    public val steps: List<DeepCliExportStep> =
+        listOf(
+            DeepCliExportStep(
+                id = "load-config",
+                title = "Load configuration",
+                description = "Read and validate the project configuration file.",
+                dependsOn = emptyList(),
+                targets = emptyList(),
+                estimateMs = 40,
+                optional = false,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("lutter.json"),
+                outputs = listOf("config"),
+            ),
+            DeepCliExportStep(
+                id = "discover-documents",
+                title = "Discover documents",
+                description = "Find document files configured or present in the project.",
+                dependsOn = listOf("load-config"),
+                targets = emptyList(),
+                estimateMs = 60,
+                optional = false,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("config"),
+                outputs = listOf("document-paths"),
+            ),
+            DeepCliExportStep(
+                id = "parse-documents",
+                title = "Parse documents",
+                description = "Decode every document into the multi-target model.",
+                dependsOn = listOf("discover-documents"),
+                targets = emptyList(),
+                estimateMs = 180,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("document-paths"),
+                outputs = listOf("documents"),
+            ),
+            DeepCliExportStep(
+                id = "validate-documents",
+                title = "Validate documents",
+                description = "Run structural and value validation over all documents.",
+                dependsOn = listOf("parse-documents"),
+                targets = emptyList(),
+                estimateMs = 150,
+                optional = false,
+                retryable = false,
+                resource = "cpu",
+                inputs = listOf("documents"),
+                outputs = listOf("validation-report"),
+            ),
+            DeepCliExportStep(
+                id = "resolve-references",
+                title = "Resolve references",
+                description = "Resolve component, token and route references between documents.",
+                dependsOn = listOf("parse-documents"),
+                targets = emptyList(),
+                estimateMs = 120,
+                optional = false,
+                retryable = false,
+                resource = "cpu",
+                inputs = listOf("documents"),
+                outputs = listOf("resolved-documents"),
+            ),
+            DeepCliExportStep(
+                id = "plan-targets",
+                title = "Plan targets",
+                description = "Decide which targets and screens this export includes.",
+                dependsOn = listOf("load-config", "validate-documents"),
+                targets = emptyList(),
+                estimateMs = 50,
+                optional = false,
+                retryable = true,
+                resource = "",
+                inputs = listOf("config", "validation-report"),
+                outputs = listOf("target-plan"),
+            ),
+            DeepCliExportStep(
+                id = "generate-compose",
+                title = "Generate Compose",
+                description = "Generate Compose Multiplatform sources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("compose-mp"),
+                estimateMs = 420,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("compose-sources"),
+            ),
+            DeepCliExportStep(
+                id = "generate-flutter",
+                title = "Generate Flutter",
+                description = "Generate Flutter Dart sources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("flutter"),
+                estimateMs = 380,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("flutter-sources"),
+            ),
+            DeepCliExportStep(
+                id = "generate-react-native",
+                title = "Generate React Native",
+                description = "Generate React Native TypeScript sources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("react-native"),
+                estimateMs = 360,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("react-native-sources"),
+            ),
+            DeepCliExportStep(
+                id = "generate-react-web",
+                title = "Generate React Web",
+                description = "Generate React web TypeScript sources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("react-web"),
+                estimateMs = 340,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("react-web-sources"),
+            ),
+            DeepCliExportStep(
+                id = "generate-html",
+                title = "Generate HTML",
+                description = "Generate HTML and CSS files for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("html-css"),
+                estimateMs = 220,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("html-files"),
+            ),
+            DeepCliExportStep(
+                id = "generate-swiftui",
+                title = "Generate SwiftUI",
+                description = "Generate SwiftUI sources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("swiftui"),
+                estimateMs = 390,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("swiftui-sources"),
+            ),
+            DeepCliExportStep(
+                id = "generate-android-xml",
+                title = "Generate Android XML",
+                description = "Generate Android XML layouts and resources for planned screens.",
+                dependsOn = listOf("resolve-references", "plan-targets"),
+                targets = listOf("android-xml"),
+                estimateMs = 300,
+                optional = false,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("resolved-documents", "target-plan"),
+                outputs = listOf("android-xml-files"),
+            ),
+            DeepCliExportStep(
+                id = "format-kotlin",
+                title = "Format Kotlin",
+                description = "Apply Kotlin formatting to generated Compose sources.",
+                dependsOn = listOf("generate-compose"),
+                targets = listOf("compose-mp"),
+                estimateMs = 140,
+                optional = true,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("compose-sources"),
+                outputs = listOf("formatted-compose"),
+            ),
+            DeepCliExportStep(
+                id = "format-dart",
+                title = "Format Dart",
+                description = "Apply Dart formatting to generated Flutter sources.",
+                dependsOn = listOf("generate-flutter"),
+                targets = listOf("flutter"),
+                estimateMs = 120,
+                optional = true,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("flutter-sources"),
+                outputs = listOf("formatted-flutter"),
+            ),
+            DeepCliExportStep(
+                id = "format-typescript",
+                title = "Format TypeScript",
+                description = "Apply TypeScript formatting to generated React sources.",
+                dependsOn = listOf("generate-react-native", "generate-react-web"),
+                targets = listOf("react-native", "react-web"),
+                estimateMs = 160,
+                optional = true,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("react-sources"),
+                outputs = listOf("formatted-typescript"),
+            ),
+            DeepCliExportStep(
+                id = "check-generated",
+                title = "Check generated output",
+                description = "Verify generated files parse and match declared losses.",
+                dependsOn =
+                    listOf(
+                        "generate-compose",
+                        "generate-flutter",
+                        "generate-react-native",
+                        "generate-react-web",
+                        "generate-html",
+                        "generate-swiftui",
+                        "generate-android-xml",
+                    ),
+                targets = emptyList(),
+                estimateMs = 260,
+                optional = false,
+                retryable = false,
+                resource = "cpu",
+                inputs = listOf("generated-files"),
+                outputs = listOf("check-report"),
+            ),
+            DeepCliExportStep(
+                id = "collect-assets",
+                title = "Collect assets",
+                description = "Copy shared and target specific assets into the export tree.",
+                dependsOn = listOf("plan-targets"),
+                targets = emptyList(),
+                estimateMs = 200,
+                optional = true,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("target-plan"),
+                outputs = listOf("export-assets"),
+            ),
+            DeepCliExportStep(
+                id = "write-manifest",
+                title = "Write manifest",
+                description = "Write the export manifest listing files, targets and losses.",
+                dependsOn = listOf("check-generated", "collect-assets"),
+                targets = emptyList(),
+                estimateMs = 60,
+                optional = false,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("check-report", "export-assets"),
+                outputs = listOf("manifest"),
+            ),
+            DeepCliExportStep(
+                id = "compute-checksums",
+                title = "Compute checksums",
+                description = "Hash every exported file for integrity verification.",
+                dependsOn = listOf("write-manifest"),
+                targets = emptyList(),
+                estimateMs = 110,
+                optional = true,
+                retryable = true,
+                resource = "cpu",
+                inputs = listOf("manifest"),
+                outputs = listOf("checksums"),
+            ),
+            DeepCliExportStep(
+                id = "bundle-archive",
+                title = "Bundle archive",
+                description = "Pack the export tree into a distributable archive file.",
+                dependsOn = listOf("compute-checksums"),
+                targets = emptyList(),
+                estimateMs = 320,
+                optional = true,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("checksums"),
+                outputs = listOf("archive"),
+            ),
+            DeepCliExportStep(
+                id = "write-report",
+                title = "Write export report",
+                description = "Write the human readable export summary and diagnostics.",
+                dependsOn = listOf("check-generated"),
+                targets = emptyList(),
+                estimateMs = 70,
+                optional = true,
+                retryable = true,
+                resource = "disk",
+                inputs = listOf("check-report"),
+                outputs = listOf("export-report"),
+            ),
+            DeepCliExportStep(
+                id = "prune-stale",
+                title = "Prune stale files",
+                description = "Remove previously generated files that no longer exist.",
+                dependsOn = listOf("check-generated"),
+                targets = emptyList(),
+                estimateMs = 90,
+                optional = true,
+                retryable = false,
+                resource = "disk",
+                inputs = listOf("check-report"),
+                outputs = listOf("pruned-tree"),
+            ),
+            DeepCliExportStep(
+                id = "verify-bundle",
+                title = "Verify bundle",
+                description = "Reopen the archive and verify manifest and checksums match.",
+                dependsOn = listOf("bundle-archive"),
+                targets = emptyList(),
+                estimateMs = 150,
+                optional = true,
+                retryable = false,
+                resource = "disk",
+                inputs = listOf("archive"),
+                outputs = listOf("bundle-verification"),
+            ),
+            DeepCliExportStep(
+                id = "publish-artifacts",
+                title = "Publish artifacts",
+                description = "Upload the verified bundle to the configured artifact store.",
+                dependsOn = listOf("verify-bundle"),
+                targets = emptyList(),
+                estimateMs = 800,
+                optional = true,
+                retryable = true,
+                resource = "network",
+                inputs = listOf("archive", "bundle-verification"),
+                outputs = listOf("published-artifacts"),
+            ),
+            DeepCliExportStep(
+                id = "notify-complete",
+                title = "Notify completion",
+                description = "Send the completion notification with the export summary.",
+                dependsOn = listOf("write-report", "publish-artifacts"),
+                targets = emptyList(),
+                estimateMs = 120,
+                optional = true,
+                retryable = true,
+                resource = "network",
+                inputs = listOf("export-report", "published-artifacts"),
+                outputs = listOf("notification"),
+            ),
+        )
 
     /** Step with the given id, or null when unknown. */
     public fun byId(id: String): DeepCliExportStep? = steps.firstOrNull { it.id == id }
 
     /** Steps applying to one target slug, in declaration order. */
-    public fun stepsForTarget(target: String): List<DeepCliExportStep> =
-        steps.filter { it.appliesTo(target) }
+    public fun stepsForTarget(target: String): List<DeepCliExportStep> = steps.filter { it.appliesTo(target) }
 
     /** Target slugs mentioned by any step, sorted. */
-    public fun knownTargets(): List<String> =
-        steps.flatMap { it.targets }.distinct().sorted()
+    public fun knownTargets(): List<String> = steps.flatMap { it.targets }.distinct().sorted()
 
     /** Steps grouped by shared resource; blank resources are omitted. */
     public fun resources(): Map<String, List<DeepCliExportStep>> =
@@ -488,6 +495,7 @@ public object DeepCliExportCatalog {
     public fun findCycle(): List<String>? {
         val state = mutableMapOf<String, Int>()
         val stack = mutableListOf<String>()
+
         fun visit(id: String): List<String>? {
             state[id] = 1
             stack += id
@@ -499,6 +507,7 @@ public object DeepCliExportCatalog {
                             val start = stack.indexOf(dep)
                             return stack.subList(start, stack.size).toList() + dep
                         }
+
                         null -> {
                             val found = visit(dep)
                             if (found != null) return found
@@ -569,19 +578,25 @@ public object DeepCliExportCatalog {
         includeOptional: Boolean = true,
         skip: Set<String> = emptySet(),
     ): DeepCliExportPlan {
-        val selected = steps.filter { step ->
-            step.appliesTo(target) && (includeOptional || !step.optional) && step.id !in skip
-        }
+        val selected =
+            steps.filter { step ->
+                step.appliesTo(target) && (includeOptional || !step.optional) && step.id !in skip
+            }
         val selectedIds = selected.map { it.id }.toSet()
         val skipped = steps.map { it.id }.filter { it !in selectedIds }
         val downstream = mutableMapOf<String, Int>()
-        fun downstreamLength(id: String, visiting: Set<String>): Int {
+
+        fun downstreamLength(
+            id: String,
+            visiting: Set<String>,
+        ): Int {
             downstream[id]?.let { return it }
             if (id in visiting) return 0
             val step = selected.firstOrNull { it.id == id } ?: return 0
             val dependents = selected.filter { id in it.dependsOn }
-            val length = step.estimateMs +
-                (dependents.maxOfOrNull { downstreamLength(it.id, visiting + id) } ?: 0)
+            val length =
+                step.estimateMs +
+                    (dependents.maxOfOrNull { downstreamLength(it.id, visiting + id) } ?: 0)
             downstream[id] = length
             return length
         }
@@ -590,43 +605,54 @@ public object DeepCliExportCatalog {
         val ordered = mutableListOf<DeepCliExportStep>()
         val done = mutableSetOf<String>()
         while (remaining.isNotEmpty()) {
-            val ready = remaining.filter { step ->
-                step.dependsOn.all { it !in selectedIds || it in done }
-            }
+            val ready =
+                remaining.filter { step ->
+                    step.dependsOn.all { it !in selectedIds || it in done }
+                }
             if (ready.isEmpty()) break
-            val next = ready.sortedWith(
-                compareByDescending<DeepCliExportStep> { downstream[it.id] ?: 0 }.thenBy { it.id },
-            ).first()
+            val next =
+                ready
+                    .sortedWith(
+                        compareByDescending<DeepCliExportStep> { downstream[it.id] ?: 0 }.thenBy { it.id },
+                    ).first()
             ordered += next
             done += next.id
             remaining -= next
         }
         val depth = mutableMapOf<String, Int>()
         for (step in ordered) {
-            val depDepths = step.dependsOn
-                .filter { it in selectedIds }
-                .mapNotNull { depth[it] }
+            val depDepths =
+                step.dependsOn
+                    .filter { it in selectedIds }
+                    .mapNotNull { depth[it] }
             depth[step.id] = if (depDepths.isEmpty()) 0 else depDepths.max() + 1
         }
-        val waves = ordered.groupBy { depth[it.id] ?: 0 }
-            .entries.sortedBy { it.key }
-            .map { it.value }
+        val waves =
+            ordered
+                .groupBy { depth[it.id] ?: 0 }
+                .entries
+                .sortedBy { it.key }
+                .map { it.value }
         val bestChain = mutableMapOf<String, List<DeepCliExportStep>>()
         for (step in ordered) {
-            val depChains = step.dependsOn
-                .filter { it in selectedIds }
-                .mapNotNull { bestChain[it] }
+            val depChains =
+                step.dependsOn
+                    .filter { it in selectedIds }
+                    .mapNotNull { bestChain[it] }
             val longest = depChains.maxByOrNull { chain -> chain.sumOf { it.estimateMs } }
             bestChain[step.id] = (longest ?: emptyList()) + step
         }
-        val critical = bestChain.values
-            .maxByOrNull { chain -> chain.sumOf { it.estimateMs } } ?: emptyList()
-        val parallel = waves.sumOf { wave ->
-            val byResource = wave.groupBy { step ->
-                if (step.resource.isBlank()) "step:" + step.id else step.resource
+        val critical =
+            bestChain.values
+                .maxByOrNull { chain -> chain.sumOf { it.estimateMs } } ?: emptyList()
+        val parallel =
+            waves.sumOf { wave ->
+                val byResource =
+                    wave.groupBy { step ->
+                        if (step.resource.isBlank()) "step:" + step.id else step.resource
+                    }
+                byResource.values.maxOfOrNull { group -> group.sumOf { it.estimateMs } } ?: 0
             }
-            byResource.values.maxOfOrNull { group -> group.sumOf { it.estimateMs } } ?: 0
-        }
         return DeepCliExportPlan(
             steps = ordered,
             waves = waves,
@@ -639,8 +665,7 @@ public object DeepCliExportCatalog {
     }
 
     /** Sequential estimate for one target, optional steps included. */
-    public fun totalEstimateMs(target: String? = null): Int =
-        plan(target = target).totalEstimateMs
+    public fun totalEstimateMs(target: String? = null): Int = plan(target = target).totalEstimateMs
 }
 
 /**
@@ -653,7 +678,6 @@ public class DeepCliExportProgress(
     /** Plan being executed. */
     public val plan: DeepCliExportPlan,
 ) {
-
     private val doneIds = mutableSetOf<String>()
     private val failedIds = mutableSetOf<String>()
     private val blockedIds = mutableSetOf<String>()
@@ -698,14 +722,15 @@ public class DeepCliExportProgress(
     }
 
     /** Status word for one step: done, failed, blocked, ready or waiting. */
-    public fun statusOf(id: String): String = when {
-        id in doneIds -> "done"
-        id in failedIds -> "failed"
-        id in blockedIds -> "blocked"
-        readySteps().any { it.id == id } -> "ready"
-        plan.steps.any { it.id == id } -> "waiting"
-        else -> "unknown"
-    }
+    public fun statusOf(id: String): String =
+        when {
+            id in doneIds -> "done"
+            id in failedIds -> "failed"
+            id in blockedIds -> "blocked"
+            readySteps().any { it.id == id } -> "ready"
+            plan.steps.any { it.id == id } -> "waiting"
+            else -> "unknown"
+        }
 
     /** Weighted completion between 0.0 and 1.0 by step estimates. */
     public fun percentComplete(): Double {
@@ -721,8 +746,7 @@ public class DeepCliExportProgress(
             .sumOf { it.estimateMs }
 
     /** True when every step is done, failed or blocked. */
-    public fun isComplete(): Boolean =
-        plan.steps.all { it.id in doneIds || it.id in failedIds || it.id in blockedIds }
+    public fun isComplete(): Boolean = plan.steps.all { it.id in doneIds || it.id in failedIds || it.id in blockedIds }
 
     /** True when the plan finished with no failures or blocked steps. */
     public fun succeeded(): Boolean = isComplete() && failedIds.isEmpty() && blockedIds.isEmpty()

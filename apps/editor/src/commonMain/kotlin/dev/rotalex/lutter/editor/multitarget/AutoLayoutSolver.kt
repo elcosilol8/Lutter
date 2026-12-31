@@ -209,22 +209,30 @@ public object MtAutoLayoutSolver {
             val textSize = MtTextMeasure.measure(node.text, node.fontSize, maxWidth)
             val intrinsic = MtIntrinsicSizes.forKind(node.kind)
             return when (node.kind) {
-                "Text" -> textSize
-                "Button", "Chip" ->
+                "Text" -> {
+                    textSize
+                }
+
+                "Button", "Chip" -> {
                     MtSize(
                         max(intrinsic.width, textSize.width + 32.0),
                         max(intrinsic.height, textSize.height + 16.0),
                     )
-                "TextField" ->
+                }
+
+                "TextField" -> {
                     MtSize(
                         max(intrinsic.width, textSize.width + 24.0),
                         intrinsic.height,
                     )
-                else ->
+                }
+
+                else -> {
                     MtSize(
                         max(intrinsic.width, textSize.width),
                         max(intrinsic.height, textSize.height),
                     )
+                }
             }
         }
         return node.intrinsic ?: MtIntrinsicSizes.forKind(node.kind)
@@ -248,12 +256,14 @@ public object MtAutoLayoutSolver {
             }
         val content =
             when (layout.direction) {
-                MtLayoutDirection.VERTICAL ->
+                MtLayoutDirection.VERTICAL -> {
                     MtSize(
                         childSizes.maxOfOrNull { it.width } ?: 0.0,
                         mtStackExtent(childSizes.map { it.height }, layout.gap),
                     )
-                MtLayoutDirection.HORIZONTAL ->
+                }
+
+                MtLayoutDirection.HORIZONTAL -> {
                     if (layout.wrap && inner.hasBoundedWidth) {
                         wrappedSize(childSizes, layout.gap, inner.maxWidth)
                     } else {
@@ -262,7 +272,12 @@ public object MtAutoLayoutSolver {
                             childSizes.maxOfOrNull { it.height } ?: 0.0,
                         )
                     }
-                MtLayoutDirection.STACK -> mtMaxSize(childSizes)
+                }
+
+                MtLayoutDirection.STACK -> {
+                    mtMaxSize(childSizes)
+                }
+
                 MtLayoutDirection.GRID -> {
                     val columns = layout.gridColumns
                     val rows = mtGridRows(childSizes.size, columns)
@@ -318,15 +333,25 @@ public object MtAutoLayoutSolver {
         val children = orderedChildren(node, layout)
         if (children.isEmpty()) return emptyList()
         return when (layout.direction) {
-            MtLayoutDirection.VERTICAL -> arrangeLinear(node, layout, content, children, true, issues)
-            MtLayoutDirection.HORIZONTAL ->
+            MtLayoutDirection.VERTICAL -> {
+                arrangeLinear(node, layout, content, children, true, issues)
+            }
+
+            MtLayoutDirection.HORIZONTAL -> {
                 if (layout.wrap) {
                     arrangeWrapped(node, layout, content, children, issues)
                 } else {
                     arrangeLinear(node, layout, content, children, false, issues)
                 }
-            MtLayoutDirection.STACK -> arrangeStack(layout, content, children)
-            MtLayoutDirection.GRID -> arrangeGrid(layout, content, children)
+            }
+
+            MtLayoutDirection.STACK -> {
+                arrangeStack(layout, content, children)
+            }
+
+            MtLayoutDirection.GRID -> {
+                arrangeGrid(layout, content, children)
+            }
         }
     }
 
@@ -371,14 +396,22 @@ public object MtAutoLayoutSolver {
             val contentCross = if (vertical) measured[i].width else measured[i].height
             crossSizes[i] =
                 when {
-                    crossSizing.mode == MtSizeMode.FILL ->
+                    crossSizing.mode == MtSizeMode.FILL -> {
                         crossAvailable -
                             if (vertical) child.margin.horizontal else child.margin.vertical
-                    vertical && layout.alignH == MtAlignH.STRETCH ->
+                    }
+
+                    vertical && layout.alignH == MtAlignH.STRETCH -> {
                         crossAvailable - child.margin.horizontal
-                    !vertical && layout.alignV == MtAlignV.STRETCH ->
+                    }
+
+                    !vertical && layout.alignV == MtAlignV.STRETCH -> {
                         crossAvailable - child.margin.vertical
-                    else -> crossSizing.baseSize(contentCross)
+                    }
+
+                    else -> {
+                        crossSizing.baseSize(contentCross)
+                    }
                 }.coerceAtLeast(0.0)
         }
         var free = mainAvailable - usedMain
@@ -486,19 +519,31 @@ public object MtAutoLayoutSolver {
         if (count <= 0) return MtSpacing(0.0, gap)
         val usable = max(0.0, free)
         return when (arrangement) {
-            MtArrangement.START, MtArrangement.STRETCH -> MtSpacing(0.0, gap)
-            MtArrangement.CENTER -> MtSpacing(usable / 2.0, gap)
-            MtArrangement.END -> MtSpacing(usable, gap)
-            MtArrangement.SPACE_BETWEEN ->
+            MtArrangement.START, MtArrangement.STRETCH -> {
+                MtSpacing(0.0, gap)
+            }
+
+            MtArrangement.CENTER -> {
+                MtSpacing(usable / 2.0, gap)
+            }
+
+            MtArrangement.END -> {
+                MtSpacing(usable, gap)
+            }
+
+            MtArrangement.SPACE_BETWEEN -> {
                 if (count > 1) {
                     MtSpacing(0.0, gap + usable / (count - 1))
                 } else {
                     MtSpacing(0.0, gap)
                 }
+            }
+
             MtArrangement.SPACE_AROUND -> {
                 val unit = usable / count
                 MtSpacing(unit / 2.0, gap + unit)
             }
+
             MtArrangement.SPACE_EVENLY -> {
                 val unit = usable / (count + 1)
                 MtSpacing(unit, gap + unit)
@@ -563,20 +608,32 @@ public object MtAutoLayoutSolver {
             val x =
                 content.left + child.margin.left +
                     when (layout.alignH) {
-                        MtAlignH.START, MtAlignH.STRETCH -> 0.0
-                        MtAlignH.CENTER, MtAlignH.BASELINE ->
+                        MtAlignH.START, MtAlignH.STRETCH -> {
+                            0.0
+                        }
+
+                        MtAlignH.CENTER, MtAlignH.BASELINE -> {
                             max(0.0, (content.width - child.margin.horizontal - width) / 2.0)
-                        MtAlignH.END ->
+                        }
+
+                        MtAlignH.END -> {
                             max(0.0, content.width - child.margin.horizontal - width)
+                        }
                     }
             val y =
                 content.top + child.margin.top +
                     when (layout.alignV) {
-                        MtAlignV.TOP, MtAlignV.STRETCH -> 0.0
-                        MtAlignV.CENTER, MtAlignV.BASELINE ->
+                        MtAlignV.TOP, MtAlignV.STRETCH -> {
+                            0.0
+                        }
+
+                        MtAlignV.CENTER, MtAlignV.BASELINE -> {
                             max(0.0, (content.height - child.margin.vertical - height) / 2.0)
-                        MtAlignV.BOTTOM ->
+                        }
+
+                        MtAlignV.BOTTOM -> {
                             max(0.0, content.height - child.margin.vertical - height)
+                        }
                     }
             MtRect(x, y, width, height)
         }
@@ -718,13 +775,29 @@ public object MtAutoLayoutInference {
 
         fun spread(values: List<Double>): Double = (values.maxOrNull() ?: 0.0) - (values.minOrNull() ?: 0.0)
         return when {
-            spread(lefts) <= 1.0 -> MtAlignH.START
-            spread(centers) <= 1.0 -> MtAlignH.CENTER
-            spread(rights) <= 1.0 -> MtAlignH.END
-            spread(lefts) <= spread(centers) && spread(lefts) <= spread(rights) ->
+            spread(lefts) <= 1.0 -> {
                 MtAlignH.START
-            spread(centers) <= spread(rights) -> MtAlignH.CENTER
-            else -> MtAlignH.END
+            }
+
+            spread(centers) <= 1.0 -> {
+                MtAlignH.CENTER
+            }
+
+            spread(rights) <= 1.0 -> {
+                MtAlignH.END
+            }
+
+            spread(lefts) <= spread(centers) && spread(lefts) <= spread(rights) -> {
+                MtAlignH.START
+            }
+
+            spread(centers) <= spread(rights) -> {
+                MtAlignH.CENTER
+            }
+
+            else -> {
+                MtAlignH.END
+            }
         }
     }
 
@@ -735,13 +808,29 @@ public object MtAutoLayoutInference {
 
         fun spread(values: List<Double>): Double = (values.maxOrNull() ?: 0.0) - (values.minOrNull() ?: 0.0)
         return when {
-            spread(tops) <= 1.0 -> MtAlignV.TOP
-            spread(centers) <= 1.0 -> MtAlignV.CENTER
-            spread(bottoms) <= 1.0 -> MtAlignV.BOTTOM
-            spread(tops) <= spread(centers) && spread(tops) <= spread(bottoms) ->
+            spread(tops) <= 1.0 -> {
                 MtAlignV.TOP
-            spread(centers) <= spread(bottoms) -> MtAlignV.CENTER
-            else -> MtAlignV.BOTTOM
+            }
+
+            spread(centers) <= 1.0 -> {
+                MtAlignV.CENTER
+            }
+
+            spread(bottoms) <= 1.0 -> {
+                MtAlignV.BOTTOM
+            }
+
+            spread(tops) <= spread(centers) && spread(tops) <= spread(bottoms) -> {
+                MtAlignV.TOP
+            }
+
+            spread(centers) <= spread(bottoms) -> {
+                MtAlignV.CENTER
+            }
+
+            else -> {
+                MtAlignV.BOTTOM
+            }
         }
     }
 

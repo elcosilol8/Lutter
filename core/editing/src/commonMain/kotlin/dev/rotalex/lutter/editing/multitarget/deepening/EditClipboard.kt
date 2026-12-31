@@ -110,21 +110,45 @@ public object EdClipboardCodec {
      */
     public fun encodeValue(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "t:" + escape(value.value)
-            is MtValue.Number -> "n:" + encodeNumber(value.value)
-            is MtValue.Bool -> "b:" + value.value
-            is MtValue.Color -> "c:" + value.argb.toString(16)
-            is MtValue.TokenRef -> "k:" + escape(value.name)
-            is MtValue.Binding -> "d:" + escape(value.path)
-            is MtValue.ListValue ->
+            is MtValue.Text -> {
+                "t:" + escape(value.value)
+            }
+
+            is MtValue.Number -> {
+                "n:" + encodeNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                "b:" + value.value
+            }
+
+            is MtValue.Color -> {
+                "c:" + value.argb.toString(16)
+            }
+
+            is MtValue.TokenRef -> {
+                "k:" + escape(value.name)
+            }
+
+            is MtValue.Binding -> {
+                "d:" + escape(value.path)
+            }
+
+            is MtValue.ListValue -> {
                 value.items.joinToString(",", "l:[", "]") { encodeValue(it) }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .sortedBy { it.key }
                     .joinToString(",", "m:{", "}") {
                         escape(it.key) + "=" + encodeValue(it.value)
                     }
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     private fun encodeNumber(value: Double): String {
@@ -236,13 +260,21 @@ public object EdClipboardCodec {
         val nodeLines = mutableListOf<String>()
         for (line in lines.drop(1).dropLast(1)) {
             when {
-                line.startsWith("source=") ->
+                line.startsWith("source=") -> {
                     source = unescape(line.removePrefix("source="))
-                line.startsWith("copiedAt=") ->
+                }
+
+                line.startsWith("copiedAt=") -> {
                     copiedAt = line.removePrefix("copiedAt=").toLongOrNull() ?: 0L
-                line.startsWith("roots=") ->
+                }
+
+                line.startsWith("roots=") -> {
                     roots = line.removePrefix("roots=").toIntOrNull() ?: 0
-                else -> nodeLines.add(line)
+                }
+
+                else -> {
+                    nodeLines.add(line)
+                }
             }
         }
         val parsed =
@@ -323,8 +355,14 @@ public object EdClipboardCodec {
             val name = token.substring(0, separator)
             val rawValue = token.substring(separator + 1)
             when (name) {
-                "id" -> id = unescape(rawValue)
-                "slot" -> slot = unescape(rawValue)
+                "id" -> {
+                    id = unescape(rawValue)
+                }
+
+                "slot" -> {
+                    slot = unescape(rawValue)
+                }
+
                 else -> {
                     val value = decodeValue(rawValue) ?: return null
                     props.add(MtProp(name, value))
@@ -340,20 +378,38 @@ public object EdClipboardCodec {
      */
     public fun decodeValue(raw: String): MtValue? {
         return when {
-            raw == "null" -> MtValue.Null
-            raw.startsWith("t:") -> MtValue.Text(unescape(raw.substring(2)))
-            raw.startsWith("n:") ->
+            raw == "null" -> {
+                MtValue.Null
+            }
+
+            raw.startsWith("t:") -> {
+                MtValue.Text(unescape(raw.substring(2)))
+            }
+
+            raw.startsWith("n:") -> {
                 raw.substring(2).toDoubleOrNull()?.let { MtValue.Number(it) }
-            raw.startsWith("b:") ->
+            }
+
+            raw.startsWith("b:") -> {
                 when (raw.substring(2)) {
                     "true" -> MtValue.Bool(true)
                     "false" -> MtValue.Bool(false)
                     else -> null
                 }
-            raw.startsWith("c:") ->
+            }
+
+            raw.startsWith("c:") -> {
                 raw.substring(2).toLongOrNull(16)?.let { MtValue.Color(it) }
-            raw.startsWith("k:") -> MtValue.TokenRef(unescape(raw.substring(2)))
-            raw.startsWith("d:") -> MtValue.Binding(unescape(raw.substring(2)))
+            }
+
+            raw.startsWith("k:") -> {
+                MtValue.TokenRef(unescape(raw.substring(2)))
+            }
+
+            raw.startsWith("d:") -> {
+                MtValue.Binding(unescape(raw.substring(2)))
+            }
+
             raw.startsWith("l:[") && raw.endsWith("]") -> {
                 val inner = raw.substring(3, raw.length - 1)
                 if (inner.isEmpty()) {
@@ -367,6 +423,7 @@ public object EdClipboardCodec {
                     }
                 }
             }
+
             raw.startsWith("m:{") && raw.endsWith("}") -> {
                 val inner = raw.substring(3, raw.length - 1)
                 if (inner.isEmpty()) {
@@ -385,7 +442,10 @@ public object EdClipboardCodec {
                     MtValue.MapValue(entries)
                 }
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -426,21 +486,25 @@ public object EdClipboardCodec {
                     current.append(ch).append(raw[index + 1])
                     index += 2
                 }
+
                 ch == '[' || ch == '{' -> {
                     depth += 1
                     current.append(ch)
                     index += 1
                 }
+
                 ch == ']' || ch == '}' -> {
                     depth -= 1
                     current.append(ch)
                     index += 1
                 }
+
                 ch == ',' && depth == 0 -> {
                     result.add(current.toString())
                     current.clear()
                     index += 1
                 }
+
                 else -> {
                     current.append(ch)
                     index += 1

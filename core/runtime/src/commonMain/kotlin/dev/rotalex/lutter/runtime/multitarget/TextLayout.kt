@@ -140,21 +140,34 @@ public class MtDeterministicTextMeasurer : MtTextMeasurer {
     public fun charWidthFactor(char: Char): Double =
         when {
             char == ' ' -> 0.28
+
             char == '\t' -> 1.12
+
             char in NARROW -> 0.30
+
             char in SLIM -> 0.38
+
             char in WIDE -> 0.92
+
             char in EXTRA_WIDE -> 1.05
+
             char.isDigit() -> 0.56
+
             char.isUpperCase() -> 0.72
+
             char.code in 0x1100..0x115F ||
                 char.code in 0x2E80..0x9FFF ||
                 char.code in 0xAC00..0xD7A3 ||
                 char.code in 0xF900..0xFAFF -> 1.0
+
             char.code in 0x1F300..0x1FAFF || char.code in 0x2600..0x27BF -> 1.0
+
             char.code in 0x0590..0x05FF || char.code in 0x0600..0x06FF -> 0.55
+
             char.code in 0x0400..0x04FF -> 0.58
+
             char.isLetter() -> 0.54
+
             else -> 0.50
         }
 

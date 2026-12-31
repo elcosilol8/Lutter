@@ -143,13 +143,23 @@ public object HcCssTokens {
     /** Token names referenced by a value tree. */
     public fun referencedTokens(value: MtValue): Set<String> =
         when (value) {
-            is MtValue.TokenRef -> setOf(value.name)
-            is MtValue.ListValue -> value.items.flatMap { referencedTokens(it) }.toSet()
-            is MtValue.MapValue ->
+            is MtValue.TokenRef -> {
+                setOf(value.name)
+            }
+
+            is MtValue.ListValue -> {
+                value.items.flatMap { referencedTokens(it) }.toSet()
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values
                     .flatMap { referencedTokens(it) }
                     .toSet()
-            else -> emptySet()
+            }
+
+            else -> {
+                emptySet()
+            }
         }
 
     /** Tokens referenced by a document but not defined in its theme. */

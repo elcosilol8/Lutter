@@ -198,6 +198,7 @@ public object FlutterScreens {
                 writer.line("final state = context.watch<AppState>();")
                 writer.line("return $returnCode;")
             }
+
             scope.usesState &&
                 context.options.stateStrategy == FlutterStateStrategy.VALUE_NOTIFIER -> {
                 val fields = context.statePlan.fields
@@ -221,7 +222,10 @@ public object FlutterScreens {
                     writer.line(");")
                 }
             }
-            else -> writer.line("return $returnCode;")
+
+            else -> {
+                writer.line("return $returnCode;")
+            }
         }
     }
 

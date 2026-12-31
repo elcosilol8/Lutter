@@ -145,7 +145,10 @@ public object HtmlA11y {
             attrs["aria-disabled"] = "true"
         }
         when (node.kind) {
-            "Switch" -> attrs["aria-checked"] = HtmlValues.bool(node, "checked").toString()
+            "Switch" -> {
+                attrs["aria-checked"] = HtmlValues.bool(node, "checked").toString()
+            }
+
             "Chip" -> {
                 if (HtmlValues.has(node, "checked") || HtmlValues.has(node, "selected")) {
                     attrs["aria-checked"] =
@@ -153,6 +156,7 @@ public object HtmlA11y {
                 }
                 if (HtmlValues.bool(node, "pressed")) attrs["aria-pressed"] = "true"
             }
+
             "Progress" -> {
                 val min = HtmlValues.number(node, "min") ?: 0.0
                 val max = HtmlValues.number(node, "max") ?: 1.0
@@ -165,26 +169,37 @@ public object HtmlA11y {
                     attrs["aria-valuetext"] = HtmlValues.formatNumber(percent) + "%"
                 }
             }
+
             "Slider" -> {
                 val min = HtmlValues.number(node, "min") ?: 0.0
                 val max = HtmlValues.number(node, "max") ?: 100.0
                 attrs["aria-valuemin"] = HtmlValues.formatNumber(min)
                 attrs["aria-valuemax"] = HtmlValues.formatNumber(max)
             }
+
             "Dialog" -> {
                 attrs["aria-modal"] = HtmlValues.bool(node, "modal", true).toString()
                 label?.let { attrs["aria-label"] = it }
             }
+
             "Tabs" -> {
                 attrs["aria-orientation"] =
                     if (HtmlValues.string(node, "orientation") == "vertical") "vertical" else "horizontal"
             }
-            "TopBar", "BottomBar" -> label?.let { attrs["aria-label"] = it }
+
+            "TopBar", "BottomBar" -> {
+                label?.let { attrs["aria-label"] = it }
+            }
+
             "Badge" -> {
                 attrs["aria-live"] = "polite"
                 label?.let { attrs["aria-label"] = it }
             }
-            "List" -> label?.let { attrs["aria-label"] = it }
+
+            "List" -> {
+                label?.let { attrs["aria-label"] = it }
+            }
+
             "Grid" -> {
                 HtmlValues.number(node, "columns")?.let {
                     attrs["aria-colcount"] = it.toInt().toString()

@@ -33,32 +33,81 @@ public object SwValues {
     /** Swift expression for any IR value. */
     public fun expr(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> SwNames.stringLiteral(value.value)
-            is MtValue.Number -> number(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> color(value.argb)
-            is MtValue.TokenRef -> "LutterTheme." + SwNames.tokenName(value.name)
-            is MtValue.Binding -> SwExpr.reference(value.path)
-            is MtValue.ListValue -> "[" + value.items.joinToString(", ") { expr(it) } + "]"
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                SwNames.stringLiteral(value.value)
+            }
+
+            is MtValue.Number -> {
+                number(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                color(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                "LutterTheme." + SwNames.tokenName(value.name)
+            }
+
+            is MtValue.Binding -> {
+                SwExpr.reference(value.path)
+            }
+
+            is MtValue.ListValue -> {
+                "[" + value.items.joinToString(", ") { expr(it) } + "]"
+            }
+
+            is MtValue.MapValue -> {
                 "[" +
                     value.entries.entries.joinToString(", ") { (key, entry) ->
                         SwNames.stringLiteral(key) + ": " + expr(entry)
                     } + "]"
-            MtValue.Null -> "nil"
+            }
+
+            MtValue.Null -> {
+                "nil"
+            }
         }
 
     /** Font weight expression for a text value. */
     public fun fontWeight(raw: String): String =
         when (raw.trim().lowercase()) {
-            "thin" -> ".thin"
-            "extralight" -> ".ultraLight"
-            "light" -> ".light"
-            "medium" -> ".medium"
-            "semibold" -> ".semibold"
-            "bold" -> ".bold"
-            "extrabold" -> ".heavy"
-            "black" -> ".black"
+            "thin" -> {
+                ".thin"
+            }
+
+            "extralight" -> {
+                ".ultraLight"
+            }
+
+            "light" -> {
+                ".light"
+            }
+
+            "medium" -> {
+                ".medium"
+            }
+
+            "semibold" -> {
+                ".semibold"
+            }
+
+            "bold" -> {
+                ".bold"
+            }
+
+            "extrabold" -> {
+                ".heavy"
+            }
+
+            "black" -> {
+                ".black"
+            }
+
             else -> {
                 val numeric = raw.trim().toIntOrNull()
                 when {

@@ -18,10 +18,10 @@ public data class DeepXmlGoldenResult(
     val diff: String = "",
 ) {
     /**
- * Deterministic ordering and golden file comparison for generated Android XML.
- *
- * Human readable summary suitable for a test failure message.
- */
+     * Deterministic ordering and golden file comparison for generated Android XML.
+     *
+     * Human readable summary suitable for a test failure message.
+     */
     public fun describe(): String =
         if (matches) {
             "Golden XML matches."
@@ -118,10 +118,12 @@ public fun deepXmlUnifiedDiff(
                 i += 1
                 j += 1
             }
+
             table[i + 1][j] >= table[i][j + 1] -> {
                 operations += '-' to expectedLines[i]
                 i += 1
             }
+
             else -> {
                 operations += '+' to actualLines[j]
                 j += 1

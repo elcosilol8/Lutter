@@ -231,6 +231,7 @@ public object MtSnapshotCodec {
                         ),
                     )
                 }
+
                 "viewport" -> {
                     val parts = rest.split(' ')
                     val width = parts.getOrNull(0)?.toDoubleOrNull()
@@ -239,7 +240,11 @@ public object MtSnapshotCodec {
                         runtime.resize(MtSize(width, height))
                     }
                 }
-                "nav" -> navLines += unescapeMtText(rest)
+
+                "nav" -> {
+                    navLines += unescapeMtText(rest)
+                }
+
                 "state" -> {
                     val split = rest.indexOf(' ')
                     if (split > 0) {

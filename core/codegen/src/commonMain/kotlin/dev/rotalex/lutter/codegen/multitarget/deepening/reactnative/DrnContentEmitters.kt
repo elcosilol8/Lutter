@@ -105,11 +105,26 @@ public object DrnTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "normal" -> "'normal'"
-                    "medium" -> "'500'"
-                    "semibold" -> "'600'"
-                    "bold" -> "'bold'"
-                    "black" -> "'900'"
+                    "normal" -> {
+                        "'normal'"
+                    }
+
+                    "medium" -> {
+                        "'500'"
+                    }
+
+                    "semibold" -> {
+                        "'600'"
+                    }
+
+                    "bold" -> {
+                        "'bold'"
+                    }
+
+                    "black" -> {
+                        "'900'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -149,10 +164,22 @@ public object DrnTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "'left'"
-                    "center" -> "'center'"
-                    "end" -> "'right'"
-                    "justify" -> "'justify'"
+                    "start" -> {
+                        "'left'"
+                    }
+
+                    "center" -> {
+                        "'center'"
+                    }
+
+                    "end" -> {
+                        "'right'"
+                    }
+
+                    "justify" -> {
+                        "'justify'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -193,10 +220,22 @@ public object DrnTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "clip" -> "'clip'"
-                    "ellipsis" -> "'tail'"
-                    "fade" -> "'clip'"
-                    "visible" -> "'clip'"
+                    "clip" -> {
+                        "'clip'"
+                    }
+
+                    "ellipsis" -> {
+                        "'tail'"
+                    }
+
+                    "fade" -> {
+                        "'clip'"
+                    }
+
+                    "visible" -> {
+                        "'clip'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -261,9 +300,18 @@ public object DrnTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "'none'"
-                    "underline" -> "'underline'"
-                    "linethrough" -> "'line-through'"
+                    "none" -> {
+                        "'none'"
+                    }
+
+                    "underline" -> {
+                        "'underline'"
+                    }
+
+                    "linethrough" -> {
+                        "'line-through'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -548,8 +596,14 @@ public object DrnImageEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "eager" -> "undefined"
-                    "lazy" -> "undefined"
+                    "eager" -> {
+                        "undefined"
+                    }
+
+                    "lazy" -> {
+                        "undefined"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -1429,8 +1483,14 @@ public object DrnProgressEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "small" -> "'small'"
-                    "large" -> "'large'"
+                    "small" -> {
+                        "'small'"
+                    }
+
+                    "large" -> {
+                        "'large'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -1785,10 +1845,22 @@ public object DrnAvatarEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "online" -> "'online'"
-                    "away" -> "'away'"
-                    "offline" -> "'offline'"
-                    "busy" -> "'busy'"
+                    "online" -> {
+                        "'online'"
+                    }
+
+                    "away" -> {
+                        "'away'"
+                    }
+
+                    "offline" -> {
+                        "'offline'"
+                    }
+
+                    "busy" -> {
+                        "'busy'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

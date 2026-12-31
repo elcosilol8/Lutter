@@ -279,12 +279,19 @@ public object DpDimensionResolver {
         context: DpDimensionContext,
     ): Double =
         when (dimension) {
-            is DpDimension.Fixed -> maxOf(0.0, dimension.value)
-            is DpDimension.Percent ->
+            is DpDimension.Fixed -> {
+                maxOf(0.0, dimension.value)
+            }
+
+            is DpDimension.Percent -> {
                 finiteBase(context.parentSize, context) * dimension.fraction
-            is DpDimension.FractionOfRemaining ->
+            }
+
+            is DpDimension.FractionOfRemaining -> {
                 finiteBase(context.remaining, context) * dimension.fraction
-            is DpDimension.Aspect ->
+            }
+
+            is DpDimension.Aspect -> {
                 if (dimension.ratio <= 0.0) {
                     context.maxContent
                 } else if (context.isHorizontal) {
@@ -292,26 +299,49 @@ public object DpDimensionResolver {
                 } else {
                     context.otherAxisSize / dimension.ratio
                 }
-            DpDimension.MinContent -> context.minContent
-            DpDimension.MaxContent -> context.maxContent
-            DpDimension.FitContent -> fitContent(context)
-            DpDimension.Fill -> finiteBase(context.available, context)
-            DpDimension.Auto -> context.maxContent
+            }
+
+            DpDimension.MinContent -> {
+                context.minContent
+            }
+
+            DpDimension.MaxContent -> {
+                context.maxContent
+            }
+
+            DpDimension.FitContent -> {
+                fitContent(context)
+            }
+
+            DpDimension.Fill -> {
+                finiteBase(context.available, context)
+            }
+
+            DpDimension.Auto -> {
+                context.maxContent
+            }
+
             is DpDimension.Clamped -> {
                 var value = resolve(dimension.inner, context)
                 dimension.min?.let { value = maxOf(value, resolve(it, context)) }
                 dimension.max?.let { value = minOf(value, resolve(it, context)) }
                 maxOf(0.0, value)
             }
-            is DpDimension.Sum ->
+
+            is DpDimension.Sum -> {
                 resolve(dimension.first, context) + resolve(dimension.second, context)
-            is DpDimension.Difference ->
+            }
+
+            is DpDimension.Difference -> {
                 maxOf(
                     0.0,
                     resolve(dimension.first, context) - resolve(dimension.second, context),
                 )
-            is DpDimension.Scaled ->
+            }
+
+            is DpDimension.Scaled -> {
                 maxOf(0.0, resolve(dimension.inner, context) * dimension.factor)
+            }
         }
 
     private fun finiteBase(
@@ -337,16 +367,31 @@ public object DpDimensionResolver {
      */
     public fun dependsOnParent(dimension: DpDimension): Boolean =
         when (dimension) {
-            is DpDimension.Percent -> true
-            is DpDimension.Clamped ->
+            is DpDimension.Percent -> {
+                true
+            }
+
+            is DpDimension.Clamped -> {
                 dependsOnParent(dimension.inner) ||
                     (dimension.min?.let { dependsOnParent(it) } ?: false) ||
                     (dimension.max?.let { dependsOnParent(it) } ?: false)
-            is DpDimension.Sum -> dependsOnParent(dimension.first) || dependsOnParent(dimension.second)
-            is DpDimension.Difference ->
+            }
+
+            is DpDimension.Sum -> {
                 dependsOnParent(dimension.first) || dependsOnParent(dimension.second)
-            is DpDimension.Scaled -> dependsOnParent(dimension.inner)
-            else -> false
+            }
+
+            is DpDimension.Difference -> {
+                dependsOnParent(dimension.first) || dependsOnParent(dimension.second)
+            }
+
+            is DpDimension.Scaled -> {
+                dependsOnParent(dimension.inner)
+            }
+
+            else -> {
+                false
+            }
         }
 
     /**
@@ -356,13 +401,29 @@ public object DpDimensionResolver {
         when (dimension) {
             DpDimension.MinContent, DpDimension.MaxContent, DpDimension.FitContent,
             DpDimension.Auto,
-            -> true
-            is DpDimension.Clamped -> dependsOnContent(dimension.inner)
-            is DpDimension.Sum -> dependsOnContent(dimension.first) || dependsOnContent(dimension.second)
-            is DpDimension.Difference ->
+            -> {
+                true
+            }
+
+            is DpDimension.Clamped -> {
+                dependsOnContent(dimension.inner)
+            }
+
+            is DpDimension.Sum -> {
                 dependsOnContent(dimension.first) || dependsOnContent(dimension.second)
-            is DpDimension.Scaled -> dependsOnContent(dimension.inner)
-            else -> false
+            }
+
+            is DpDimension.Difference -> {
+                dependsOnContent(dimension.first) || dependsOnContent(dimension.second)
+            }
+
+            is DpDimension.Scaled -> {
+                dependsOnContent(dimension.inner)
+            }
+
+            else -> {
+                false
+            }
         }
 
     /**
@@ -374,33 +435,57 @@ public object DpDimensionResolver {
         val text = raw.trim().lowercase()
         if (text.isEmpty()) return null
         return when {
-            text == "auto" -> DpDimension.Auto
-            text == "min-content" -> DpDimension.MinContent
-            text == "max-content" -> DpDimension.MaxContent
-            text == "fit-content" -> DpDimension.FitContent
-            text == "fill" -> DpDimension.Fill
-            text.endsWith("%") ->
+            text == "auto" -> {
+                DpDimension.Auto
+            }
+
+            text == "min-content" -> {
+                DpDimension.MinContent
+            }
+
+            text == "max-content" -> {
+                DpDimension.MaxContent
+            }
+
+            text == "fit-content" -> {
+                DpDimension.FitContent
+            }
+
+            text == "fill" -> {
+                DpDimension.Fill
+            }
+
+            text.endsWith("%") -> {
                 text
                     .dropLast(1)
                     .toDoubleOrNull()
                     ?.let { DpDimension.Percent(it / 100.0) }
-            text.endsWith("fr") ->
+            }
+
+            text.endsWith("fr") -> {
                 text
                     .dropLast(2)
                     .toDoubleOrNull()
                     ?.let { DpDimension.FractionOfRemaining(it) }
+            }
+
             text.contains("/") -> {
                 val parts = text.split("/")
                 val w = parts.getOrNull(0)?.trim()?.toDoubleOrNull()
                 val h = parts.getOrNull(1)?.trim()?.toDoubleOrNull()
                 if (w != null && h != null && h != 0.0) DpDimension.Aspect(w / h) else null
             }
-            text.endsWith("dp") ->
+
+            text.endsWith("dp") -> {
                 text
                     .dropLast(2)
                     .toDoubleOrNull()
                     ?.let { DpDimension.Fixed(it) }
-            else -> text.toDoubleOrNull()?.let { DpDimension.Fixed(it) }
+            }
+
+            else -> {
+                text.toDoubleOrNull()?.let { DpDimension.Fixed(it) }
+            }
         }
     }
 
@@ -739,14 +824,17 @@ public object DpAspectSolver {
                     w = maxH * ratio
                 }
             }
+
             maxW != null -> {
                 w = maxW
                 h = maxW / ratio
             }
+
             maxH != null -> {
                 h = maxH
                 w = maxH * ratio
             }
+
             else -> {
                 w = constraints.width.preferred ?: constraints.width.min
                 h = w / ratio

@@ -38,9 +38,18 @@ public fun deserializeFingerprint(text: String): DocumentFingerprint? {
     val units = LinkedHashMap<String, BuildUnit>()
     for (line in lines.drop(1)) {
         when {
-            line.startsWith("document=") -> documentId = urlDecode(line.drop(9))
-            line.startsWith("schema=") -> schema = line.drop(7).toIntOrNull() ?: return null
-            line.startsWith("hash=") -> hash = line.drop(5)
+            line.startsWith("document=") -> {
+                documentId = urlDecode(line.drop(9))
+            }
+
+            line.startsWith("schema=") -> {
+                schema = line.drop(7).toIntOrNull() ?: return null
+            }
+
+            line.startsWith("hash=") -> {
+                hash = line.drop(5)
+            }
+
             line.startsWith("unit=") -> {
                 val parts = line.drop(5).split('|')
                 if (parts.size < 5) return null
@@ -61,7 +70,10 @@ public fun deserializeFingerprint(text: String): DocumentFingerprint? {
                         dependencies = dependencies,
                     )
             }
-            else -> return null
+
+            else -> {
+                return null
+            }
         }
     }
     if (documentId.isEmpty() || hash.isEmpty()) return null
@@ -133,8 +145,14 @@ public fun deserializeCacheManifest(text: String): CacheManifest? {
     val entries = mutableListOf<CacheManifestEntry>()
     for (line in lines.drop(1)) {
         when {
-            line.startsWith("generator=") -> generator = urlDecode(line.drop(10))
-            line.startsWith("integrity=") -> integrity = line.drop(10)
+            line.startsWith("generator=") -> {
+                generator = urlDecode(line.drop(10))
+            }
+
+            line.startsWith("integrity=") -> {
+                integrity = line.drop(10)
+            }
+
             line.startsWith("entry=") -> {
                 val parts = line.drop(6).split('|')
                 if (parts.size < 4) return null
@@ -146,7 +164,10 @@ public fun deserializeCacheManifest(text: String): CacheManifest? {
                         storedAtMillis = parts[3].toLongOrNull() ?: return null,
                     )
             }
-            else -> return null
+
+            else -> {
+                return null
+            }
         }
     }
     val manifest = CacheManifest(entries, generator)
@@ -219,7 +240,7 @@ public data class PluginLockfile(
         for (entry in entries) {
             val pkg = byId[entry.pluginId]
             when {
-                pkg == null ->
+                pkg == null -> {
                     diagnostics +=
                         PluginDiagnostic(
                             "PLUGIN_LOCK_MISSING",
@@ -227,7 +248,9 @@ public data class PluginLockfile(
                             "Locked plugin " + entry.pluginId + " is not present",
                             entry.pluginId,
                         )
-                pkg.manifest.version != entry.version ->
+                }
+
+                pkg.manifest.version != entry.version -> {
                     diagnostics +=
                         PluginDiagnostic(
                             "PLUGIN_LOCK_VERSION",
@@ -236,7 +259,9 @@ public data class PluginLockfile(
                                 " does not match lock " + entry.version,
                             entry.pluginId,
                         )
-                pkg.manifest.hash() != entry.manifestHash ->
+                }
+
+                pkg.manifest.hash() != entry.manifestHash -> {
                     diagnostics +=
                         PluginDiagnostic(
                             "PLUGIN_LOCK_MANIFEST_HASH",
@@ -244,7 +269,9 @@ public data class PluginLockfile(
                             "Plugin " + entry.pluginId + " manifest hash differs from lock",
                             entry.pluginId,
                         )
-                pkg.payloadHash != entry.payloadHash ->
+                }
+
+                pkg.payloadHash != entry.payloadHash -> {
                     diagnostics +=
                         PluginDiagnostic(
                             "PLUGIN_LOCK_PAYLOAD_HASH",
@@ -252,6 +279,7 @@ public data class PluginLockfile(
                             "Plugin " + entry.pluginId + " payload hash differs from lock",
                             entry.pluginId,
                         )
+                }
             }
         }
         for (pkg in packages) {
@@ -300,14 +328,20 @@ public fun parseLockfile(text: String): PluginLockfile? {
     val entries = mutableListOf<PluginLockfile.LockEntry>()
     for (line in lines.drop(1)) {
         when {
-            line.startsWith("hostApi=") -> hostApi = SemVer.parse(line.drop(8)) ?: return null
+            line.startsWith("hostApi=") -> {
+                hostApi = SemVer.parse(line.drop(8)) ?: return null
+            }
+
             line.startsWith("plugin=") -> {
                 val parts = line.drop(7).split('|')
                 if (parts.size < 4) return null
                 val version = SemVer.parse(parts[1]) ?: return null
                 entries += PluginLockfile.LockEntry(urlDecode(parts[0]), version, parts[2], parts[3])
             }
-            else -> return null
+
+            else -> {
+                return null
+            }
         }
     }
     val resolvedHost = hostApi ?: return null

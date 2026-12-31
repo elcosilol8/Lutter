@@ -15,10 +15,12 @@ public object HcNames {
                     out.append(ch.lowercaseChar())
                     previousLower = false
                 }
+
                 ch.isLetterOrDigit() -> {
                     out.append(ch.lowercaseChar())
                     previousLower = ch.isLowerCase() || ch.isDigit()
                 }
+
                 else -> {
                     if (out.isNotEmpty() && out.last() != '-') out.append('-')
                     previousLower = false

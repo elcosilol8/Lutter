@@ -14,10 +14,10 @@ public data class DeepXmlStyle(
     val items: Map<String, String> = emptyMap(),
 ) {
     /**
- * Style, theme, shape drawable and selector drawable emission for Android XML.
- *
- * Parent implied by the dotted name, for example `Widget.Button` implies `Widget`.
- */
+     * Style, theme, shape drawable and selector drawable emission for Android XML.
+     *
+     * Parent implied by the dotted name, for example `Widget.Button` implies `Widget`.
+     */
     val impliedParent: String
         get() = name.substringBeforeLast('.', "")
 

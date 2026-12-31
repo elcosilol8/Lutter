@@ -33,7 +33,10 @@ internal fun androidColorValueAttr(
     ctx: AndroidEmitContext,
 ): String =
     when (value) {
-        is MtValue.Color -> ctx.resources.colorRef(value.argb)
+        is MtValue.Color -> {
+            ctx.resources.colorRef(value.argb)
+        }
+
         is MtValue.Text -> {
             val parsed = androidParseHexColor(value.value)
             if (parsed != null) {
@@ -42,9 +45,18 @@ internal fun androidColorValueAttr(
                 ctx.resources.tokenColorRef(value.value)
             }
         }
-        is MtValue.TokenRef -> ctx.resources.tokenColorRef(value.name)
-        is MtValue.Binding -> "?attr/colorPrimary"
-        else -> "?attr/colorPrimary"
+
+        is MtValue.TokenRef -> {
+            ctx.resources.tokenColorRef(value.name)
+        }
+
+        is MtValue.Binding -> {
+            "?attr/colorPrimary"
+        }
+
+        else -> {
+            "?attr/colorPrimary"
+        }
     }
 
 /** Attribute value for a dimension property, or null when absent. */
@@ -66,7 +78,10 @@ internal fun androidDimenValueAttr(
     ctx: AndroidEmitContext,
 ): String =
     when (value) {
-        is MtValue.Number -> androidDp(value.value)
+        is MtValue.Number -> {
+            androidDp(value.value)
+        }
+
         is MtValue.Text -> {
             val numeric =
                 value.value
@@ -75,9 +90,18 @@ internal fun androidDimenValueAttr(
                     .toDoubleOrNull()
             if (numeric != null) androidDp(numeric) else ctx.resources.tokenDimenRef(value.value)
         }
-        is MtValue.TokenRef -> ctx.resources.tokenDimenRef(value.name)
-        is MtValue.Binding -> "0dp"
-        else -> "0dp"
+
+        is MtValue.TokenRef -> {
+            ctx.resources.tokenDimenRef(value.name)
+        }
+
+        is MtValue.Binding -> {
+            "0dp"
+        }
+
+        else -> {
+            "0dp"
+        }
     }
 
 /** Insets sides resolved from a number, list or map property. */
@@ -93,8 +117,14 @@ internal data class AndroidInsets(
 /** Resolves insets from one IR value. */
 internal fun androidInsetsOf(value: MtValue?): AndroidInsets =
     when (value) {
-        is MtValue.Number -> AndroidInsets(all = value.value)
-        is MtValue.TokenRef -> AndroidInsets(token = value.name)
+        is MtValue.Number -> {
+            AndroidInsets(all = value.value)
+        }
+
+        is MtValue.TokenRef -> {
+            AndroidInsets(token = value.name)
+        }
+
         is MtValue.Text -> {
             val numeric =
                 value.value
@@ -103,21 +133,33 @@ internal fun androidInsetsOf(value: MtValue?): AndroidInsets =
                     .toDoubleOrNull()
             if (numeric != null) AndroidInsets(all = numeric) else AndroidInsets(token = value.value)
         }
+
         is MtValue.ListValue -> {
             val numbers = value.items.map { (it as? MtValue.Number)?.value }
             when (numbers.size) {
-                0 -> AndroidInsets()
-                1 -> AndroidInsets(all = numbers[0])
-                2 -> AndroidInsets(start = numbers[0], end = numbers[0], top = numbers[1], bottom = numbers[1])
-                else ->
+                0 -> {
+                    AndroidInsets()
+                }
+
+                1 -> {
+                    AndroidInsets(all = numbers[0])
+                }
+
+                2 -> {
+                    AndroidInsets(start = numbers[0], end = numbers[0], top = numbers[1], bottom = numbers[1])
+                }
+
+                else -> {
                     AndroidInsets(
                         start = numbers.getOrNull(0),
                         top = numbers.getOrNull(1),
                         end = numbers.getOrNull(2),
                         bottom = numbers.getOrNull(3),
                     )
+                }
             }
         }
+
         is MtValue.MapValue -> {
             fun side(vararg names: String): Double? {
                 for (name in names) {
@@ -136,7 +178,10 @@ internal fun androidInsetsOf(value: MtValue?): AndroidInsets =
                 all = side("all"),
             )
         }
-        else -> AndroidInsets()
+
+        else -> {
+            AndroidInsets()
+        }
     }
 
 /** Text attribute value, extracted to a string resource when enabled. */
@@ -149,18 +194,30 @@ internal fun androidTextAttr(
     for (name in names) {
         val value = node.prop(name) ?: continue
         return when (value) {
-            is MtValue.Text ->
+            is MtValue.Text -> {
                 ctx.resources.stringRef(
                     value.value,
                     node.id.value + "_" + name,
                 )
-            is MtValue.Number -> androidFormatNumber(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Binding ->
+            }
+
+            is MtValue.Number -> {
+                androidFormatNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Binding -> {
                 default?.let {
                     ctx.resources.stringRef(it, node.id.value + "_" + name)
                 } ?: ""
-            else -> default ?: ""
+            }
+
+            else -> {
+                default ?: ""
+            }
         }
     }
     return default?.let { ctx.resources.stringRef(it, node.id.value + "_text") }
@@ -193,8 +250,11 @@ internal fun androidTextStyleAttr(node: MtNode): Pair<String, String?>? {
     val value = node.prop("fontWeight") ?: return null
     val weight =
         when (value) {
-            is MtValue.Number -> value.value
-            is MtValue.Text ->
+            is MtValue.Number -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 when (androidCatalogKey(value.value)) {
                     "thin", "extralight", "light" -> 300.0
                     "medium" -> 500.0
@@ -203,7 +263,11 @@ internal fun androidTextStyleAttr(node: MtNode): Pair<String, String?>? {
                     "extrabold", "black" -> 800.0
                     else -> 400.0
                 }
-            else -> return null
+            }
+
+            else -> {
+                return null
+            }
         }
     return when {
         weight >= 700 -> "bold" to "sans-serif"

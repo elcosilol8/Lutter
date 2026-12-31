@@ -282,19 +282,44 @@ public object MtCanonical {
      */
     public fun value(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "s" + value.value.length + ":" + value.value
-            is MtValue.Number -> "n" + canonicalNumber(value.value)
-            is MtValue.Bool -> if (value.value) "b1" else "b0"
-            is MtValue.Color -> "c" + value.argb.toString(16)
-            is MtValue.TokenRef -> "t" + value.name.length + ":" + value.name
-            is MtValue.Binding -> "d" + value.path.length + ":" + value.path
-            is MtValue.ListValue -> "l[" + value.items.joinToString(",") { value(it) } + "]"
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                "s" + value.value.length + ":" + value.value
+            }
+
+            is MtValue.Number -> {
+                "n" + canonicalNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                if (value.value) "b1" else "b0"
+            }
+
+            is MtValue.Color -> {
+                "c" + value.argb.toString(16)
+            }
+
+            is MtValue.TokenRef -> {
+                "t" + value.name.length + ":" + value.name
+            }
+
+            is MtValue.Binding -> {
+                "d" + value.path.length + ":" + value.path
+            }
+
+            is MtValue.ListValue -> {
+                "l[" + value.items.joinToString(",") { value(it) } + "]"
+            }
+
+            is MtValue.MapValue -> {
                 "m{" +
                     value.entries.entries
                         .sortedBy { it.key }
                         .joinToString(",") { it.key.length.toString() + ":" + it.key + "=" + value(it.value) } + "}"
-            MtValue.Null -> "z"
+            }
+
+            MtValue.Null -> {
+                "z"
+            }
         }
 
     /**

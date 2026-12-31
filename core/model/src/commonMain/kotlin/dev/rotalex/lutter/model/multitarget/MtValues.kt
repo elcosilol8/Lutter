@@ -50,18 +50,43 @@ public fun MtValue.nodeCount(): Int =
  */
 public fun MtValue.display(): String =
     when (this) {
-        is MtValue.Text -> value
-        is MtValue.Number -> MtNumbers.format(value)
-        is MtValue.Bool -> value.toString()
-        is MtValue.Color -> MtColors.toHex(argb)
-        is MtValue.TokenRef -> "{" + name + "}"
-        is MtValue.Binding -> "$" + "{" + path + "}"
-        is MtValue.ListValue -> items.joinToString(", ", "[", "]") { it.display() }
-        is MtValue.MapValue ->
+        is MtValue.Text -> {
+            value
+        }
+
+        is MtValue.Number -> {
+            MtNumbers.format(value)
+        }
+
+        is MtValue.Bool -> {
+            value.toString()
+        }
+
+        is MtValue.Color -> {
+            MtColors.toHex(argb)
+        }
+
+        is MtValue.TokenRef -> {
+            "{" + name + "}"
+        }
+
+        is MtValue.Binding -> {
+            "$" + "{" + path + "}"
+        }
+
+        is MtValue.ListValue -> {
+            items.joinToString(", ", "[", "]") { it.display() }
+        }
+
+        is MtValue.MapValue -> {
             entries.entries
                 .sortedBy { it.key }
                 .joinToString(", ", "{", "}") { it.key + ": " + it.value.display() }
-        MtValue.Null -> "null"
+        }
+
+        MtValue.Null -> {
+            "null"
+        }
     }
 
 /**
@@ -92,15 +117,25 @@ public fun MtValue.asNumberOrNull(): Double? =
  */
 public fun MtValue.asBoolOrNull(): Boolean? =
     when (this) {
-        is MtValue.Bool -> value
-        is MtValue.Text ->
+        is MtValue.Bool -> {
+            value
+        }
+
+        is MtValue.Text -> {
             when (value.trim().lowercase()) {
                 "true", "yes", "on", "1" -> true
                 "false", "no", "off", "0" -> false
                 else -> null
             }
-        is MtValue.Number -> value != 0.0
-        else -> null
+        }
+
+        is MtValue.Number -> {
+            value != 0.0
+        }
+
+        else -> {
+            null
+        }
     }
 
 /**
@@ -171,16 +206,24 @@ public fun MtValue.approximatelyEquals(
     tolerance: Double = 0.000001,
 ): Boolean =
     when {
-        this is MtValue.Number && other is MtValue.Number ->
+        this is MtValue.Number && other is MtValue.Number -> {
             kotlin.math.abs(value - other.value) <= tolerance ||
                 (value.isNaN() && other.value.isNaN())
-        this is MtValue.ListValue && other is MtValue.ListValue ->
+        }
+
+        this is MtValue.ListValue && other is MtValue.ListValue -> {
             items.size == other.items.size &&
                 items.zip(other.items).all { (a, b) -> a.approximatelyEquals(b, tolerance) }
-        this is MtValue.MapValue && other is MtValue.MapValue ->
+        }
+
+        this is MtValue.MapValue && other is MtValue.MapValue -> {
             entries.keys == other.entries.keys &&
                 entries.all { (key, value) -> value.approximatelyEquals(other.entries.getValue(key), tolerance) }
-        else -> this == other
+        }
+
+        else -> {
+            this == other
+        }
     }
 
 /**
@@ -209,12 +252,30 @@ public fun compareMtValues(
     val rank = a.typeRank().compareTo(b.typeRank())
     if (rank != 0) return rank
     return when {
-        a is MtValue.Bool && b is MtValue.Bool -> a.value.compareTo(b.value)
-        a is MtValue.Number && b is MtValue.Number -> a.value.compareTo(b.value)
-        a is MtValue.Text && b is MtValue.Text -> a.value.compareTo(b.value)
-        a is MtValue.Color && b is MtValue.Color -> a.argb.compareTo(b.argb)
-        a is MtValue.TokenRef && b is MtValue.TokenRef -> a.name.compareTo(b.name)
-        a is MtValue.Binding && b is MtValue.Binding -> a.path.compareTo(b.path)
+        a is MtValue.Bool && b is MtValue.Bool -> {
+            a.value.compareTo(b.value)
+        }
+
+        a is MtValue.Number && b is MtValue.Number -> {
+            a.value.compareTo(b.value)
+        }
+
+        a is MtValue.Text && b is MtValue.Text -> {
+            a.value.compareTo(b.value)
+        }
+
+        a is MtValue.Color && b is MtValue.Color -> {
+            a.argb.compareTo(b.argb)
+        }
+
+        a is MtValue.TokenRef && b is MtValue.TokenRef -> {
+            a.name.compareTo(b.name)
+        }
+
+        a is MtValue.Binding && b is MtValue.Binding -> {
+            a.path.compareTo(b.path)
+        }
+
         a is MtValue.ListValue && b is MtValue.ListValue -> {
             var result = a.items.size.compareTo(b.items.size)
             var index = 0
@@ -224,6 +285,7 @@ public fun compareMtValues(
             }
             result
         }
+
         a is MtValue.MapValue && b is MtValue.MapValue -> {
             val aKeys = a.entries.keys.sorted()
             val bKeys = b.entries.keys.sorted()
@@ -238,7 +300,10 @@ public fun compareMtValues(
             }
             result
         }
-        else -> 0
+
+        else -> {
+            0
+        }
     }
 }
 
@@ -430,6 +495,7 @@ public object MtColors {
                 val b = text[2].digitToInt(16) * 17
                 rgb(r, g, b)
             }
+
             4 -> {
                 val a = text[0].digitToInt(16) * 17
                 val r = text[1].digitToInt(16) * 17
@@ -437,9 +503,18 @@ public object MtColors {
                 val b = text[3].digitToInt(16) * 17
                 argb(a, r, g, b)
             }
-            6 -> 0xFF000000L or text.toLong(16)
-            8 -> text.toLong(16)
-            else -> null
+
+            6 -> {
+                0xFF000000L or text.toLong(16)
+            }
+
+            8 -> {
+                text.toLong(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -695,19 +770,41 @@ public object MtValues {
     public fun parseLiteral(raw: String): MtValue {
         val text = raw.trim()
         return when {
-            text.isEmpty() || text == "null" -> MtValue.Null
-            text == "true" -> MtValue.Bool(true)
-            text == "false" -> MtValue.Bool(false)
-            text.startsWith("{") && text.endsWith("}") && !text.contains(':') ->
+            text.isEmpty() || text == "null" -> {
+                MtValue.Null
+            }
+
+            text == "true" -> {
+                MtValue.Bool(true)
+            }
+
+            text == "false" -> {
+                MtValue.Bool(false)
+            }
+
+            text.startsWith("{") && text.endsWith("}") && !text.contains(':') -> {
                 MtValue.TokenRef(text.substring(1, text.length - 1).trim())
-            text.startsWith("$" + "{") && text.endsWith("}") ->
+            }
+
+            text.startsWith("$" + "{") && text.endsWith("}") -> {
                 MtValue.Binding(text.substring(2, text.length - 1).trim())
-            text.startsWith("#") && MtColors.parseHex(text) != null ->
+            }
+
+            text.startsWith("#") && MtColors.parseHex(text) != null -> {
                 MtValue.Color(MtColors.parseHex(text)!!)
-            text.toDoubleOrNull() != null -> MtValue.Number(text.toDouble())
-            text.length >= 2 && text.first() == '"' && text.last() == '"' ->
+            }
+
+            text.toDoubleOrNull() != null -> {
+                MtValue.Number(text.toDouble())
+            }
+
+            text.length >= 2 && text.first() == '"' && text.last() == '"' -> {
                 MtValue.Text(text.substring(1, text.length - 1))
-            else -> MtValue.Text(text)
+            }
+
+            else -> {
+                MtValue.Text(text)
+            }
         }
     }
 }

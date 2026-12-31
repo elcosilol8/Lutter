@@ -45,22 +45,31 @@ public data class DeepCliShellSegment(
 
 /** Tokenizing, quoting and expansion helpers for shell command lines. */
 public object DeepCliShellWords {
-
     /** Characters that force quoting in POSIX-like shells. */
     private const val POSIX_SPECIALS: String = " \t\n\"'\\$`!#&;|*?~<>^()[]{}"
 
     /** True when a word can be emitted without quotes in the shell. */
-    public fun needsQuoting(word: String, shell: DeepCliShell): Boolean {
+    public fun needsQuoting(
+        word: String,
+        shell: DeepCliShell,
+    ): Boolean {
         if (word.isEmpty()) return true
         return when (shell) {
-            DeepCliShell.BASH, DeepCliShell.ZSH ->
+            DeepCliShell.BASH, DeepCliShell.ZSH -> {
                 word.any { it in POSIX_SPECIALS }
-            DeepCliShell.FISH ->
+            }
+
+            DeepCliShell.FISH -> {
                 word.any { it in " \t\n\"'\\$#&;|*?~<>()[]{}" }
-            DeepCliShell.POWERSHELL ->
+            }
+
+            DeepCliShell.POWERSHELL -> {
                 word.any { it in " \t\n\"'`$#&;|*?<>(),@{}[]" }
-            DeepCliShell.CMD ->
+            }
+
+            DeepCliShell.CMD -> {
                 word.any { it in " \t\n\"&|<>^%" }
+            }
         }
     }
 
@@ -71,23 +80,35 @@ public object DeepCliShellWords {
      * quotes, PowerShell doubles single quotes and cmd uses double
      * quotes with backslash escaping.
      */
-    public fun quote(word: String, shell: DeepCliShell): String {
+    public fun quote(
+        word: String,
+        shell: DeepCliShell,
+    ): String {
         if (!needsQuoting(word, shell)) return word
         return when (shell) {
-            DeepCliShell.BASH, DeepCliShell.ZSH ->
+            DeepCliShell.BASH, DeepCliShell.ZSH -> {
                 "'" + word.replace("'", "'\\''") + "'"
-            DeepCliShell.FISH ->
+            }
+
+            DeepCliShell.FISH -> {
                 "'" + word.replace("\\", "\\\\").replace("'", "\\'") + "'"
-            DeepCliShell.POWERSHELL ->
+            }
+
+            DeepCliShell.POWERSHELL -> {
                 "'" + word.replace("'", "''") + "'"
-            DeepCliShell.CMD ->
+            }
+
+            DeepCliShell.CMD -> {
                 "\"" + word.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+            }
         }
     }
 
     /** Joins words into one command line for the shell. */
-    public fun join(words: List<String>, shell: DeepCliShell): String =
-        words.joinToString(" ") { quote(it, shell) }
+    public fun join(
+        words: List<String>,
+        shell: DeepCliShell,
+    ): String = words.joinToString(" ") { quote(it, shell) }
 
     /**
      * Splits a command line into words using the shell quoting rules.
@@ -96,11 +117,15 @@ public object DeepCliShellWords {
      * Unterminated quotes consume the rest of the line instead of
      * failing, which keeps completion and recipe parsing forgiving.
      */
-    public fun tokenize(line: String, shell: DeepCliShell): List<String> {
+    public fun tokenize(
+        line: String,
+        shell: DeepCliShell,
+    ): List<String> {
         val words = mutableListOf<String>()
         var current = StringBuilder()
         var hasCurrent = false
         var index = 0
+
         fun flush() {
             if (hasCurrent) {
                 words += current.toString()
@@ -115,9 +140,11 @@ public object DeepCliShellWords {
                     flush()
                     index++
                 }
+
                 char == '#' && !hasCurrent && shell != DeepCliShell.CMD -> {
                     return words
                 }
+
                 char == '\'' && shell != DeepCliShell.CMD -> {
                     hasCurrent = true
                     index++
@@ -146,6 +173,7 @@ public object DeepCliShellWords {
                         index++
                     }
                 }
+
                 char == '"' -> {
                     hasCurrent = true
                     index++
@@ -156,6 +184,7 @@ public object DeepCliShellWords {
                                 index++
                                 break
                             }
+
                             inner == '\\' && shell.posixLike &&
                                 index + 1 < line.length &&
                                 line[index + 1] in "\"\\$`\n" -> {
@@ -164,17 +193,20 @@ public object DeepCliShellWords {
                                 }
                                 index += 2
                             }
+
                             inner == '`' && shell == DeepCliShell.POWERSHELL &&
                                 index + 1 < line.length -> {
                                 current.append(line[index + 1])
                                 index += 2
                             }
+
                             inner == '\\' && shell == DeepCliShell.CMD &&
                                 index + 1 < line.length &&
                                 line[index + 1] in "\"\\" -> {
                                 current.append(line[index + 1])
                                 index += 2
                             }
+
                             else -> {
                                 current.append(inner)
                                 index++
@@ -182,17 +214,20 @@ public object DeepCliShellWords {
                         }
                     }
                 }
+
                 char == '\\' && shell.posixLike && index + 1 < line.length -> {
                     hasCurrent = true
                     if (line[index + 1] != '\n') current.append(line[index + 1])
                     index += 2
                 }
+
                 char == '`' && shell == DeepCliShell.POWERSHELL &&
                     index + 1 < line.length -> {
                     hasCurrent = true
                     current.append(line[index + 1])
                     index += 2
                 }
+
                 else -> {
                     hasCurrent = true
                     current.append(char)
@@ -211,12 +246,16 @@ public object DeepCliShellWords {
      * operator that preceded it, which lets callers explain or rewrite
      * chained recipes without losing their structure.
      */
-    public fun splitChain(line: String, shell: DeepCliShell): List<DeepCliShellSegment> {
+    public fun splitChain(
+        line: String,
+        shell: DeepCliShell,
+    ): List<DeepCliShellSegment> {
         val segments = mutableListOf<DeepCliShellSegment>()
         var operator = ""
         var start = 0
         var index = 0
         var quote: Char? = null
+
         fun emit(end: Int) {
             val words = tokenize(line.substring(start, end), shell)
             if (words.isNotEmpty()) {
@@ -231,24 +270,33 @@ public object DeepCliShellWords {
                     if (char == activeQuote) quote = null
                     index++
                 }
+
                 char == '\'' || char == '"' -> {
                     quote = char
                     index++
                 }
-                char == '\\' && shell.posixLike -> index += 2
+
+                char == '\\' && shell.posixLike -> {
+                    index += 2
+                }
+
                 line.startsWith("&&", index) || line.startsWith("||", index) -> {
                     emit(index)
                     operator = line.substring(index, index + 2)
                     index += 2
                     start = index
                 }
+
                 char == ';' || char == '|' -> {
                     emit(index)
                     operator = char.toString()
                     index++
                     start = index
                 }
-                else -> index++
+
+                else -> {
+                    index++
+                }
             }
         }
         emit(line.length)
@@ -263,41 +311,52 @@ public object DeepCliShellWords {
      * uses %NAME%. Unknown variables expand to empty text, matching
      * shell behavior, unless a default is given.
      */
-    public fun expandEnv(word: String, env: Map<String, String>, shell: DeepCliShell): String {
+    public fun expandEnv(
+        word: String,
+        env: Map<String, String>,
+        shell: DeepCliShell,
+    ): String {
         if (shell == DeepCliShell.CMD) {
             return Regex("%([A-Za-z_][A-Za-z0-9_]*)%").replace(word) { match ->
                 env[match.groupValues[1]] ?: env[match.groupValues[1].uppercase()] ?: ""
             }
         }
         var result = word
-        result = Regex("\\$\\{([A-Za-z_][A-Za-z0-9_]*)(:-|-)?([^}]*)\\}")
-            .replace(result) { match ->
-                val name = match.groupValues[1]
-                val operator = match.groupValues[2]
-                val fallback = match.groupValues[3]
-                val value = env[name]
-                when {
-                    operator == ":-" && value.isNullOrEmpty() -> fallback
-                    operator == "-" && value == null -> fallback
-                    else -> value ?: ""
+        result =
+            Regex("\\$\\{([A-Za-z_][A-Za-z0-9_]*)(:-|-)?([^}]*)\\}")
+                .replace(result) { match ->
+                    val name = match.groupValues[1]
+                    val operator = match.groupValues[2]
+                    val fallback = match.groupValues[3]
+                    val value = env[name]
+                    when {
+                        operator == ":-" && value.isNullOrEmpty() -> fallback
+                        operator == "-" && value == null -> fallback
+                        else -> value ?: ""
+                    }
                 }
-            }
         if (shell == DeepCliShell.POWERSHELL) {
-            result = Regex("\\\$env:([A-Za-z_][A-Za-z0-9_]*)", RegexOption.IGNORE_CASE)
-                .replace(result) { match -> env[match.groupValues[1]] ?: "" }
+            result =
+                Regex("\\\$env:([A-Za-z_][A-Za-z0-9_]*)", RegexOption.IGNORE_CASE)
+                    .replace(result) { match -> env[match.groupValues[1]] ?: "" }
         }
-        result = Regex("\\\$([A-Za-z_][A-Za-z0-9_]*)").replace(result) { match ->
-            env[match.groupValues[1]] ?: ""
-        }
+        result =
+            Regex("\\\$([A-Za-z_][A-Za-z0-9_]*)").replace(result) { match ->
+                env[match.groupValues[1]] ?: ""
+            }
         return result
     }
 
     /** Expands a leading tilde to the home directory when present. */
-    public fun expandTilde(word: String, home: String): String = when {
-        word == "~" -> home
-        word.startsWith("~/") -> home.trimEnd('/') + word.substring(1)
-        else -> word
-    }
+    public fun expandTilde(
+        word: String,
+        home: String,
+    ): String =
+        when {
+            word == "~" -> home
+            word.startsWith("~/") -> home.trimEnd('/') + word.substring(1)
+            else -> word
+        }
 
     /** Expands tilde and environment references in every word. */
     public fun expandAll(
@@ -313,17 +372,31 @@ public object DeepCliShellWords {
      * Colons and equals signs are escaped for zsh style completion and
      * spaces are backslash escaped for POSIX shells.
      */
-    public fun escapeForCompletion(word: String, shell: DeepCliShell): String = when (shell) {
-        DeepCliShell.ZSH -> word
-            .replace("\\", "\\\\")
-            .replace(":", "\\:")
-            .replace("=", "\\=")
-            .replace(" ", "\\ ")
-        DeepCliShell.BASH, DeepCliShell.FISH -> word.replace(" ", "\\ ")
-        DeepCliShell.POWERSHELL, DeepCliShell.CMD -> quote(word, shell)
-    }
+    public fun escapeForCompletion(
+        word: String,
+        shell: DeepCliShell,
+    ): String =
+        when (shell) {
+            DeepCliShell.ZSH -> {
+                word
+                    .replace("\\", "\\\\")
+                    .replace(":", "\\:")
+                    .replace("=", "\\=")
+                    .replace(" ", "\\ ")
+            }
+
+            DeepCliShell.BASH, DeepCliShell.FISH -> {
+                word.replace(" ", "\\ ")
+            }
+
+            DeepCliShell.POWERSHELL, DeepCliShell.CMD -> {
+                quote(word, shell)
+            }
+        }
 
     /** True when tokenizing the quoted words reproduces them exactly. */
-    public fun roundTrips(words: List<String>, shell: DeepCliShell): Boolean =
-        tokenize(join(words, shell), shell) == words
+    public fun roundTrips(
+        words: List<String>,
+        shell: DeepCliShell,
+    ): Boolean = tokenize(join(words, shell), shell) == words
 }

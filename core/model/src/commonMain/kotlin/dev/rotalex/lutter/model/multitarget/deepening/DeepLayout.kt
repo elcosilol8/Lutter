@@ -45,48 +45,84 @@ public object DeepLayoutEstimator {
         val innerWidth = (fixedWidth ?: availableWidth) - padding * 2
         val content =
             when (node.kind) {
-                "Text" -> textSize(node, innerWidth)
+                "Text" -> {
+                    textSize(node, innerWidth)
+                }
+
                 "Button", "Chip" -> {
                     val label = DeepCheck.text(node, "label") ?: ""
                     val fontSize = DeepCheck.number(node, "fontSize") ?: 14.0
                     DeepSize(label.length * fontSize * 0.6 + 32, fixedHeight ?: 48.0)
                 }
-                "TextField" -> DeepSize(innerWidth, 56.0)
-                "Switch" -> DeepSize(52.0, 32.0)
-                "Checkbox" -> DeepSize(24.0, 24.0)
-                "Slider" -> DeepSize(innerWidth, 48.0)
+
+                "TextField" -> {
+                    DeepSize(innerWidth, 56.0)
+                }
+
+                "Switch" -> {
+                    DeepSize(52.0, 32.0)
+                }
+
+                "Checkbox" -> {
+                    DeepSize(24.0, 24.0)
+                }
+
+                "Slider" -> {
+                    DeepSize(innerWidth, 48.0)
+                }
+
                 "Icon" -> {
                     val size = DeepCheck.number(node, "size") ?: 24.0
                     DeepSize(size, size)
                 }
+
                 "Avatar" -> {
                     val size = DeepCheck.number(node, "size") ?: 40.0
                     DeepSize(size, size)
                 }
+
                 "Image" -> {
                     val ratio = DeepCheck.number(node, "aspectRatio") ?: (16.0 / 9.0)
                     DeepSize(innerWidth, innerWidth / ratio)
                 }
-                "Spacer" ->
+
+                "Spacer" -> {
                     DeepSize(
                         DeepCheck.number(node, "width") ?: 0.0,
                         DeepCheck.number(node, "height") ?: 0.0,
                     )
-                "Divider" -> DeepSize(innerWidth, DeepCheck.number(node, "thickness") ?: 1.0)
-                "Progress" ->
+                }
+
+                "Divider" -> {
+                    DeepSize(innerWidth, DeepCheck.number(node, "thickness") ?: 1.0)
+                }
+
+                "Progress" -> {
                     if (DeepCheck.text(node, "variant") == "circular") {
                         val size = DeepCheck.number(node, "size") ?: 48.0
                         DeepSize(size, size)
                     } else {
                         DeepSize(innerWidth, 4.0)
                     }
+                }
+
                 "Fab" -> {
                     val size = DeepCheck.number(node, "size") ?: 56.0
                     DeepSize(size, size)
                 }
-                "TopBar" -> DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 56.0)
-                "BottomBar" -> DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 64.0)
-                "Tabs" -> DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 48.0)
+
+                "TopBar" -> {
+                    DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 56.0)
+                }
+
+                "BottomBar" -> {
+                    DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 64.0)
+                }
+
+                "Tabs" -> {
+                    DeepSize(innerWidth, DeepCheck.number(node, "height") ?: 48.0)
+                }
+
                 "Column", "List" -> {
                     val sizes = node.children.map { estimate(it, innerWidth) }
                     DeepSize(
@@ -94,6 +130,7 @@ public object DeepLayoutEstimator {
                         sizes.sumOf { it.height } + gap * maxOf(0, sizes.size - 1),
                     )
                 }
+
                 "Row" -> {
                     val sizes = node.children.map { estimate(it, innerWidth) }
                     DeepSize(
@@ -101,6 +138,7 @@ public object DeepLayoutEstimator {
                         sizes.maxOfOrNull { it.height } ?: 0.0,
                     )
                 }
+
                 "Grid" -> {
                     val columns = (DeepCheck.number(node, "columns") ?: 2.0).toInt().coerceAtLeast(1)
                     val cellWidth = (innerWidth - gap * (columns - 1)) / columns
@@ -112,6 +150,7 @@ public object DeepLayoutEstimator {
                             gap * maxOf(0, rows.size - 1),
                     )
                 }
+
                 "Box", "Card", "Scroll", "Scaffold", "Dialog", "ComponentInstance",
                 "Conditional", "Repeat", "ListItem", "Badge",
                 -> {
@@ -121,6 +160,7 @@ public object DeepLayoutEstimator {
                         sizes.maxOfOrNull { it.height } ?: 0.0,
                     )
                 }
+
                 else -> {
                     val sizes = node.children.map { estimate(it, innerWidth) }
                     DeepSize(
@@ -222,8 +262,11 @@ public object DeepValues {
      */
     public fun toNumber(value: MtValue): Double? =
         when (value) {
-            is MtValue.Number -> value.value
-            is MtValue.Text ->
+            is MtValue.Number -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 value.value
                     .trim()
                     .removeSuffix("dp")
@@ -231,8 +274,15 @@ public object DeepValues {
                     .removeSuffix("px")
                     .removeSuffix("%")
                     .toDoubleOrNull()
-            is MtValue.Bool -> if (value.value) 1.0 else 0.0
-            else -> null
+            }
+
+            is MtValue.Bool -> {
+                if (value.value) 1.0 else 0.0
+            }
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -240,16 +290,29 @@ public object DeepValues {
      */
     public fun toBool(value: MtValue): Boolean? =
         when (value) {
-            is MtValue.Bool -> value.value
-            is MtValue.Text ->
+            is MtValue.Bool -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 when (value.value.trim().lowercase()) {
                     "true", "yes", "on", "1" -> true
                     "false", "no", "off", "0" -> false
                     else -> null
                 }
-            is MtValue.Number -> value.value != 0.0
-            MtValue.Null -> false
-            else -> null
+            }
+
+            is MtValue.Number -> {
+                value.value != 0.0
+            }
+
+            MtValue.Null -> {
+                false
+            }
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -265,9 +328,18 @@ public object DeepValues {
                 val b = parsed and 0xF
                 MtValue.Color(0xFF000000L or (r * 17 shl 16) or (g * 17 shl 8) or (b * 17))
             }
-            6 -> MtValue.Color(0xFF000000L or parsed)
-            8 -> MtValue.Color(parsed)
-            else -> null
+
+            6 -> {
+                MtValue.Color(0xFF000000L or parsed)
+            }
+
+            8 -> {
+                MtValue.Color(parsed)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -418,15 +490,23 @@ public object DeepValues {
         tolerance: Double = 1e-9,
     ): Boolean =
         when {
-            a is MtValue.Number && b is MtValue.Number ->
+            a is MtValue.Number && b is MtValue.Number -> {
                 kotlin.math.abs(a.value - b.value) <= tolerance
-            a is MtValue.ListValue && b is MtValue.ListValue ->
+            }
+
+            a is MtValue.ListValue && b is MtValue.ListValue -> {
                 a.items.size == b.items.size &&
                     a.items.zip(b.items).all { (x, y) -> approxEqual(x, y, tolerance) }
-            a is MtValue.MapValue && b is MtValue.MapValue ->
+            }
+
+            a is MtValue.MapValue && b is MtValue.MapValue -> {
                 a.entries.keys == b.entries.keys &&
                     a.entries.all { (key, value) -> approxEqual(value, b.entries.getValue(key), tolerance) }
-            else -> a == b
+            }
+
+            else -> {
+                a == b
+            }
         }
 
     /**
@@ -437,17 +517,23 @@ public object DeepValues {
         prefix: String = "",
     ): Map<String, MtValue> =
         when (value) {
-            is MtValue.MapValue ->
+            is MtValue.MapValue -> {
                 value.entries
                     .flatMap { (key, inner) ->
                         flatten(inner, if (prefix.isEmpty()) key else prefix + "." + key).entries
                     }.associate { it.key to it.value }
-            is MtValue.ListValue ->
+            }
+
+            is MtValue.ListValue -> {
                 value.items
                     .flatMapIndexed { index, inner ->
                         flatten(inner, prefix + "[" + index + "]").entries
                     }.associate { it.key to it.value }
-            else -> mapOf(prefix to value)
+            }
+
+            else -> {
+                mapOf(prefix to value)
+            }
         }
 }
 
@@ -477,11 +563,15 @@ private class DeepArithmeticParser(
                     index++
                     value += parseTerm() ?: return null
                 }
+
                 '-' -> {
                     index++
                     value -= parseTerm() ?: return null
                 }
-                else -> return value
+
+                else -> {
+                    return value
+                }
             }
         }
     }
@@ -496,19 +586,24 @@ private class DeepArithmeticParser(
                     index++
                     value *= parseFactor() ?: return null
                 }
+
                 '/' -> {
                     index++
                     val divisor = parseFactor() ?: return null
                     if (divisor == 0.0) return null
                     value /= divisor
                 }
+
                 '%' -> {
                     index++
                     val divisor = parseFactor() ?: return null
                     if (divisor == 0.0) return null
                     value %= divisor
                 }
-                else -> return value
+
+                else -> {
+                    return value
+                }
             }
         }
     }
@@ -521,6 +616,7 @@ private class DeepArithmeticParser(
                 index++
                 parseFactor()?.let { -it }
             }
+
             source[index] == '(' -> {
                 index++
                 val value = parseExpression() ?: return null
@@ -532,11 +628,13 @@ private class DeepArithmeticParser(
                     null
                 }
             }
+
             source[index].isDigit() || source[index] == '.' -> {
                 val start = index
                 while (index < source.length && (source[index].isDigit() || source[index] == '.')) index++
                 source.substring(start, index).toDoubleOrNull()
             }
+
             source[index].isLetter() || source[index] == '_' -> {
                 val start = index
                 while (index < source.length &&
@@ -546,7 +644,10 @@ private class DeepArithmeticParser(
                 }
                 variables[source.substring(start, index)]
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
     }
 }

@@ -259,13 +259,18 @@ public fun deepXmlEmitGuideline(
     attrs += "android:layout_height" to "wrap_content"
     attrs += "android:orientation" to if (vertical) "vertical" else "horizontal"
     when {
-        percent >= 0f ->
+        percent >= 0f -> {
             attrs += "app:layout_constraintGuide_percent" to
                 percent.coerceIn(0f, 1f).toString()
-        beginDp > 0f ->
+        }
+
+        beginDp > 0f -> {
             attrs += "app:layout_constraintGuide_begin" to deepXmlDp(beginDp)
-        endDp > 0f ->
+        }
+
+        endDp > 0f -> {
             attrs += "app:layout_constraintGuide_end" to deepXmlDp(endDp)
+        }
     }
     return deepXmlFormatElement(
         "androidx.constraintlayout.widget.Guideline",

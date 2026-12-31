@@ -51,20 +51,44 @@ public object MtClipboard {
     /** Encodes one value with a type prefix: s, n, b, c, t, bind, null. */
     public fun encodeValue(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "s:" + escape(value.value)
-            is MtValue.Number -> "n:" + mtFormatNumber(value.value)
-            is MtValue.Bool -> "b:" + value.value.toString()
-            is MtValue.Color -> "c:" + MtColorMath.toHex(value.argb)
-            is MtValue.TokenRef -> "t:" + value.name
-            is MtValue.Binding -> "bind:" + value.path
-            is MtValue.ListValue ->
+            is MtValue.Text -> {
+                "s:" + escape(value.value)
+            }
+
+            is MtValue.Number -> {
+                "n:" + mtFormatNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                "b:" + value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                "c:" + MtColorMath.toHex(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                "t:" + value.name
+            }
+
+            is MtValue.Binding -> {
+                "bind:" + value.path
+            }
+
+            is MtValue.ListValue -> {
                 "list:[" + value.items.joinToString(",") { encodeValue(it) } + "]"
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 "map:{" +
                     value.entries.entries.joinToString(",") {
                         it.key + "=" + encodeValue(it.value)
                     } + "}"
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     private fun escape(text: String): String =
@@ -84,20 +108,38 @@ public object MtClipboard {
     /** Decodes one value written by [encodeValue]; null when malformed. */
     public fun decodeValue(text: String): MtValue? =
         when {
-            text == "null" -> MtValue.Null
-            text.startsWith("s:") -> MtValue.Text(unescape(text.substring(2)))
-            text.startsWith("n:") ->
+            text == "null" -> {
+                MtValue.Null
+            }
+
+            text.startsWith("s:") -> {
+                MtValue.Text(unescape(text.substring(2)))
+            }
+
+            text.startsWith("n:") -> {
                 text.substring(2).toDoubleOrNull()?.let { MtValue.Number(it) }
-            text.startsWith("b:") ->
+            }
+
+            text.startsWith("b:") -> {
                 when (text.substring(2)) {
                     "true" -> MtValue.Bool(true)
                     "false" -> MtValue.Bool(false)
                     else -> null
                 }
-            text.startsWith("c:") ->
+            }
+
+            text.startsWith("c:") -> {
                 MtColorMath.parseHex(text.substring(2))?.let { MtValue.Color(it) }
-            text.startsWith("t:") -> MtValue.TokenRef(text.substring(2))
-            text.startsWith("bind:") -> MtValue.Binding(text.substring(5))
+            }
+
+            text.startsWith("t:") -> {
+                MtValue.TokenRef(text.substring(2))
+            }
+
+            text.startsWith("bind:") -> {
+                MtValue.Binding(text.substring(5))
+            }
+
             text.startsWith("list:[") && text.endsWith("]") -> {
                 val inner = text.substring(6, text.length - 1)
                 if (inner.isEmpty()) {
@@ -111,6 +153,7 @@ public object MtClipboard {
                     }
                 }
             }
+
             text.startsWith("map:{") && text.endsWith("}") -> {
                 val inner = text.substring(5, text.length - 1)
                 if (inner.isEmpty()) {
@@ -134,7 +177,10 @@ public object MtClipboard {
                     }
                 }
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
 
     private fun splitTopLevel(text: String): List<String> {
@@ -147,18 +193,24 @@ public object MtClipboard {
                     depth++
                     current.append(char)
                 }
+
                 ']', '}' -> {
                     depth--
                     current.append(char)
                 }
-                ',' ->
+
+                ',' -> {
                     if (depth == 0) {
                         parts.add(current.toString())
                         current = StringBuilder()
                     } else {
                         current.append(char)
                     }
-                else -> current.append(char)
+                }
+
+                else -> {
+                    current.append(char)
+                }
             }
         }
         if (current.isNotEmpty()) parts.add(current.toString())
@@ -254,8 +306,14 @@ public object MtClipboard {
         val props = mutableListOf<MtProp>()
         for (token in tokens.drop(1)) {
             when {
-                token.startsWith("#") -> id = idFactory(MtId(token.substring(1)))
-                token.startsWith("slot=") -> slot = token.substring(5)
+                token.startsWith("#") -> {
+                    id = idFactory(MtId(token.substring(1)))
+                }
+
+                token.startsWith("slot=") -> {
+                    slot = token.substring(5)
+                }
+
                 token.contains("=") -> {
                     val eq = token.indexOf('=')
                     val name = token.substring(0, eq)
@@ -282,17 +340,22 @@ public object MtClipboard {
                     depth++
                     current.append(char)
                 }
+
                 char == ']' || char == '}' -> {
                     depth--
                     current.append(char)
                 }
+
                 char == ' ' && depth == 0 -> {
                     if (current.isNotEmpty()) {
                         tokens.add(current.toString())
                         current = StringBuilder()
                     }
                 }
-                else -> current.append(char)
+
+                else -> {
+                    current.append(char)
+                }
             }
         }
         if (current.isNotEmpty()) tokens.add(current.toString())

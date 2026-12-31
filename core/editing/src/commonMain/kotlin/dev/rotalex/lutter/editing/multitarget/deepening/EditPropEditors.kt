@@ -66,24 +66,30 @@ public data class EdPropEditorSpec(
     public fun validate(value: MtValue?): String? {
         if (value == null) return null
         return when (editorKind) {
-            EdEditorKind.TEXT, EdEditorKind.RESOURCE ->
+            EdEditorKind.TEXT, EdEditorKind.RESOURCE -> {
                 if (value is MtValue.Text || value is MtValue.Binding) {
                     null
                 } else {
                     name + " expects text"
                 }
-            EdEditorKind.COLOR ->
+            }
+
+            EdEditorKind.COLOR -> {
                 if (value is MtValue.Color || value is MtValue.TokenRef) {
                     null
                 } else {
                     name + " expects a color"
                 }
-            EdEditorKind.TOGGLE ->
+            }
+
+            EdEditorKind.TOGGLE -> {
                 if (value is MtValue.Bool || value is MtValue.Binding) {
                     null
                 } else {
                     name + " expects a boolean"
                 }
+            }
+
             EdEditorKind.CHOICE -> {
                 val text = (value as? MtValue.Text)?.value
                 when {
@@ -93,23 +99,38 @@ public data class EdPropEditorSpec(
                     else -> name + " must be one of " + options.joinToString(", ")
                 }
             }
+
             EdEditorKind.NUMBER, EdEditorKind.DIMENSION,
             EdEditorKind.SLIDER, EdEditorKind.STEPPER,
             -> {
                 val number = (value as? MtValue.Number)?.value
                 when {
-                    value is MtValue.Binding || value is MtValue.TokenRef -> null
-                    number == null -> name + " expects a number"
-                    number < minValue || number > maxValue ->
+                    value is MtValue.Binding || value is MtValue.TokenRef -> {
+                        null
+                    }
+
+                    number == null -> {
+                        name + " expects a number"
+                    }
+
+                    number < minValue || number > maxValue -> {
                         name + " must be between " + formatEditorNumber(minValue) +
                             " and " + formatEditorNumber(maxValue)
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
             }
-            EdEditorKind.BINDING ->
+
+            EdEditorKind.BINDING -> {
                 if (value is MtValue.Binding) null else name + " expects a binding"
-            EdEditorKind.TOKEN ->
+            }
+
+            EdEditorKind.TOKEN -> {
                 if (value is MtValue.TokenRef) null else name + " expects a token"
+            }
         }
     }
 }
@@ -806,23 +827,36 @@ public object EdPropValueCodec {
             return MtValue.Binding(text.substring(1, text.length - 1))
         }
         return when (spec.editorKind) {
-            EdEditorKind.TEXT, EdEditorKind.RESOURCE, EdEditorKind.CHOICE ->
+            EdEditorKind.TEXT, EdEditorKind.RESOURCE, EdEditorKind.CHOICE -> {
                 MtValue.Text(text)
-            EdEditorKind.TOGGLE ->
+            }
+
+            EdEditorKind.TOGGLE -> {
                 when (text.lowercase()) {
                     "true", "on", "yes", "1" -> MtValue.Bool(true)
                     "false", "off", "no", "0" -> MtValue.Bool(false)
                     else -> null
                 }
-            EdEditorKind.COLOR -> parseColor(text)
+            }
+
+            EdEditorKind.COLOR -> {
+                parseColor(text)
+            }
+
             EdEditorKind.NUMBER, EdEditorKind.DIMENSION,
             EdEditorKind.SLIDER, EdEditorKind.STEPPER,
             -> {
                 val number = parseNumber(text, spec) ?: return null
                 MtValue.Number(spec.coerceNumber(number))
             }
-            EdEditorKind.BINDING -> MtValue.Binding(text)
-            EdEditorKind.TOKEN -> MtValue.TokenRef(text)
+
+            EdEditorKind.BINDING -> {
+                MtValue.Binding(text)
+            }
+
+            EdEditorKind.TOKEN -> {
+                MtValue.TokenRef(text)
+            }
         }
     }
 
@@ -837,9 +871,14 @@ public object EdPropValueCodec {
                 text = text.dropLast(1)
                 factor = 0.01
             }
-            text.endsWith("dp") || text.endsWith("sp") || text.endsWith("px") ->
+
+            text.endsWith("dp") || text.endsWith("sp") || text.endsWith("px") -> {
                 text = text.dropLast(2)
-            text.endsWith("deg") -> text = text.dropLast(3)
+            }
+
+            text.endsWith("deg") -> {
+                text = text.dropLast(3)
+            }
         }
         val value = text.toDoubleOrNull() ?: return null
         return value * factor
@@ -862,9 +901,18 @@ public object EdPropValueCodec {
                     (0xFFL shl 24) or (red shl 16) or (green shl 8) or blue,
                 )
             }
-            6 -> hex.toLongOrNull(16)?.let { MtValue.Color((0xFFL shl 24) or it) }
-            8 -> hex.toLongOrNull(16)?.let { MtValue.Color(it) }
-            else -> null
+
+            6 -> {
+                hex.toLongOrNull(16)?.let { MtValue.Color((0xFFL shl 24) or it) }
+            }
+
+            8 -> {
+                hex.toLongOrNull(16)?.let { MtValue.Color(it) }
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -878,26 +926,55 @@ public object EdPropValueCodec {
         if (value == null) return ""
         val spec = EdPropEditors.spec(name)
         return when (value) {
-            is MtValue.Text -> value.value
+            is MtValue.Text -> {
+                value.value
+            }
+
             is MtValue.Number -> {
                 val number = formatEditorNumber(value.value)
                 when {
-                    spec.unit == "ratio" && spec.maxValue <= 1.0 ->
+                    spec.unit == "ratio" && spec.maxValue <= 1.0 -> {
                         formatEditorNumber(value.value * 100.0) + "%"
-                    spec.unit.isNotEmpty() -> number + spec.unit
-                    else -> number
+                    }
+
+                    spec.unit.isNotEmpty() -> {
+                        number + spec.unit
+                    }
+
+                    else -> {
+                        number
+                    }
                 }
             }
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> formatColor(value.argb)
-            is MtValue.TokenRef -> "@" + value.name
-            is MtValue.Binding -> "{" + value.path + "}"
-            is MtValue.ListValue ->
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                formatColor(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                "@" + value.name
+            }
+
+            is MtValue.Binding -> {
+                "{" + value.path + "}"
+            }
+
+            is MtValue.ListValue -> {
                 value.items.joinToString(", ", "[", "]") { format(name, it) }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .joinToString(", ", "{", "}") { it.key + ": " + format(name, it.value) }
-            MtValue.Null -> ""
+            }
+
+            MtValue.Null -> {
+                ""
+            }
         }
     }
 

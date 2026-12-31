@@ -430,6 +430,7 @@ public object MtValidator {
                         )
                 }
             }
+
             is MtValue.Binding -> {
                 if (!isBindingPath(value.path)) {
                     out +=
@@ -442,12 +443,20 @@ public object MtValidator {
                         )
                 }
             }
-            is MtValue.ListValue -> value.items.forEach { checkValueRefs(it, path, node, document, out) }
-            is MtValue.MapValue ->
+
+            is MtValue.ListValue -> {
+                value.items.forEach { checkValueRefs(it, path, node, document, out) }
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values.forEach {
                     checkValueRefs(it, path, node, document, out)
                 }
-            else -> Unit
+            }
+
+            else -> {
+                Unit
+            }
         }
     }
 

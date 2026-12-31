@@ -115,18 +115,21 @@ public object DpMeasurePass {
                 contentSize = leafSize(node, inner)
                 baseline = node.intrinsics.baseline
             }
+
             DpLayoutKind.Row, DpLayoutKind.Column -> {
                 val horizontal = node.kind == DpLayoutKind.Row
                 measuredChildren = measureLinear(node, inner, horizontal)
                 contentSize = linearContentSize(node, measuredChildren, horizontal)
                 baseline = linearBaseline(node, measuredChildren, horizontal)
             }
+
             DpLayoutKind.WrapRow, DpLayoutKind.WrapColumn -> {
                 val horizontal = node.kind == DpLayoutKind.WrapRow
                 measuredChildren = measureWrap(node, inner, horizontal)
                 contentSize = wrapContentSize(node, measuredChildren, inner, horizontal)
                 baseline = measuredChildren.firstOrNull()?.baseline
             }
+
             DpLayoutKind.Stack -> {
                 measuredChildren = node.children.map { measure(it, inner.loosen()) }
                 contentSize =
@@ -401,7 +404,10 @@ public object DpMeasurePass {
         val content = rect.deflate(node.padding)
         val placedChildren = mutableListOf<DpPlacedNode2>()
         when (node.kind) {
-            DpLayoutKind.Leaf -> Unit
+            DpLayoutKind.Leaf -> {
+                Unit
+            }
+
             DpLayoutKind.Row, DpLayoutKind.Column -> {
                 val horizontal = node.kind == DpLayoutKind.Row
                 var cursor = if (horizontal) content.left else content.top
@@ -412,9 +418,18 @@ public object DpMeasurePass {
                     val align = child.node.crossAlign
                     val crossOffset =
                         when (align) {
-                            DpCrossAlign.Start, DpCrossAlign.Stretch -> 0.0
-                            DpCrossAlign.Center -> (crossExtent - childCross) / 2.0
-                            DpCrossAlign.End -> crossExtent - childCross
+                            DpCrossAlign.Start, DpCrossAlign.Stretch -> {
+                                0.0
+                            }
+
+                            DpCrossAlign.Center -> {
+                                (crossExtent - childCross) / 2.0
+                            }
+
+                            DpCrossAlign.End -> {
+                                crossExtent - childCross
+                            }
+
                             DpCrossAlign.Baseline -> {
                                 val target = lineBaseline ?: childCross
                                 target - (child.baseline ?: childCross)
@@ -430,6 +445,7 @@ public object DpMeasurePass {
                     cursor += (if (horizontal) child.size.width else child.size.height) + node.gap
                 }
             }
+
             DpLayoutKind.WrapRow, DpLayoutKind.WrapColumn -> {
                 val horizontal = node.kind == DpLayoutKind.WrapRow
                 val constraints = DpConstraints2.atMost(content.size)
@@ -462,6 +478,7 @@ public object DpMeasurePass {
                     crossCursor += lineCross + node.gap
                 }
             }
+
             DpLayoutKind.Stack -> {
                 for (child in measured.children) {
                     val childRect = child.node.anchor.place(content, child.size)
@@ -492,21 +509,28 @@ public object DpMeasurePass {
         val childIntrinsics = node.children.map { intrinsicsOf(it) }
         val combined =
             when (node.kind) {
-                DpLayoutKind.Row ->
+                DpLayoutKind.Row -> {
                     DpIntrinsics.combineLinear(
                         childIntrinsics,
                         MtAxis.Horizontal,
                         node.gap,
                         alignBaseline = node.children.any { it.crossAlign == DpCrossAlign.Baseline },
                     )
-                DpLayoutKind.Column ->
+                }
+
+                DpLayoutKind.Column -> {
                     DpIntrinsics.combineLinear(
                         childIntrinsics,
                         MtAxis.Vertical,
                         node.gap,
                     )
-                DpLayoutKind.Stack -> DpIntrinsics.combineStack(childIntrinsics)
-                DpLayoutKind.WrapRow ->
+                }
+
+                DpLayoutKind.Stack -> {
+                    DpIntrinsics.combineStack(childIntrinsics)
+                }
+
+                DpLayoutKind.WrapRow -> {
                     DpIntrinsics(
                         minWidth = childIntrinsics.maxOfOrNull { it.minWidth } ?: 0.0,
                         maxWidth =
@@ -517,7 +541,9 @@ public object DpMeasurePass {
                             childIntrinsics.sumOf { it.maxHeight } +
                                 node.gap * maxOf(0, childIntrinsics.size - 1),
                     )
-                DpLayoutKind.WrapColumn ->
+                }
+
+                DpLayoutKind.WrapColumn -> {
                     DpIntrinsics(
                         minWidth = childIntrinsics.maxOfOrNull { it.minWidth } ?: 0.0,
                         maxWidth =
@@ -528,7 +554,11 @@ public object DpMeasurePass {
                             childIntrinsics.sumOf { it.maxHeight } +
                                 node.gap * maxOf(0, childIntrinsics.size - 1),
                     )
-                DpLayoutKind.Leaf -> node.intrinsics
+                }
+
+                DpLayoutKind.Leaf -> {
+                    node.intrinsics
+                }
             }
         return combined.inflate(node.padding).normalized()
     }

@@ -782,12 +782,18 @@ public object DeepAccessibilityAudit {
         propName: String,
     ): Long? =
         when (val value = node.prop(propName)) {
-            is MtValue.Color -> value.argb
+            is MtValue.Color -> {
+                value.argb
+            }
+
             is MtValue.TokenRef -> {
                 val token = index.document.theme.tokens[value.name]
                 (token as? MtValue.Color)?.argb
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -932,6 +938,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.MISSING_ALT -> {
                 val decorative = node.boolProp("decorative")
                 if (name.isEmpty() && !decorative) {
@@ -940,6 +947,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.PLACEHOLDER_ONLY -> {
                 if (node.textProp("placeholder").isNotEmpty() &&
                     node.textProp("label").isEmpty() &&
@@ -950,6 +958,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.MISSING_RANGE -> {
                 if (node.prop("min") == null || node.prop("max") == null) {
                     finding(rule, entry, "Slider does not declare min and max")
@@ -957,6 +966,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.TOUCH_TARGET -> {
                 val width = (node.prop("width") as? MtValue.Number)?.value
                 val height = (node.prop("height") as? MtValue.Number)?.value
@@ -979,6 +989,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.CONTRAST, DeepA11yCheck.CONTRAST_LARGE -> {
                 val foreground =
                     resolveColor(index, node, "color")
@@ -1013,6 +1024,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.BOUNDARY_CONTRAST -> {
                 val border =
                     resolveColor(index, node, "borderColor")
@@ -1032,6 +1044,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.SMALL_TEXT -> {
                 val fontSize =
                     (node.prop("fontSize") as? MtValue.Number)?.value
@@ -1048,7 +1061,11 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
-            DeepA11yCheck.HEADING_SKIP, DeepA11yCheck.MULTIPLE_H1 -> null
+
+            DeepA11yCheck.HEADING_SKIP, DeepA11yCheck.MULTIPLE_H1 -> {
+                null
+            }
+
             DeepA11yCheck.FOCUSABLE_STATIC -> {
                 if (node.boolProp("focusable")) {
                     finding(rule, entry, "Static " + node.kind + " is focusable")
@@ -1056,6 +1073,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.NOT_FOCUSABLE -> {
                 if (node.prop("focusable") == MtValue.Bool(false)) {
                     finding(rule, entry, node.kind + " is interactive but not focusable")
@@ -1063,6 +1081,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.COLOR_ONLY -> {
                 val hasColor = node.prop("color") != null || node.prop("background") != null
                 val hasText =
@@ -1075,6 +1094,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.EMPTY_LABEL -> {
                 val label = node.prop("label") as? MtValue.Text
                 val description = node.prop("contentDescription") as? MtValue.Text
@@ -1086,6 +1106,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.LONG_LABEL -> {
                 if (name.length > rule.threshold.toInt()) {
                     finding(
@@ -1099,6 +1120,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.ALL_CAPS -> {
                 val text = node.textProp("text")
                 val letters = text.filter { it.isLetter() }
@@ -1111,6 +1133,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.GENERIC_TEXT -> {
                 if (name.trim().lowercase() in genericTexts) {
                     finding(rule, entry, "Generic accessible name: " + name)
@@ -1118,6 +1141,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.IMAGE_IN_INTERACTIVE -> {
                 val parent = index.parentOf(entry)
                 if (parent != null && parent.profile.isInteractive && name.isEmpty()) {
@@ -1131,6 +1155,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.NESTED_INTERACTIVE -> {
                 val ancestor =
                     index
@@ -1147,6 +1172,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.DISABLED_CONTRAST -> {
                 if (node.prop("enabled") != MtValue.Bool(false)) {
                     return null
@@ -1170,6 +1196,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.ERROR_WITHOUT_TEXT -> {
                 val hasError =
                     node.boolProp("error") ||
@@ -1181,6 +1208,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.REQUIRED_UNMARKED -> {
                 if (node.boolProp("required") &&
                     !name.contains("*") &&
@@ -1191,6 +1219,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.MISSING_AUTOCOMPLETE -> {
                 val hint = (name + " " + node.textProp("placeholder")).lowercase()
                 val personal = personalDataHints.any { hint.contains(it) }
@@ -1200,6 +1229,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.UNREDUCED_MOTION -> {
                 if (node.boolProp("animated") && !node.boolProp("respectReducedMotion")) {
                     finding(rule, entry, "Animated " + node.kind + " ignores reduced motion")
@@ -1207,6 +1237,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.FLASHING -> {
                 val rate =
                     (node.prop("flashRate") as? MtValue.Number)?.value
@@ -1223,6 +1254,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.ORIENTATION_LOCK -> {
                 if (node.textProp("orientation").let { it == "portrait" || it == "landscape" }) {
                     finding(
@@ -1235,6 +1267,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.FIXED_WIDE -> {
                 val width =
                     (node.prop("width") as? MtValue.Number)?.value
@@ -1250,6 +1283,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.TIGHT_LINE_HEIGHT -> {
                 val lineHeight =
                     (node.prop("lineHeight") as? MtValue.Number)?.value
@@ -1261,6 +1295,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.TARGET_SPACING -> {
                 val gap =
                     (node.prop("margin") as? MtValue.Number)?.value
@@ -1275,6 +1310,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.INCONSISTENT_ICON_NAME -> {
                 val icon = node.textProp("icon")
                 val names = iconNames[icon] ?: return null
@@ -1289,6 +1325,7 @@ public object DeepAccessibilityAudit {
                     null
                 }
             }
+
             DeepA11yCheck.STATUS_WITHOUT_LIVE -> {
                 val isStatus =
                     node.boolProp("status") ||

@@ -99,6 +99,7 @@ internal fun composeNameWords(raw: String): List<String> {
                 current.append(char)
                 previousLower = char.isLowerCase() || char.isDigit()
             }
+
             else -> {
                 if (current.isNotEmpty()) words.add(current.toString())
                 current.clear()
@@ -193,19 +194,38 @@ internal fun composeEscapeKotlinString(raw: String): String {
     val builder = StringBuilder()
     for (char in raw) {
         when (char) {
-            '"' -> builder.append("\\\"")
-            '\\' -> builder.append("\\\\")
-            '\n' -> builder.append("\\n")
-            '\r' -> builder.append("\\r")
-            '\t' -> builder.append("\\t")
-            '$' -> builder.append("\\$")
-            else ->
+            '"' -> {
+                builder.append("\\\"")
+            }
+
+            '\\' -> {
+                builder.append("\\\\")
+            }
+
+            '\n' -> {
+                builder.append("\\n")
+            }
+
+            '\r' -> {
+                builder.append("\\r")
+            }
+
+            '\t' -> {
+                builder.append("\\t")
+            }
+
+            '$' -> {
+                builder.append("\\$")
+            }
+
+            else -> {
                 if (char.code < 0x20) {
                     builder.append("\\u")
                     builder.append(char.code.toString(16).padStart(4, '0'))
                 } else {
                     builder.append(char)
                 }
+            }
         }
     }
     return builder.toString()

@@ -357,9 +357,18 @@ public object DpAnchorSolver {
                             left = start + (span - width) * startConstraint.bias.coerceIn(0.0, 1.0)
                         }
                     }
-                    startConstraint != null -> left = edgeCoordinate(startConstraint, true)
-                    endConstraint != null -> left = edgeCoordinate(endConstraint, true) - width
-                    else -> left = parent.left
+
+                    startConstraint != null -> {
+                        left = edgeCoordinate(startConstraint, true)
+                    }
+
+                    endConstraint != null -> {
+                        left = edgeCoordinate(endConstraint, true) - width
+                    }
+
+                    else -> {
+                        left = parent.left
+                    }
                 }
                 val top: Double
                 val topConstraint = node.vertical
@@ -376,9 +385,18 @@ public object DpAnchorSolver {
                             top = start + (span - height) * topConstraint.bias.coerceIn(0.0, 1.0)
                         }
                     }
-                    topConstraint != null -> top = edgeCoordinate(topConstraint, false)
-                    bottomConstraint != null -> top = edgeCoordinate(bottomConstraint, false) - height
-                    else -> top = parent.top
+
+                    topConstraint != null -> {
+                        top = edgeCoordinate(topConstraint, false)
+                    }
+
+                    bottomConstraint != null -> {
+                        top = edgeCoordinate(bottomConstraint, false) - height
+                    }
+
+                    else -> {
+                        top = parent.top
+                    }
                 }
                 val rect = MtRect.fromOffsetSize(MtOffset(left, top), MtSize(width, height))
                 visiting -= node.id

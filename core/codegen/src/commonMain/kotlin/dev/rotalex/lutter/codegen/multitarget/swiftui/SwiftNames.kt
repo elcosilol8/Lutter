@@ -82,6 +82,7 @@ public object SwiftNames {
                     current.append(ch)
                     previousLower = ch.isLowerCase()
                 }
+
                 else -> {
                     if (current.isNotEmpty()) {
                         out += current.toString()
@@ -187,11 +188,26 @@ public object SwiftNames {
         val out = StringBuilder(value.length + 8)
         for (ch in value) {
             when (ch) {
-                '"' -> out.append("\\\"")
-                '\\' -> out.append("\\\\")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
+                '"' -> {
+                    out.append("\\\"")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
                 else -> {
                     if (ch.code < 0x20) {
                         out.append("\\u{").append(ch.code.toString(16)).append('}')

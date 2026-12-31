@@ -26,10 +26,10 @@ public data class DeepXmlAccessibilitySpec(
     val screenReaderFocusable: Boolean = false,
 ) {
     /**
- * Accessibility attribute emission for generated Android layouts.
- *
- * Emits the accessibility attributes for this spec in canonical order.
- */
+     * Accessibility attribute emission for generated Android layouts.
+     *
+     * Emits the accessibility attributes for this spec in canonical order.
+     */
     public fun emitAttrs(): List<Pair<String, String>> {
         val attrs = mutableListOf<Pair<String, String>>()
         if (contentDescription.isNotEmpty()) {

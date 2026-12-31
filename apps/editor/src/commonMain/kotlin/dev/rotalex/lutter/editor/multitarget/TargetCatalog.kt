@@ -53,26 +53,33 @@ public data class MtTargetProfile(
     public fun screenFileName(screenName: String): String {
         val base = screenName.trim().ifEmpty { "Screen" }
         return when (target) {
-            MtTarget.ANDROID_XML ->
+            MtTarget.ANDROID_XML -> {
                 "screen_" +
                     base
                         .lowercase()
                         .replace(Regex("[^a-z0-9]+"), "_")
                         .trim('_') + "." + fileExtension
-            MtTarget.HTML_CSS ->
+            }
+
+            MtTarget.HTML_CSS -> {
                 base
                     .lowercase()
                     .replace(Regex("[^a-z0-9]+"), "-")
                     .trim('-') + "." + fileExtension
-            MtTarget.FLUTTER ->
+            }
+
+            MtTarget.FLUTTER -> {
                 base
                     .replace(Regex("([a-z])([A-Z])"), "$1_$2")
                     .lowercase()
                     .replace(Regex("[^a-z0-9]+"), "_") + "." + fileExtension
-            else ->
+            }
+
+            else -> {
                 base
                     .replace(Regex("[^A-Za-z0-9]+"), "")
                     .replaceFirstChar { it.uppercase() } + "." + fileExtension
+            }
         }
     }
 }

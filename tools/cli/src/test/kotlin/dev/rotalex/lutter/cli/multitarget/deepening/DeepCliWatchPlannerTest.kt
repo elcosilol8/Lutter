@@ -26,9 +26,12 @@ class DeepCliWatchPlannerTest {
     /** Maximum wait caps debounce latency. */
     @Test
     fun maxWaitCapsLatency() {
-        val planner = DeepCliWatchDefaults.planner(
-            listOf("flutter"), debounceMs = 250, maxWaitMs = 1000,
-        )
+        val planner =
+            DeepCliWatchDefaults.planner(
+                listOf("flutter"),
+                debounceMs = 250,
+                maxWaitMs = 1000,
+            )
         planner.offer(DeepCliFileChange("documents/a.json", DeepCliChangeKind.MODIFIED, 0))
         planner.offer(DeepCliFileChange("documents/b.json", DeepCliChangeKind.MODIFIED, 900))
         assertEquals(1000L, planner.dueAtMs())
@@ -125,12 +128,13 @@ class DeepCliWatchPlannerTest {
     @Test
     fun offerAllAndClear() {
         val planner = DeepCliWatchDefaults.planner(listOf("flutter"))
-        val accepted = planner.offerAll(
-            listOf(
-                DeepCliFileChange("documents/a.json", DeepCliChangeKind.MODIFIED, 0),
-                DeepCliFileChange("build/x.bin", DeepCliChangeKind.MODIFIED, 0),
-            ),
-        )
+        val accepted =
+            planner.offerAll(
+                listOf(
+                    DeepCliFileChange("documents/a.json", DeepCliChangeKind.MODIFIED, 0),
+                    DeepCliFileChange("build/x.bin", DeepCliChangeKind.MODIFIED, 0),
+                ),
+            )
         assertEquals(1, accepted)
         planner.clear()
         assertEquals(0, planner.pendingCount())

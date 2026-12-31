@@ -440,12 +440,19 @@ public class MtCliEngine(
     ): String =
         when (key) {
             "name" -> config.name
+
             "document" -> config.document
+
             "outputDir" -> config.outputDir
+
             "strict" -> config.strict.toString()
+
             "format" -> config.format
+
             "targets" -> config.targets.joinToString(",") { MtTargets.idOf(it) }
+
             "documents" -> config.documents.joinToString(",")
+
             else -> throw CliUsageException(
                 "Unknown configuration key '$key'",
                 "Known keys: name, document, outputDir, strict, format, targets, documents",
@@ -458,10 +465,19 @@ public class MtCliEngine(
         val value = parsed.requiredPositional(1, "value")
         val updated =
             when (key) {
-                "name" -> config.copy(name = value)
-                "document" -> config.copy(document = value)
-                "outputDir" -> config.copy(outputDir = value)
-                "strict" ->
+                "name" -> {
+                    config.copy(name = value)
+                }
+
+                "document" -> {
+                    config.copy(document = value)
+                }
+
+                "outputDir" -> {
+                    config.copy(outputDir = value)
+                }
+
+                "strict" -> {
                     config.copy(
                         strict =
                             when (value.lowercase()) {
@@ -470,21 +486,31 @@ public class MtCliEngine(
                                 else -> throw CliUsageException("strict must be true or false, got '$value'")
                             },
                     )
+                }
+
                 "format" -> {
                     if (value !in setOf("human", "json")) {
                         throw CliUsageException("format must be human or json, got '$value'")
                     }
                     config.copy(format = value)
                 }
-                "targets" -> config.copy(targets = MtTargets.parseList(value))
-                "documents" ->
+
+                "targets" -> {
+                    config.copy(targets = MtTargets.parseList(value))
+                }
+
+                "documents" -> {
                     config.copy(
                         documents = value.split(',').map { it.trim() }.filter { it.isNotEmpty() },
                     )
-                else -> throw CliUsageException(
-                    "Unknown configuration key '$key'",
-                    "Known keys: name, document, outputDir, strict, format, targets, documents",
-                )
+                }
+
+                else -> {
+                    throw CliUsageException(
+                        "Unknown configuration key '$key'",
+                        "Known keys: name, document, outputDir, strict, format, targets, documents",
+                    )
+                }
             }
         val problems = updated.problems()
         if (problems.isNotEmpty()) {
@@ -1081,8 +1107,14 @@ public class MtCliEngine(
         val name = parsed.positional(0) ?: "document"
         val schema =
             when (name.lowercase()) {
-                "document" -> MtSchemas.documentSchema()
-                "config" -> MtSchemas.configSchema()
+                "document" -> {
+                    MtSchemas.documentSchema()
+                }
+
+                "config" -> {
+                    MtSchemas.configSchema()
+                }
+
                 else -> {
                     val spec =
                         MtCliCommands.find(name) ?: throw CliUsageException(

@@ -86,13 +86,19 @@ public object FlutterTypography {
      */
     public fun fontWeight(value: MtValue?): String? =
         when (value) {
-            is MtValue.Number -> fontWeightForNumber(value.value)
+            is MtValue.Number -> {
+                fontWeightForNumber(value.value)
+            }
+
             is MtValue.Text -> {
                 val trimmed = value.value.trim()
                 fontWeights[FlutterColors.normalizeTokenName(trimmed)]
                     ?: trimmed.toDoubleOrNull()?.let { fontWeightForNumber(it) }
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -241,14 +247,21 @@ public object FlutterTypography {
         }
         node.textOrNull("fontStyle")?.let { style ->
             when (style.trim().lowercase()) {
-                "italic" -> call.named("fontStyle", "FontStyle.italic", isConst = true)
-                "normal" -> call.named("fontStyle", "FontStyle.normal", isConst = true)
-                else ->
+                "italic" -> {
+                    call.named("fontStyle", "FontStyle.italic", isConst = true)
+                }
+
+                "normal" -> {
+                    call.named("fontStyle", "FontStyle.normal", isConst = true)
+                }
+
+                else -> {
                     report.warning(
                         FlutterDiagnosticCode.PROP_TYPE_MISMATCH,
                         "fontStyle '$style' on node '${node.id.value}' is not italic or normal",
                         node.id,
                     )
+                }
             }
         }
         val rendered = call.render()

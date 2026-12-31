@@ -86,11 +86,12 @@ class DeepCliTextTest {
     /** Tables align columns and right align numbers. */
     @Test
     fun tableRendering() {
-        val table = DeepCliText.table(
-            listOf("Name", "Count"),
-            listOf(listOf("alpha", "3"), listOf("b", "120")),
-            listOf(false, true),
-        )
+        val table =
+            DeepCliText.table(
+                listOf("Name", "Count"),
+                listOf(listOf("alpha", "3"), listOf("b", "120")),
+                listOf(false, true),
+            )
         assertEquals(4, table.lines().size)
         assertTrue(table.lines()[2].endsWith("  3"))
         assertTrue(table.lines()[3].endsWith("120"))
@@ -107,9 +108,10 @@ class DeepCliTextTest {
     /** Tree lines mark branches by depth. */
     @Test
     fun treeRendering() {
-        val tree = DeepCliText.treeLines(
-            listOf(0 to "root", 1 to "a", 1 to "b", 2 to "b1"),
-        )
+        val tree =
+            DeepCliText.treeLines(
+                listOf(0 to "root", 1 to "a", 1 to "b", 2 to "b1"),
+            )
         assertEquals(4, tree.lines().size)
         assertEquals("root", tree.lines()[0])
         assertTrue(tree.lines()[1].contains("a"))

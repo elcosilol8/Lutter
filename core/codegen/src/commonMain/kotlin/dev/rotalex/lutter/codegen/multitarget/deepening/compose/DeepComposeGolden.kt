@@ -18,10 +18,10 @@ public data class DeepGoldenResult(
     val diff: String = "",
 ) {
     /**
- * Golden file comparison utilities for generated Compose code.
- *
- * Human readable summary suitable for a test failure message.
- */
+     * Golden file comparison utilities for generated Compose code.
+     *
+     * Human readable summary suitable for a test failure message.
+     */
     public fun describe(): String =
         if (matches) {
             "Golden output matches."
@@ -111,10 +111,12 @@ public fun deepUnifiedDiff(
                 i += 1
                 j += 1
             }
+
             table[i + 1][j] >= table[i][j + 1] -> {
                 operations += '-' to expectedLines[i]
                 i += 1
             }
+
             else -> {
                 operations += '+' to actualLines[j]
                 j += 1

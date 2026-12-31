@@ -56,24 +56,39 @@ public object SwModifiers {
         val fillWidth = SwProps.bool(node, "fillMaxWidth")
         val fillHeight = SwProps.bool(node, "fillMaxHeight")
         when {
-            width > 0.0 && height > 0.0 ->
+            width > 0.0 && height > 0.0 -> {
                 out +=
                     SwModifier(
                         "frame",
                         "width: " + SwValues.number(width) + ", height: " + SwValues.number(height),
                         Rank.FRAME,
                     )
-            width > 0.0 -> out += SwModifier("frame", "width: " + SwValues.number(width), Rank.FRAME)
-            height > 0.0 -> out += SwModifier("frame", "height: " + SwValues.number(height), Rank.FRAME)
-            fillWidth && fillHeight ->
+            }
+
+            width > 0.0 -> {
+                out += SwModifier("frame", "width: " + SwValues.number(width), Rank.FRAME)
+            }
+
+            height > 0.0 -> {
+                out += SwModifier("frame", "height: " + SwValues.number(height), Rank.FRAME)
+            }
+
+            fillWidth && fillHeight -> {
                 out +=
                     SwModifier(
                         "frame",
                         "maxWidth: .infinity, maxHeight: .infinity",
                         Rank.FRAME,
                     )
-            fillWidth -> out += SwModifier("frame", "maxWidth: .infinity", Rank.FRAME)
-            fillHeight -> out += SwModifier("frame", "maxHeight: .infinity", Rank.FRAME)
+            }
+
+            fillWidth -> {
+                out += SwModifier("frame", "maxWidth: .infinity", Rank.FRAME)
+            }
+
+            fillHeight -> {
+                out += SwModifier("frame", "maxHeight: .infinity", Rank.FRAME)
+            }
         }
         val minWidth = SwProps.num(node, "minWidth", -1.0)
         if (minWidth > 0.0) {

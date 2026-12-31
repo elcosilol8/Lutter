@@ -102,8 +102,14 @@ public object MtPrototypeTap {
                 val target = graph.byRoute[result.route]
                 if (target != null) session.navigate(target) else session
             }
-            is Result.Action -> session
-            Result.None -> session
+
+            is Result.Action -> {
+                session
+            }
+
+            Result.None -> {
+                session
+            }
         }
 }
 

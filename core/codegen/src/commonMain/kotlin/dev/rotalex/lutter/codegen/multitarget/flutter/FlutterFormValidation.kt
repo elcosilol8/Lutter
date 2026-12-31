@@ -52,12 +52,19 @@ public object FlutterFormValidation {
     public fun rulesOf(node: MtNode): List<Rule> {
         val raw =
             when (val value = node.prop("validation")) {
-                is MtValue.Text -> value.value.split('|')
-                is MtValue.ListValue ->
+                is MtValue.Text -> {
+                    value.value.split('|')
+                }
+
+                is MtValue.ListValue -> {
                     value.items
                         .filterIsInstance<MtValue.Text>()
                         .flatMap { it.value.split('|') }
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         return raw.map { it.trim() }.filter { it.isNotEmpty() }.map { rule ->
             Rule(
@@ -98,10 +105,15 @@ public object FlutterFormValidation {
         val parts = mutableListOf<String>()
         for (rule in rules) {
             when (rule.name) {
-                "required" ->
+                "required" -> {
                     parts +=
                         "AppValidators.required(${DartLiteral.string("$label is required")})"
-                "email" -> parts += "AppValidators.email()"
+                }
+
+                "email" -> {
+                    parts += "AppValidators.email()"
+                }
+
                 "minLength" -> {
                     val length = rule.argument.toIntOrNull()
                     if (length == null) {
@@ -114,6 +126,7 @@ public object FlutterFormValidation {
                         parts += "AppValidators.minLength($length)"
                     }
                 }
+
                 "maxLength" -> {
                     val length = rule.argument.toIntOrNull()
                     if (length == null) {
@@ -126,32 +139,53 @@ public object FlutterFormValidation {
                         parts += "AppValidators.maxLength($length)"
                     }
                 }
-                "numeric" -> parts += "AppValidators.numeric()"
-                "integer" -> parts += "AppValidators.integer()"
-                "url" -> parts += "AppValidators.url()"
-                "phone" -> parts += "AppValidators.phone()"
-                "min" ->
+
+                "numeric" -> {
+                    parts += "AppValidators.numeric()"
+                }
+
+                "integer" -> {
+                    parts += "AppValidators.integer()"
+                }
+
+                "url" -> {
+                    parts += "AppValidators.url()"
+                }
+
+                "phone" -> {
+                    parts += "AppValidators.phone()"
+                }
+
+                "min" -> {
                     rule.argument.toDoubleOrNull()?.let {
                         parts += "AppValidators.minValue(${DartLiteral.number(it)})"
                     }
-                "max" ->
+                }
+
+                "max" -> {
                     rule.argument.toDoubleOrNull()?.let {
                         parts += "AppValidators.maxValue(${DartLiteral.number(it)})"
                     }
-                "pattern" ->
+                }
+
+                "pattern" -> {
                     parts +=
                         "AppValidators.pattern(${DartLiteral.string(rule.argument)})"
+                }
+
                 "match" -> {
                     val other = DartNames.controllerName(rule.argument)
                     parts += "AppValidators.matchController($other, " +
                         "${DartLiteral.string("$label does not match")})"
                 }
-                else ->
+
+                else -> {
                     report.warning(
                         FlutterDiagnosticCode.UNKNOWN_PROP,
                         "validation rule '${rule.name}' on '${node.id.value}' is not known and was skipped",
                         node.id,
                     )
+                }
             }
         }
         if (parts.isEmpty()) return null

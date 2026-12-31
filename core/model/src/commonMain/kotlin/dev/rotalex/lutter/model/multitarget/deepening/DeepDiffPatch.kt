@@ -82,15 +82,27 @@ public data class DeepDocumentDiff(
         for (change in changes) {
             lines.add(
                 when (change.kind) {
-                    DeepChangeKind.ADDED -> "added " + change.nodeId.value + " at " + change.afterPath
-                    DeepChangeKind.REMOVED -> "removed " + change.nodeId.value + " from " + change.beforePath
-                    DeepChangeKind.MOVED ->
+                    DeepChangeKind.ADDED -> {
+                        "added " + change.nodeId.value + " at " + change.afterPath
+                    }
+
+                    DeepChangeKind.REMOVED -> {
+                        "removed " + change.nodeId.value + " from " + change.beforePath
+                    }
+
+                    DeepChangeKind.MOVED -> {
                         "moved " + change.nodeId.value + " " +
                             change.beforePath + " -> " + change.afterPath
-                    DeepChangeKind.RENAMED_KIND -> "kind changed " + change.nodeId.value + " " + change.detail
-                    DeepChangeKind.MODIFIED ->
+                    }
+
+                    DeepChangeKind.RENAMED_KIND -> {
+                        "kind changed " + change.nodeId.value + " " + change.detail
+                    }
+
+                    DeepChangeKind.MODIFIED -> {
                         "modified " + change.nodeId.value + " (" +
                             change.propChanges.joinToString(", ") { it.name } + ")"
+                    }
                 },
             )
         }
@@ -254,8 +266,14 @@ public object DeepDiffer {
                     i++
                     j++
                 }
-                table[i + 1][j] >= table[i][j + 1] -> i++
-                else -> j++
+
+                table[i + 1][j] >= table[i][j + 1] -> {
+                    i++
+                }
+
+                else -> {
+                    j++
+                }
             }
         }
         return result
@@ -538,23 +556,31 @@ public object DeepPatcher {
         op: DeepPatchOp,
     ): MtDocument =
         when (op) {
-            is DeepPatchOp.SetProp ->
+            is DeepPatchOp.SetProp -> {
                 DeepTree.mapDocument(document) {
                     if (it.id == op.nodeId) it.withProp(op.name, op.value) else it
                 }
-            is DeepPatchOp.RemoveProp ->
+            }
+
+            is DeepPatchOp.RemoveProp -> {
                 DeepTree.mapDocument(document) {
                     if (it.id == op.nodeId) it.withoutProp(op.name) else it
                 }
-            is DeepPatchOp.SetKind ->
+            }
+
+            is DeepPatchOp.SetKind -> {
                 DeepTree.mapDocument(document) {
                     if (it.id == op.nodeId) it.copy(kind = op.kind) else it
                 }
-            is DeepPatchOp.SetSlot ->
+            }
+
+            is DeepPatchOp.SetSlot -> {
                 DeepTree.mapDocument(document) {
                     if (it.id == op.nodeId) it.copy(slot = op.slot) else it
                 }
-            is DeepPatchOp.InsertNode ->
+            }
+
+            is DeepPatchOp.InsertNode -> {
                 document.copy(
                     screens =
                         document.screens.map { screen ->
@@ -565,7 +591,9 @@ public object DeepPatcher {
                             }
                         },
                 )
-            is DeepPatchOp.RemoveNode ->
+            }
+
+            is DeepPatchOp.RemoveNode -> {
                 document.copy(
                     screens =
                         document.screens.map { screen ->
@@ -576,7 +604,9 @@ public object DeepPatcher {
                             }
                         },
                 )
-            is DeepPatchOp.MoveNode ->
+            }
+
+            is DeepPatchOp.MoveNode -> {
                 document.copy(
                     screens =
                         document.screens.map { screen ->
@@ -590,17 +620,31 @@ public object DeepPatcher {
                             }
                         },
                 )
-            is DeepPatchOp.SetToken -> document.copy(theme = document.theme.withToken(op.name, op.value))
-            is DeepPatchOp.RemoveToken -> document.copy(theme = document.theme.withoutToken(op.name))
-            is DeepPatchOp.RenameDocument -> document.copy(name = op.name)
-            is DeepPatchOp.AddScreen ->
+            }
+
+            is DeepPatchOp.SetToken -> {
+                document.copy(theme = document.theme.withToken(op.name, op.value))
+            }
+
+            is DeepPatchOp.RemoveToken -> {
+                document.copy(theme = document.theme.withoutToken(op.name))
+            }
+
+            is DeepPatchOp.RenameDocument -> {
+                document.copy(name = op.name)
+            }
+
+            is DeepPatchOp.AddScreen -> {
                 if (document.screens.any { it.id == op.screen.id }) {
                     document
                 } else {
                     document.copy(screens = document.screens + op.screen)
                 }
-            is DeepPatchOp.RemoveScreen ->
+            }
+
+            is DeepPatchOp.RemoveScreen -> {
                 document.copy(screens = document.screens.filterNot { it.id == op.screenId })
+            }
         }
 
     /**
@@ -633,6 +677,7 @@ public object DeepPatcher {
                     listOf(DeepPatchOp.SetProp(op.nodeId, op.name, previous))
                 }
             }
+
             is DeepPatchOp.RemoveProp -> {
                 val previous = contexts[op.nodeId]?.node?.prop(op.name)
                 if (previous == null) {
@@ -641,27 +686,35 @@ public object DeepPatcher {
                     listOf(DeepPatchOp.SetProp(op.nodeId, op.name, previous))
                 }
             }
+
             is DeepPatchOp.SetKind -> {
                 val previous = contexts[op.nodeId]?.node?.kind
                 if (previous == null) emptyList() else listOf(DeepPatchOp.SetKind(op.nodeId, previous))
             }
+
             is DeepPatchOp.SetSlot -> {
                 val ctx = contexts[op.nodeId] ?: return emptyList()
                 listOf(DeepPatchOp.SetSlot(op.nodeId, ctx.node.slot))
             }
-            is DeepPatchOp.InsertNode -> listOf(DeepPatchOp.RemoveNode(op.screenId, op.node.id))
+
+            is DeepPatchOp.InsertNode -> {
+                listOf(DeepPatchOp.RemoveNode(op.screenId, op.node.id))
+            }
+
             is DeepPatchOp.RemoveNode -> {
                 val screen = document.screen(op.screenId) ?: return emptyList()
                 val ctx = DeepTree.findContext(screen.root, op.nodeId) ?: return emptyList()
                 val parentId = ctx.parent?.id ?: return emptyList()
                 listOf(DeepPatchOp.InsertNode(op.screenId, parentId, ctx.node, ctx.indexInParent))
             }
+
             is DeepPatchOp.MoveNode -> {
                 val screen = document.screen(op.screenId) ?: return emptyList()
                 val ctx = DeepTree.findContext(screen.root, op.nodeId) ?: return emptyList()
                 val parentId = ctx.parent?.id ?: return emptyList()
                 listOf(DeepPatchOp.MoveNode(op.screenId, op.nodeId, parentId, ctx.indexInParent))
             }
+
             is DeepPatchOp.SetToken -> {
                 val previous = document.theme.tokens[op.name]
                 if (previous == null) {
@@ -670,12 +723,20 @@ public object DeepPatcher {
                     listOf(DeepPatchOp.SetToken(op.name, previous))
                 }
             }
+
             is DeepPatchOp.RemoveToken -> {
                 val previous = document.theme.tokens[op.name]
                 if (previous == null) emptyList() else listOf(DeepPatchOp.SetToken(op.name, previous))
             }
-            is DeepPatchOp.RenameDocument -> listOf(DeepPatchOp.RenameDocument(document.name))
-            is DeepPatchOp.AddScreen -> listOf(DeepPatchOp.RemoveScreen(op.screen.id))
+
+            is DeepPatchOp.RenameDocument -> {
+                listOf(DeepPatchOp.RenameDocument(document.name))
+            }
+
+            is DeepPatchOp.AddScreen -> {
+                listOf(DeepPatchOp.RemoveScreen(op.screen.id))
+            }
+
             is DeepPatchOp.RemoveScreen -> {
                 val screen = document.screen(op.screenId) ?: return emptyList()
                 listOf(DeepPatchOp.AddScreen(screen))
@@ -690,22 +751,33 @@ public object DeepPatcher {
         val result = mutableListOf<DeepPatchOp>()
         for (op in patch.ops) {
             when (op) {
-                is DeepPatchOp.SetProp ->
+                is DeepPatchOp.SetProp -> {
                     result.removeAll {
                         (it is DeepPatchOp.SetProp && it.nodeId == op.nodeId && it.name == op.name) ||
                             (it is DeepPatchOp.RemoveProp && it.nodeId == op.nodeId && it.name == op.name)
                     }
-                is DeepPatchOp.RemoveProp ->
+                }
+
+                is DeepPatchOp.RemoveProp -> {
                     result.removeAll {
                         it is DeepPatchOp.SetProp && it.nodeId == op.nodeId && it.name == op.name
                     }
-                is DeepPatchOp.SetToken ->
+                }
+
+                is DeepPatchOp.SetToken -> {
                     result.removeAll {
                         (it is DeepPatchOp.SetToken && it.name == op.name) ||
                             (it is DeepPatchOp.RemoveToken && it.name == op.name)
                     }
-                is DeepPatchOp.RenameDocument -> result.removeAll { it is DeepPatchOp.RenameDocument }
-                else -> Unit
+                }
+
+                is DeepPatchOp.RenameDocument -> {
+                    result.removeAll { it is DeepPatchOp.RenameDocument }
+                }
+
+                else -> {
+                    Unit
+                }
             }
             result.add(op)
         }
@@ -801,11 +873,18 @@ public object DeepMerger {
                 val oursValue = oursNode.prop(name)
                 val theirsValue = theirsNode.prop(name)
                 when {
-                    oursValue == theirsValue -> Unit
+                    oursValue == theirsValue -> {
+                        Unit
+                    }
+
                     baseValue == oursValue -> {
                         merged = applyProp(merged, id, name, theirsValue)
                     }
-                    baseValue == theirsValue -> Unit
+
+                    baseValue == theirsValue -> {
+                        Unit
+                    }
+
                     else -> {
                         conflicts.add(
                             DeepMergeConflict(
@@ -862,7 +941,10 @@ public object DeepMerger {
             val oursValue = ours.theme.tokens[name]
             val theirsValue = theirs.theme.tokens[name]
             when {
-                oursValue == theirsValue -> Unit
+                oursValue == theirsValue -> {
+                    Unit
+                }
+
                 baseValue == oursValue -> {
                     merged =
                         if (theirsValue == null) {
@@ -871,7 +953,11 @@ public object DeepMerger {
                             DeepPatcher.applyOp(merged, DeepPatchOp.SetToken(name, theirsValue))
                         }
                 }
-                baseValue == theirsValue -> Unit
+
+                baseValue == theirsValue -> {
+                    Unit
+                }
+
                 else -> {
                     conflicts.add(
                         DeepMergeConflict(

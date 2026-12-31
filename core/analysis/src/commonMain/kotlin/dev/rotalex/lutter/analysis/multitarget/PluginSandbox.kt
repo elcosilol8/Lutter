@@ -89,12 +89,18 @@ public fun normalizeSandboxPath(path: String): String? {
     val segments = mutableListOf<String>()
     for (segment in cleaned.split('/')) {
         when (segment) {
-            "", "." -> Unit
+            "", "." -> {
+                Unit
+            }
+
             ".." -> {
                 if (segments.isEmpty()) return null
                 segments.removeAt(segments.size - 1)
             }
-            else -> segments += segment
+
+            else -> {
+                segments += segment
+            }
         }
     }
     if (segments.isEmpty()) return null

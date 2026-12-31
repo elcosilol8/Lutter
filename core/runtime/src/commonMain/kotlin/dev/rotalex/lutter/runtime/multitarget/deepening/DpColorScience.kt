@@ -336,10 +336,15 @@ public object DpColorScience {
         val shifts =
             when (kind) {
                 DpHarmony.Complementary -> listOf(0.0, 180.0)
+
                 DpHarmony.Analogous -> listOf(-30.0, 0.0, 30.0)
+
                 DpHarmony.Triadic -> listOf(0.0, 120.0, 240.0)
+
                 DpHarmony.Tetradic -> listOf(0.0, 90.0, 180.0, 270.0)
+
                 DpHarmony.SplitComplementary -> listOf(0.0, 150.0, 210.0)
+
                 DpHarmony.Monochromatic -> return listOf(
                     adjust(seed, lighten = -0.2),
                     seed,
@@ -384,7 +389,7 @@ public object DpColorScience {
     ): MtColor {
         val matrix =
             when (kind) {
-                DpColorVision.Protanopia ->
+                DpColorVision.Protanopia -> {
                     doubleArrayOf(
                         0.567,
                         0.433,
@@ -396,7 +401,9 @@ public object DpColorScience {
                         0.242,
                         0.758,
                     )
-                DpColorVision.Deuteranopia ->
+                }
+
+                DpColorVision.Deuteranopia -> {
                     doubleArrayOf(
                         0.625,
                         0.375,
@@ -408,7 +415,9 @@ public object DpColorScience {
                         0.3,
                         0.7,
                     )
-                DpColorVision.Tritanopia ->
+                }
+
+                DpColorVision.Tritanopia -> {
                     doubleArrayOf(
                         0.95,
                         0.05,
@@ -420,7 +429,9 @@ public object DpColorScience {
                         0.475,
                         0.525,
                     )
-                DpColorVision.Achromatopsia ->
+                }
+
+                DpColorVision.Achromatopsia -> {
                     doubleArrayOf(
                         0.299,
                         0.587,
@@ -432,6 +443,7 @@ public object DpColorScience {
                         0.587,
                         0.114,
                     )
+                }
             }
 
         fun apply(row: Int): Int {
@@ -524,21 +536,50 @@ public object DpBlending {
             val y = b / 255.0
             val result =
                 when (mode) {
-                    DpBlendMode.Normal -> x
-                    DpBlendMode.Multiply -> x * y
-                    DpBlendMode.Screen -> 1.0 - (1.0 - x) * (1.0 - y)
-                    DpBlendMode.Overlay ->
+                    DpBlendMode.Normal -> {
+                        x
+                    }
+
+                    DpBlendMode.Multiply -> {
+                        x * y
+                    }
+
+                    DpBlendMode.Screen -> {
+                        1.0 - (1.0 - x) * (1.0 - y)
+                    }
+
+                    DpBlendMode.Overlay -> {
                         if (y < 0.5) 2.0 * x * y else 1.0 - 2.0 * (1.0 - x) * (1.0 - y)
-                    DpBlendMode.Darken -> minOf(x, y)
-                    DpBlendMode.Lighten -> maxOf(x, y)
-                    DpBlendMode.Difference -> kotlin.math.abs(x - y)
-                    DpBlendMode.Exclusion -> x + y - 2.0 * x * y
-                    DpBlendMode.ColorDodge ->
+                    }
+
+                    DpBlendMode.Darken -> {
+                        minOf(x, y)
+                    }
+
+                    DpBlendMode.Lighten -> {
+                        maxOf(x, y)
+                    }
+
+                    DpBlendMode.Difference -> {
+                        kotlin.math.abs(x - y)
+                    }
+
+                    DpBlendMode.Exclusion -> {
+                        x + y - 2.0 * x * y
+                    }
+
+                    DpBlendMode.ColorDodge -> {
                         if (x >= 1.0) 1.0 else minOf(1.0, y / (1.0 - x))
-                    DpBlendMode.ColorBurn ->
+                    }
+
+                    DpBlendMode.ColorBurn -> {
                         if (x <= 0.0) 0.0 else maxOf(0.0, 1.0 - (1.0 - y) / x)
-                    DpBlendMode.HardLight ->
+                    }
+
+                    DpBlendMode.HardLight -> {
                         if (x < 0.5) 2.0 * x * y else 1.0 - 2.0 * (1.0 - x) * (1.0 - y)
+                    }
+
                     DpBlendMode.SoftLight -> {
                         val d =
                             if (y <= 0.25) {

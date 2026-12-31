@@ -120,13 +120,22 @@ public object HcA11y {
     /** True when the visible text does not already name the control. */
     public fun needsExplicitLabel(node: MtNode): Boolean =
         when (node.kind) {
-            "Icon", "Image", "Avatar", "Fab" -> true
-            "Button", "Chip" ->
+            "Icon", "Image", "Avatar", "Fab" -> {
+                true
+            }
+
+            "Button", "Chip" -> {
                 HcProps.text(node, "text").isBlank() &&
                     HcProps.text(node, "label").isBlank()
-            "Switch", "Checkbox", "Slider", "TextField" ->
+            }
+
+            "Switch", "Checkbox", "Slider", "TextField" -> {
                 HcProps.text(node, "label").isBlank()
-            else -> HcProps.text(node, "contentDescription").isNotBlank()
+            }
+
+            else -> {
+                HcProps.text(node, "contentDescription").isNotBlank()
+            }
         }
 
     /** Implicit ARIA role of a native element, empty when none. */
@@ -135,26 +144,66 @@ public object HcA11y {
         node: MtNode,
     ): String =
         when (element) {
-            "button" -> "button"
-            "nav" -> "navigation"
-            "header" -> "banner"
-            "footer" -> "contentinfo"
-            "main" -> "main"
-            "ul", "ol" -> "list"
-            "li" -> "listitem"
-            "hr" -> "separator"
-            "img" -> "img"
-            "progress" -> "progressbar"
-            "dialog" -> "dialog"
-            "a" -> if (HcProps.text(node, "route").isNotBlank()) "link" else ""
-            "input" ->
+            "button" -> {
+                "button"
+            }
+
+            "nav" -> {
+                "navigation"
+            }
+
+            "header" -> {
+                "banner"
+            }
+
+            "footer" -> {
+                "contentinfo"
+            }
+
+            "main" -> {
+                "main"
+            }
+
+            "ul", "ol" -> {
+                "list"
+            }
+
+            "li" -> {
+                "listitem"
+            }
+
+            "hr" -> {
+                "separator"
+            }
+
+            "img" -> {
+                "img"
+            }
+
+            "progress" -> {
+                "progressbar"
+            }
+
+            "dialog" -> {
+                "dialog"
+            }
+
+            "a" -> {
+                if (HcProps.text(node, "route").isNotBlank()) "link" else ""
+            }
+
+            "input" -> {
                 when (HcProps.text(node, "inputType", "text")) {
                     "checkbox" -> "checkbox"
                     "range" -> "slider"
                     "search" -> "searchbox"
                     else -> "textbox"
                 }
-            else -> ""
+            }
+
+            else -> {
+                ""
+            }
         }
 
     /** Audit findings for one node, empty when the node is clean. */

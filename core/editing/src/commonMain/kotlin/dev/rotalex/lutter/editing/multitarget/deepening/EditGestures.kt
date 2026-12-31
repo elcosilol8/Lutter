@@ -93,14 +93,25 @@ public object EdGestureRecognizer {
         val speed = sqrt(velocity.x * velocity.x + velocity.y * velocity.y)
         val kind =
             when {
-                distance < dragThreshold && duration >= longPressMs ->
+                distance < dragThreshold && duration >= longPressMs -> {
                     EdGestureKind.LONG_PRESS
-                distance < dragThreshold && duration <= tapMaxMs ->
+                }
+
+                distance < dragThreshold && duration <= tapMaxMs -> {
                     EdGestureKind.TAP
-                speed >= swipeVelocity && distance >= 48.0 ->
+                }
+
+                speed >= swipeVelocity && distance >= 48.0 -> {
                     EdGestureKind.SWIPE
-                distance >= dragThreshold -> EdGestureKind.DRAG
-                else -> EdGestureKind.TAP
+                }
+
+                distance >= dragThreshold -> {
+                    EdGestureKind.DRAG
+                }
+
+                else -> {
+                    EdGestureKind.TAP
+                }
             }
         return EdGesture(
             kind = kind,

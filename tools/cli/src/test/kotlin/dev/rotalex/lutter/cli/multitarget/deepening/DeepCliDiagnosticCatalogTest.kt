@@ -24,8 +24,13 @@ class DeepCliDiagnosticCatalogTest {
     /** Entry ids are unique. */
     @Test
     fun idsAreUnique() {
-        assertEquals(DeepCliDiagnosticCatalog.entries.size,
-            DeepCliDiagnosticCatalog.entries.map { it.id }.distinct().size)
+        assertEquals(
+            DeepCliDiagnosticCatalog.entries.size,
+            DeepCliDiagnosticCatalog.entries
+                .map { it.id }
+                .distinct()
+                .size,
+        )
     }
 
     /** Lookup by id returns the entry. */
@@ -100,8 +105,11 @@ class DeepCliDiagnosticCatalogTest {
     @Test
     fun pagination() {
         val size = 7
-        val pages = (0 until DeepCliDiagnosticCatalog.pageCount(size)).flatMap { DeepCliDiagnosticCatalog
-            .page(it, size) }
+        val pages =
+            (0 until DeepCliDiagnosticCatalog.pageCount(size)).flatMap {
+                DeepCliDiagnosticCatalog
+                    .page(it, size)
+            }
         assertEquals(DeepCliDiagnosticCatalog.entries.map { it.id }, pages.map { it.id })
         assertTrue(DeepCliDiagnosticCatalog.page(-1, size).isEmpty())
         assertEquals(0, DeepCliDiagnosticCatalog.pageCount(0))

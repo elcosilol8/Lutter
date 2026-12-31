@@ -385,15 +385,25 @@ public object MtLazyWindow {
         val itemStart = index * (itemExtent + gap)
         val itemEnd = itemStart + itemExtent
         return when (alignment) {
-            "center" -> itemStart - (viewportSize - itemExtent) / 2.0
-            "end" -> itemEnd - viewportSize
-            "nearest" ->
+            "center" -> {
+                itemStart - (viewportSize - itemExtent) / 2.0
+            }
+
+            "end" -> {
+                itemEnd - viewportSize
+            }
+
+            "nearest" -> {
                 when {
                     itemStart < currentOffset -> itemStart
                     itemEnd > currentOffset + viewportSize -> itemEnd - viewportSize
                     else -> currentOffset
                 }
-            else -> itemStart
+            }
+
+            else -> {
+                itemStart
+            }
         }.coerceAtLeast(0.0)
     }
 }

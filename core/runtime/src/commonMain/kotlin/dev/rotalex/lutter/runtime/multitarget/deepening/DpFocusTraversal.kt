@@ -215,25 +215,31 @@ public class DpFocusManager {
                 crossOffset = kotlin.math.abs(to.center.y - from.center.y)
                 crossOverlap = to.top < from.bottom && to.bottom > from.top
             }
+
             DpFocusDirection.Left -> {
                 if (to.center.x >= from.center.x) return null
                 primary = maxOf(0.0, from.left - to.right)
                 crossOffset = kotlin.math.abs(to.center.y - from.center.y)
                 crossOverlap = to.top < from.bottom && to.bottom > from.top
             }
+
             DpFocusDirection.Down -> {
                 if (to.center.y <= from.center.y) return null
                 primary = maxOf(0.0, to.top - from.bottom)
                 crossOffset = kotlin.math.abs(to.center.x - from.center.x)
                 crossOverlap = to.left < from.right && to.right > from.left
             }
+
             DpFocusDirection.Up -> {
                 if (to.center.y >= from.center.y) return null
                 primary = maxOf(0.0, from.top - to.bottom)
                 crossOffset = kotlin.math.abs(to.center.x - from.center.x)
                 crossOverlap = to.left < from.right && to.right > from.left
             }
-            DpFocusDirection.Next, DpFocusDirection.Previous -> return null
+
+            DpFocusDirection.Next, DpFocusDirection.Previous -> {
+                return null
+            }
         }
         val crossWeight = if (crossOverlap) 0.25 else 2.0
         return primary + crossOffset * crossWeight +

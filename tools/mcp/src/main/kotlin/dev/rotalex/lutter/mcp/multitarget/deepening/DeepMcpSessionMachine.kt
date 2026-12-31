@@ -144,160 +144,161 @@ public object DeepMcpSessionTable {
     public val initial: DeepMcpSessionState = DeepMcpSessionState.NEW
 
     /** Every allowed transition, in declaration order. */
-    public val transitions: List<DeepMcpSessionTransition> = listOf(
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.NEW,
-            event = DeepMcpSessionEvent.INITIALIZE,
-            to = DeepMcpSessionState.INITIALIZING,
-            requiredFlag = null,
-            effects = listOf("set:client-info", "negotiate-version"),
-            note = "Handshake begins",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.NEW,
-            event = DeepMcpSessionEvent.CLOSE,
-            to = DeepMcpSessionState.CLOSED,
-            requiredFlag = null,
-            effects = listOf("release-resources"),
-            note = "Closed before handshake",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.INITIALIZING,
-            event = DeepMcpSessionEvent.INITIALIZED,
-            to = DeepMcpSessionState.READY,
-            requiredFlag = "client-info",
-            effects = listOf("set:ready", "advertise-tools"),
-            note = "Handshake completes",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.INITIALIZING,
-            event = DeepMcpSessionEvent.TIMEOUT,
-            to = DeepMcpSessionState.DEGRADED,
-            requiredFlag = null,
-            effects = listOf("report-timeout"),
-            note = "Handshake timed out",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.INITIALIZING,
-            event = DeepMcpSessionEvent.CLOSE,
-            to = DeepMcpSessionState.CLOSED,
-            requiredFlag = null,
-            effects = listOf("release-resources"),
-            note = "Closed during handshake",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.READY,
-            event = DeepMcpSessionEvent.CALL_STARTED,
-            to = DeepMcpSessionState.BUSY,
-            requiredFlag = "ready",
-            effects = listOf("set:in-flight"),
-            note = "Tool call begins",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.READY,
-            event = DeepMcpSessionEvent.HEALTH_DEGRADED,
-            to = DeepMcpSessionState.DEGRADED,
-            requiredFlag = null,
-            effects = listOf("report-health"),
-            note = "Health degraded while idle",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.READY,
-            event = DeepMcpSessionEvent.SHUTDOWN,
-            to = DeepMcpSessionState.CLOSING,
-            requiredFlag = null,
-            effects = listOf("drain-calls"),
-            note = "Shutdown from ready",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.READY,
-            event = DeepMcpSessionEvent.CLOSE,
-            to = DeepMcpSessionState.CLOSED,
-            requiredFlag = null,
-            effects = listOf("release-resources"),
-            note = "Transport closed while ready",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.BUSY,
-            event = DeepMcpSessionEvent.CALL_FINISHED,
-            to = DeepMcpSessionState.READY,
-            requiredFlag = null,
-            effects = listOf("clear:in-flight", "record-budget"),
-            note = "Call completed",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.BUSY,
-            event = DeepMcpSessionEvent.CALL_FAILED,
-            to = DeepMcpSessionState.DEGRADED,
-            requiredFlag = null,
-            effects = listOf("clear:in-flight", "report-failure"),
-            note = "Call failure degrades health",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.BUSY,
-            event = DeepMcpSessionEvent.TIMEOUT,
-            to = DeepMcpSessionState.DEGRADED,
-            requiredFlag = null,
-            effects = listOf("clear:in-flight", "report-timeout"),
-            note = "Call timed out",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.BUSY,
-            event = DeepMcpSessionEvent.SHUTDOWN,
-            to = DeepMcpSessionState.CLOSING,
-            requiredFlag = null,
-            effects = listOf("drain-calls"),
-            note = "Shutdown waits for the call",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.DEGRADED,
-            event = DeepMcpSessionEvent.HEALTH_RECOVERED,
-            to = DeepMcpSessionState.READY,
-            requiredFlag = null,
-            effects = listOf("report-health"),
-            note = "Health recovered",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.DEGRADED,
-            event = DeepMcpSessionEvent.SHUTDOWN,
-            to = DeepMcpSessionState.CLOSING,
-            requiredFlag = null,
-            effects = listOf("drain-calls"),
-            note = "Shutdown from degraded",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.DEGRADED,
-            event = DeepMcpSessionEvent.RESET,
-            to = DeepMcpSessionState.NEW,
-            requiredFlag = null,
-            effects = listOf("clear:ready", "clear:client-info"),
-            note = "Reset for a fresh handshake",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.DEGRADED,
-            event = DeepMcpSessionEvent.CLOSE,
-            to = DeepMcpSessionState.CLOSED,
-            requiredFlag = null,
-            effects = listOf("release-resources"),
-            note = "Closed while degraded",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.CLOSING,
-            event = DeepMcpSessionEvent.CALL_FINISHED,
-            to = DeepMcpSessionState.CLOSING,
-            requiredFlag = null,
-            effects = listOf("clear:in-flight"),
-            note = "In flight call drains",
-        ),
-        DeepMcpSessionTransition(
-            from = DeepMcpSessionState.CLOSING,
-            event = DeepMcpSessionEvent.CLOSE,
-            to = DeepMcpSessionState.CLOSED,
-            requiredFlag = null,
-            effects = listOf("release-resources"),
-            note = "Shutdown complete",
-        ),
-    )
+    public val transitions: List<DeepMcpSessionTransition> =
+        listOf(
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.NEW,
+                event = DeepMcpSessionEvent.INITIALIZE,
+                to = DeepMcpSessionState.INITIALIZING,
+                requiredFlag = null,
+                effects = listOf("set:client-info", "negotiate-version"),
+                note = "Handshake begins",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.NEW,
+                event = DeepMcpSessionEvent.CLOSE,
+                to = DeepMcpSessionState.CLOSED,
+                requiredFlag = null,
+                effects = listOf("release-resources"),
+                note = "Closed before handshake",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.INITIALIZING,
+                event = DeepMcpSessionEvent.INITIALIZED,
+                to = DeepMcpSessionState.READY,
+                requiredFlag = "client-info",
+                effects = listOf("set:ready", "advertise-tools"),
+                note = "Handshake completes",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.INITIALIZING,
+                event = DeepMcpSessionEvent.TIMEOUT,
+                to = DeepMcpSessionState.DEGRADED,
+                requiredFlag = null,
+                effects = listOf("report-timeout"),
+                note = "Handshake timed out",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.INITIALIZING,
+                event = DeepMcpSessionEvent.CLOSE,
+                to = DeepMcpSessionState.CLOSED,
+                requiredFlag = null,
+                effects = listOf("release-resources"),
+                note = "Closed during handshake",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.READY,
+                event = DeepMcpSessionEvent.CALL_STARTED,
+                to = DeepMcpSessionState.BUSY,
+                requiredFlag = "ready",
+                effects = listOf("set:in-flight"),
+                note = "Tool call begins",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.READY,
+                event = DeepMcpSessionEvent.HEALTH_DEGRADED,
+                to = DeepMcpSessionState.DEGRADED,
+                requiredFlag = null,
+                effects = listOf("report-health"),
+                note = "Health degraded while idle",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.READY,
+                event = DeepMcpSessionEvent.SHUTDOWN,
+                to = DeepMcpSessionState.CLOSING,
+                requiredFlag = null,
+                effects = listOf("drain-calls"),
+                note = "Shutdown from ready",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.READY,
+                event = DeepMcpSessionEvent.CLOSE,
+                to = DeepMcpSessionState.CLOSED,
+                requiredFlag = null,
+                effects = listOf("release-resources"),
+                note = "Transport closed while ready",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.BUSY,
+                event = DeepMcpSessionEvent.CALL_FINISHED,
+                to = DeepMcpSessionState.READY,
+                requiredFlag = null,
+                effects = listOf("clear:in-flight", "record-budget"),
+                note = "Call completed",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.BUSY,
+                event = DeepMcpSessionEvent.CALL_FAILED,
+                to = DeepMcpSessionState.DEGRADED,
+                requiredFlag = null,
+                effects = listOf("clear:in-flight", "report-failure"),
+                note = "Call failure degrades health",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.BUSY,
+                event = DeepMcpSessionEvent.TIMEOUT,
+                to = DeepMcpSessionState.DEGRADED,
+                requiredFlag = null,
+                effects = listOf("clear:in-flight", "report-timeout"),
+                note = "Call timed out",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.BUSY,
+                event = DeepMcpSessionEvent.SHUTDOWN,
+                to = DeepMcpSessionState.CLOSING,
+                requiredFlag = null,
+                effects = listOf("drain-calls"),
+                note = "Shutdown waits for the call",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.DEGRADED,
+                event = DeepMcpSessionEvent.HEALTH_RECOVERED,
+                to = DeepMcpSessionState.READY,
+                requiredFlag = null,
+                effects = listOf("report-health"),
+                note = "Health recovered",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.DEGRADED,
+                event = DeepMcpSessionEvent.SHUTDOWN,
+                to = DeepMcpSessionState.CLOSING,
+                requiredFlag = null,
+                effects = listOf("drain-calls"),
+                note = "Shutdown from degraded",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.DEGRADED,
+                event = DeepMcpSessionEvent.RESET,
+                to = DeepMcpSessionState.NEW,
+                requiredFlag = null,
+                effects = listOf("clear:ready", "clear:client-info"),
+                note = "Reset for a fresh handshake",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.DEGRADED,
+                event = DeepMcpSessionEvent.CLOSE,
+                to = DeepMcpSessionState.CLOSED,
+                requiredFlag = null,
+                effects = listOf("release-resources"),
+                note = "Closed while degraded",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.CLOSING,
+                event = DeepMcpSessionEvent.CALL_FINISHED,
+                to = DeepMcpSessionState.CLOSING,
+                requiredFlag = null,
+                effects = listOf("clear:in-flight"),
+                note = "In flight call drains",
+            ),
+            DeepMcpSessionTransition(
+                from = DeepMcpSessionState.CLOSING,
+                event = DeepMcpSessionEvent.CLOSE,
+                to = DeepMcpSessionState.CLOSED,
+                requiredFlag = null,
+                effects = listOf("release-resources"),
+                note = "Shutdown complete",
+            ),
+        )
 
     /** Transitions leaving the given state. */
     public fun transitionsFrom(state: DeepMcpSessionState): List<DeepMcpSessionTransition> =
@@ -312,8 +313,10 @@ public object DeepMcpSessionTable {
         transitionsFrom(state).map { it.event }.distinct()
 
     /** Transition for a state and event pair, or null when not allowed. */
-    public fun transitionFor(state: DeepMcpSessionState, event: DeepMcpSessionEvent): DeepMcpSessionTransition? =
-        transitions.firstOrNull { it.from == state && it.event == event }
+    public fun transitionFor(
+        state: DeepMcpSessionState,
+        event: DeepMcpSessionEvent,
+    ): DeepMcpSessionTransition? = transitions.firstOrNull { it.from == state && it.event == event }
 
     /** States reachable from the given state, including itself. */
     public fun reachableFrom(start: DeepMcpSessionState): Set<DeepMcpSessionState> {
@@ -348,7 +351,10 @@ public object DeepMcpSessionTable {
      * Returns an empty list when both states are equal and null when the
      * target cannot be reached at all.
      */
-    public fun shortestPath(from: DeepMcpSessionState, to: DeepMcpSessionState): List<DeepMcpSessionEvent>? {
+    public fun shortestPath(
+        from: DeepMcpSessionState,
+        to: DeepMcpSessionState,
+    ): List<DeepMcpSessionEvent>? {
         if (from == to) return emptyList()
         val previous = mutableMapOf<DeepMcpSessionState, Pair<DeepMcpSessionState, DeepMcpSessionEvent>>()
         val seen = mutableSetOf(from)
@@ -444,7 +450,6 @@ public class DeepMcpSessionMachine(
     /** State the machine starts in. */
     start: DeepMcpSessionState = DeepMcpSessionTable.initial,
 ) {
-
     /** Current state. */
     public var state: DeepMcpSessionState = start
         private set
@@ -480,7 +485,8 @@ public class DeepMcpSessionMachine(
 
     /** Events that would be accepted right now, guards included. */
     public fun allowedEvents(): List<DeepMcpSessionEvent> =
-        DeepMcpSessionTable.transitionsFrom(state)
+        DeepMcpSessionTable
+            .transitionsFrom(state)
             .filter { it.requiredFlag == null || it.requiredFlag in mutableFlags }
             .map { it.event }
             .distinct()
@@ -501,15 +507,16 @@ public class DeepMcpSessionMachine(
      */
     public fun fire(event: DeepMcpSessionEvent): DeepMcpSessionFireResult {
         val from = state
-        val transition = DeepMcpSessionTable.transitionFor(from, event)
-            ?: return DeepMcpSessionFireResult(
-                accepted = false,
-                from = from,
-                to = from,
-                event = event,
-                reason = "Event " + event.label + " is not allowed in state " + from.label,
-                effects = emptyList(),
-            )
+        val transition =
+            DeepMcpSessionTable.transitionFor(from, event)
+                ?: return DeepMcpSessionFireResult(
+                    accepted = false,
+                    from = from,
+                    to = from,
+                    event = event,
+                    reason = "Event " + event.label + " is not allowed in state " + from.label,
+                    effects = emptyList(),
+                )
         val flag = transition.requiredFlag
         if (flag != null && flag !in mutableFlags) {
             return DeepMcpSessionFireResult(
@@ -528,13 +535,14 @@ public class DeepMcpSessionMachine(
             }
         }
         state = transition.to
-        mutableHistory += DeepMcpSessionHistoryEntry(
-            sequence = mutableHistory.size,
-            from = from,
-            event = event,
-            to = transition.to,
-            effects = transition.effects,
-        )
+        mutableHistory +=
+            DeepMcpSessionHistoryEntry(
+                sequence = mutableHistory.size,
+                from = from,
+                event = event,
+                to = transition.to,
+                effects = transition.effects,
+            )
         return DeepMcpSessionFireResult(
             accepted = true,
             from = from,
@@ -595,13 +603,14 @@ public class DeepMcpSessionMachine(
         val rebuilt = mutableListOf<DeepMcpSessionHistoryEntry>()
         for (event in events) {
             val transition = DeepMcpSessionTable.transitionFor(cursor, event) ?: return false
-            rebuilt += DeepMcpSessionHistoryEntry(
-                sequence = rebuilt.size,
-                from = cursor,
-                event = event,
-                to = transition.to,
-                effects = transition.effects,
-            )
+            rebuilt +=
+                DeepMcpSessionHistoryEntry(
+                    sequence = rebuilt.size,
+                    from = cursor,
+                    event = event,
+                    to = transition.to,
+                    effects = transition.effects,
+                )
             cursor = transition.to
         }
         if (cursor != target) return false

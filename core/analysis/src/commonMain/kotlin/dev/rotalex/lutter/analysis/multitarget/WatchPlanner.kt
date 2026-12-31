@@ -52,12 +52,14 @@ public fun coalesceChanges(changes: List<FileChange>): List<FileChange> {
                     byPath[change.path] = change
                 }
             }
+
             FileChangeKind.RENAMED -> {
                 if (change.renamedFrom.isNotEmpty()) {
                     byPath[change.renamedFrom] = FileChange(change.renamedFrom, FileChangeKind.DELETED, change.atMillis)
                 }
                 byPath[change.path] = change.copy(kind = FileChangeKind.CREATED)
             }
+
             else -> {
                 val previous = byPath[change.path]
                 byPath[change.path] =
@@ -150,14 +152,23 @@ public class WatchIgnoreRules(
         pattern: String,
     ): Boolean =
         when {
-            pattern.endsWith("/") -> path.startsWith(pattern) || path.contains("/" + pattern)
-            pattern.startsWith("*.") -> path.endsWith(pattern.drop(1))
+            pattern.endsWith("/") -> {
+                path.startsWith(pattern) || path.contains("/" + pattern)
+            }
+
+            pattern.startsWith("*.") -> {
+                path.endsWith(pattern.drop(1))
+            }
+
             pattern.contains("*") -> {
                 val prefix = pattern.substringBefore('*')
                 val suffix = pattern.substringAfter('*')
                 path.startsWith(prefix) && path.endsWith(suffix)
             }
-            else -> path == pattern || path.startsWith(pattern + "/")
+
+            else -> {
+                path == pattern || path.startsWith(pattern + "/")
+            }
         }
 
     /**

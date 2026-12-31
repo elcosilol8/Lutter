@@ -248,6 +248,7 @@ internal fun analyzeComposeNode(
                 )
             }
         }
+
         "Image", "Avatar" -> {
             val src = node.composeFirstText("src", "image")
             if (src == null && node.prop("src") !is MtValue.Binding && node.kind == "Image") {
@@ -262,6 +263,7 @@ internal fun analyzeComposeNode(
                 losses.add("Remote avatar image falls back to initials")
             }
         }
+
         "Icon" -> {
             val icon = node.composeFirstText("icon", "name", "src")
             if (icon == null) {
@@ -272,6 +274,7 @@ internal fun analyzeComposeNode(
                 losses.add("Icon $icon is not in the Material catalog and becomes Info")
             }
         }
+
         "Slider", "Progress" -> {
             val min = node.composeNumberProp("min") ?: 0.0
             val max = node.composeNumberProp("max") ?: 1.0
@@ -297,6 +300,7 @@ internal fun analyzeComposeNode(
                 )
             }
         }
+
         "ComponentInstance" -> {
             val reference = node.composeFirstText("component", "name", "text")
             val component =
@@ -328,6 +332,7 @@ internal fun analyzeComposeNode(
                 }
             }
         }
+
         "Conditional" -> {
             if (node.prop("condition") == null && node.prop("visible") == null) {
                 diagnostics.add(
@@ -344,6 +349,7 @@ internal fun analyzeComposeNode(
                 losses.add("Free form condition text becomes a non-empty string check")
             }
         }
+
         "Repeat", "List", "Grid" -> {
             if (node.prop("items") == null && node.children.isEmpty()) {
                 diagnostics.add(
@@ -365,6 +371,7 @@ internal fun analyzeComposeNode(
                 losses.add("Grid item spans are not generated")
             }
         }
+
         "Tabs" -> {
             if (composeBarItems(node).isEmpty()) {
                 diagnostics.add(
@@ -377,17 +384,20 @@ internal fun analyzeComposeNode(
                 losses.add("Tab panels without tab items are not generated")
             }
         }
+
         "BottomBar" -> {
             val count = composeBarItems(node).size
             if (count in 1..2 || count > 5) {
                 losses.add("Bottom navigation with $count items deviates from Material guidance")
             }
         }
+
         "Dialog" -> {
             if (node.prop("visible") !is MtValue.Binding) {
                 losses.add("Dialog visibility is local state; hoist it to control the dialog")
             }
         }
+
         "Scaffold" -> {
             val slots = node.children.mapNotNull { it.slot }.toSet()
             val unknown = slots - setOf("topBar", "bottomBar", "fab", "content")
@@ -402,19 +412,24 @@ internal fun analyzeComposeNode(
                 )
             }
         }
+
         "Badge" -> {
             val count = node.composeNumberProp("count")?.toInt()
             if (count != null && count > 99) {
                 losses.add("Badge counts above 99 are shown as 99+")
             }
         }
+
         "TextField" -> {
             val inputType = node.composeFirstText("inputType")
             if (inputType != null && composeKeyboardTypes[composeCatalogKey(inputType)] == null) {
                 losses.add("Input type $inputType has no Compose keyboard mapping")
             }
         }
-        else -> Unit
+
+        else -> {
+            Unit
+        }
     }
     if (parentKind == "Scaffold" && node.slot == null && node.kind in setOf("TopBar", "BottomBar", "Fab")) {
         losses.add(node.kind + " inside Scaffold without a slot is treated as content")

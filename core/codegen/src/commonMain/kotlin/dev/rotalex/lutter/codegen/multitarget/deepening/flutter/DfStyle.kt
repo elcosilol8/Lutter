@@ -24,19 +24,28 @@ public object DfStyle {
         val right = node.prop(prefix + "Right")
         val bottom = node.prop(prefix + "Bottom")
         return when {
-            left != null || top != null || right != null || bottom != null ->
+            left != null || top != null || right != null || bottom != null -> {
                 "EdgeInsets.fromLTRB(" +
                     DfValues.number(left ?: all ?: MtValue.Number(0.0), ctx) + ", " +
                     DfValues.number(top ?: all ?: MtValue.Number(0.0), ctx) + ", " +
                     DfValues.number(right ?: all ?: MtValue.Number(0.0), ctx) + ", " +
                     DfValues.number(bottom ?: all ?: MtValue.Number(0.0), ctx) + ")"
-            horizontal != null || vertical != null ->
+            }
+
+            horizontal != null || vertical != null -> {
                 "EdgeInsets.symmetric(horizontal: " +
                     DfValues.number(horizontal ?: MtValue.Number(0.0), ctx) +
                     ", vertical: " +
                     DfValues.number(vertical ?: MtValue.Number(0.0), ctx) + ")"
-            all != null -> "EdgeInsets.all(" + DfValues.number(all, ctx) + ")"
-            else -> null
+            }
+
+            all != null -> {
+                "EdgeInsets.all(" + DfValues.number(all, ctx) + ")"
+            }
+
+            else -> {
+                null
+            }
         }
     }
 

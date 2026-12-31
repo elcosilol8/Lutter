@@ -467,13 +467,23 @@ public object MtConsistencyReports {
             for (outcome in bundle.outcomes) {
                 status[outcome.target] =
                     when {
-                        outcome is MtTargetOutcome.Failed -> MtCoverageStatus.TARGET_FAILED
-                        variants.any { variant -> variant in haystacks.getValue(outcome.target).text } ->
+                        outcome is MtTargetOutcome.Failed -> {
+                            MtCoverageStatus.TARGET_FAILED
+                        }
+
+                        variants.any { variant -> variant in haystacks.getValue(outcome.target).text } -> {
                             MtCoverageStatus.EVIDENCED
+                        }
+
                         variants.any { variant ->
                             variant.lowercase() in haystacks.getValue(outcome.target).mentions.lowercase()
-                        } -> MtCoverageStatus.DECLARED_GAP
-                        else -> MtCoverageStatus.NOT_EVIDENCED
+                        } -> {
+                            MtCoverageStatus.DECLARED_GAP
+                        }
+
+                        else -> {
+                            MtCoverageStatus.NOT_EVIDENCED
+                        }
                     }
             }
             MtItemCoverage(item = item, occurrences = occurrences(item), statusByTarget = status)
@@ -529,6 +539,7 @@ public object MtConsistencyReports {
                     }
                     current.append(ch)
                 }
+
                 current.isNotEmpty() -> {
                     words.add(current.toString().lowercase())
                     current.clear()

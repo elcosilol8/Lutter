@@ -24,7 +24,13 @@ class DeepCliScaffoldCatalogTest {
     /** Entry ids are unique. */
     @Test
     fun idsAreUnique() {
-        assertEquals(DeepCliScaffoldCatalog.entries.size, DeepCliScaffoldCatalog.entries.map { it.id }.distinct().size)
+        assertEquals(
+            DeepCliScaffoldCatalog.entries.size,
+            DeepCliScaffoldCatalog.entries
+                .map { it.id }
+                .distinct()
+                .size,
+        )
     }
 
     /** Lookup by id returns the entry. */

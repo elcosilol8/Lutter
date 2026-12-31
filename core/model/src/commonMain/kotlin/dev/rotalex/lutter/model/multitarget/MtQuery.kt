@@ -131,16 +131,24 @@ public object MtQueries {
                     bracketDepth++
                     builder.append(ch)
                 }
+
                 ch == ']' -> {
                     bracketDepth--
                     builder.append(ch)
                 }
+
                 ch == '>' && bracketDepth == 0 -> {
                     flush()
                     tokens.add(">")
                 }
-                ch.isWhitespace() && bracketDepth == 0 -> flush()
-                else -> builder.append(ch)
+
+                ch.isWhitespace() && bracketDepth == 0 -> {
+                    flush()
+                }
+
+                else -> {
+                    builder.append(ch)
+                }
             }
         }
         flush()
@@ -178,11 +186,13 @@ public object MtQueries {
                     id = readName()
                     if (id.isNullOrEmpty()) throw IllegalArgumentException("Missing id in selector: " + token)
                 }
+
                 '.' -> {
                     index++
                     slot = readName()
                     if (slot.isNullOrEmpty()) throw IllegalArgumentException("Missing slot in selector: " + token)
                 }
+
                 '[' -> {
                     val end = token.indexOf(']', index)
                     if (end < 0) throw IllegalArgumentException("Unclosed bracket in selector: " + token)
@@ -193,19 +203,29 @@ public object MtQueries {
                             val value = unquote(body.substringAfter("*=").trim())
                             contains[name] = value
                         }
+
                         body.contains('=') -> {
                             val name = body.substringBefore('=').trim()
                             val value = unquote(body.substringAfter('=').trim())
                             equals[name] = value
                         }
-                        body.isNotEmpty() -> present.add(body)
-                        else -> throw IllegalArgumentException("Empty condition in selector: " + token)
+
+                        body.isNotEmpty() -> {
+                            present.add(body)
+                        }
+
+                        else -> {
+                            throw IllegalArgumentException("Empty condition in selector: " + token)
+                        }
                     }
                     index = end + 1
                 }
-                else -> throw IllegalArgumentException(
-                    "Unexpected character '" + token[index] + "' in selector: " + token,
-                )
+
+                else -> {
+                    throw IllegalArgumentException(
+                        "Unexpected character '" + token[index] + "' in selector: " + token,
+                    )
+                }
             }
         }
         return MtSelector(kind, id, slot, present, equals, contains)

@@ -51,8 +51,11 @@ public object DeepImageAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -61,7 +64,9 @@ public object DeepImageAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -70,7 +75,11 @@ public object DeepImageAccessibilityLabelRule : DeepRule {
                             "Describe the Image purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -92,8 +101,11 @@ public object DeepIconAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -102,7 +114,9 @@ public object DeepIconAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -111,7 +125,11 @@ public object DeepIconAccessibilityLabelRule : DeepRule {
                             "Describe the Icon purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -133,8 +151,11 @@ public object DeepSwitchAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -143,7 +164,9 @@ public object DeepSwitchAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -152,7 +175,11 @@ public object DeepSwitchAccessibilityLabelRule : DeepRule {
                             "Describe the Switch purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -205,8 +232,11 @@ public object DeepCheckboxAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -216,7 +246,9 @@ public object DeepCheckboxAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -225,7 +257,11 @@ public object DeepCheckboxAccessibilityLabelRule : DeepRule {
                             "Describe the Checkbox purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -278,8 +314,11 @@ public object DeepSliderAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -288,7 +327,9 @@ public object DeepSliderAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -297,7 +338,11 @@ public object DeepSliderAccessibilityLabelRule : DeepRule {
                             "Describe the Slider purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -381,8 +426,11 @@ public object DeepFabAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -391,7 +439,9 @@ public object DeepFabAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -400,7 +450,11 @@ public object DeepFabAccessibilityLabelRule : DeepRule {
                             "Describe the Fab purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -453,8 +507,11 @@ public object DeepProgressAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -464,7 +521,9 @@ public object DeepProgressAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -473,7 +532,11 @@ public object DeepProgressAccessibilityLabelRule : DeepRule {
                             "Describe the Progress purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -495,8 +558,11 @@ public object DeepAvatarAccessibilityLabelRule : DeepRule {
             val label = DeepCheck.text(ctx.node, "contentDescription")
             val decorative = DeepCheck.bool(ctx.node, "decorative") == true
             when {
-                decorative -> emptyList()
-                label.isNullOrBlank() ->
+                decorative -> {
+                    emptyList()
+                }
+
+                label.isNullOrBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -505,7 +571,9 @@ public object DeepAvatarAccessibilityLabelRule : DeepRule {
                             "Set contentDescription or mark decorative",
                         ),
                     )
-                label.length < 3 ->
+                }
+
+                label.length < 3 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -514,7 +582,11 @@ public object DeepAvatarAccessibilityLabelRule : DeepRule {
                             "Describe the Avatar purpose",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }

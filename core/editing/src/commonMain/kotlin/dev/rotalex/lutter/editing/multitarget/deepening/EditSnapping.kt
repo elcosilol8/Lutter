@@ -314,6 +314,7 @@ public object EdSnapping {
                     )
                 rect.copy(width = max(0.0, rect.width + solved.first))
             }
+
             "left" -> {
                 val solved =
                     solveAxis(
@@ -330,6 +331,7 @@ public object EdSnapping {
                     rect.height,
                 )
             }
+
             "bottom" -> {
                 val solved =
                     solveAxis(
@@ -341,6 +343,7 @@ public object EdSnapping {
                     )
                 rect.copy(height = max(0.0, rect.height + solved.first))
             }
+
             "top" -> {
                 val solved =
                     solveAxis(
@@ -357,7 +360,10 @@ public object EdSnapping {
                     max(0.0, rect.height - solved.first),
                 )
             }
-            else -> rect
+
+            else -> {
+                rect
+            }
         }
 
     /**

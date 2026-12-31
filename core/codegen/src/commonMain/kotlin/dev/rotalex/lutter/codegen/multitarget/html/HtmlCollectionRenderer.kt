@@ -88,12 +88,16 @@ public object HtmlCollectionRenderer {
                     }
                     "a"
                 }
+
                 action.isNotEmpty() -> {
                     attrs["type"] = "button"
                     if (!HtmlValues.bool(node, "enabled", true)) attrs["disabled"] = null
                     "button"
                 }
-                else -> "div"
+
+                else -> {
+                    "div"
+                }
             }
         if (HtmlValues.bool(node, "selected")) attrs["aria-selected"] = "true"
         writer.open(tag, attrs)
@@ -241,6 +245,7 @@ public object HtmlCollectionRenderer {
                 ctx.substitutions = previous
                 if (literalItems.isEmpty()) renderEmptyState(node, writer)
             }
+
             binding != null -> {
                 val templateAttrs = htmlAttrs("data-repeat-template" to binding)
                 writer.open("template", templateAttrs)
@@ -250,7 +255,10 @@ public object HtmlCollectionRenderer {
                 writer.close("template")
                 HtmlNodeRenderer.renderChildren(node, ctx, writer)
             }
-            else -> HtmlNodeRenderer.renderChildren(node, ctx, writer)
+
+            else -> {
+                HtmlNodeRenderer.renderChildren(node, ctx, writer)
+            }
         }
         writer.close("div")
     }
@@ -294,15 +302,22 @@ public object HtmlCollectionRenderer {
             val supplied = node.prop(param.name)
             val defaultValue = param.default
             when {
-                supplied != null -> substitutions[param.name] = supplied
-                defaultValue != null -> substitutions[param.name] = defaultValue
-                param.required ->
+                supplied != null -> {
+                    substitutions[param.name] = supplied
+                }
+
+                defaultValue != null -> {
+                    substitutions[param.name] = defaultValue
+                }
+
+                param.required -> {
                     ctx.diagnostic(
                         "html.component-missing-param",
                         "error",
                         "Component '${component.name}' requires param '${param.name}'.",
                         node.id,
                     )
+                }
             }
         }
         for (prop in node.props) {

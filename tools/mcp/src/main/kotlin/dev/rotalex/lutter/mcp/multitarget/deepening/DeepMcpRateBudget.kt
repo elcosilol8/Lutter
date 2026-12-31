@@ -22,8 +22,7 @@ public data class DeepMcpToolCost(
     val maxCallsPerWindow: Int,
 ) {
     /** Cost of a call requesting the given item count. */
-    public fun costFor(itemCount: Int): Int =
-        baseTokens + perItemTokens * itemCount.coerceAtLeast(0)
+    public fun costFor(itemCount: Int): Int = baseTokens + perItemTokens * itemCount.coerceAtLeast(0)
 }
 
 /** Outcome of a rate budget authorization check. */
@@ -61,7 +60,10 @@ public class DeepMcpTokenBucket(
     }
 
     /** Consumes tokens when enough are available. */
-    public fun tryAcquire(cost: Int, nowMs: Long): Boolean {
+    public fun tryAcquire(
+        cost: Int,
+        nowMs: Long,
+    ): Boolean {
         refill(nowMs)
         if (cost <= 0) return true
         if (tokens < cost.toDouble()) return false
@@ -70,7 +72,10 @@ public class DeepMcpTokenBucket(
     }
 
     /** Milliseconds until the cost becomes affordable; 0 when it already is. */
-    public fun waitMs(cost: Int, nowMs: Long): Long {
+    public fun waitMs(
+        cost: Int,
+        nowMs: Long,
+    ): Long {
         refill(nowMs)
         if (cost > capacity) return Long.MAX_VALUE
         val missing = cost.toDouble() - tokens
@@ -88,8 +93,9 @@ public class DeepMcpTokenBucket(
     private fun refill(nowMs: Long) {
         if (nowMs <= lastRefillMs) return
         val elapsedSeconds = (nowMs - lastRefillMs).toDouble() / 1000.0
-        tokens = (tokens + elapsedSeconds * refillPerSecond)
-            .coerceAtMost(capacity.toDouble())
+        tokens =
+            (tokens + elapsedSeconds * refillPerSecond)
+                .coerceAtMost(capacity.toDouble())
         lastRefillMs = nowMs
     }
 }
@@ -109,32 +115,40 @@ public class DeepMcpRateBudget(
     /** Sliding window length in milliseconds. */
     public val windowMs: Long = 60000L,
     /** Cost applied to tools without a declared model. */
-    public val defaultCost: DeepMcpToolCost = DeepMcpToolCost(
-        tool = "default",
-        baseTokens = 10,
-        perItemTokens = 1,
-        maxItems = 100,
-        maxCallsPerWindow = 60,
-    ),
+    public val defaultCost: DeepMcpToolCost =
+        DeepMcpToolCost(
+            tool = "default",
+            baseTokens = 10,
+            perItemTokens = 1,
+            maxItems = 100,
+            maxCallsPerWindow = 60,
+        ),
 ) {
     private val callTimes = mutableMapOf<String, MutableList<Long>>()
 
     /** Cost model for a tool, falling back to the default model. */
-    public fun costModel(tool: String): DeepMcpToolCost =
-        costs.firstOrNull { it.tool == tool } ?: defaultCost
+    public fun costModel(tool: String): DeepMcpToolCost = costs.firstOrNull { it.tool == tool } ?: defaultCost
 
     /** Estimated budget cost of a call. */
-    public fun estimateCost(tool: String, itemCount: Int): Int =
-        costModel(tool).costFor(itemCount)
+    public fun estimateCost(
+        tool: String,
+        itemCount: Int,
+    ): Int = costModel(tool).costFor(itemCount)
 
     /** Calls recorded for a tool inside the current window. */
-    public fun callsInWindow(tool: String, nowMs: Long): Int {
+    public fun callsInWindow(
+        tool: String,
+        nowMs: Long,
+    ): Int {
         prune(tool, nowMs)
         return callTimes[tool]?.size ?: 0
     }
 
     /** Calls still allowed for a tool inside the current window. */
-    public fun remainingCalls(tool: String, nowMs: Long): Int =
+    public fun remainingCalls(
+        tool: String,
+        nowMs: Long,
+    ): Int =
         (costModel(tool).maxCallsPerWindow - callsInWindow(tool, nowMs))
             .coerceAtLeast(0)
 
@@ -144,7 +158,11 @@ public class DeepMcpRateBudget(
      * Checks run cheapest first: item limit, sliding window, then the
      * token bucket. Denials report when a retry can succeed.
      */
-    public fun authorize(tool: String, itemCount: Int, nowMs: Long): DeepMcpRateDecision {
+    public fun authorize(
+        tool: String,
+        itemCount: Int,
+        nowMs: Long,
+    ): DeepMcpRateDecision {
         val model = costModel(tool)
         val cost = model.costFor(itemCount)
         if (itemCount > model.maxItems) {
@@ -152,8 +170,9 @@ public class DeepMcpRateBudget(
                 allowed = false,
                 costTokens = cost,
                 retryAfterMs = 0L,
-                reason = "Tool " + tool + " accepts at most " + model.maxItems +
-                    " items per call; requested " + itemCount,
+                reason =
+                    "Tool " + tool + " accepts at most " + model.maxItems +
+                        " items per call; requested " + itemCount,
             )
         }
         prune(tool, nowMs)
@@ -165,8 +184,9 @@ public class DeepMcpRateBudget(
                 allowed = false,
                 costTokens = cost,
                 retryAfterMs = retryAfter,
-                reason = "Tool " + tool + " reached " + model.maxCallsPerWindow +
-                    " calls per window",
+                reason =
+                    "Tool " + tool + " reached " + model.maxCallsPerWindow +
+                        " calls per window",
             )
         }
         if (!bucket.tryAcquire(cost, nowMs)) {
@@ -192,7 +212,10 @@ public class DeepMcpRateBudget(
         bucket.reset(nowMs)
     }
 
-    private fun prune(tool: String, nowMs: Long) {
+    private fun prune(
+        tool: String,
+        nowMs: Long,
+    ) {
         val times = callTimes[tool] ?: return
         val cutoff = nowMs - windowMs
         times.removeAll { it <= cutoff }
@@ -202,32 +225,33 @@ public class DeepMcpRateBudget(
 
 /** Default cost models for the multi-target MCP tool surface. */
 public object DeepMcpRateDefaults {
-
     /** Cost model per known tool, cheapest reads first. */
-    public val costs: List<DeepMcpToolCost> = listOf(
-        DeepMcpToolCost("list_targets", 2, 0, 20, 120),
-        DeepMcpToolCost("describe_target", 3, 0, 20, 120),
-        DeepMcpToolCost("list_documents", 4, 1, 100, 120),
-        DeepMcpToolCost("list_screens", 4, 1, 100, 120),
-        DeepMcpToolCost("list_kinds", 4, 1, 200, 60),
-        DeepMcpToolCost("explain_diagnostic", 3, 0, 50, 120),
-        DeepMcpToolCost("document_stats", 6, 1, 100, 60),
-        DeepMcpToolCost("search_nodes", 8, 1, 200, 60),
-        DeepMcpToolCost("read_document", 12, 2, 50, 60),
-        DeepMcpToolCost("validate_document", 15, 2, 50, 60),
-        DeepMcpToolCost("diagnose_document", 18, 2, 50, 30),
-        DeepMcpToolCost("generate_code", 40, 5, 50, 30),
-        DeepMcpToolCost("generate_all_targets", 120, 10, 20, 10),
-        DeepMcpToolCost("export_bundle", 90, 8, 20, 10),
-    )
+    public val costs: List<DeepMcpToolCost> =
+        listOf(
+            DeepMcpToolCost("list_targets", 2, 0, 20, 120),
+            DeepMcpToolCost("describe_target", 3, 0, 20, 120),
+            DeepMcpToolCost("list_documents", 4, 1, 100, 120),
+            DeepMcpToolCost("list_screens", 4, 1, 100, 120),
+            DeepMcpToolCost("list_kinds", 4, 1, 200, 60),
+            DeepMcpToolCost("explain_diagnostic", 3, 0, 50, 120),
+            DeepMcpToolCost("document_stats", 6, 1, 100, 60),
+            DeepMcpToolCost("search_nodes", 8, 1, 200, 60),
+            DeepMcpToolCost("read_document", 12, 2, 50, 60),
+            DeepMcpToolCost("validate_document", 15, 2, 50, 60),
+            DeepMcpToolCost("diagnose_document", 18, 2, 50, 30),
+            DeepMcpToolCost("generate_code", 40, 5, 50, 30),
+            DeepMcpToolCost("generate_all_targets", 120, 10, 20, 10),
+            DeepMcpToolCost("export_bundle", 90, 8, 20, 10),
+        )
 
     /** Budget with default costs and a one minute window. */
     public fun budget(
         capacity: Int = 1000,
         refillPerSecond: Double = 20.0,
         startMs: Long = 0L,
-    ): DeepMcpRateBudget = DeepMcpRateBudget(
-        bucket = DeepMcpTokenBucket(capacity, refillPerSecond, startMs),
-        costs = costs,
-    )
+    ): DeepMcpRateBudget =
+        DeepMcpRateBudget(
+            bucket = DeepMcpTokenBucket(capacity, refillPerSecond, startMs),
+            costs = costs,
+        )
 }

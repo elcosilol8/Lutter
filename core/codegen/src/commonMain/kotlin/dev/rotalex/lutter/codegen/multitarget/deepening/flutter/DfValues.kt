@@ -108,15 +108,28 @@ public object DfValues {
         ctx: DfContext,
     ): String =
         when (value) {
-            is MtValue.Number -> numberText(value.value)
-            is MtValue.Binding -> DfExpr.reference(value.path)
-            is MtValue.TokenRef -> token(value.name, ctx)
-            is MtValue.Text ->
+            is MtValue.Number -> {
+                numberText(value.value)
+            }
+
+            is MtValue.Binding -> {
+                DfExpr.reference(value.path)
+            }
+
+            is MtValue.TokenRef -> {
+                token(value.name, ctx)
+            }
+
+            is MtValue.Text -> {
                 value.value
                     .trim()
                     .toDoubleOrNull()
                     ?.let { numberText(it) } ?: "0"
-            else -> "0"
+            }
+
+            else -> {
+                "0"
+            }
         }
 
     /**
@@ -178,20 +191,45 @@ public object DfValues {
         ctx: DfContext,
     ): String =
         when (value) {
-            is MtValue.Text -> stringLiteral(value.value)
-            is MtValue.Number -> numberText(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> color(value, ctx)
-            is MtValue.TokenRef -> token(value.name, ctx)
-            is MtValue.Binding -> DfExpr.reference(value.path)
-            is MtValue.ListValue -> value.items.joinToString(", ", "[", "]") { any(it, ctx) }
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                stringLiteral(value.value)
+            }
+
+            is MtValue.Number -> {
+                numberText(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                color(value, ctx)
+            }
+
+            is MtValue.TokenRef -> {
+                token(value.name, ctx)
+            }
+
+            is MtValue.Binding -> {
+                DfExpr.reference(value.path)
+            }
+
+            is MtValue.ListValue -> {
+                value.items.joinToString(", ", "[", "]") { any(it, ctx) }
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .sortedBy { it.key }
                     .joinToString(", ", "<String, Object?>{", "}") {
                         stringLiteral(it.key) + ": " + any(it.value, ctx)
                     }
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     /**

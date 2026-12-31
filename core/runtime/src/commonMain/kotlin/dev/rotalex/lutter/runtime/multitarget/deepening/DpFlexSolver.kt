@@ -179,11 +179,18 @@ public object DpFlexSolver {
                 }
                 val crossOffset =
                     when (align) {
-                        DpCrossAlign.Start, DpCrossAlign.Stretch -> item.marginCrossStart
-                        DpCrossAlign.Center ->
+                        DpCrossAlign.Start, DpCrossAlign.Stretch -> {
+                            item.marginCrossStart
+                        }
+
+                        DpCrossAlign.Center -> {
                             (lineCrossSize - crossSize) / 2.0
-                        DpCrossAlign.End ->
+                        }
+
+                        DpCrossAlign.End -> {
                             lineCrossSize - crossSize - item.marginCrossEnd
+                        }
+
                         DpCrossAlign.Baseline -> {
                             val lineBaseline = line.baseline ?: crossSize
                             lineBaseline - (item.baseline ?: crossSize)
@@ -460,17 +467,28 @@ public object DpFlexSolver {
         var leading = 0.0
         var between = gap
         when (arrangement) {
-            MtArrangement.Start -> Unit
-            MtArrangement.Center -> leading = free / 2.0
-            MtArrangement.End -> leading = free
+            MtArrangement.Start -> {
+                Unit
+            }
+
+            MtArrangement.Center -> {
+                leading = free / 2.0
+            }
+
+            MtArrangement.End -> {
+                leading = free
+            }
+
             MtArrangement.SpaceBetween -> {
                 if (sizes.size > 1) between = gap + free / (sizes.size - 1)
             }
+
             MtArrangement.SpaceAround -> {
                 val unit = free / sizes.size
                 leading = unit / 2.0
                 between = gap + unit
             }
+
             MtArrangement.SpaceEvenly -> {
                 val unit = free / (sizes.size + 1)
                 leading = unit

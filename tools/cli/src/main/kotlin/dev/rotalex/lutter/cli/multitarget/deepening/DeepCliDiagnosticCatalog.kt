@@ -62,8 +62,10 @@ public data class DeepCliDiagnosticEntry(
 ) {
     /** Searchable lowercase text built from every text field. */
     public fun searchText(): String =
-        (id + " " + title + " " + summary + " " + tags.joinToString(" ") +
-            " " + category.label).lowercase()
+        (
+            id + " " + title + " " + summary + " " + tags.joinToString(" ") +
+                " " + category.label
+        ).lowercase()
 
     /** True when the entry carries the given tag, ignoring case. */
     public fun hasTag(tag: String): Boolean = tags.any { it.equals(tag, ignoreCase = true) }
@@ -98,338 +100,339 @@ public data class DeepCliDiagnosticStats(
  */
 public object DeepCliDiagnosticCatalog {
     /** Every diagnostic entry, in catalog order. */
-    public val entries: List<DeepCliDiagnosticEntry> = listOf(
-        DeepCliDiagnosticEntry(
-            id = "duplicate-node-id",
-            title = "Duplicate Node Id",
-            category = DeepCliDiagnosticCategory.STRUCTURE,
-            summary = "Two nodes share one id, so references and diffs become ambiguous.",
-            tags = listOf("id", "duplicate", "tree"),
-            code = "MT-D001",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "orphan-node",
-            title = "Orphan Node",
-            category = DeepCliDiagnosticCategory.STRUCTURE,
-            summary = "A node exists outside every screen tree and never renders.",
-            tags = listOf("orphan", "tree", "unreachable"),
-            code = "MT-D002",
-            severityRank = 4,
-            autoFixable = true,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "empty-screen",
-            title = "Empty Screen",
-            category = DeepCliDiagnosticCategory.STRUCTURE,
-            summary = "A screen has no root content and would generate a blank page.",
-            tags = listOf("screen", "empty", "root"),
-            code = "MT-D003",
-            severityRank = 4,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "nesting-too-deep",
-            title = "Nesting Too Deep",
-            category = DeepCliDiagnosticCategory.STRUCTURE,
-            summary = "Layout nesting exceeds the depth budget for readable generated code.",
-            tags = listOf("nesting", "depth", "layout"),
-            code = "MT-D004",
-            severityRank = 2,
-            autoFixable = false,
-            area = "analyzer",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "single-child-wrapper",
-            title = "Single Child Wrapper",
-            category = DeepCliDiagnosticCategory.STRUCTURE,
-            summary = "A wrapper node with one child adds depth without layout effect.",
-            tags = listOf("wrapper", "redundant", "layout"),
-            code = "MT-D005",
-            severityRank = 1,
-            autoFixable = true,
-            area = "analyzer",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "missing-required-value",
-            title = "Missing Required Value",
-            category = DeepCliDiagnosticCategory.VALUES,
-            summary = "A node is missing a value its kind requires to generate code.",
-            tags = listOf("required", "missing", "value"),
-            code = "MT-D101",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "value-out-of-range",
-            title = "Value Out Of Range",
-            category = DeepCliDiagnosticCategory.VALUES,
-            summary = "A numeric value falls outside the range its kind accepts.",
-            tags = listOf("range", "numeric", "value"),
-            code = "MT-D102",
-            severityRank = 4,
-            autoFixable = true,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unknown-enum-value",
-            title = "Unknown Enum Value",
-            category = DeepCliDiagnosticCategory.VALUES,
-            summary = "An enum value is not one of the choices the kind declares.",
-            tags = listOf("enum", "choice", "value"),
-            code = "MT-D103",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "malformed-color",
-            title = "Malformed Color",
-            category = DeepCliDiagnosticCategory.VALUES,
-            summary = "A color value cannot be parsed as hex, rgb or a named token.",
-            tags = listOf("color", "parse", "value"),
-            code = "MT-D104",
-            severityRank = 4,
-            autoFixable = true,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "negative-size",
-            title = "Negative Size",
-            category = DeepCliDiagnosticCategory.VALUES,
-            summary = "A width, height or spacing value is negative where sizes must be positive.",
-            tags = listOf("size", "negative", "layout"),
-            code = "MT-D105",
-            severityRank = 4,
-            autoFixable = true,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unsupported-kind",
-            title = "Unsupported Kind For Target",
-            category = DeepCliDiagnosticCategory.TARGET_FIT,
-            summary = "The target backend has no mapping for this node kind and will drop it.",
-            tags = listOf("kind", "target", "loss"),
-            code = "MT-D201",
-            severityRank = 4,
-            autoFixable = false,
-            area = "backend",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unsupported-gesture",
-            title = "Unsupported Gesture For Target",
-            category = DeepCliDiagnosticCategory.TARGET_FIT,
-            summary = "A gesture recognizer cannot be expressed on the selected target.",
-            tags = listOf("gesture", "target", "loss"),
-            code = "MT-D202",
-            severityRank = 3,
-            autoFixable = false,
-            area = "backend",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "approximated-layout",
-            title = "Approximated Layout",
-            category = DeepCliDiagnosticCategory.TARGET_FIT,
-            summary = "Layout constraints are approximated and may shift on the target.",
-            tags = listOf("layout", "target", "approximation"),
-            code = "MT-D203",
-            severityRank = 2,
-            autoFixable = false,
-            area = "backend",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "missing-platform-asset",
-            title = "Missing Platform Asset",
-            category = DeepCliDiagnosticCategory.TARGET_FIT,
-            summary = "An asset variant required by the target platform is absent.",
-            tags = listOf("asset", "platform", "target"),
-            code = "MT-D204",
-            severityRank = 3,
-            autoFixable = false,
-            area = "backend",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "font-fallback",
-            title = "Font Fallback Applied",
-            category = DeepCliDiagnosticCategory.TARGET_FIT,
-            summary = "The requested font is unavailable on the target and a fallback is used.",
-            tags = listOf("font", "fallback", "target"),
-            code = "MT-D205",
-            severityRank = 2,
-            autoFixable = false,
-            area = "backend",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "missing-content-label",
-            title = "Missing Content Label",
-            category = DeepCliDiagnosticCategory.ACCESSIBILITY,
-            summary = "An interactive or image node has no label for assistive technology.",
-            tags = listOf("label", "screen-reader", "a11y"),
-            code = "MT-D301",
-            severityRank = 3,
-            autoFixable = false,
-            area = "accessibility",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "low-contrast-text",
-            title = "Low Contrast Text",
-            category = DeepCliDiagnosticCategory.ACCESSIBILITY,
-            summary = "Text contrast against its background is below the readable threshold.",
-            tags = listOf("contrast", "text", "a11y"),
-            code = "MT-D302",
-            severityRank = 3,
-            autoFixable = false,
-            area = "accessibility",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "small-touch-target",
-            title = "Small Touch Target",
-            category = DeepCliDiagnosticCategory.ACCESSIBILITY,
-            summary = "An interactive node is smaller than the minimum touch target size.",
-            tags = listOf("touch", "target-size", "a11y"),
-            code = "MT-D303",
-            severityRank = 2,
-            autoFixable = true,
-            area = "accessibility",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "color-only-meaning",
-            title = "Color Only Meaning",
-            category = DeepCliDiagnosticCategory.ACCESSIBILITY,
-            summary = "State is communicated by color alone without text or icon support.",
-            tags = listOf("color", "meaning", "a11y"),
-            code = "MT-D304",
-            severityRank = 2,
-            autoFixable = false,
-            area = "accessibility",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "missing-focus-order",
-            title = "Missing Focus Order",
-            category = DeepCliDiagnosticCategory.ACCESSIBILITY,
-            summary = "Keyboard focus order cannot be derived for a group of controls.",
-            tags = listOf("focus", "keyboard", "a11y"),
-            code = "MT-D305",
-            severityRank = 2,
-            autoFixable = false,
-            area = "accessibility",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "huge-list-inline",
-            title = "Huge Inline List",
-            category = DeepCliDiagnosticCategory.PERFORMANCE,
-            summary = "A list inlines hundreds of children instead of using a lazy container.",
-            tags = listOf("list", "lazy", "rendering"),
-            code = "MT-D401",
-            severityRank = 3,
-            autoFixable = false,
-            area = "performance",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "oversized-image",
-            title = "Oversized Image Asset",
-            category = DeepCliDiagnosticCategory.PERFORMANCE,
-            summary = "An image asset is far larger than its displayed size requires.",
-            tags = listOf("image", "asset", "size"),
-            code = "MT-D402",
-            severityRank = 2,
-            autoFixable = true,
-            area = "performance",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "deep-shadow-stack",
-            title = "Deep Shadow Stack",
-            category = DeepCliDiagnosticCategory.PERFORMANCE,
-            summary = "Stacked shadows and blurs force expensive offscreen rendering.",
-            tags = listOf("shadow", "blur", "rendering"),
-            code = "MT-D403",
-            severityRank = 2,
-            autoFixable = false,
-            area = "performance",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "animation-layout-thrash",
-            title = "Animation Layout Thrash",
-            category = DeepCliDiagnosticCategory.PERFORMANCE,
-            summary = "An animation mutates layout properties on every frame.",
-            tags = listOf("animation", "layout", "frames"),
-            code = "MT-D404",
-            severityRank = 3,
-            autoFixable = false,
-            area = "performance",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unbounded-text",
-            title = "Unbounded Text",
-            category = DeepCliDiagnosticCategory.PERFORMANCE,
-            summary = "Text without line limits can grow layout cost on long content.",
-            tags = listOf("text", "layout", "growth"),
-            code = "MT-D405",
-            severityRank = 1,
-            autoFixable = true,
-            area = "performance",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "broken-route-target",
-            title = "Broken Route Target",
-            category = DeepCliDiagnosticCategory.REFERENCES,
-            summary = "A navigation action points at a screen that does not exist.",
-            tags = listOf("route", "navigation", "missing"),
-            code = "MT-D501",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unknown-token-reference",
-            title = "Unknown Token Reference",
-            category = DeepCliDiagnosticCategory.REFERENCES,
-            summary = "A value references a design token that is not defined.",
-            tags = listOf("token", "reference", "missing"),
-            code = "MT-D502",
-            severityRank = 4,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unknown-component-reference",
-            title = "Unknown Component Reference",
-            category = DeepCliDiagnosticCategory.REFERENCES,
-            summary = "A component instance references a component that is not defined.",
-            tags = listOf("component", "reference", "missing"),
-            code = "MT-D503",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "cyclic-component-reference",
-            title = "Cyclic Component Reference",
-            category = DeepCliDiagnosticCategory.REFERENCES,
-            summary = "Components reference each other in a cycle and cannot expand.",
-            tags = listOf("component", "cycle", "expansion"),
-            code = "MT-D504",
-            severityRank = 5,
-            autoFixable = false,
-            area = "validator",
-        ),
-        DeepCliDiagnosticEntry(
-            id = "unused-definition",
-            title = "Unused Definition",
-            category = DeepCliDiagnosticCategory.REFERENCES,
-            summary = "A defined component or token is never referenced anywhere.",
-            tags = listOf("unused", "dead", "definition"),
-            code = "MT-D505",
-            severityRank = 1,
-            autoFixable = true,
-            area = "analyzer",
-        ),
-    )
+    public val entries: List<DeepCliDiagnosticEntry> =
+        listOf(
+            DeepCliDiagnosticEntry(
+                id = "duplicate-node-id",
+                title = "Duplicate Node Id",
+                category = DeepCliDiagnosticCategory.STRUCTURE,
+                summary = "Two nodes share one id, so references and diffs become ambiguous.",
+                tags = listOf("id", "duplicate", "tree"),
+                code = "MT-D001",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "orphan-node",
+                title = "Orphan Node",
+                category = DeepCliDiagnosticCategory.STRUCTURE,
+                summary = "A node exists outside every screen tree and never renders.",
+                tags = listOf("orphan", "tree", "unreachable"),
+                code = "MT-D002",
+                severityRank = 4,
+                autoFixable = true,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "empty-screen",
+                title = "Empty Screen",
+                category = DeepCliDiagnosticCategory.STRUCTURE,
+                summary = "A screen has no root content and would generate a blank page.",
+                tags = listOf("screen", "empty", "root"),
+                code = "MT-D003",
+                severityRank = 4,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "nesting-too-deep",
+                title = "Nesting Too Deep",
+                category = DeepCliDiagnosticCategory.STRUCTURE,
+                summary = "Layout nesting exceeds the depth budget for readable generated code.",
+                tags = listOf("nesting", "depth", "layout"),
+                code = "MT-D004",
+                severityRank = 2,
+                autoFixable = false,
+                area = "analyzer",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "single-child-wrapper",
+                title = "Single Child Wrapper",
+                category = DeepCliDiagnosticCategory.STRUCTURE,
+                summary = "A wrapper node with one child adds depth without layout effect.",
+                tags = listOf("wrapper", "redundant", "layout"),
+                code = "MT-D005",
+                severityRank = 1,
+                autoFixable = true,
+                area = "analyzer",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "missing-required-value",
+                title = "Missing Required Value",
+                category = DeepCliDiagnosticCategory.VALUES,
+                summary = "A node is missing a value its kind requires to generate code.",
+                tags = listOf("required", "missing", "value"),
+                code = "MT-D101",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "value-out-of-range",
+                title = "Value Out Of Range",
+                category = DeepCliDiagnosticCategory.VALUES,
+                summary = "A numeric value falls outside the range its kind accepts.",
+                tags = listOf("range", "numeric", "value"),
+                code = "MT-D102",
+                severityRank = 4,
+                autoFixable = true,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unknown-enum-value",
+                title = "Unknown Enum Value",
+                category = DeepCliDiagnosticCategory.VALUES,
+                summary = "An enum value is not one of the choices the kind declares.",
+                tags = listOf("enum", "choice", "value"),
+                code = "MT-D103",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "malformed-color",
+                title = "Malformed Color",
+                category = DeepCliDiagnosticCategory.VALUES,
+                summary = "A color value cannot be parsed as hex, rgb or a named token.",
+                tags = listOf("color", "parse", "value"),
+                code = "MT-D104",
+                severityRank = 4,
+                autoFixable = true,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "negative-size",
+                title = "Negative Size",
+                category = DeepCliDiagnosticCategory.VALUES,
+                summary = "A width, height or spacing value is negative where sizes must be positive.",
+                tags = listOf("size", "negative", "layout"),
+                code = "MT-D105",
+                severityRank = 4,
+                autoFixable = true,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unsupported-kind",
+                title = "Unsupported Kind For Target",
+                category = DeepCliDiagnosticCategory.TARGET_FIT,
+                summary = "The target backend has no mapping for this node kind and will drop it.",
+                tags = listOf("kind", "target", "loss"),
+                code = "MT-D201",
+                severityRank = 4,
+                autoFixable = false,
+                area = "backend",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unsupported-gesture",
+                title = "Unsupported Gesture For Target",
+                category = DeepCliDiagnosticCategory.TARGET_FIT,
+                summary = "A gesture recognizer cannot be expressed on the selected target.",
+                tags = listOf("gesture", "target", "loss"),
+                code = "MT-D202",
+                severityRank = 3,
+                autoFixable = false,
+                area = "backend",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "approximated-layout",
+                title = "Approximated Layout",
+                category = DeepCliDiagnosticCategory.TARGET_FIT,
+                summary = "Layout constraints are approximated and may shift on the target.",
+                tags = listOf("layout", "target", "approximation"),
+                code = "MT-D203",
+                severityRank = 2,
+                autoFixable = false,
+                area = "backend",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "missing-platform-asset",
+                title = "Missing Platform Asset",
+                category = DeepCliDiagnosticCategory.TARGET_FIT,
+                summary = "An asset variant required by the target platform is absent.",
+                tags = listOf("asset", "platform", "target"),
+                code = "MT-D204",
+                severityRank = 3,
+                autoFixable = false,
+                area = "backend",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "font-fallback",
+                title = "Font Fallback Applied",
+                category = DeepCliDiagnosticCategory.TARGET_FIT,
+                summary = "The requested font is unavailable on the target and a fallback is used.",
+                tags = listOf("font", "fallback", "target"),
+                code = "MT-D205",
+                severityRank = 2,
+                autoFixable = false,
+                area = "backend",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "missing-content-label",
+                title = "Missing Content Label",
+                category = DeepCliDiagnosticCategory.ACCESSIBILITY,
+                summary = "An interactive or image node has no label for assistive technology.",
+                tags = listOf("label", "screen-reader", "a11y"),
+                code = "MT-D301",
+                severityRank = 3,
+                autoFixable = false,
+                area = "accessibility",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "low-contrast-text",
+                title = "Low Contrast Text",
+                category = DeepCliDiagnosticCategory.ACCESSIBILITY,
+                summary = "Text contrast against its background is below the readable threshold.",
+                tags = listOf("contrast", "text", "a11y"),
+                code = "MT-D302",
+                severityRank = 3,
+                autoFixable = false,
+                area = "accessibility",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "small-touch-target",
+                title = "Small Touch Target",
+                category = DeepCliDiagnosticCategory.ACCESSIBILITY,
+                summary = "An interactive node is smaller than the minimum touch target size.",
+                tags = listOf("touch", "target-size", "a11y"),
+                code = "MT-D303",
+                severityRank = 2,
+                autoFixable = true,
+                area = "accessibility",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "color-only-meaning",
+                title = "Color Only Meaning",
+                category = DeepCliDiagnosticCategory.ACCESSIBILITY,
+                summary = "State is communicated by color alone without text or icon support.",
+                tags = listOf("color", "meaning", "a11y"),
+                code = "MT-D304",
+                severityRank = 2,
+                autoFixable = false,
+                area = "accessibility",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "missing-focus-order",
+                title = "Missing Focus Order",
+                category = DeepCliDiagnosticCategory.ACCESSIBILITY,
+                summary = "Keyboard focus order cannot be derived for a group of controls.",
+                tags = listOf("focus", "keyboard", "a11y"),
+                code = "MT-D305",
+                severityRank = 2,
+                autoFixable = false,
+                area = "accessibility",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "huge-list-inline",
+                title = "Huge Inline List",
+                category = DeepCliDiagnosticCategory.PERFORMANCE,
+                summary = "A list inlines hundreds of children instead of using a lazy container.",
+                tags = listOf("list", "lazy", "rendering"),
+                code = "MT-D401",
+                severityRank = 3,
+                autoFixable = false,
+                area = "performance",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "oversized-image",
+                title = "Oversized Image Asset",
+                category = DeepCliDiagnosticCategory.PERFORMANCE,
+                summary = "An image asset is far larger than its displayed size requires.",
+                tags = listOf("image", "asset", "size"),
+                code = "MT-D402",
+                severityRank = 2,
+                autoFixable = true,
+                area = "performance",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "deep-shadow-stack",
+                title = "Deep Shadow Stack",
+                category = DeepCliDiagnosticCategory.PERFORMANCE,
+                summary = "Stacked shadows and blurs force expensive offscreen rendering.",
+                tags = listOf("shadow", "blur", "rendering"),
+                code = "MT-D403",
+                severityRank = 2,
+                autoFixable = false,
+                area = "performance",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "animation-layout-thrash",
+                title = "Animation Layout Thrash",
+                category = DeepCliDiagnosticCategory.PERFORMANCE,
+                summary = "An animation mutates layout properties on every frame.",
+                tags = listOf("animation", "layout", "frames"),
+                code = "MT-D404",
+                severityRank = 3,
+                autoFixable = false,
+                area = "performance",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unbounded-text",
+                title = "Unbounded Text",
+                category = DeepCliDiagnosticCategory.PERFORMANCE,
+                summary = "Text without line limits can grow layout cost on long content.",
+                tags = listOf("text", "layout", "growth"),
+                code = "MT-D405",
+                severityRank = 1,
+                autoFixable = true,
+                area = "performance",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "broken-route-target",
+                title = "Broken Route Target",
+                category = DeepCliDiagnosticCategory.REFERENCES,
+                summary = "A navigation action points at a screen that does not exist.",
+                tags = listOf("route", "navigation", "missing"),
+                code = "MT-D501",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unknown-token-reference",
+                title = "Unknown Token Reference",
+                category = DeepCliDiagnosticCategory.REFERENCES,
+                summary = "A value references a design token that is not defined.",
+                tags = listOf("token", "reference", "missing"),
+                code = "MT-D502",
+                severityRank = 4,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unknown-component-reference",
+                title = "Unknown Component Reference",
+                category = DeepCliDiagnosticCategory.REFERENCES,
+                summary = "A component instance references a component that is not defined.",
+                tags = listOf("component", "reference", "missing"),
+                code = "MT-D503",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "cyclic-component-reference",
+                title = "Cyclic Component Reference",
+                category = DeepCliDiagnosticCategory.REFERENCES,
+                summary = "Components reference each other in a cycle and cannot expand.",
+                tags = listOf("component", "cycle", "expansion"),
+                code = "MT-D504",
+                severityRank = 5,
+                autoFixable = false,
+                area = "validator",
+            ),
+            DeepCliDiagnosticEntry(
+                id = "unused-definition",
+                title = "Unused Definition",
+                category = DeepCliDiagnosticCategory.REFERENCES,
+                summary = "A defined component or token is never referenced anywhere.",
+                tags = listOf("unused", "dead", "definition"),
+                code = "MT-D505",
+                severityRank = 1,
+                autoFixable = true,
+                area = "analyzer",
+            ),
+        )
 
     /** Entry with the given id, or null when unknown. */
     public fun byId(id: String): DeepCliDiagnosticEntry? = entries.firstOrNull { it.id == id }
@@ -473,7 +476,10 @@ public object DeepCliDiagnosticCatalog {
      * Every query token must match somewhere; title hits weigh most, then
      * id, tags, category and summary. Ties break by title for determinism.
      */
-    public fun search(query: String, limit: Int = 20): List<DeepCliDiagnosticEntry> {
+    public fun search(
+        query: String,
+        limit: Int = 20,
+    ): List<DeepCliDiagnosticEntry> {
         val tokens = query.lowercase().split(Regex("[^a-z0-9]+")).filter { it.isNotEmpty() }
         if (tokens.isEmpty() || limit <= 0) return emptyList()
         val scored = mutableListOf<Pair<DeepCliDiagnosticEntry, Int>>()
@@ -481,14 +487,22 @@ public object DeepCliDiagnosticCatalog {
             var score = 0
             var matched = true
             for (token in tokens) {
-                val tokenScore = when {
-                    entry.title.lowercase().contains(token) -> 5
-                    entry.id.contains(token) -> 4
-                    entry.tags.any { it.contains(token) } -> 3
-                    entry.category.label.lowercase().contains(token) -> 2
-                    entry.summary.lowercase().contains(token) -> 1
-                    else -> 0
-                }
+                val tokenScore =
+                    when {
+                        entry.title.lowercase().contains(token) -> 5
+
+                        entry.id.contains(token) -> 4
+
+                        entry.tags.any { it.contains(token) } -> 3
+
+                        entry.category.label
+                            .lowercase()
+                            .contains(token) -> 2
+
+                        entry.summary.lowercase().contains(token) -> 1
+
+                        else -> 0
+                    }
                 if (tokenScore == 0) {
                     matched = false
                     break
@@ -507,18 +521,21 @@ public object DeepCliDiagnosticCatalog {
     }
 
     /** Closest entries to a possibly mistyped id or title, by edit distance. */
-    public fun suggest(text: String, limit: Int = 5): List<DeepCliDiagnosticEntry> {
+    public fun suggest(
+        text: String,
+        limit: Int = 5,
+    ): List<DeepCliDiagnosticEntry> {
         val needle = text.trim().lowercase()
         if (needle.isEmpty() || limit <= 0) return emptyList()
         return entries
             .map { entry ->
-                val distance = minOf(
-                    DeepCliText.levenshtein(needle, entry.id),
-                    DeepCliText.levenshtein(needle, entry.title.lowercase()),
-                )
+                val distance =
+                    minOf(
+                        DeepCliText.levenshtein(needle, entry.id),
+                        DeepCliText.levenshtein(needle, entry.title.lowercase()),
+                    )
                 entry to distance
-            }
-            .sortedWith(compareBy<Pair<DeepCliDiagnosticEntry, Int>> { it.second }.thenBy { it.first.title })
+            }.sortedWith(compareBy<Pair<DeepCliDiagnosticEntry, Int>> { it.second }.thenBy { it.first.title })
             .take(limit)
             .map { it.first }
     }
@@ -547,7 +564,10 @@ public object DeepCliDiagnosticCatalog {
      * Shared tags weigh two points each and a shared category three; the
      * entry itself and unrelated entries are excluded.
      */
-    public fun related(id: String, limit: Int = 5): List<DeepCliDiagnosticEntry> {
+    public fun related(
+        id: String,
+        limit: Int = 5,
+    ): List<DeepCliDiagnosticEntry> {
         val base = byId(id) ?: return emptyList()
         if (limit <= 0) return emptyList()
         return entries
@@ -556,15 +576,17 @@ public object DeepCliDiagnosticCatalog {
                 val shared = other.tags.count { tag -> base.tags.any { it.equals(tag, ignoreCase = true) } }
                 val score = shared * 2 + if (other.category == base.category) 3 else 0
                 other to score
-            }
-            .filter { it.second > 0 }
+            }.filter { it.second > 0 }
             .sortedWith(compareByDescending<Pair<DeepCliDiagnosticEntry, Int>> { it.second }.thenBy { it.first.title })
             .take(limit)
             .map { it.first }
     }
 
     /** One page of entries in catalog order; empty when out of range. */
-    public fun page(pageIndex: Int, pageSize: Int): List<DeepCliDiagnosticEntry> {
+    public fun page(
+        pageIndex: Int,
+        pageSize: Int,
+    ): List<DeepCliDiagnosticEntry> {
         if (pageIndex < 0 || pageSize <= 0) return emptyList()
         val from = pageIndex * pageSize
         if (from >= entries.size) return emptyList()
@@ -572,8 +594,7 @@ public object DeepCliDiagnosticCatalog {
     }
 
     /** Number of pages needed for the given page size. */
-    public fun pageCount(pageSize: Int): Int =
-        if (pageSize <= 0) 0 else (entries.size + pageSize - 1) / pageSize
+    public fun pageCount(pageSize: Int): Int = if (pageSize <= 0) 0 else (entries.size + pageSize - 1) / pageSize
 
     /** Aggregate statistics over the whole catalog. */
     public fun stats(): DeepCliDiagnosticStats {
@@ -588,10 +609,11 @@ public object DeepCliDiagnosticCatalog {
             numericMax = values.maxOrNull() ?: 0.0,
             flaggedCount = entries.count { it.autoFixable },
             distinctTags = tagCounts.size,
-            topTags = tagCounts.entries
-                .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
-                .take(8)
-                .map { it.key to it.value },
+            topTags =
+                tagCounts.entries
+                    .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+                    .take(8)
+                    .map { it.key to it.value },
         )
     }
 

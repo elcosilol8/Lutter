@@ -53,9 +53,14 @@ internal fun emitAndroidTextField(
             attributes.add(androidAttr("app:endIconMode", "custom"))
             attributes.add(androidAttr("app:endIconDrawable", ctx.resources.iconRef(trailing)))
         }
-        inputType == "password" -> attributes.add(androidAttr("app:endIconMode", "password_toggle"))
-        node.androidBoolProp("clearable") == true ->
+
+        inputType == "password" -> {
+            attributes.add(androidAttr("app:endIconMode", "password_toggle"))
+        }
+
+        node.androidBoolProp("clearable") == true -> {
             attributes.add(androidAttr("app:endIconMode", "clear_text"))
+        }
     }
     val radius = androidDimenAttr(node, ctx, "cornerRadius", "radius")
     if (radius != null) {

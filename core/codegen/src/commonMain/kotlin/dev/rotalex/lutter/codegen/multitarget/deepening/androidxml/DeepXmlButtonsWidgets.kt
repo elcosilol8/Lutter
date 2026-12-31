@@ -659,8 +659,9 @@ public object MaterialButtonToggleGroupDeepEmitter {
     public fun sampleProps(): MaterialButtonToggleGroupDeepProps =
         MaterialButtonToggleGroupDeepProps(
             checkedButtonId = "@id/buttonDay",
-            childrenXml = "<TextView android:layout_width=\"wrap_content\" " +
-                "android:layout_height=\"wrap_content\" android:text=\"Child\" />",
+            childrenXml =
+                "<TextView android:layout_width=\"wrap_content\" " +
+                    "android:layout_height=\"wrap_content\" android:text=\"Child\" />",
         )
 
     /** Accessibility spec derived from [props]. */

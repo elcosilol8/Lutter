@@ -70,10 +70,17 @@ public class DpScrollAxis(
         val visibleStart = offset
         val visibleEnd = offset + viewportSize
         return when {
-            start - padding < visibleStart -> (start - padding).coerceIn(0.0, maxOffset)
-            end + padding > visibleEnd ->
+            start - padding < visibleStart -> {
+                (start - padding).coerceIn(0.0, maxOffset)
+            }
+
+            end + padding > visibleEnd -> {
                 (end + padding - viewportSize).coerceIn(0.0, maxOffset)
-            else -> offset
+            }
+
+            else -> {
+                offset
+            }
         }
     }
 

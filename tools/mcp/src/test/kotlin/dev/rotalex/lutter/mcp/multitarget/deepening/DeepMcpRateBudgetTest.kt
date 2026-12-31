@@ -54,11 +54,12 @@ class DeepMcpRateBudgetTest {
     /** Sliding window limits deny with a retry delay. */
     @Test
     fun windowLimitDenied() {
-        val budget = DeepMcpRateBudget(
-            bucket = DeepMcpTokenBucket(10000, 1000.0),
-            costs = listOf(DeepMcpToolCost("ping", 1, 0, 10, 2)),
-            windowMs = 10000,
-        )
+        val budget =
+            DeepMcpRateBudget(
+                bucket = DeepMcpTokenBucket(10000, 1000.0),
+                costs = listOf(DeepMcpToolCost("ping", 1, 0, 10, 2)),
+                windowMs = 10000,
+            )
         assertTrue(budget.authorize("ping", 0, 0).allowed)
         assertTrue(budget.authorize("ping", 0, 1000).allowed)
         val denied = budget.authorize("ping", 0, 2000)

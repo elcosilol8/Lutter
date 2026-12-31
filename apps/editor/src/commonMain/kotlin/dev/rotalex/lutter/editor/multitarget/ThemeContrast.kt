@@ -118,9 +118,18 @@ public object MtColorMath {
                 val b = clean[2].toString().repeat(2).toIntOrNull(16) ?: return null
                 argb(0xFF, r, g, b)
             }
-            6 -> clean.toLongOrNull(16)?.let { 0xFF000000L or it }
-            8 -> clean.toLongOrNull(16)
-            else -> null
+
+            6 -> {
+                clean.toLongOrNull(16)?.let { 0xFF000000L or it }
+            }
+
+            8 -> {
+                clean.toLongOrNull(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 

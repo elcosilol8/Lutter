@@ -95,29 +95,41 @@ internal object RnStyle {
         params: Set<String>,
     ): List<RnStyleEntry> {
         return when (value) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 listOf(
                     RnStyleEntry(prefix, RnFormat.number(value.value)),
                 )
+            }
+
             is MtValue.ListValue -> {
                 val numbers = value.items.mapNotNull { RnValue.numberOrNull(it) }
                 when (numbers.size) {
-                    1 -> listOf(RnStyleEntry(prefix, RnFormat.number(numbers[0])))
-                    2 ->
+                    1 -> {
+                        listOf(RnStyleEntry(prefix, RnFormat.number(numbers[0])))
+                    }
+
+                    2 -> {
                         listOf(
                             RnStyleEntry(prefix + "Vertical", RnFormat.number(numbers[0])),
                             RnStyleEntry(prefix + "Horizontal", RnFormat.number(numbers[1])),
                         )
-                    4 ->
+                    }
+
+                    4 -> {
                         listOf(
                             RnStyleEntry(prefix + "Top", RnFormat.number(numbers[0])),
                             RnStyleEntry(prefix + "Right", RnFormat.number(numbers[1])),
                             RnStyleEntry(prefix + "Bottom", RnFormat.number(numbers[2])),
                             RnStyleEntry(prefix + "Left", RnFormat.number(numbers[3])),
                         )
-                    else -> emptyList()
+                    }
+
+                    else -> {
+                        emptyList()
+                    }
                 }
             }
+
             is MtValue.MapValue -> {
                 val sides = listOf("top", "right", "bottom", "left", "horizontal", "vertical", "all")
                 sides.mapNotNull { side ->
@@ -132,12 +144,20 @@ internal object RnStyle {
                     RnStyleEntry(key, expr)
                 }
             }
-            is MtValue.TokenRef -> listOf(RnStyleEntry(prefix, RnValue.tokenExpr(value.name)))
-            is MtValue.Binding ->
+
+            is MtValue.TokenRef -> {
+                listOf(RnStyleEntry(prefix, RnValue.tokenExpr(value.name)))
+            }
+
+            is MtValue.Binding -> {
                 listOf(
                     RnStyleEntry(prefix, RnValue.bindingExpr(value.path, params)),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
     }
 
@@ -147,10 +167,12 @@ internal object RnStyle {
         params: Set<String>,
     ): List<RnStyleEntry> {
         return when (value) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 listOf(
                     RnStyleEntry("borderRadius", RnFormat.number(value.value)),
                 )
+            }
+
             is MtValue.ListValue -> {
                 val numbers = value.items.mapNotNull { RnValue.numberOrNull(it) }
                 val corners =
@@ -164,6 +186,7 @@ internal object RnStyle {
                     corners.getOrNull(index)?.let { RnStyleEntry(it, RnFormat.number(number)) }
                 }
             }
+
             is MtValue.MapValue -> {
                 val corners =
                     mapOf(
@@ -181,11 +204,16 @@ internal object RnStyle {
                     RnStyleEntry(entry.value, expr)
                 }
             }
-            is MtValue.TokenRef ->
+
+            is MtValue.TokenRef -> {
                 listOf(
                     RnStyleEntry("borderRadius", RnValue.tokenExpr(value.name)),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
     }
 
@@ -207,10 +235,12 @@ internal object RnStyle {
     /** Font weight expression from a number or name prop. */
     fun fontWeightExpr(value: MtValue?): String? =
         when (value) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 RnFormat.stringLiteral(
                     RnFormat.number(value.value).let { if (it.length == 1) it + "00" else it },
                 )
+            }
+
             is MtValue.Text -> {
                 val lower =
                     value.value
@@ -224,9 +254,18 @@ internal object RnStyle {
                         .toIntOrNull()
                         ?.let { RnFormat.stringLiteral(it.toString()) }
             }
-            is MtValue.TokenRef -> RnValue.tokenExpr(value.name)
-            is MtValue.Binding -> RnValue.bindingExpr(value.path)
-            else -> null
+
+            is MtValue.TokenRef -> {
+                RnValue.tokenExpr(value.name)
+            }
+
+            is MtValue.Binding -> {
+                RnValue.bindingExpr(value.path)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Transform entries from rotate and scale props. */
@@ -459,6 +498,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.primary")
                 }
             }
+
             "Chip" -> {
                 entries += RnStyleEntry("alignItems", "'center'")
                 entries += RnStyleEntry("paddingVertical", "6")
@@ -466,6 +506,7 @@ internal object RnStyle {
                 entries += RnStyleEntry("borderRadius", "999")
                 entries += RnStyleEntry("alignSelf", "'flex-start'")
             }
+
             "Fab" -> {
                 entries += RnStyleEntry("position", "'absolute'")
                 entries += RnStyleEntry("right", "16")
@@ -479,6 +520,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.primary")
                 }
             }
+
             "Card" -> {
                 if (node.prop("padding") == null) entries += RnStyleEntry("padding", "16")
                 if (node.prop("cornerRadius") == null) {
@@ -488,6 +530,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.surface")
                 }
             }
+
             "Avatar" -> {
                 val size = RnValue.nodeNumber(node, "size", 40.0)
                 if (node.prop("width") == null) {
@@ -501,6 +544,7 @@ internal object RnStyle {
                 entries += RnStyleEntry("justifyContent", "'center'")
                 entries += RnStyleEntry("overflow", "'hidden'")
             }
+
             "Badge" -> {
                 entries += RnStyleEntry("paddingHorizontal", "6")
                 entries += RnStyleEntry("paddingVertical", "2")
@@ -510,6 +554,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.error")
                 }
             }
+
             "Divider" -> {
                 val vertical = RnValue.nodeBool(node, "vertical", false)
                 val thickness = RnValue.nodeNumber(node, "thickness", 1.0)
@@ -524,6 +569,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.outline")
                 }
             }
+
             "Spacer" -> {
                 val size = RnValue.firstProp(node, "size", "width", "height")
                 val amount = RnValue.numberOrNull(size) ?: 8.0
@@ -534,6 +580,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("height", RnFormat.number(amount))
                 }
             }
+
             "TopBar" -> {
                 entries += RnStyleEntry("alignItems", "'center'")
                 entries += RnStyleEntry("paddingHorizontal", "16")
@@ -543,6 +590,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.surface")
                 }
             }
+
             "BottomBar" -> {
                 entries += RnStyleEntry("alignItems", "'center'")
                 entries += RnStyleEntry("justifyContent", "'space-around'")
@@ -551,6 +599,7 @@ internal object RnStyle {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.surface")
                 }
             }
+
             "ListItem" -> {
                 entries += RnStyleEntry("alignItems", "'center'")
                 entries += RnStyleEntry("paddingVertical", "12")
@@ -558,6 +607,7 @@ internal object RnStyle {
                 entries += RnStyleEntry("gap", "12")
                 entries += RnStyleEntry("minHeight", "56")
             }
+
             "TextField" -> {
                 entries += RnStyleEntry("borderWidth", "1")
                 entries += RnStyleEntry("borderColor", "theme.colors.outline")
@@ -566,24 +616,28 @@ internal object RnStyle {
                 entries += RnStyleEntry("paddingVertical", "10")
                 entries += RnStyleEntry("minHeight", "48")
             }
+
             "Progress" -> {
                 entries += RnStyleEntry("height", "4")
                 entries += RnStyleEntry("borderRadius", "2")
                 entries += RnStyleEntry("overflow", "'hidden'")
                 entries += RnStyleEntry("backgroundColor", "theme.colors.surfaceVariant")
             }
+
             "Image" -> {
                 if (node.prop("width") == null && node.prop("height") == null) {
                     entries += RnStyleEntry("width", "'100%'")
                     entries += RnStyleEntry("aspectRatio", "1.7778")
                 }
             }
+
             "Scaffold" -> {
                 entries += RnStyleEntry("flex", "1")
                 if (node.prop("background") == null) {
                     entries += RnStyleEntry("backgroundColor", "theme.colors.background")
                 }
             }
+
             "Dialog" -> {
                 entries += RnStyleEntry("flex", "1")
                 entries += RnStyleEntry("alignItems", "'center'")
@@ -647,13 +701,19 @@ internal object RnStyle {
             entries += RnStyleEntry("fontWeight", it)
         }
         when (node.kind) {
-            "Button", "Fab" -> entries += RnStyleEntry("color", "theme.colors.onPrimary")
+            "Button", "Fab" -> {
+                entries += RnStyleEntry("color", "theme.colors.onPrimary")
+            }
+
             "Badge" -> {
                 entries += RnStyleEntry("color", "theme.colors.onError")
                 entries += RnStyleEntry("fontSize", "11")
                 entries += RnStyleEntry("fontWeight", "'600'")
             }
-            "Chip" -> entries += RnStyleEntry("fontSize", "13")
+
+            "Chip" -> {
+                entries += RnStyleEntry("fontSize", "13")
+            }
         }
         val merged = LinkedHashMap<String, String>()
         for (entry in entries) merged[entry.key] = entry.expression

@@ -182,44 +182,136 @@ internal object RwLosses {
     /** Declared loss text per kind. */
     fun lossForKind(kind: String): String? =
         when (kind) {
-            "Column" -> "Column has no intrinsic semantics; labelled columns become sections, others plain divs."
-            "Row" -> "Row layout is flexbox; baseline alignment across wrapped rows is approximated."
-            "Box" -> "Box overlay order follows document order; explicit stacking needs zIndex props."
-            "Text" -> "Text heading level is inferred from variant or font size and may not match the document outline."
-            "Button" ->
+            "Column" -> {
+                "Column has no intrinsic semantics; labelled columns become sections, others plain divs."
+            }
+
+            "Row" -> {
+                "Row layout is flexbox; baseline alignment across wrapped rows is approximated."
+            }
+
+            "Box" -> {
+                "Box overlay order follows document order; explicit stacking needs zIndex props."
+            }
+
+            "Text" -> {
+                "Text heading level is inferred from variant or font size and may not match the document outline."
+            }
+
+            "Button" -> {
                 "Button elevation and ripple feedback are approximated with hover and active " +
                     "brightness filters."
-            "Image" -> "Image responsive srcset generation is not included; one source is emitted with lazy loading."
-            "Icon" -> "Icons render as data-icon placeholder glyphs; wire an SVG icon set for production artwork."
-            "TextField" -> "TextField floating labels and input masking are not generated; labels sit above the field."
-            "Switch" -> "Switch is a button with the switch role; native checkbox semantics are not used."
-            "Checkbox" -> "Checkbox indeterminate state is not rendered by the native input without scripting."
-            "Slider" -> "Slider tick marks and value bubble are not generated; aria-valuetext carries the value."
-            "Card" -> "Card whole-surface click is an explicit action button to keep nested interactive content valid."
-            "List" -> "List windowing for very large collections is not generated; rows render eagerly."
-            "ListItem" -> "ListItem swipe actions are not generated on the web."
-            "TopBar" ->
+            }
+
+            "Image" -> {
+                "Image responsive srcset generation is not included; one source is emitted with lazy loading."
+            }
+
+            "Icon" -> {
+                "Icons render as data-icon placeholder glyphs; wire an SVG icon set for production artwork."
+            }
+
+            "TextField" -> {
+                "TextField floating labels and input masking are not generated; labels sit above the field."
+            }
+
+            "Switch" -> {
+                "Switch is a button with the switch role; native checkbox semantics are not used."
+            }
+
+            "Checkbox" -> {
+                "Checkbox indeterminate state is not rendered by the native input without scripting."
+            }
+
+            "Slider" -> {
+                "Slider tick marks and value bubble are not generated; aria-valuetext carries the value."
+            }
+
+            "Card" -> {
+                "Card whole-surface click is an explicit action button to keep nested interactive content valid."
+            }
+
+            "List" -> {
+                "List windowing for very large collections is not generated; rows render eagerly."
+            }
+
+            "ListItem" -> {
+                "ListItem swipe actions are not generated on the web."
+            }
+
+            "TopBar" -> {
                 "TopBar is a header landmark in the page flow, not a fixed app bar, unless position " +
                     "props say so."
-            "BottomBar" -> "BottomBar is in-flow navigation, not a fixed tab bar; selection state resets per screen."
-            "Tabs" -> "Tabs implement click selection and roving tabindex; arrow-key navigation is not generated."
-            "Chip" -> "Chip delete affordance is not generated."
-            "Fab" -> "Fab is fixed to the viewport corner and may overlap footers or banners."
-            "Dialog" -> "Dialog uses the native dialog element; backdrop click dismissal is not generated."
-            "Spacer" -> "Spacer is a fixed div; prefer gap or margin in authored layouts."
-            "Divider" -> "Divider is an hr element; inset variants need margin props."
-            "Progress" -> "Progress styling follows the browser accent color; custom track shapes are not generated."
-            "Avatar" -> "Avatar image error fallback to initials is not generated."
-            "Badge" -> "Badge does not anchor to another element automatically; position it inside a relative parent."
-            "Scaffold" -> "Scaffold landmarks assume one main per screen; nested scaffolds duplicate landmarks."
-            "Scroll" -> "Scroll regions are focusable divs; custom scrollbar styling is not generated."
-            "Grid" -> "Grid collapses to fewer columns at 900px and 560px breakpoints regardless of authored intent."
-            "ComponentInstance" ->
+            }
+
+            "BottomBar" -> {
+                "BottomBar is in-flow navigation, not a fixed tab bar; selection state resets per screen."
+            }
+
+            "Tabs" -> {
+                "Tabs implement click selection and roving tabindex; arrow-key navigation is not generated."
+            }
+
+            "Chip" -> {
+                "Chip delete affordance is not generated."
+            }
+
+            "Fab" -> {
+                "Fab is fixed to the viewport corner and may overlap footers or banners."
+            }
+
+            "Dialog" -> {
+                "Dialog uses the native dialog element; backdrop click dismissal is not generated."
+            }
+
+            "Spacer" -> {
+                "Spacer is a fixed div; prefer gap or margin in authored layouts."
+            }
+
+            "Divider" -> {
+                "Divider is an hr element; inset variants need margin props."
+            }
+
+            "Progress" -> {
+                "Progress styling follows the browser accent color; custom track shapes are not generated."
+            }
+
+            "Avatar" -> {
+                "Avatar image error fallback to initials is not generated."
+            }
+
+            "Badge" -> {
+                "Badge does not anchor to another element automatically; position it inside a relative parent."
+            }
+
+            "Scaffold" -> {
+                "Scaffold landmarks assume one main per screen; nested scaffolds duplicate landmarks."
+            }
+
+            "Scroll" -> {
+                "Scroll regions are focusable divs; custom scrollbar styling is not generated."
+            }
+
+            "Grid" -> {
+                "Grid collapses to fewer columns at 900px and 560px breakpoints regardless of authored intent."
+            }
+
+            "ComponentInstance" -> {
                 "ComponentInstance prop types are checked only when the component exists " +
                     "in the document."
-            "Conditional" -> "Conditional branches mount and unmount; exit animations are not generated."
-            "Repeat" -> "Repeat renders eagerly with Array.map; large collections should paginate or virtualize."
-            else -> "Kind '$kind' has no React web mapping and renders as a section."
+            }
+
+            "Conditional" -> {
+                "Conditional branches mount and unmount; exit animations are not generated."
+            }
+
+            "Repeat" -> {
+                "Repeat renders eagerly with Array.map; large collections should paginate or virtualize."
+            }
+
+            else -> {
+                "Kind '$kind' has no React web mapping and renders as a section."
+            }
         }
 
     /** Props satisfying a kind's required content. */
@@ -243,17 +335,23 @@ internal object RwLosses {
         val losses = mutableListOf<String>()
         for (prop in node.props) {
             when (prop.name) {
-                "elevation" ->
+                "elevation" -> {
                     losses += "Elevation on ${node.id.value} maps to " +
                         "a single box-shadow; layered material shadows are approximated."
-                "fontFamily" ->
+                }
+
+                "fontFamily" -> {
                     losses += "fontFamily on ${node.id.value} is " +
                         "referenced by name only; web font loading is not generated."
-                "visible" ->
+                }
+
+                "visible" -> {
                     if (prop.value is MtValue.Binding) {
                         losses += "Bound visibility on ${node.id.value} unmounts " +
                             "the subtree instead of hiding it, losing local state."
                     }
+                }
+
                 "width", "height" -> {
                     val number = RwValue.numberOrNull(prop.value)
                     if (number != null && number > 1200.0) {

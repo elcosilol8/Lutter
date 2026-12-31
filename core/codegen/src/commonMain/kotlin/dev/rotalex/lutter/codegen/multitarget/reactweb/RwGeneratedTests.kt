@@ -18,14 +18,33 @@ internal object RwGeneratedTests {
         param.default?.let { return RwValue.expr(it) }
         val type = param.type.trim().lowercase()
         return when {
-            type.startsWith("list") || type.endsWith("[]") -> "[]"
-            type.startsWith("map") -> "{}"
-            type.contains("->") || type in setOf("callback", "action", "handler") ->
+            type.startsWith("list") || type.endsWith("[]") -> {
+                "[]"
+            }
+
+            type.startsWith("map") -> {
+                "{}"
+            }
+
+            type.contains("->") || type in setOf("callback", "action", "handler") -> {
                 "vi.fn()"
-            type in setOf("int", "integer", "long", "double", "float", "number") -> "1"
-            type in setOf("bool", "boolean") -> "true"
-            type == "color" -> "'#6750A4'"
-            else -> RwFormat.stringLiteral("Sample " + RwNames.humanize(param.name))
+            }
+
+            type in setOf("int", "integer", "long", "double", "float", "number") -> {
+                "1"
+            }
+
+            type in setOf("bool", "boolean") -> {
+                "true"
+            }
+
+            type == "color" -> {
+                "'#6750A4'"
+            }
+
+            else -> {
+                RwFormat.stringLiteral("Sample " + RwNames.humanize(param.name))
+            }
         }
     }
 

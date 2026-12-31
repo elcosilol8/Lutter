@@ -30,17 +30,29 @@ public object HtmlNodeRenderer {
         ctx.depth++
         try {
             when (substituted.kind) {
-                "Column", "Row", "Box", "Card", "Scroll", "Spacer", "Divider" ->
+                "Column", "Row", "Box", "Card", "Scroll", "Spacer", "Divider" -> {
                     HtmlContainerRenderer.render(substituted, ctx, writer)
-                "Text", "Image", "Icon", "Avatar", "Badge", "Progress" ->
+                }
+
+                "Text", "Image", "Icon", "Avatar", "Badge", "Progress" -> {
                     HtmlMediaRenderer.render(substituted, ctx, writer)
-                "Button", "TextField", "Switch", "Checkbox", "Slider", "Chip", "Fab" ->
+                }
+
+                "Button", "TextField", "Switch", "Checkbox", "Slider", "Chip", "Fab" -> {
                     HtmlFormRenderer.render(substituted, ctx, writer)
-                "List", "ListItem", "Grid", "Conditional", "Repeat", "ComponentInstance" ->
+                }
+
+                "List", "ListItem", "Grid", "Conditional", "Repeat", "ComponentInstance" -> {
                     HtmlCollectionRenderer.render(substituted, ctx, writer)
-                "TopBar", "BottomBar", "Tabs", "Dialog", "Scaffold" ->
+                }
+
+                "TopBar", "BottomBar", "Tabs", "Dialog", "Scaffold" -> {
                     HtmlNavigationRenderer.render(substituted, ctx, writer)
-                else -> renderUnknown(substituted, ctx, writer)
+                }
+
+                else -> {
+                    renderUnknown(substituted, ctx, writer)
+                }
             }
         } finally {
             ctx.depth--
@@ -88,12 +100,19 @@ public object HtmlNodeRenderer {
             node.props.map { prop ->
                 val replacement =
                     when (val value = prop.value) {
-                        is MtValue.Binding -> ctx.substitutions[value.path]
-                        is MtValue.Text ->
+                        is MtValue.Binding -> {
+                            ctx.substitutions[value.path]
+                        }
+
+                        is MtValue.Text -> {
                             ctx.substitutions[value.value.removeSurrounding("{", "}")]
                                 ?.takeIf { value.value.startsWith("{") && value.value.endsWith("}") }
                                 ?.let { MtValue.Text(HtmlValues.plainText(it)) }
-                        else -> null
+                        }
+
+                        else -> {
+                            null
+                        }
                     }
                 if (replacement != null) prop.copy(value = replacement) else prop
             }
@@ -137,7 +156,10 @@ public object HtmlNodeRenderer {
                 val attrs = htmlAttrs("data-bind" to binding)
                 writer.element("span", attrs, text)
             }
-            text.isNotEmpty() -> writer.line(HtmlEscaping.text(text))
+
+            text.isNotEmpty() -> {
+                writer.line(HtmlEscaping.text(text))
+            }
         }
         renderChildren(node, ctx, writer)
     }

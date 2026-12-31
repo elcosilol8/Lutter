@@ -48,12 +48,19 @@ public data class Deprecation(
      */
     public fun warningAt(version: SemVer): String? =
         when (stageAt(version)) {
-            DeprecationStage.DEPRECATED, DeprecationStage.REMOVAL_SCHEDULED ->
+            DeprecationStage.DEPRECATED, DeprecationStage.REMOVAL_SCHEDULED -> {
                 qualifiedName + " is deprecated since " + deprecatedIn +
                     (if (replacedBy.isNotEmpty()) "; use " + replacedBy else "") +
                     (if (removalIn != null) "; removal in " + removalIn else "")
-            DeprecationStage.REMOVED -> qualifiedName + " was removed in " + removalIn
-            else -> null
+            }
+
+            DeprecationStage.REMOVED -> {
+                qualifiedName + " was removed in " + removalIn
+            }
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -89,7 +96,7 @@ public fun checkUsages(
     return usages.sorted().map { usage ->
         val declaration = newSurface.declaration(usage)
         when {
-            declaration == null ->
+            declaration == null -> {
                 UsageCheck(
                     usage,
                     exists = false,
@@ -97,7 +104,9 @@ public fun checkUsages(
                     breaking = true,
                     message = usage + " no longer exists",
                 )
-            usage in breakingNames ->
+            }
+
+            usage in breakingNames -> {
                 UsageCheck(
                     usage,
                     exists = true,
@@ -105,7 +114,9 @@ public fun checkUsages(
                     breaking = true,
                     message = usage + " changed incompatibly",
                 )
-            declaration.stability == ApiStability.DEPRECATED ->
+            }
+
+            declaration.stability == ApiStability.DEPRECATED -> {
                 UsageCheck(
                     usage,
                     exists = true,
@@ -115,7 +126,11 @@ public fun checkUsages(
                         usage + " is deprecated" +
                             if (declaration.replacedBy.isNotEmpty()) "; use " + declaration.replacedBy else "",
                 )
-            else -> UsageCheck(usage, exists = true, deprecated = false, breaking = false, message = "ok")
+            }
+
+            else -> {
+                UsageCheck(usage, exists = true, deprecated = false, breaking = false, message = "ok")
+            }
         }
     }
 }

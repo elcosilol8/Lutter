@@ -102,11 +102,26 @@ public object DfTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "normal" -> "FontWeight.normal"
-                    "medium" -> "FontWeight.w500"
-                    "semibold" -> "FontWeight.w600"
-                    "bold" -> "FontWeight.bold"
-                    "black" -> "FontWeight.w900"
+                    "normal" -> {
+                        "FontWeight.normal"
+                    }
+
+                    "medium" -> {
+                        "FontWeight.w500"
+                    }
+
+                    "semibold" -> {
+                        "FontWeight.w600"
+                    }
+
+                    "bold" -> {
+                        "FontWeight.bold"
+                    }
+
+                    "black" -> {
+                        "FontWeight.w900"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -146,10 +161,22 @@ public object DfTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "TextAlign.start"
-                    "center" -> "TextAlign.center"
-                    "end" -> "TextAlign.end"
-                    "justify" -> "TextAlign.justify"
+                    "start" -> {
+                        "TextAlign.start"
+                    }
+
+                    "center" -> {
+                        "TextAlign.center"
+                    }
+
+                    "end" -> {
+                        "TextAlign.end"
+                    }
+
+                    "justify" -> {
+                        "TextAlign.justify"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -190,10 +217,22 @@ public object DfTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "clip" -> "TextOverflow.clip"
-                    "ellipsis" -> "TextOverflow.ellipsis"
-                    "fade" -> "TextOverflow.fade"
-                    "visible" -> "TextOverflow.visible"
+                    "clip" -> {
+                        "TextOverflow.clip"
+                    }
+
+                    "ellipsis" -> {
+                        "TextOverflow.ellipsis"
+                    }
+
+                    "fade" -> {
+                        "TextOverflow.fade"
+                    }
+
+                    "visible" -> {
+                        "TextOverflow.visible"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -265,9 +304,18 @@ public object DfTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "TextDecoration.none"
-                    "underline" -> "TextDecoration.underline"
-                    "linethrough" -> "TextDecoration.lineThrough"
+                    "none" -> {
+                        "TextDecoration.none"
+                    }
+
+                    "underline" -> {
+                        "TextDecoration.underline"
+                    }
+
+                    "linethrough" -> {
+                        "TextDecoration.lineThrough"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -542,8 +590,14 @@ public object DfImageEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "eager" -> "null"
-                    "lazy" -> "defaultLoadingBuilder"
+                    "eager" -> {
+                        "null"
+                    }
+
+                    "lazy" -> {
+                        "defaultLoadingBuilder"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -598,10 +652,22 @@ public object DfImageEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "norepeat" -> "ImageRepeat.noRepeat"
-                    "repeat" -> "ImageRepeat.repeat"
-                    "repeatx" -> "ImageRepeat.repeatX"
-                    "repeaty" -> "ImageRepeat.repeatY"
+                    "norepeat" -> {
+                        "ImageRepeat.noRepeat"
+                    }
+
+                    "repeat" -> {
+                        "ImageRepeat.repeat"
+                    }
+
+                    "repeatx" -> {
+                        "ImageRepeat.repeatX"
+                    }
+
+                    "repeaty" -> {
+                        "ImageRepeat.repeatY"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -900,8 +966,14 @@ public object DfIconEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "ltr" -> "TextDirection.ltr"
-                    "rtl" -> "TextDirection.rtl"
+                    "ltr" -> {
+                        "TextDirection.ltr"
+                    }
+
+                    "rtl" -> {
+                        "TextDirection.rtl"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

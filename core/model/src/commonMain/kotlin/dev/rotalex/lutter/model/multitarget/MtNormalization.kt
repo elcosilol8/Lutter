@@ -204,23 +204,47 @@ public object MtHashing {
      */
     public fun hashValue(value: MtValue): Long =
         when (value) {
-            is MtValue.Text -> hashString("text:" + value.value)
-            is MtValue.Number -> hashString("number:" + MtNumbers.format(value.value))
-            is MtValue.Bool -> hashString("bool:" + value.value)
-            is MtValue.Color -> hashString("color:" + value.argb)
-            is MtValue.TokenRef -> hashString("token:" + value.name)
-            is MtValue.Binding -> hashString("binding:" + value.path)
-            is MtValue.ListValue ->
+            is MtValue.Text -> {
+                hashString("text:" + value.value)
+            }
+
+            is MtValue.Number -> {
+                hashString("number:" + MtNumbers.format(value.value))
+            }
+
+            is MtValue.Bool -> {
+                hashString("bool:" + value.value)
+            }
+
+            is MtValue.Color -> {
+                hashString("color:" + value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                hashString("token:" + value.name)
+            }
+
+            is MtValue.Binding -> {
+                hashString("binding:" + value.path)
+            }
+
+            is MtValue.ListValue -> {
                 value.items.fold(hashString("list")) { acc, item ->
                     acc * 31 + hashValue(item)
                 }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .sortedBy { it.key }
                     .fold(hashString("map")) { acc, entry ->
                         acc * 31 + hashString(entry.key) + hashValue(entry.value)
                     }
-            MtValue.Null -> hashString("null")
+            }
+
+            MtValue.Null -> {
+                hashString("null")
+            }
         }
 
     /**
@@ -286,9 +310,11 @@ public object MtHashing {
         a: MtNode,
         b: MtNode,
     ): Boolean =
-        (hashNode(a, includeIds = false) == hashNode(b, includeIds = false) &&
-            MtNormalization.normalizeNode(a).copy(id = b.id) ==
-            MtNormalization.normalizeNode(b).copy(id = b.id)) ||
+        (
+            hashNode(a, includeIds = false) == hashNode(b, includeIds = false) &&
+                MtNormalization.normalizeNode(a).copy(id = b.id) ==
+                MtNormalization.normalizeNode(b).copy(id = b.id)
+        ) ||
             shapeEquals(a, b)
 
     private fun shapeEquals(

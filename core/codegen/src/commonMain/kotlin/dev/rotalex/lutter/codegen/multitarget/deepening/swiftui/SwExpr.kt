@@ -63,13 +63,29 @@ public object SwExpr {
         val left = toSwift(expr.left)
         val right = toSwift(expr.right)
         return when (expr.operator) {
-            "==" -> "(" + left + " == " + right + ")"
-            "!=" -> "(" + left + " != " + right + ")"
-            "&&" -> "(" + left + " && " + right + ")"
-            "||" -> "(" + left + " || " + right + ")"
-            "+", "-", "*", "/", "%", ">", "<", ">=", "<=" ->
+            "==" -> {
+                "(" + left + " == " + right + ")"
+            }
+
+            "!=" -> {
+                "(" + left + " != " + right + ")"
+            }
+
+            "&&" -> {
+                "(" + left + " && " + right + ")"
+            }
+
+            "||" -> {
+                "(" + left + " || " + right + ")"
+            }
+
+            "+", "-", "*", "/", "%", ">", "<", ">=", "<=" -> {
                 "(" + left + " " + expr.operator + " " + right + ")"
-            else -> "(" + left + " == " + right + ")"
+            }
+
+            else -> {
+                "(" + left + " == " + right + ")"
+            }
         }
     }
 
@@ -85,24 +101,70 @@ public object SwExpr {
             fallback: String,
         ): String = args.getOrNull(index) ?: fallback
         return when (function) {
-            "len" -> "(" + arg(0, "\"\"") + ".count)"
-            "upper" -> "(" + arg(0, "\"\"") + ".uppercased())"
-            "lower" -> "(" + arg(0, "\"\"") + ".lowercased())"
-            "trim" ->
+            "len" -> {
+                "(" + arg(0, "\"\"") + ".count)"
+            }
+
+            "upper" -> {
+                "(" + arg(0, "\"\"") + ".uppercased())"
+            }
+
+            "lower" -> {
+                "(" + arg(0, "\"\"") + ".lowercased())"
+            }
+
+            "trim" -> {
                 "(" + arg(0, "\"\"") +
                     ".trimmingCharacters(in: .whitespacesAndNewlines))"
-            "abs" -> "abs(" + arg(0, "0") + ")"
-            "min" -> "min(" + args.joinToString(", ").ifEmpty { "0" } + ")"
-            "max" -> "max(" + args.joinToString(", ").ifEmpty { "0" } + ")"
-            "round" -> "(" + arg(0, "0") + ".rounded())"
-            "floor" -> "(" + arg(0, "0") + ".rounded(.down))"
-            "ceil" -> "(" + arg(0, "0") + ".rounded(.up))"
-            "empty" -> "(" + arg(0, "\"\"") + ".isEmpty)"
-            "contains" -> "(" + arg(0, "\"\"") + ".contains(" + arg(1, "\"\"") + "))"
-            "startsWith" -> "(" + arg(0, "\"\"") + ".hasPrefix(" + arg(1, "\"\"") + "))"
-            "endsWith" -> "(" + arg(0, "\"\"") + ".hasSuffix(" + arg(1, "\"\"") + "))"
-            "coalesce" -> "(" + args.joinToString(" ?? ").ifEmpty { "nil" } + ")"
-            else -> "EmptyView()"
+            }
+
+            "abs" -> {
+                "abs(" + arg(0, "0") + ")"
+            }
+
+            "min" -> {
+                "min(" + args.joinToString(", ").ifEmpty { "0" } + ")"
+            }
+
+            "max" -> {
+                "max(" + args.joinToString(", ").ifEmpty { "0" } + ")"
+            }
+
+            "round" -> {
+                "(" + arg(0, "0") + ".rounded())"
+            }
+
+            "floor" -> {
+                "(" + arg(0, "0") + ".rounded(.down))"
+            }
+
+            "ceil" -> {
+                "(" + arg(0, "0") + ".rounded(.up))"
+            }
+
+            "empty" -> {
+                "(" + arg(0, "\"\"") + ".isEmpty)"
+            }
+
+            "contains" -> {
+                "(" + arg(0, "\"\"") + ".contains(" + arg(1, "\"\"") + "))"
+            }
+
+            "startsWith" -> {
+                "(" + arg(0, "\"\"") + ".hasPrefix(" + arg(1, "\"\"") + "))"
+            }
+
+            "endsWith" -> {
+                "(" + arg(0, "\"\"") + ".hasSuffix(" + arg(1, "\"\"") + "))"
+            }
+
+            "coalesce" -> {
+                "(" + args.joinToString(" ?? ").ifEmpty { "nil" } + ")"
+            }
+
+            else -> {
+                "EmptyView()"
+            }
         }
     }
 

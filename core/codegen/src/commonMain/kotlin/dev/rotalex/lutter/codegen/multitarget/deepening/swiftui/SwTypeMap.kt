@@ -76,18 +76,42 @@ public object SwTypeMap {
     /** Swift type inferred from a literal IR value. */
     public fun inferredType(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "String"
-            is MtValue.Number -> if (value.value % 1.0 == 0.0) "Int" else "Double"
-            is MtValue.Bool -> "Bool"
-            is MtValue.Color -> "Color"
-            is MtValue.TokenRef -> "Color"
-            is MtValue.Binding -> "String"
+            is MtValue.Text -> {
+                "String"
+            }
+
+            is MtValue.Number -> {
+                if (value.value % 1.0 == 0.0) "Int" else "Double"
+            }
+
+            is MtValue.Bool -> {
+                "Bool"
+            }
+
+            is MtValue.Color -> {
+                "Color"
+            }
+
+            is MtValue.TokenRef -> {
+                "Color"
+            }
+
+            is MtValue.Binding -> {
+                "String"
+            }
+
             is MtValue.ListValue -> {
                 val element = value.items.firstOrNull()?.let { inferredType(it) } ?: "String"
                 "[" + element + "]"
             }
-            is MtValue.MapValue -> "[String: String]"
-            MtValue.Null -> "String?"
+
+            is MtValue.MapValue -> {
+                "[String: String]"
+            }
+
+            MtValue.Null -> {
+                "String?"
+            }
         }
 
     /** True when a type is a value type safe for @State storage. */

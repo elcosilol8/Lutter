@@ -186,8 +186,11 @@ public fun mtPredictLosses(
     for (node in mtAllNodes(document)) {
         val capability = MtCapabilityMatrix.capability(target, node.kind)
         when (capability.support) {
-            MtSupport.FULL -> Unit
-            MtSupport.UNSUPPORTED ->
+            MtSupport.FULL -> {
+                Unit
+            }
+
+            MtSupport.UNSUPPORTED -> {
                 losses.add(
                     MtLoss(
                         target,
@@ -199,7 +202,9 @@ public fun mtPredictLosses(
                         capability.fallback,
                     ),
                 )
-            MtSupport.PARTIAL ->
+            }
+
+            MtSupport.PARTIAL -> {
                 losses.add(
                     MtLoss(
                         target,
@@ -211,7 +216,9 @@ public fun mtPredictLosses(
                         capability.fallback,
                     ),
                 )
-            MtSupport.EMULATED ->
+            }
+
+            MtSupport.EMULATED -> {
                 losses.add(
                     MtLoss(
                         target,
@@ -223,12 +230,16 @@ public fun mtPredictLosses(
                         capability.fallback,
                     ),
                 )
+            }
         }
         for (prop in node.props) {
             val propCapability = MtPropMatrix.capability(target, prop.name)
             when (propCapability.support) {
-                MtSupport.FULL -> Unit
-                MtSupport.UNSUPPORTED ->
+                MtSupport.FULL -> {
+                    Unit
+                }
+
+                MtSupport.UNSUPPORTED -> {
                     losses.add(
                         MtLoss(
                             target,
@@ -240,7 +251,9 @@ public fun mtPredictLosses(
                             propCapability.note,
                         ),
                     )
-                MtSupport.PARTIAL, MtSupport.EMULATED ->
+                }
+
+                MtSupport.PARTIAL, MtSupport.EMULATED -> {
                     losses.add(
                         MtLoss(
                             target,
@@ -252,6 +265,7 @@ public fun mtPredictLosses(
                             propCapability.note,
                         ),
                     )
+                }
             }
         }
     }

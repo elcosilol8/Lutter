@@ -159,11 +159,18 @@ internal class RwStatePlan(
         val value = RwValue.firstProp(node, "value")
         val initial =
             when (value) {
-                is MtValue.Number -> RwFormat.number(value.value.coerceIn(min, max))
-                is MtValue.Binding ->
+                is MtValue.Number -> {
+                    RwFormat.number(value.value.coerceIn(min, max))
+                }
+
+                is MtValue.Binding -> {
                     RwValue.bindingExpr(value.path, params) +
                         " ?? " + RwFormat.number(min)
-                else -> RwFormat.number(min)
+                }
+
+                else -> {
+                    RwFormat.number(min)
+                }
             }
         return claimVar(node, preferredName(node, "value"), initial, MtValue.Number(min))
     }
@@ -173,15 +180,22 @@ internal class RwStatePlan(
         val value = RwValue.firstProp(node, "selectedIndex", "value", "selected")
         val initial =
             when (value) {
-                is MtValue.Number ->
+                is MtValue.Number -> {
                     RwFormat.number(
                         value.value
                             .toInt()
                             .coerceAtLeast(0)
                             .toDouble(),
                     )
-                is MtValue.Binding -> RwValue.bindingExpr(value.path, params) + " ?? 0"
-                else -> "0"
+                }
+
+                is MtValue.Binding -> {
+                    RwValue.bindingExpr(value.path, params) + " ?? 0"
+                }
+
+                else -> {
+                    "0"
+                }
             }
         val preferred = RwNames.camel(node.id.value + " selectedIndex", "selectedIndex")
         return claimVar(node, preferred, initial, MtValue.Number(0.0))

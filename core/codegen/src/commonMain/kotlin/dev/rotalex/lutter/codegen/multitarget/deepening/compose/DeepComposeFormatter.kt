@@ -100,36 +100,49 @@ public fun deepSplitTopLevel(
                 current.append(char)
                 escaped = false
             }
+
             char == '\\' && inString -> {
                 current.append(char)
                 escaped = true
             }
+
             char == '"' -> {
                 current.append(char)
                 inString = !inString
             }
-            inString -> current.append(char)
+
+            inString -> {
+                current.append(char)
+            }
+
             char == '(' || char == '[' || char == '{' -> {
                 depth += 1
                 current.append(char)
             }
+
             char == ')' || char == ']' || char == '}' -> {
                 depth -= 1
                 current.append(char)
             }
+
             char == '<' -> {
                 angleDepth += 1
                 current.append(char)
             }
+
             char == '>' -> {
                 if (angleDepth > 0) angleDepth -= 1
                 current.append(char)
             }
+
             char == separator && depth == 0 && angleDepth == 0 -> {
                 parts += current.toString().trim()
                 current.clear()
             }
-            else -> current.append(char)
+
+            else -> {
+                current.append(char)
+            }
         }
     }
     val tail = current.toString().trim()
@@ -158,10 +171,22 @@ public fun deepWrapCall(
     for (index in openIndex until trimmed.length) {
         val char = trimmed[index]
         when {
-            escaped -> escaped = false
-            char == '\\' && inString -> escaped = true
-            char == '"' -> inString = !inString
-            !inString && char == '(' -> depth += 1
+            escaped -> {
+                escaped = false
+            }
+
+            char == '\\' && inString -> {
+                escaped = true
+            }
+
+            char == '"' -> {
+                inString = !inString
+            }
+
+            !inString && char == '(' -> {
+                depth += 1
+            }
+
             !inString && char == ')' -> {
                 depth -= 1
                 if (depth == 0) {

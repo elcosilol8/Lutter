@@ -131,7 +131,10 @@ public class DeepGraph {
                         val start = stack.indexOf(next)
                         return stack.subList(start, stack.size).toList() + next
                     }
-                    0 -> visit(next)?.let { return it }
+
+                    0 -> {
+                        visit(next)?.let { return it }
+                    }
                 }
             }
             stack.removeAt(stack.lastIndex)
@@ -447,13 +450,23 @@ public object DeepDependencies {
      */
     public fun collectTokenRefs(value: MtValue): Set<String> =
         when (value) {
-            is MtValue.TokenRef -> setOf(value.name)
-            is MtValue.ListValue -> value.items.flatMap { collectTokenRefs(it) }.toSet()
-            is MtValue.MapValue ->
+            is MtValue.TokenRef -> {
+                setOf(value.name)
+            }
+
+            is MtValue.ListValue -> {
+                value.items.flatMap { collectTokenRefs(it) }.toSet()
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values
                     .flatMap { collectTokenRefs(it) }
                     .toSet()
-            else -> emptySet()
+            }
+
+            else -> {
+                emptySet()
+            }
         }
 
     /**
@@ -461,13 +474,23 @@ public object DeepDependencies {
      */
     public fun collectBindingPaths(value: MtValue): Set<String> =
         when (value) {
-            is MtValue.Binding -> setOf(value.path)
-            is MtValue.ListValue -> value.items.flatMap { collectBindingPaths(it) }.toSet()
-            is MtValue.MapValue ->
+            is MtValue.Binding -> {
+                setOf(value.path)
+            }
+
+            is MtValue.ListValue -> {
+                value.items.flatMap { collectBindingPaths(it) }.toSet()
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values
                     .flatMap { collectBindingPaths(it) }
                     .toSet()
-            else -> emptySet()
+            }
+
+            else -> {
+                emptySet()
+            }
         }
 
     /**

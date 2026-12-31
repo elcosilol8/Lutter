@@ -241,17 +241,39 @@ public object MtValueSchema {
         type: String,
     ): Boolean =
         when (type) {
-            "text" -> value is MtValue.Text || value is MtValue.Binding
-            "number" -> value is MtValue.Number || value is MtValue.Binding
-            "bool" -> value is MtValue.Bool || value is MtValue.Binding
-            "color" ->
+            "text" -> {
+                value is MtValue.Text || value is MtValue.Binding
+            }
+
+            "number" -> {
+                value is MtValue.Number || value is MtValue.Binding
+            }
+
+            "bool" -> {
+                value is MtValue.Bool || value is MtValue.Binding
+            }
+
+            "color" -> {
                 value is MtValue.Color ||
                     value is MtValue.TokenRef ||
                     value is MtValue.Binding
-            "list" -> value is MtValue.ListValue || value is MtValue.Binding
-            "map" -> value is MtValue.MapValue || value is MtValue.Binding
-            "node" -> true
-            else -> false
+            }
+
+            "list" -> {
+                value is MtValue.ListValue || value is MtValue.Binding
+            }
+
+            "map" -> {
+                value is MtValue.MapValue || value is MtValue.Binding
+            }
+
+            "node" -> {
+                true
+            }
+
+            else -> {
+                false
+            }
         }
 
     /**
@@ -265,13 +287,16 @@ public object MtValueSchema {
         for (param in component.params) {
             val value = arguments[param.name]
             when {
-                value == null && param.required ->
+                value == null && param.required -> {
                     problems.add("Missing required argument " + param.name)
-                value != null && !matchesType(value, param.type) ->
+                }
+
+                value != null && !matchesType(value, param.type) -> {
                     problems.add(
                         "Argument " + param.name + " expects " + param.type +
                             ", found " + value.typeName(),
                     )
+                }
             }
         }
         val known = component.params.map { it.name }.toSet()

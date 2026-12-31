@@ -220,18 +220,43 @@ public fun MtResolvedNode.structuralHash(): Int {
  */
 public fun valueHash(value: MtValue): Int =
     when (value) {
-        MtValue.Null -> 0
-        is MtValue.Text -> value.value.hashCode()
-        is MtValue.Number -> value.value.hashCode()
-        is MtValue.Bool -> value.value.hashCode()
-        is MtValue.Color -> value.argb.hashCode()
-        is MtValue.TokenRef -> value.name.hashCode() * 7
-        is MtValue.Binding -> value.path.hashCode() * 13
-        is MtValue.ListValue -> value.items.fold(1) { acc, item -> acc * 31 + valueHash(item) }
-        is MtValue.MapValue ->
+        MtValue.Null -> {
+            0
+        }
+
+        is MtValue.Text -> {
+            value.value.hashCode()
+        }
+
+        is MtValue.Number -> {
+            value.value.hashCode()
+        }
+
+        is MtValue.Bool -> {
+            value.value.hashCode()
+        }
+
+        is MtValue.Color -> {
+            value.argb.hashCode()
+        }
+
+        is MtValue.TokenRef -> {
+            value.name.hashCode() * 7
+        }
+
+        is MtValue.Binding -> {
+            value.path.hashCode() * 13
+        }
+
+        is MtValue.ListValue -> {
+            value.items.fold(1) { acc, item -> acc * 31 + valueHash(item) }
+        }
+
+        is MtValue.MapValue -> {
             value.entries.entries
                 .sortedBy { it.key }
                 .fold(1) { acc, entry -> acc * 31 + entry.key.hashCode() * 17 + valueHash(entry.value) }
+        }
     }
 
 /**

@@ -86,6 +86,7 @@ public object MtDocumentValidation {
                     add("MT007", node.kind + " has no children", node.id)
                 }
             }
+
             "Text" -> {
                 if (node.textProp("text").isEmpty() &&
                     node.prop("text") !is MtValue.Binding
@@ -93,6 +94,7 @@ public object MtDocumentValidation {
                     add("MT005", "Text node has no text", node.id)
                 }
             }
+
             "Button" -> {
                 if (node.textProp("label").isEmpty()) {
                     add("MT005", "Button has no label", node.id)
@@ -101,6 +103,7 @@ public object MtDocumentValidation {
                     add("MT047", "Button has no action", node.id)
                 }
             }
+
             "Image", "Icon", "Avatar" -> {
                 if (node.textProp("contentDescription").isEmpty()) {
                     add(
@@ -110,6 +113,7 @@ public object MtDocumentValidation {
                     )
                 }
             }
+
             "TextField" -> {
                 if (node.textProp("label").isEmpty() &&
                     node.textProp("placeholder").isEmpty()
@@ -117,6 +121,7 @@ public object MtDocumentValidation {
                     add("MT028", "TextField has no label or placeholder", node.id)
                 }
             }
+
             "Slider" -> {
                 val min = mtNumberProp(node, "min") ?: 0.0
                 val max = mtNumberProp(node, "max") ?: 1.0
@@ -124,28 +129,33 @@ public object MtDocumentValidation {
                     add("MT030", "Slider range is inverted", node.id)
                 }
             }
+
             "Grid" -> {
                 val columns = mtNumberProp(node, "columns") ?: 2.0
                 if (columns < 1.0) {
                     add("MT031", "Grid needs at least one column", node.id)
                 }
             }
+
             "ComponentInstance" -> {
                 val name = node.textProp("component")
                 if (name.isNotEmpty() && name !in componentNames) {
                     add("MT014", "Unknown component " + name, node.id)
                 }
             }
+
             "Conditional" -> {
                 if (node.prop("condition") == null) {
                     add("MT044", "Conditional has no condition", node.id)
                 }
             }
+
             "Repeat" -> {
                 if (node.prop("items") == null) {
                     add("MT045", "Repeat has no collection binding", node.id)
                 }
             }
+
             "Dialog" -> {
                 val hasDismiss =
                     node.children.any {
@@ -190,8 +200,11 @@ public object MtDocumentValidation {
         for (node in mtAllNodes(document)) {
             val capability = MtCapabilityMatrix.capability(target, node.kind)
             when (capability.support) {
-                MtSupport.FULL -> Unit
-                MtSupport.UNSUPPORTED ->
+                MtSupport.FULL -> {
+                    Unit
+                }
+
+                MtSupport.UNSUPPORTED -> {
                     diagnostics.add(
                         MtEditorDiagnostic(
                             target,
@@ -201,7 +214,9 @@ public object MtDocumentValidation {
                             node.id,
                         ),
                     )
-                MtSupport.PARTIAL ->
+                }
+
+                MtSupport.PARTIAL -> {
                     diagnostics.add(
                         MtEditorDiagnostic(
                             target,
@@ -211,7 +226,9 @@ public object MtDocumentValidation {
                             node.id,
                         ),
                     )
-                MtSupport.EMULATED ->
+                }
+
+                MtSupport.EMULATED -> {
                     diagnostics.add(
                         MtEditorDiagnostic(
                             target,
@@ -221,6 +238,7 @@ public object MtDocumentValidation {
                             node.id,
                         ),
                     )
+                }
             }
         }
         return diagnostics
@@ -421,16 +439,20 @@ public object MtKeyboard {
             }
         }
         return when (event.key) {
-            "Escape" ->
+            "Escape" -> {
                 when {
                     dragging -> MtKeyIntent.CANCEL_DRAG
                     marqueeActive -> MtKeyIntent.CLEAR_MARQUEE
                     hasSelection -> MtKeyIntent.SELECT_PARENT
                     else -> MtKeyIntent.CLEAR_SELECTION
                 }
-            "Delete", "Backspace" ->
+            }
+
+            "Delete", "Backspace" -> {
                 if (hasSelection) MtKeyIntent.DELETE_SELECTION else MtKeyIntent.NONE
-            "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight" ->
+            }
+
+            "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight" -> {
                 if (!hasSelection) {
                     MtKeyIntent.NONE
                 } else if (event.alt) {
@@ -438,24 +460,47 @@ public object MtKeyboard {
                 } else {
                     MtKeyIntent.NUDGE
                 }
-            "a", "A" -> if (event.ctrl) MtKeyIntent.SELECT_ALL else MtKeyIntent.NONE
-            "d", "D" ->
+            }
+
+            "a", "A" -> {
+                if (event.ctrl) MtKeyIntent.SELECT_ALL else MtKeyIntent.NONE
+            }
+
+            "d", "D" -> {
                 if (event.ctrl && hasSelection) {
                     MtKeyIntent.DUPLICATE_SELECTION
                 } else {
                     MtKeyIntent.NONE
                 }
-            "z", "Z" ->
+            }
+
+            "z", "Z" -> {
                 when {
                     event.ctrl && event.shift -> MtKeyIntent.REDO
                     event.ctrl -> MtKeyIntent.UNDO
                     else -> MtKeyIntent.NONE
                 }
-            "y", "Y" -> if (event.ctrl) MtKeyIntent.REDO else MtKeyIntent.NONE
-            "+", "=" -> MtKeyIntent.ZOOM_IN
-            "-" -> MtKeyIntent.ZOOM_OUT
-            "0" -> if (event.ctrl) MtKeyIntent.ZOOM_FIT else MtKeyIntent.NONE
-            else -> MtKeyIntent.NONE
+            }
+
+            "y", "Y" -> {
+                if (event.ctrl) MtKeyIntent.REDO else MtKeyIntent.NONE
+            }
+
+            "+", "=" -> {
+                MtKeyIntent.ZOOM_IN
+            }
+
+            "-" -> {
+                MtKeyIntent.ZOOM_OUT
+            }
+
+            "0" -> {
+                if (event.ctrl) MtKeyIntent.ZOOM_FIT else MtKeyIntent.NONE
+            }
+
+            else -> {
+                MtKeyIntent.NONE
+            }
         }
     }
 

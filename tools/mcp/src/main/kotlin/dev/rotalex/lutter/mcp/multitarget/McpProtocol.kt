@@ -63,14 +63,16 @@ public class McpException(
     public val data: McpJson? = null,
 ) : Exception(message) {
     /** JSON-RPC error object for this failure. */
-    public fun toErrorJson(): McpJson = mcpJsonObj(
-        "code" to kind.rpcCode.toMcpJson(),
-        "message" to (message ?: kind.label()).toMcpJson(),
-        "data" to mcpJsonObj(
-            "kind" to kind.label().toMcpJson(),
-            "detail" to data,
-        ),
-    )
+    public fun toErrorJson(): McpJson =
+        mcpJsonObj(
+            "code" to kind.rpcCode.toMcpJson(),
+            "message" to (message ?: kind.label()).toMcpJson(),
+            "data" to
+                mcpJsonObj(
+                    "kind" to kind.label().toMcpJson(),
+                    "detail" to data,
+                ),
+        )
 }
 
 /** One parsed JSON-RPC request or notification. */
@@ -85,11 +87,12 @@ public data class McpRequest(
     val isNotification: Boolean,
 ) {
     /** String form of the id for cancellation bookkeeping. */
-    public fun idKey(): String = when (val value = id) {
-        is McpJson.Str -> "s:${value.value}"
-        is McpJson.Num -> "n:${value.raw}"
-        else -> "null"
-    }
+    public fun idKey(): String =
+        when (val value = id) {
+            is McpJson.Str -> "s:${value.value}"
+            is McpJson.Num -> "n:${value.raw}"
+            else -> "null"
+        }
 }
 
 /** JSON-RPC envelope construction and parsing. */
@@ -112,22 +115,26 @@ public object McpJsonRpc {
                 "jsonrpc must be \"$VERSION\" but found ${version ?: "missing"}",
             )
         }
-        val method = json.field("method")?.asStringOrNull()
-            ?: throw McpException(
-                McpErrorKind.INVALID_REQUEST,
-                "Request method must be a string",
-            )
+        val method =
+            json.field("method")?.asStringOrNull()
+                ?: throw McpException(
+                    McpErrorKind.INVALID_REQUEST,
+                    "Request method must be a string",
+                )
         if (method.isBlank()) {
             throw McpException(McpErrorKind.INVALID_REQUEST, "Request method must not be blank")
         }
-        val params = when (val raw = json.field("params")) {
-            null, McpJson.Null -> McpJson.Obj(emptyMap())
-            is McpJson.Obj -> raw
-            else -> throw McpException(
-                McpErrorKind.INVALID_PARAMS,
-                "params must be an object but found ${raw.typeName()}",
-            )
-        }
+        val params =
+            when (val raw = json.field("params")) {
+                null, McpJson.Null -> McpJson.Obj(emptyMap())
+
+                is McpJson.Obj -> raw
+
+                else -> throw McpException(
+                    McpErrorKind.INVALID_PARAMS,
+                    "params must be an object but found ${raw.typeName()}",
+                )
+            }
         val hasId = json.entries.containsKey("id")
         val id = json.field("id")
         if (hasId && id !is McpJson.Str && id !is McpJson.Num && id != McpJson.Null) {
@@ -145,25 +152,37 @@ public object McpJsonRpc {
     }
 
     /** Success envelope for a request id. */
-    public fun success(id: McpJson?, result: McpJson): McpJson = mcpJsonObj(
-        "jsonrpc" to VERSION.toMcpJson(),
-        "id" to (id ?: McpJson.Null),
-        "result" to result,
-    )
+    public fun success(
+        id: McpJson?,
+        result: McpJson,
+    ): McpJson =
+        mcpJsonObj(
+            "jsonrpc" to VERSION.toMcpJson(),
+            "id" to (id ?: McpJson.Null),
+            "result" to result,
+        )
 
     /** Error envelope for a request id. */
-    public fun error(id: McpJson?, error: McpException): McpJson = mcpJsonObj(
-        "jsonrpc" to VERSION.toMcpJson(),
-        "id" to (id ?: McpJson.Null),
-        "error" to error.toErrorJson(),
-    )
+    public fun error(
+        id: McpJson?,
+        error: McpException,
+    ): McpJson =
+        mcpJsonObj(
+            "jsonrpc" to VERSION.toMcpJson(),
+            "id" to (id ?: McpJson.Null),
+            "error" to error.toErrorJson(),
+        )
 
     /** Notification envelope sent by the server. */
-    public fun notification(method: String, params: McpJson): McpJson = mcpJsonObj(
-        "jsonrpc" to VERSION.toMcpJson(),
-        "method" to method.toMcpJson(),
-        "params" to params,
-    )
+    public fun notification(
+        method: String,
+        params: McpJson,
+    ): McpJson =
+        mcpJsonObj(
+            "jsonrpc" to VERSION.toMcpJson(),
+            "method" to method.toMcpJson(),
+            "params" to params,
+        )
 }
 
 /**
@@ -198,8 +217,7 @@ public data class McpAllowlist(
             method.startsWith("notifications/")
 
     /** True when [tool] may be called. */
-    public fun allowsTool(tool: String): Boolean =
-        allowedTools.isEmpty() || tool in allowedTools
+    public fun allowsTool(tool: String): Boolean = allowedTools.isEmpty() || tool in allowedTools
 
     /** True when [path] stays under an allowed root after normalization. */
     public fun allowsPath(path: String): Boolean {
@@ -223,7 +241,10 @@ public data class McpAllowlist(
     }
 
     /** Throws a typed error when a document exceeds the size limit. */
-    public fun checkDocumentSize(text: String, label: String) {
+    public fun checkDocumentSize(
+        text: String,
+        label: String,
+    ) {
         if (text.length > maxDocumentChars) {
             throw McpException(
                 McpErrorKind.LIMIT_EXCEEDED,
@@ -242,7 +263,10 @@ public object McpPaths {
         val parts = mutableListOf<String>()
         for (segment in replaced.split('/')) {
             when (segment) {
-                "", "." -> Unit
+                "", "." -> {
+                    Unit
+                }
+
                 ".." -> {
                     if (parts.isNotEmpty() && parts.last() != "..") {
                         parts.removeAt(parts.lastIndex)
@@ -250,7 +274,10 @@ public object McpPaths {
                         parts += segment
                     }
                 }
-                else -> parts += segment
+
+                else -> {
+                    parts += segment
+                }
             }
         }
         val joined = parts.joinToString("/")
@@ -262,8 +289,7 @@ public object McpPaths {
     }
 
     /** Joins segments and normalizes. */
-    public fun join(vararg segments: String): String =
-        normalize(segments.filter { it.isNotEmpty() }.joinToString("/"))
+    public fun join(vararg segments: String): String = normalize(segments.filter { it.isNotEmpty() }.joinToString("/"))
 
     /** Parent directory or null. */
     public fun parent(path: String): String? {
@@ -311,15 +337,16 @@ public data class McpArgSpec(
     val itemType: String? = null,
 ) {
     /** JSON schema fragment for this argument. */
-    public fun toSchema(): McpJson = mcpJsonObj(
-        "type" to type.toMcpJson(),
-        "description" to description.toMcpJson(),
-        "enum" to enumValues.takeIf { it.isNotEmpty() }?.let { mcpJsonStrings(it) },
-        "minimum" to minimum?.toMcpJson(),
-        "maximum" to maximum?.toMcpJson(),
-        "default" to default,
-        "items" to itemType?.let { mcpJsonObj("type" to it.toMcpJson()) },
-    )
+    public fun toSchema(): McpJson =
+        mcpJsonObj(
+            "type" to type.toMcpJson(),
+            "description" to description.toMcpJson(),
+            "enum" to enumValues.takeIf { it.isNotEmpty() }?.let { mcpJsonStrings(it) },
+            "minimum" to minimum?.toMcpJson(),
+            "maximum" to maximum?.toMcpJson(),
+            "default" to default,
+            "items" to itemType?.let { mcpJsonObj("type" to it.toMcpJson()) },
+        )
 }
 
 /** Definition of one MCP tool exposed by the server. */
@@ -336,26 +363,29 @@ public data class McpToolSpec(
     val readOnly: Boolean = true,
 ) {
     /** JSON form for tools/list. */
-    public fun toJson(): McpJson = mcpJsonObj(
-        "name" to name.toMcpJson(),
-        "title" to title.toMcpJson(),
-        "description" to description.toMcpJson(),
-        "inputSchema" to inputSchema(),
-        "annotations" to mcpJsonObj(
-            "readOnlyHint" to readOnly.toMcpJson(),
-            "destructiveHint" to false.toMcpJson(),
-            "idempotentHint" to true.toMcpJson(),
-            "openWorldHint" to false.toMcpJson(),
-        ),
-    )
+    public fun toJson(): McpJson =
+        mcpJsonObj(
+            "name" to name.toMcpJson(),
+            "title" to title.toMcpJson(),
+            "description" to description.toMcpJson(),
+            "inputSchema" to inputSchema(),
+            "annotations" to
+                mcpJsonObj(
+                    "readOnlyHint" to readOnly.toMcpJson(),
+                    "destructiveHint" to false.toMcpJson(),
+                    "idempotentHint" to true.toMcpJson(),
+                    "openWorldHint" to false.toMcpJson(),
+                ),
+        )
 
     /** JSON schema object describing the tool arguments. */
-    public fun inputSchema(): McpJson = mcpJsonObj(
-        "type" to "object".toMcpJson(),
-        "properties" to McpJson.Obj(args.associate { it.name to it.toSchema() }),
-        "required" to mcpJsonStrings(args.filter { it.required }.map { it.name }),
-        "additionalProperties" to false.toMcpJson(),
-    )
+    public fun inputSchema(): McpJson =
+        mcpJsonObj(
+            "type" to "object".toMcpJson(),
+            "properties" to McpJson.Obj(args.associate { it.name to it.toSchema() }),
+            "required" to mcpJsonStrings(args.filter { it.required }.map { it.name }),
+            "additionalProperties" to false.toMcpJson(),
+        )
 }
 
 /**
@@ -378,16 +408,21 @@ public class McpArgs(
     public fun string(name: String): String? = values[name]?.asStringOrNull()
 
     /** Required string argument; validation guarantees presence. */
-    public fun requiredString(name: String): String = string(name)
-        ?: throw McpException(McpErrorKind.INVALID_PARAMS, "Argument '$name' must be a string")
+    public fun requiredString(name: String): String =
+        string(name)
+            ?: throw McpException(McpErrorKind.INVALID_PARAMS, "Argument '$name' must be a string")
 
     /** Boolean argument with a fallback. */
-    public fun bool(name: String, default: Boolean = false): Boolean =
-        values[name]?.asBoolOrNull() ?: default
+    public fun bool(
+        name: String,
+        default: Boolean = false,
+    ): Boolean = values[name]?.asBoolOrNull() ?: default
 
     /** Integer argument with a fallback. */
-    public fun int(name: String, default: Int = 0): Int =
-        values[name]?.asIntOrNull() ?: default
+    public fun int(
+        name: String,
+        default: Int = 0,
+    ): Int = values[name]?.asIntOrNull() ?: default
 
     /** String list argument, empty when absent. */
     public fun stringList(name: String): List<String> =
@@ -396,7 +431,10 @@ public class McpArgs(
     /** Validates raw arguments against a tool specification. */
     public companion object {
         /** Validates [arguments] for [spec], applying defaults. */
-        public fun validate(spec: McpToolSpec, arguments: McpJson.Obj): McpArgs {
+        public fun validate(
+            spec: McpToolSpec,
+            arguments: McpJson.Obj,
+        ): McpArgs {
             val known = spec.args.associateBy { it.name }
             for (key in arguments.entries.keys) {
                 if (key !in known) {
@@ -420,6 +458,7 @@ public class McpArgs(
                             "Missing required argument '${arg.name}' for tool ${spec.name}",
                             mcpJsonObj("argument" to arg.name.toMcpJson()),
                         )
+
                         arg.default != null -> values[arg.name] = arg.default
                     }
                     continue
@@ -430,16 +469,21 @@ public class McpArgs(
             return McpArgs(spec, values)
         }
 
-        private fun checkType(spec: McpToolSpec, arg: McpArgSpec, value: McpJson) {
-            val typeOk = when (arg.type) {
-                "string" -> value is McpJson.Str
-                "integer" -> value.asIntOrNull() != null
-                "number" -> value is McpJson.Num
-                "boolean" -> value is McpJson.Bool
-                "array" -> value is McpJson.Arr
-                "object" -> value is McpJson.Obj
-                else -> true
-            }
+        private fun checkType(
+            spec: McpToolSpec,
+            arg: McpArgSpec,
+            value: McpJson,
+        ) {
+            val typeOk =
+                when (arg.type) {
+                    "string" -> value is McpJson.Str
+                    "integer" -> value.asIntOrNull() != null
+                    "number" -> value is McpJson.Num
+                    "boolean" -> value is McpJson.Bool
+                    "array" -> value is McpJson.Arr
+                    "object" -> value is McpJson.Obj
+                    else -> true
+                }
             if (!typeOk) {
                 throw McpException(
                     McpErrorKind.INVALID_PARAMS,
@@ -479,13 +523,14 @@ public class McpArgs(
             }
             if (arg.type == "array" && arg.itemType != null && value is McpJson.Arr) {
                 for (item in value.items) {
-                    val itemOk = when (arg.itemType) {
-                        "string" -> item is McpJson.Str
-                        "integer" -> item.asIntOrNull() != null
-                        "number" -> item is McpJson.Num
-                        "boolean" -> item is McpJson.Bool
-                        else -> true
-                    }
+                    val itemOk =
+                        when (arg.itemType) {
+                            "string" -> item is McpJson.Str
+                            "integer" -> item.asIntOrNull() != null
+                            "number" -> item is McpJson.Num
+                            "boolean" -> item is McpJson.Bool
+                            else -> true
+                        }
                     if (!itemOk) {
                         throw McpException(
                             McpErrorKind.INVALID_PARAMS,
@@ -549,7 +594,11 @@ public class McpSession(
     private val cancelled = mutableSetOf<String>()
 
     /** Records a successful initialize handshake. */
-    public fun markInitialized(clientVersion: String?, name: String?, version: String?) {
+    public fun markInitialized(
+        clientVersion: String?,
+        name: String?,
+        version: String?,
+    ) {
         initialized = true
         protocolVersion = info.negotiate(clientVersion)
         clientName = name
@@ -558,10 +607,17 @@ public class McpSession(
 
     /** Sets the log level after validating it. */
     public fun setLogLevel(level: String) {
-        val allowed = listOf(
-            "debug", "info", "notice", "warning", "error",
-            "critical", "alert", "emergency",
-        )
+        val allowed =
+            listOf(
+                "debug",
+                "info",
+                "notice",
+                "warning",
+                "error",
+                "critical",
+                "alert",
+                "emergency",
+            )
         if (level !in allowed) {
             throw McpException(
                 McpErrorKind.INVALID_PARAMS,
@@ -586,14 +642,15 @@ public class McpSession(
     public fun isCancelled(idKey: String): Boolean = idKey in cancelled
 
     /** JSON summary of the session for diagnostics. */
-    public fun toJson(): McpJson = mcpJsonObj(
-        "initialized" to initialized.toMcpJson(),
-        "protocolVersion" to protocolVersion.toMcpJson(),
-        "clientName" to clientName?.toMcpJson(),
-        "clientVersion" to clientVersion?.toMcpJson(),
-        "logLevel" to logLevel.toMcpJson(),
-        "requestCount" to requestCount.toMcpJson(),
-    )
+    public fun toJson(): McpJson =
+        mcpJsonObj(
+            "initialized" to initialized.toMcpJson(),
+            "protocolVersion" to protocolVersion.toMcpJson(),
+            "clientName" to clientName?.toMcpJson(),
+            "clientVersion" to clientVersion?.toMcpJson(),
+            "logLevel" to logLevel.toMcpJson(),
+            "requestCount" to requestCount.toMcpJson(),
+        )
 }
 
 /** Opaque pagination cursors encoding a list offset. */
@@ -615,7 +672,11 @@ public object McpCursor {
     }
 
     /** One page of a list plus the next cursor, when more remain. */
-    public fun <T> page(items: List<T>, cursor: String?, pageSize: Int): Pair<List<T>, String?> {
+    public fun <T> page(
+        items: List<T>,
+        cursor: String?,
+        pageSize: Int,
+    ): Pair<List<T>, String?> {
         val offset = decode(cursor)
         if (offset > items.size) {
             throw McpException(
@@ -624,11 +685,12 @@ public object McpCursor {
             )
         }
         val slice = items.drop(offset).take(pageSize)
-        val next = if (offset + slice.size < items.size) {
-            encode(offset + slice.size)
-        } else {
-            null
-        }
+        val next =
+            if (offset + slice.size < items.size) {
+                encode(offset + slice.size)
+            } else {
+                null
+            }
         return slice to next
     }
 }

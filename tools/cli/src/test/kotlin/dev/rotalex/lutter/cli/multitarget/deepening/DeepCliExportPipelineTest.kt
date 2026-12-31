@@ -20,7 +20,13 @@ class DeepCliExportPipelineTest {
     @Test
     fun stepCount() {
         assertEquals(26, DeepCliExportCatalog.steps.size)
-        assertEquals(26, DeepCliExportCatalog.steps.map { it.id }.distinct().size)
+        assertEquals(
+            26,
+            DeepCliExportCatalog.steps
+                .map { it.id }
+                .distinct()
+                .size,
+        )
     }
 
     /** Plan order respects every dependency. */

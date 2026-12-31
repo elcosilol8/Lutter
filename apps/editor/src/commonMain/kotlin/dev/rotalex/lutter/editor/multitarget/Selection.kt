@@ -105,10 +105,17 @@ public object MtPicker {
         if (candidates.isEmpty()) return MtPickResult(point, emptyList(), null, false)
         val chosen =
             when (strategy) {
-                MtPickStrategy.DEEPEST, MtPickStrategy.DRILL_DOWN -> candidates.first()
-                MtPickStrategy.SMALLEST -> candidates.minByOrNull { it.area } ?: candidates.first()
-                MtPickStrategy.TOPMOST ->
+                MtPickStrategy.DEEPEST, MtPickStrategy.DRILL_DOWN -> {
+                    candidates.first()
+                }
+
+                MtPickStrategy.SMALLEST -> {
+                    candidates.minByOrNull { it.area } ?: candidates.first()
+                }
+
+                MtPickStrategy.TOPMOST -> {
                     candidates.maxByOrNull { it.paintOrder } ?: candidates.first()
+                }
             }
         val runnerUp = candidates.firstOrNull { it.id != chosen.id }
         val ambiguous =
@@ -300,8 +307,14 @@ public data class MtSelectionState(
     ): MtSelectionState {
         val next =
             when (mode) {
-                MtSelectionMode.REPLACE -> ids.distinct()
-                MtSelectionMode.ADD -> (selected + ids).distinct()
+                MtSelectionMode.REPLACE -> {
+                    ids.distinct()
+                }
+
+                MtSelectionMode.ADD -> {
+                    (selected + ids).distinct()
+                }
+
                 MtSelectionMode.TOGGLE -> {
                     val result = selected.toMutableList()
                     for (id in ids) {
@@ -309,7 +322,10 @@ public data class MtSelectionState(
                     }
                     result
                 }
-                MtSelectionMode.SUBTRACT -> selected.filter { it !in ids }
+
+                MtSelectionMode.SUBTRACT -> {
+                    selected.filter { it !in ids }
+                }
             }
         if (next == selected) return this
         return pushHistory(next)

@@ -72,13 +72,23 @@ public object ApiUsageScanner {
         while (index < line.length) {
             val current = line[index]
             when {
-                inString && current == '\\' -> index += 2
+                inString && current == '\\' -> {
+                    index += 2
+                }
+
                 current == '"' -> {
                     inString = !inString
                     index++
                 }
-                !inString && current == '/' && line.getOrNull(index + 1) == '/' -> return builder.toString()
-                inString -> index++
+
+                !inString && current == '/' && line.getOrNull(index + 1) == '/' -> {
+                    return builder.toString()
+                }
+
+                inString -> {
+                    index++
+                }
+
                 else -> {
                     builder.append(current)
                     index++

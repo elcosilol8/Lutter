@@ -199,13 +199,26 @@ public object FlutterColors {
         resolveToken: (String) -> DartExpr,
     ): DartExpr? =
         when (value) {
-            is MtValue.Color -> DartExpr.const(DartLiteral.color(value.argb))
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                DartExpr.const(DartLiteral.color(value.argb))
+            }
+
+            is MtValue.Text -> {
                 parseColorText(value.value)?.let {
                     DartExpr.const(DartLiteral.color(it))
                 }
-            is MtValue.TokenRef -> resolveToken(value.name)
-            is MtValue.Number -> DartExpr.const(DartLiteral.color(value.value.toLong()))
-            else -> null
+            }
+
+            is MtValue.TokenRef -> {
+                resolveToken(value.name)
+            }
+
+            is MtValue.Number -> {
+                DartExpr.const(DartLiteral.color(value.value.toLong()))
+            }
+
+            else -> {
+                null
+            }
         }
 }

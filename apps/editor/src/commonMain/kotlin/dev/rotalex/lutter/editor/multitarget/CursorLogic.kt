@@ -65,11 +65,21 @@ public object MtCursorLogic {
         if (guideAxis != null) return forGuide(guideAxis)
         if (hoveredLocked) return MtCursor.NOT_ALLOWED
         return when (hoveredKind) {
-            null -> MtCursor.DEFAULT
-            "Text", "TextField" -> MtCursor.TEXT
-            "Button", "Chip", "Fab", "Switch", "Checkbox", "Slider" ->
+            null -> {
+                MtCursor.DEFAULT
+            }
+
+            "Text", "TextField" -> {
+                MtCursor.TEXT
+            }
+
+            "Button", "Chip", "Fab", "Switch", "Checkbox", "Slider" -> {
                 MtCursor.POINTER
-            else -> if (dragging) MtCursor.MOVE else MtCursor.DEFAULT
+            }
+
+            else -> {
+                if (dragging) MtCursor.MOVE else MtCursor.DEFAULT
+            }
         }
     }
 }

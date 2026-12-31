@@ -122,36 +122,66 @@ public object FlutterActions {
         val verb = trimmed.substringBefore(':').trim()
         val argument = trimmed.substringAfter(':', "").trim()
         return when (verb) {
-            "navigate", "push" -> FlutterAction.Navigate(argument)
-            "replace" -> FlutterAction.Navigate(argument, replace = true)
-            "pop", "back" -> FlutterAction.Pop
-            "popToRoot" -> FlutterAction.PopToRoot
-            "showSnackbar", "showSnackBar", "snackbar" ->
+            "navigate", "push" -> {
+                FlutterAction.Navigate(argument)
+            }
+
+            "replace" -> {
+                FlutterAction.Navigate(argument, replace = true)
+            }
+
+            "pop", "back" -> {
+                FlutterAction.Pop
+            }
+
+            "popToRoot" -> {
+                FlutterAction.PopToRoot
+            }
+
+            "showSnackbar", "showSnackBar", "snackbar" -> {
                 FlutterAction.ShowSnackBar(argument)
-            "showDialog", "dialog" -> FlutterAction.ShowDialog(argument)
+            }
+
+            "showDialog", "dialog" -> {
+                FlutterAction.ShowDialog(argument)
+            }
+
             "increment" -> {
                 val field = argument.substringBefore(':').ifEmpty { "counter" }
                 val step = argument.substringAfter(':', "").toDoubleOrNull() ?: 1.0
                 FlutterAction.Increment(field, step)
             }
+
             "decrement" -> {
                 val field = argument.substringBefore(':').ifEmpty { "counter" }
                 val step = argument.substringAfter(':', "").toDoubleOrNull() ?: 1.0
                 FlutterAction.Decrement(field, step)
             }
-            "toggle" -> FlutterAction.Toggle(argument.ifEmpty { "toggled" })
+
+            "toggle" -> {
+                FlutterAction.Toggle(argument.ifEmpty { "toggled" })
+            }
+
             "set" -> {
                 val field = argument.substringBefore('=').trim()
                 val rawValue = argument.substringAfter('=', "").trim()
                 FlutterAction.SetValue(field, literalFromText(rawValue))
             }
-            "clear" -> FlutterAction.Clear(argument)
-            "submit" -> FlutterAction.Submit(argument)
-            else ->
+
+            "clear" -> {
+                FlutterAction.Clear(argument)
+            }
+
+            "submit" -> {
+                FlutterAction.Submit(argument)
+            }
+
+            else -> {
                 FlutterAction.Custom(
                     DartNames.identifier(verb, "action"),
                     argument,
                 )
+            }
         }
     }
 
@@ -162,14 +192,29 @@ public object FlutterActions {
     public fun literalFromText(raw: String): String {
         val trimmed = raw.trim()
         return when {
-            trimmed == "true" || trimmed == "false" -> trimmed
-            trimmed.toLongOrNull() != null -> trimmed
-            trimmed.toDoubleOrNull() != null -> DartLiteral.number(trimmed.toDouble())
-            trimmed.length >= 2 && trimmed.first() == '\'' && trimmed.last() == '\'' ->
+            trimmed == "true" || trimmed == "false" -> {
+                trimmed
+            }
+
+            trimmed.toLongOrNull() != null -> {
+                trimmed
+            }
+
+            trimmed.toDoubleOrNull() != null -> {
+                DartLiteral.number(trimmed.toDouble())
+            }
+
+            trimmed.length >= 2 && trimmed.first() == '\'' && trimmed.last() == '\'' -> {
                 DartLiteral.string(trimmed.drop(1).dropLast(1))
-            trimmed.length >= 2 && trimmed.first() == '"' && trimmed.last() == '"' ->
+            }
+
+            trimmed.length >= 2 && trimmed.first() == '"' && trimmed.last() == '"' -> {
                 DartLiteral.string(trimmed.drop(1).dropLast(1))
-            else -> DartLiteral.string(trimmed)
+            }
+
+            else -> {
+                DartLiteral.string(trimmed)
+            }
         }
     }
 
@@ -178,7 +223,7 @@ public object FlutterActions {
      */
     public fun stateEffects(raw: String): List<FlutterStateEffect> =
         when (val action = parse(raw)) {
-            is FlutterAction.Increment ->
+            is FlutterAction.Increment -> {
                 listOf(
                     FlutterStateEffect(
                         action.field,
@@ -189,7 +234,9 @@ public object FlutterActions {
                         },
                     ),
                 )
-            is FlutterAction.Decrement ->
+            }
+
+            is FlutterAction.Decrement -> {
                 listOf(
                     FlutterStateEffect(
                         action.field,
@@ -200,19 +247,29 @@ public object FlutterActions {
                         },
                     ),
                 )
-            is FlutterAction.Toggle ->
+            }
+
+            is FlutterAction.Toggle -> {
                 listOf(
                     FlutterStateEffect(action.field, FlutterStateType.BOOL),
                 )
-            is FlutterAction.SetValue ->
+            }
+
+            is FlutterAction.SetValue -> {
                 listOf(
                     FlutterStateEffect(action.field, typeOfLiteral(action.literal), action.literal),
                 )
-            is FlutterAction.Clear ->
+            }
+
+            is FlutterAction.Clear -> {
                 listOf(
                     FlutterStateEffect(action.field, FlutterStateType.STRING),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
 
     /**
@@ -272,20 +329,33 @@ public object FlutterActions {
             return listOf(callbackCall(customNameFor(action, raw), scope))
         }
         return when (action) {
-            is FlutterAction.Navigate -> navigateStatements(action, scope, node)
-            FlutterAction.Pop -> listOf("Navigator.of(context).pop();")
-            FlutterAction.PopToRoot ->
+            is FlutterAction.Navigate -> {
+                navigateStatements(action, scope, node)
+            }
+
+            FlutterAction.Pop -> {
+                listOf("Navigator.of(context).pop();")
+            }
+
+            FlutterAction.PopToRoot -> {
                 listOf(
                     "Navigator.of(context).popUntil((route) => route.isFirst);",
                 )
-            is FlutterAction.ShowSnackBar ->
+            }
+
+            is FlutterAction.ShowSnackBar -> {
                 listOf(
                     "ScaffoldMessenger.of(context).showSnackBar(",
                     "  SnackBar(content: Text(${DartLiteral.string(action.message)})),",
                     ");",
                 )
-            is FlutterAction.ShowDialog -> dialogStatements(action, scope, node)
-            is FlutterAction.Increment ->
+            }
+
+            is FlutterAction.ShowDialog -> {
+                dialogStatements(action, scope, node)
+            }
+
+            is FlutterAction.Increment -> {
                 stateMutation(
                     scope,
                     action.field,
@@ -293,7 +363,9 @@ public object FlutterActions {
                     stepArgument(action),
                     node,
                 )
-            is FlutterAction.Decrement ->
+            }
+
+            is FlutterAction.Decrement -> {
                 stateMutation(
                     scope,
                     action.field,
@@ -301,12 +373,22 @@ public object FlutterActions {
                     stepArgument(action),
                     node,
                 )
-            is FlutterAction.Toggle -> toggleStatements(action, scope, node)
-            is FlutterAction.SetValue ->
+            }
+
+            is FlutterAction.Toggle -> {
+                toggleStatements(action, scope, node)
+            }
+
+            is FlutterAction.SetValue -> {
                 listOfNotNull(
                     scope.bindingAssignment(action.field, action.literal, node),
                 ).ifEmpty { listOf("/* no writable state for set action */") }
-            is FlutterAction.Clear -> clearStatements(action, scope, node)
+            }
+
+            is FlutterAction.Clear -> {
+                clearStatements(action, scope, node)
+            }
+
             is FlutterAction.Submit -> {
                 val statements = mutableListOf<String>()
                 scope.formKeyName?.let { formKey ->
@@ -315,7 +397,8 @@ public object FlutterActions {
                 statements += callbackCall(submitMethodName(action.form), scope)
                 statements
             }
-            is FlutterAction.Custom ->
+
+            is FlutterAction.Custom -> {
                 when (strategy) {
                     FlutterActionStrategy.INLINE -> {
                         context.report.lossAt(
@@ -329,8 +412,12 @@ public object FlutterActions {
                         )
                         emptyList()
                     }
-                    else -> listOf(callbackCall(action.name, scope))
+
+                    else -> {
+                        listOf(callbackCall(action.name, scope))
+                    }
                 }
+            }
         }
     }
 
@@ -373,11 +460,17 @@ public object FlutterActions {
 
     private fun stepArgument(action: FlutterAction): String =
         when (action) {
-            is FlutterAction.Increment ->
+            is FlutterAction.Increment -> {
                 if (action.step == 1.0) "" else DartLiteral.number(action.step, forceDouble = false)
-            is FlutterAction.Decrement ->
+            }
+
+            is FlutterAction.Decrement -> {
                 if (action.step == 1.0) "" else DartLiteral.number(action.step, forceDouble = false)
-            else -> ""
+            }
+
+            else -> {
+                ""
+            }
         }
 
     private fun navigateStatements(
@@ -493,18 +586,21 @@ public object FlutterActions {
                 scope.markWritesState()
                 listOf("context.read<AppState>().$providerMethod($argument);")
             }
+
             FlutterStateStrategy.VALUE_NOTIFIER -> {
                 scope.markWritesState()
                 val sign = if (providerMethod.startsWith("increment")) "+" else "-"
                 val step = argument.ifEmpty { "1" }
                 listOf("appState.$field.value = appState.$field.value $sign $step;")
             }
+
             FlutterStateStrategy.STATEFUL -> {
                 scope.markWritesState()
                 val sign = if (providerMethod.startsWith("increment")) "+" else "-"
                 val step = argument.ifEmpty { "1" }
                 listOf("setState(() { $field = $field $sign $step; });")
             }
+
             FlutterStateStrategy.NONE -> {
                 context.report.lossAt(
                     "action on state field '$field' was dropped under the none strategy",
@@ -528,14 +624,17 @@ public object FlutterActions {
                     "context.read<AppState>().toggle${DartNames.className(action.field)}();",
                 )
             }
+
             FlutterStateStrategy.VALUE_NOTIFIER -> {
                 scope.markWritesState()
                 listOf("appState.${action.field}.value = !appState.${action.field}.value;")
             }
+
             FlutterStateStrategy.STATEFUL -> {
                 scope.markWritesState()
                 listOf("setState(() { ${action.field} = !${action.field}; });")
             }
+
             FlutterStateStrategy.NONE -> {
                 context.report.lossAt(
                     "toggle of '${action.field}' was dropped under the none strategy",

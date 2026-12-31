@@ -224,10 +224,13 @@ public object MtDocumentCodec {
         val propsJson = reader.optionalField("props")
         if (propsJson != null) {
             when (propsJson) {
-                is CliJson.Obj -> for ((name, value) in propsJson.entries) {
-                    props += MtProp(name, decodeValue(value, "$path.props.$name"))
+                is CliJson.Obj -> {
+                    for ((name, value) in propsJson.entries) {
+                        props += MtProp(name, decodeValue(value, "$path.props.$name"))
+                    }
                 }
-                is CliJson.Arr ->
+
+                is CliJson.Arr -> {
                     propsJson.items.forEachIndexed { index, item ->
                         val propReader = Reader(item, "$path.props[$index]")
                         propReader.requireObject()
@@ -238,10 +241,14 @@ public object MtDocumentCodec {
                                 decodeValue(propReader.requiredField("value"), "$path.props[$index].value"),
                             )
                     }
-                else -> throw MtDocumentDecodeException(
-                    "$path.props",
-                    "expected object or array but found ${propsJson.typeName()}",
-                )
+                }
+
+                else -> {
+                    throw MtDocumentDecodeException(
+                        "$path.props",
+                        "expected object or array but found ${propsJson.typeName()}",
+                    )
+                }
             }
         }
         return MtNode(
@@ -281,15 +288,31 @@ public object MtDocumentCodec {
         path: String,
     ): MtValue =
         when (json) {
-            is CliJson.Str -> MtValue.Text(json.value)
-            is CliJson.Num -> MtValue.Number(json.value)
-            is CliJson.Bool -> MtValue.Bool(json.value)
-            CliJson.Null -> MtValue.Null
-            is CliJson.Arr ->
+            is CliJson.Str -> {
+                MtValue.Text(json.value)
+            }
+
+            is CliJson.Num -> {
+                MtValue.Number(json.value)
+            }
+
+            is CliJson.Bool -> {
+                MtValue.Bool(json.value)
+            }
+
+            CliJson.Null -> {
+                MtValue.Null
+            }
+
+            is CliJson.Arr -> {
                 MtValue.ListValue(
                     json.items.mapIndexed { index, item -> decodeValue(item, "$path[$index]") },
                 )
-            is CliJson.Obj -> decodeTaggedValue(json, path)
+            }
+
+            is CliJson.Obj -> {
+                decodeTaggedValue(json, path)
+            }
         }
 
     private fun decodeTaggedValue(
@@ -303,26 +326,44 @@ public object MtDocumentCodec {
                 )
         val reader = Reader(json, path)
         return when (type) {
-            "text" -> MtValue.Text(reader.requiredString("value"))
-            "number" ->
+            "text" -> {
+                MtValue.Text(reader.requiredString("value"))
+            }
+
+            "number" -> {
                 MtValue.Number(
                     reader.requiredField("value").asDoubleOrNull()
                         ?: throw MtDocumentDecodeException("$path.value", "expected number"),
                 )
-            "bool" ->
+            }
+
+            "bool" -> {
                 MtValue.Bool(
                     reader.requiredField("value").asBoolOrNull()
                         ?: throw MtDocumentDecodeException("$path.value", "expected boolean"),
                 )
-            "color" -> MtValue.Color(decodeColor(reader.requiredField("value"), "$path.value"))
-            "token" -> MtValue.TokenRef(reader.requiredString("name"))
-            "binding" -> MtValue.Binding(reader.requiredString("path"))
-            "list" ->
+            }
+
+            "color" -> {
+                MtValue.Color(decodeColor(reader.requiredField("value"), "$path.value"))
+            }
+
+            "token" -> {
+                MtValue.TokenRef(reader.requiredString("name"))
+            }
+
+            "binding" -> {
+                MtValue.Binding(reader.requiredString("path"))
+            }
+
+            "list" -> {
                 MtValue.ListValue(
                     reader.requiredArray("items").mapIndexed { index, item ->
                         decodeValue(item, "$path.items[$index]")
                     },
                 )
+            }
+
             "map" -> {
                 val entries = reader.requiredField("entries")
                 if (entries !is CliJson.Obj) {
@@ -332,8 +373,14 @@ public object MtDocumentCodec {
                     entries.entries.mapValues { (key, value) -> decodeValue(value, "$path.entries.$key") },
                 )
             }
-            "null" -> MtValue.Null
-            else -> throw MtDocumentDecodeException("$path.type", "unknown value type \"$type\"")
+
+            "null" -> {
+                MtValue.Null
+            }
+
+            else -> {
+                throw MtDocumentDecodeException("$path.type", "unknown value type \"$type\"")
+            }
         }
     }
 
@@ -342,19 +389,25 @@ public object MtDocumentCodec {
         path: String,
     ): Long =
         when (json) {
-            is CliJson.Num ->
+            is CliJson.Num -> {
                 json.asLongOrNull()
                     ?: throw MtDocumentDecodeException(path, "color number must be an integer ARGB value")
-            is CliJson.Str ->
+            }
+
+            is CliJson.Str -> {
                 parseColorString(json.value)
                     ?: throw MtDocumentDecodeException(
                         path,
                         "invalid color \"${json.value}\", expected #RRGGBB or #AARRGGBB",
                     )
-            else -> throw MtDocumentDecodeException(
-                path,
-                "expected color string or number but found ${json.typeName()}",
-            )
+            }
+
+            else -> {
+                throw MtDocumentDecodeException(
+                    path,
+                    "expected color string or number but found ${json.typeName()}",
+                )
+            }
         }
 
     /** Parses #RGB, #RRGGBB and #AARRGGBB into an ARGB long, or null when invalid. */
@@ -369,9 +422,18 @@ public object MtDocumentCodec {
                 val b = hex[2].digitToInt(16) * 17
                 (0xFFL shl 24) or (r.toLong() shl 16) or (g.toLong() shl 8) or b.toLong()
             }
-            6 -> (0xFFL shl 24) or hex.toLong(16)
-            8 -> hex.toLong(16)
-            else -> null
+
+            6 -> {
+                (0xFFL shl 24) or hex.toLong(16)
+            }
+
+            8 -> {
+                hex.toLong(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -381,31 +443,53 @@ public object MtDocumentCodec {
     /** Encodes a value, using shorthand scalars where they round-trip exactly. */
     public fun encodeValue(value: MtValue): CliJson =
         when (value) {
-            is MtValue.Text -> CliJson.Str(value.value)
-            is MtValue.Number -> value.value.toCliJson()
-            is MtValue.Bool -> CliJson.Bool(value.value)
-            is MtValue.Color ->
+            is MtValue.Text -> {
+                CliJson.Str(value.value)
+            }
+
+            is MtValue.Number -> {
+                value.value.toCliJson()
+            }
+
+            is MtValue.Bool -> {
+                CliJson.Bool(value.value)
+            }
+
+            is MtValue.Color -> {
                 cliJsonObj(
                     "type" to "color".toCliJson(),
                     "value" to formatColor(value.argb).toCliJson(),
                 )
-            is MtValue.TokenRef ->
+            }
+
+            is MtValue.TokenRef -> {
                 cliJsonObj(
                     "type" to "token".toCliJson(),
                     "name" to value.name.toCliJson(),
                 )
-            is MtValue.Binding ->
+            }
+
+            is MtValue.Binding -> {
                 cliJsonObj(
                     "type" to "binding".toCliJson(),
                     "path" to value.path.toCliJson(),
                 )
-            is MtValue.ListValue -> CliJson.Arr(value.items.map { encodeValue(it) })
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.ListValue -> {
+                CliJson.Arr(value.items.map { encodeValue(it) })
+            }
+
+            is MtValue.MapValue -> {
                 cliJsonObj(
                     "type" to "map".toCliJson(),
                     "entries" to CliJson.Obj(value.entries.mapValues { (_, entry) -> encodeValue(entry) }),
                 )
-            MtValue.Null -> CliJson.Null
+            }
+
+            MtValue.Null -> {
+                CliJson.Null
+            }
         }
 
     /** Maximum node nesting depth accepted on decode. */

@@ -165,7 +165,10 @@ public class DeepDependencyGraph {
             for (next in (dependents[key] ?: emptySet()).sorted()) {
                 if (cycle.isNotEmpty()) return
                 when (state[next] ?: 0) {
-                    0 -> visit(next)
+                    0 -> {
+                        visit(next)
+                    }
+
                     1 -> {
                         val start = stack.indexOf(next)
                         cycle = stack.subList(start, stack.size).toList() + next

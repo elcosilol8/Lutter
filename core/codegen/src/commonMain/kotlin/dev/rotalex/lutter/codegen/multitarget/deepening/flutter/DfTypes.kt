@@ -56,18 +56,37 @@ public object DfTypes {
             val head = generic.groupValues[1].lowercase()
             val args = splitTopLevel(generic.groupValues[2]).map { map(it) }
             return when (head) {
-                "list", "array" -> "List<" + args.first() + ">"
-                "set" -> "Set<" + args.first() + ">"
-                "map", "record" ->
+                "list", "array" -> {
+                    "List<" + args.first() + ">"
+                }
+
+                "set" -> {
+                    "Set<" + args.first() + ">"
+                }
+
+                "map", "record" -> {
                     if (args.size >= 2) {
                         "Map<" + args[0] + ", " + args[1] + ">"
                     } else {
                         "Map<String, Object?>"
                     }
-                "future", "promise" -> "Future<" + args.first() + ">"
-                "stream" -> "Stream<" + args.first() + ">"
-                "optional", "nullable" -> args.first() + "?"
-                else -> DfNames.pascalCase(head) + "<" + args.joinToString(", ") + ">"
+                }
+
+                "future", "promise" -> {
+                    "Future<" + args.first() + ">"
+                }
+
+                "stream" -> {
+                    "Stream<" + args.first() + ">"
+                }
+
+                "optional", "nullable" -> {
+                    args.first() + "?"
+                }
+
+                else -> {
+                    DfNames.pascalCase(head) + "<" + args.joinToString(", ") + ">"
+                }
             }
         }
         if (trimmed.contains("->")) {
@@ -138,18 +157,24 @@ public object DfTypes {
                     depth++
                     current.append(ch)
                 }
+
                 '>', ')' -> {
                     depth--
                     current.append(ch)
                 }
-                ',' ->
+
+                ',' -> {
                     if (depth == 0) {
                         parts += current.toString().trim()
                         current = StringBuilder()
                     } else {
                         current.append(ch)
                     }
-                else -> current.append(ch)
+                }
+
+                else -> {
+                    current.append(ch)
+                }
             }
         }
         val tail = current.toString().trim()
@@ -245,14 +270,20 @@ public object DfTypes {
         val mapped = map(irType)
         val identifier = DfNames.identifier(name)
         return when {
-            required ->
+            required -> {
                 "required this." + identifier +
                     "" + "" +
                     (if (true) "" else mapped)
-            default != null -> identifier + " = " + default
-            else ->
+            }
+
+            default != null -> {
+                identifier + " = " + default
+            }
+
+            else -> {
                 identifier + "" +
                     (if (true) "" else mapped.removeSuffix("?"))
+            }
         }
     }
 

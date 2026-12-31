@@ -39,6 +39,7 @@ public object MtBindings {
                     expectField = true
                     index++
                 }
+
                 trimmed[index] == '[' -> {
                     if (expectField) return null
                     val end = trimmed.indexOf(']', index)
@@ -50,6 +51,7 @@ public object MtBindings {
                     expectField = false
                     index = end + 1
                 }
+
                 trimmed[index].isLetter() || trimmed[index] == '_' -> {
                     if (!expectField) return null
                     val start = index
@@ -61,7 +63,10 @@ public object MtBindings {
                     segments.add(MtPathSegment.Field(trimmed.substring(start, index)))
                     expectField = false
                 }
-                else -> return null
+
+                else -> {
+                    return null
+                }
             }
         }
         return if (segments.isEmpty() || expectField) null else segments
@@ -89,10 +94,13 @@ public object MtBindings {
         for (segment in segments) {
             current =
                 when (segment) {
-                    is MtPathSegment.Field ->
+                    is MtPathSegment.Field -> {
                         (current as? MtValue.MapValue)?.entries?.get(segment.name) ?: return null
-                    is MtPathSegment.Index ->
+                    }
+
+                    is MtPathSegment.Index -> {
                         (current as? MtValue.ListValue)?.items?.getOrNull(segment.index) ?: return null
+                    }
                 }
         }
         return current
@@ -149,6 +157,7 @@ public object MtBindings {
                     val child = write(map[head.name], remaining.drop(1))
                     MtValue.MapValue(map + (head.name to child))
                 }
+
                 is MtPathSegment.Index -> {
                     val list = (current as? MtValue.ListValue)?.items ?: emptyList()
                     val padded =

@@ -112,15 +112,20 @@ public fun mtRecommendTarget(
         }
     val reason =
         when {
-            chosen.predictedLosses == 0 ->
+            chosen.predictedLosses == 0 -> {
                 chosen.label + " renders this document without losses"
-            chosen.unsupportedCount == 0 ->
+            }
+
+            chosen.unsupportedCount == 0 -> {
                 chosen.label + " renders every node, with " +
                     chosen.predictedLosses.toString() + " approximations"
-            else ->
+            }
+
+            else -> {
                 chosen.label + " has the fewest losses but " +
                     chosen.unsupportedCount.toString() +
                     " nodes cannot render"
+            }
         }
     return MtTargetRecommendation(
         target = chosen.target,

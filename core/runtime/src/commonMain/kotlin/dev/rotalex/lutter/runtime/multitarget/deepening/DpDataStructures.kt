@@ -320,8 +320,14 @@ public class DpUnionFind {
         val rankFirst = rank[rootFirst] ?: 0
         val rankSecond = rank[rootSecond] ?: 0
         when {
-            rankFirst < rankSecond -> parent[rootFirst] = rootSecond
-            rankFirst > rankSecond -> parent[rootSecond] = rootFirst
+            rankFirst < rankSecond -> {
+                parent[rootFirst] = rootSecond
+            }
+
+            rankFirst > rankSecond -> {
+                parent[rootSecond] = rootFirst
+            }
+
             else -> {
                 parent[rootSecond] = rootFirst
                 rank[rootFirst] = rankFirst + 1
@@ -386,16 +392,26 @@ public class DpIntervalSet {
         val result = mutableListOf<DpRange>()
         for (existing in intervals) {
             when {
-                range.high <= existing.low || range.low >= existing.high ->
+                range.high <= existing.low || range.low >= existing.high -> {
                     result += existing
-                range.low <= existing.low && range.high >= existing.high -> Unit
+                }
+
+                range.low <= existing.low && range.high >= existing.high -> {
+                    Unit
+                }
+
                 range.low > existing.low && range.high < existing.high -> {
                     result += DpRange(existing.low, range.low)
                     result += DpRange(range.high, existing.high)
                 }
-                range.low <= existing.low ->
+
+                range.low <= existing.low -> {
                     result += DpRange(range.high, existing.high)
-                else -> result += DpRange(existing.low, range.low)
+                }
+
+                else -> {
+                    result += DpRange(existing.low, range.low)
+                }
             }
         }
         intervals.clear()

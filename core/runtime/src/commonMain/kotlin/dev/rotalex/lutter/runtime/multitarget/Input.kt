@@ -338,10 +338,12 @@ public class MtTextFieldModel(
                 if (word) deleteWordBack() else backspace()
                 true
             }
+
             "Delete" -> {
                 deleteForward()
                 true
             }
+
             "ArrowLeft" -> {
                 if (word) {
                     moveWordBack(event.modifiers.shift)
@@ -350,6 +352,7 @@ public class MtTextFieldModel(
                 }
                 true
             }
+
             "ArrowRight" -> {
                 if (word) {
                     moveWordForward(event.modifiers.shift)
@@ -358,14 +361,17 @@ public class MtTextFieldModel(
                 }
                 true
             }
+
             "Home" -> {
                 moveToStart(event.modifiers.shift)
                 true
             }
+
             "End" -> {
                 moveToEnd(event.modifiers.shift)
                 true
             }
+
             "Enter" -> {
                 if (singleLine) {
                     false
@@ -374,6 +380,7 @@ public class MtTextFieldModel(
                     true
                 }
             }
+
             "a", "A" -> {
                 if (event.modifiers.command) {
                     selectAll()
@@ -383,6 +390,7 @@ public class MtTextFieldModel(
                     true
                 }
             }
+
             "z", "Z" -> {
                 if (event.modifiers.command) {
                     if (event.modifiers.shift) redo() else undo()
@@ -392,6 +400,7 @@ public class MtTextFieldModel(
                     true
                 }
             }
+
             else -> {
                 if (event.isTextKey) {
                     insert(event.key)
@@ -526,29 +535,86 @@ public object MtValidator {
     ): Boolean? {
         val text = value.asDisplayText()
         return when (rule.name) {
-            "required" -> value.asDisplayText().isNotBlank()
-            "email" -> isEmailLike(value.asDisplayText())
-            "url" -> isUrlLike(value.asDisplayText())
-            "numeric" -> value.asDisplayText().trim().toDoubleOrNull() != null
-            "integer" -> value.asDisplayText().trim().toLongOrNull() != null
-            "positive" -> value.asDouble() > 0.0
-            "nonNegative" -> value.asDouble() >= 0.0
-            "alpha" -> value.asDisplayText().all { it.isLetter() }
-            "alphanumeric" -> value.asDisplayText().all { it.isLetterOrDigit() }
-            "noSpaces" -> !value.asDisplayText().contains(' ')
-            "phone" -> value.asDisplayText().count { it.isDigit() } >= 7
-            "date" -> isIsoDate(value.asDisplayText())
-            "minLength" -> text.length >= (rule.argument.toIntOrNull() ?: 0)
-            "maxLength" -> text.length <= (rule.argument.toIntOrNull() ?: Int.MAX_VALUE)
-            "min" -> value.asDouble() >= (rule.argument.toDoubleOrNull() ?: Double.NEGATIVE_INFINITY)
-            "max" -> value.asDouble() <= (rule.argument.toDoubleOrNull() ?: Double.POSITIVE_INFINITY)
-            "pattern" -> matchesSimplePattern(text, rule.argument)
+            "required" -> {
+                value.asDisplayText().isNotBlank()
+            }
+
+            "email" -> {
+                isEmailLike(value.asDisplayText())
+            }
+
+            "url" -> {
+                isUrlLike(value.asDisplayText())
+            }
+
+            "numeric" -> {
+                value.asDisplayText().trim().toDoubleOrNull() != null
+            }
+
+            "integer" -> {
+                value.asDisplayText().trim().toLongOrNull() != null
+            }
+
+            "positive" -> {
+                value.asDouble() > 0.0
+            }
+
+            "nonNegative" -> {
+                value.asDouble() >= 0.0
+            }
+
+            "alpha" -> {
+                value.asDisplayText().all { it.isLetter() }
+            }
+
+            "alphanumeric" -> {
+                value.asDisplayText().all { it.isLetterOrDigit() }
+            }
+
+            "noSpaces" -> {
+                !value.asDisplayText().contains(' ')
+            }
+
+            "phone" -> {
+                value.asDisplayText().count { it.isDigit() } >= 7
+            }
+
+            "date" -> {
+                isIsoDate(value.asDisplayText())
+            }
+
+            "minLength" -> {
+                text.length >= (rule.argument.toIntOrNull() ?: 0)
+            }
+
+            "maxLength" -> {
+                text.length <= (rule.argument.toIntOrNull() ?: Int.MAX_VALUE)
+            }
+
+            "min" -> {
+                value.asDouble() >= (rule.argument.toDoubleOrNull() ?: Double.NEGATIVE_INFINITY)
+            }
+
+            "max" -> {
+                value.asDouble() <= (rule.argument.toDoubleOrNull() ?: Double.POSITIVE_INFINITY)
+            }
+
+            "pattern" -> {
+                matchesSimplePattern(text, rule.argument)
+            }
+
             "equalsField" -> {
                 val other = formValues[rule.argument]
                 other != null && mtValuesEqual(value, other)
             }
-            "oneOf" -> rule.argument.split('|').any { it.trim() == text }
-            else -> null
+
+            "oneOf" -> {
+                rule.argument.split('|').any { it.trim() == text }
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -631,17 +697,22 @@ public object MtValidator {
                     t++
                     p++
                 }
+
                 p < pattern.length && pattern[p] == '*' -> {
                     starIndex = p
                     starMatch = t
                     p++
                 }
+
                 starIndex >= 0 -> {
                     p = starIndex + 1
                     starMatch++
                     t = starMatch
                 }
-                else -> return false
+
+                else -> {
+                    return false
+                }
             }
         }
         while (p < pattern.length && pattern[p] == '*') p++
@@ -788,11 +859,17 @@ public class MtFocusManager {
         val currentIndex = nodes.indexOfFirst { it.id == focusedId }
         val next =
             when (direction) {
-                MtFocusDirection.Next ->
+                MtFocusDirection.Next -> {
                     nodes[(currentIndex + 1).mod(nodes.size)]
-                MtFocusDirection.Previous ->
+                }
+
+                MtFocusDirection.Previous -> {
                     nodes[(if (currentIndex <= 0) nodes.size else currentIndex) - 1]
-                else -> spatialTarget(nodes, direction) ?: return currentNode(nodes)
+                }
+
+                else -> {
+                    spatialTarget(nodes, direction) ?: return currentNode(nodes)
+                }
             }
         focusedId = next.id
         return next
@@ -858,17 +935,33 @@ public class MtFocusManager {
         if (!event.pressed) return false
         val direction =
             when (event.key) {
-                "Tab" ->
+                "Tab" -> {
                     if (event.modifiers.shift) {
                         MtFocusDirection.Previous
                     } else {
                         MtFocusDirection.Next
                     }
-                "ArrowLeft" -> MtFocusDirection.Left
-                "ArrowRight" -> MtFocusDirection.Right
-                "ArrowUp" -> MtFocusDirection.Up
-                "ArrowDown" -> MtFocusDirection.Down
-                else -> return false
+                }
+
+                "ArrowLeft" -> {
+                    MtFocusDirection.Left
+                }
+
+                "ArrowRight" -> {
+                    MtFocusDirection.Right
+                }
+
+                "ArrowUp" -> {
+                    MtFocusDirection.Up
+                }
+
+                "ArrowDown" -> {
+                    MtFocusDirection.Down
+                }
+
+                else -> {
+                    return false
+                }
             }
         if (event.key != "Tab" && focusedId == null) return false
         return move(root, direction) != null

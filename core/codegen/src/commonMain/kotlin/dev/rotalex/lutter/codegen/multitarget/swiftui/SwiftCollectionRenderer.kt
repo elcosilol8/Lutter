@@ -130,12 +130,16 @@ public object SwiftCollectionRenderer {
             routeCase != null && SwiftLayout.hasRoute(node, ctx) -> {
                 writer.block("NavigationLink(value: $routeCase)") { row() }
             }
+
             action.isNotEmpty() -> {
                 writer.block("Button") { writer.line(action) }
                 writer.block("label:") { row() }
                 writer.line(".buttonStyle(.plain)")
             }
-            else -> row()
+
+            else -> {
+                row()
+            }
         }
         if (SwiftValues.bool(node, "selected")) {
             writer.line(".listRowBackground(theme.secondaryContainer)")
@@ -245,7 +249,11 @@ public object SwiftCollectionRenderer {
                         }
                     "[$literals]"
                 }
-                binding != null -> SwiftState.bindingValueExpr(binding, "[String]", "[]", node, ctx)
+
+                binding != null -> {
+                    SwiftState.bindingValueExpr(binding, "[String]", "[]", node, ctx)
+                }
+
                 else -> {
                     val field = SwiftState.fieldFor(node, ctx)
                     ctx.valueExpr(field)
@@ -291,9 +299,11 @@ public object SwiftCollectionRenderer {
         for (param in component.params) {
             val supplied = node.prop(param.name)
             when {
-                supplied != null ->
+                supplied != null -> {
                     args += SwiftNames.camel(param.name, "value") +
                         ": " + argumentExpr(supplied, param.type, node, ctx)
+                }
+
                 param.default == null && param.required -> {
                     ctx.diagnostic(
                         "swiftui.component-missing-param",
@@ -331,12 +341,27 @@ public object SwiftCollectionRenderer {
         ctx: SwiftRenderContext,
     ): String =
         when (value) {
-            is MtValue.Text -> SwiftNames.stringLiteral(value.value)
-            is MtValue.Number -> SwiftValues.doubleLiteral(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> SwiftValues.argbExpr(value.argb)
-            is MtValue.TokenRef -> SwiftValues.tokenExpr(value.name)
-            is MtValue.Binding ->
+            is MtValue.Text -> {
+                SwiftNames.stringLiteral(value.value)
+            }
+
+            is MtValue.Number -> {
+                SwiftValues.doubleLiteral(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                SwiftValues.argbExpr(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                SwiftValues.tokenExpr(value.name)
+            }
+
+            is MtValue.Binding -> {
                 SwiftState.bindingValueExpr(
                     value.path,
                     SwiftValues.swiftType(typeName),
@@ -344,17 +369,25 @@ public object SwiftCollectionRenderer {
                     node,
                     ctx,
                 )
-            is MtValue.ListValue ->
+            }
+
+            is MtValue.ListValue -> {
                 "[" +
                     value.items.joinToString(", ") {
                         argumentExpr(it, typeName, node, ctx)
                     } + "]"
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 "[" +
                     value.entries.entries.joinToString(", ") {
                         SwiftNames.stringLiteral(it.key) + ": " + argumentExpr(it.value, typeName, node, ctx)
                     } + "]"
-            MtValue.Null -> "nil"
+            }
+
+            MtValue.Null -> {
+                "nil"
+            }
         }
 
     /** Empty-state view for collections without children. */

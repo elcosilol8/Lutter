@@ -60,21 +60,37 @@ public object FlutterThemeGenerator {
     ): TokenKind {
         val normalized = FlutterColors.normalizeTokenName(name)
         return when {
-            FlutterColors.colorSchemeSlot(name) != null && isColorValue(value) ->
+            FlutterColors.colorSchemeSlot(name) != null && isColorValue(value) -> {
                 TokenKind.COLOR_SCHEME
-            FlutterTypography.textThemeRole(name) != null && value is MtValue.Number ->
+            }
+
+            FlutterTypography.textThemeRole(name) != null && value is MtValue.Number -> {
                 TokenKind.TEXT_ROLE
+            }
+
             normalized.startsWith("spacing") ||
                 normalized.startsWith("space") ||
                 normalized.startsWith("gap") ||
                 normalized.startsWith("padding") ||
-                normalized.startsWith("margin") -> TokenKind.SPACING
-            normalized.startsWith("radius") || normalized.startsWith("corner") ->
+                normalized.startsWith("margin") -> {
+                TokenKind.SPACING
+            }
+
+            normalized.startsWith("radius") || normalized.startsWith("corner") -> {
                 TokenKind.RADIUS
-            normalized.contains("fontfamily") || normalized == "font" ->
+            }
+
+            normalized.contains("fontfamily") || normalized == "font" -> {
                 TokenKind.FONT_FAMILY
-            isColorValue(value) -> TokenKind.COLOR
-            else -> TokenKind.OTHER
+            }
+
+            isColorValue(value) -> {
+                TokenKind.COLOR
+            }
+
+            else -> {
+                TokenKind.OTHER
+            }
         }
     }
 
@@ -290,8 +306,10 @@ public object FlutterThemeGenerator {
         value: MtValue,
     ): String =
         when (value) {
-            is MtValue.Color ->
+            is MtValue.Color -> {
                 "static const Color $identifier = ${DartLiteral.color(value.argb)};"
+            }
+
             is MtValue.Text -> {
                 val argb = FlutterColors.parseColorText(value.value)
                 if (argb != null) {
@@ -300,20 +318,35 @@ public object FlutterThemeGenerator {
                     "static const String $identifier = ${DartLiteral.string(value.value)};"
                 }
             }
-            is MtValue.Number ->
+
+            is MtValue.Number -> {
                 "static const double $identifier = ${DartLiteral.number(value.value)};"
-            is MtValue.Bool ->
+            }
+
+            is MtValue.Bool -> {
                 "static const bool $identifier = ${DartLiteral.bool(value.value)};"
-            is MtValue.ListValue ->
+            }
+
+            is MtValue.ListValue -> {
                 "static const List<dynamic> $identifier = ${DartLiteral.list(value.items) { "null" }};"
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 "static const Map<String, dynamic> $identifier = " +
                     "${DartLiteral.map(value.entries) { "null" }};"
-            is MtValue.TokenRef ->
+            }
+
+            is MtValue.TokenRef -> {
                 "static const String $identifier = ${DartLiteral.string(value.name)};"
-            is MtValue.Binding ->
+            }
+
+            is MtValue.Binding -> {
                 "static const String $identifier = ${DartLiteral.string(value.path)};"
-            MtValue.Null -> "static const dynamic $identifier = null;"
+            }
+
+            MtValue.Null -> {
+                "static const dynamic $identifier = null;"
+            }
         }
 
     /**

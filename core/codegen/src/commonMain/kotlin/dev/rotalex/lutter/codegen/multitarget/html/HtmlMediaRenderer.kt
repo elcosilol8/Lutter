@@ -128,6 +128,7 @@ public object HtmlMediaRenderer {
                     }
                 safe.joinToString(", ").ifEmpty { null }
             }
+
             is MtValue.ListValue -> {
                 val entries =
                     raw.items.mapNotNull { item ->
@@ -148,13 +149,22 @@ public object HtmlMediaRenderer {
                                     }
                                 }
                             }
-                            is MtValue.Text -> if (HtmlEscaping.isSafeUrl(item.value)) item.value else null
-                            else -> null
+
+                            is MtValue.Text -> {
+                                if (HtmlEscaping.isSafeUrl(item.value)) item.value else null
+                            }
+
+                            else -> {
+                                null
+                            }
                         }
                     }
                 entries.joinToString(", ").ifEmpty { null }
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
     }
 

@@ -348,12 +348,18 @@ internal fun emitComposeGrid(
     val cellSize = node.composeNumberProp("cellSize")
     val cells =
         when {
-            columns != null && columns > 0 -> "GridCells.Fixed($columns)"
+            columns != null && columns > 0 -> {
+                "GridCells.Fixed($columns)"
+            }
+
             cellSize != null -> {
                 ctx.imports.add("androidx.compose.ui.unit.dp")
                 "GridCells.Adaptive(minSize = " + composeFormatNumber(cellSize) + ".dp)"
             }
-            else -> "GridCells.Fixed(2)"
+
+            else -> {
+                "GridCells.Fixed(2)"
+            }
         }
     arguments.add((if (horizontal) "rows" else "columns") + " = $cells")
     arguments.addAll(composeModifierArgument(node, ctx))

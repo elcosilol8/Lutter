@@ -99,6 +99,7 @@ public object SwiftFormRenderer {
                 )
                 ctx.loss(SwiftLosses.ICON_SYMBOL)
             }
+
             icon.isNotEmpty() && !hasIconChild -> {
                 val symbol = SwiftSymbols.symbolOrFallback(icon)
                 writer.line("Image(systemName: " + SwiftNames.stringLiteral(symbol) + ")")
@@ -107,10 +108,14 @@ public object SwiftFormRenderer {
                     writer.line("Text(" + SwiftState.textExpr(node, ctx) + ")")
                 }
             }
+
             text.isNotEmpty() && !hasTextChild -> {
                 writer.line("Text(" + SwiftState.textExpr(node, ctx) + ")")
             }
-            node.children.isEmpty() -> writer.line("Text(\"Button\")")
+
+            node.children.isEmpty() -> {
+                writer.line("Text(\"Button\")")
+            }
         }
         SwiftNodeRenderer.renderChildren(node, ctx, writer)
     }
@@ -344,10 +349,17 @@ public object SwiftFormRenderer {
         val steps = SwiftValues.number(node, "steps")?.toInt()
         val stepArg =
             when {
-                step != null && step > 0.0 -> ", step: " + SwiftValues.doubleLiteral(step)
-                steps != null && steps > 0 ->
+                step != null && step > 0.0 -> {
+                    ", step: " + SwiftValues.doubleLiteral(step)
+                }
+
+                steps != null && steps > 0 -> {
                     ", step: " + SwiftValues.doubleLiteral((max - min) / (steps + 1))
-                else -> ""
+                }
+
+                else -> {
+                    ""
+                }
             }
         val renderControl: () -> Unit = {
             if (label.isNotEmpty()) {

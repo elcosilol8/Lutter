@@ -616,36 +616,55 @@ public object DeepEditorPrefsConfig {
     ): String? {
         val numeric: Double? =
             when (spec.kind) {
-                DeepEditorPrefsValueKind.STRING -> null
-                DeepEditorPrefsValueKind.STRING_LIST -> null
+                DeepEditorPrefsValueKind.STRING -> {
+                    null
+                }
+
+                DeepEditorPrefsValueKind.STRING_LIST -> {
+                    null
+                }
+
                 DeepEditorPrefsValueKind.BOOLEAN -> {
                     if (parseBoolean(value) == null) return "Not a boolean: " + value
                     null
                 }
+
                 DeepEditorPrefsValueKind.ENUM -> {
                     if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
                         return "Expected one of " + spec.choices.joinToString(", ") + ": " + value
                     }
                     null
                 }
-                DeepEditorPrefsValueKind.INT ->
+
+                DeepEditorPrefsValueKind.INT -> {
                     value.toIntOrNull()?.toDouble()
                         ?: return "Not an integer: " + value
-                DeepEditorPrefsValueKind.LONG ->
+                }
+
+                DeepEditorPrefsValueKind.LONG -> {
                     value.toLongOrNull()?.toDouble()
                         ?: return "Not a long integer: " + value
-                DeepEditorPrefsValueKind.DOUBLE ->
+                }
+
+                DeepEditorPrefsValueKind.DOUBLE -> {
                     value.toDoubleOrNull()
                         ?: return "Not a number: " + value
-                DeepEditorPrefsValueKind.DURATION ->
+                }
+
+                DeepEditorPrefsValueKind.DURATION -> {
                     parseDurationMs(value)?.toDouble()
                         ?: return "Not a duration such as 250ms or 5s: " + value
-                DeepEditorPrefsValueKind.SIZE ->
+                }
+
+                DeepEditorPrefsValueKind.SIZE -> {
                     parseSizeBytes(value)?.toDouble()
                         ?: return "Not a size such as 10KB or 4MB: " + value
-                DeepEditorPrefsValueKind.PERCENT ->
+                }
+
+                DeepEditorPrefsValueKind.PERCENT -> {
                     parsePercent(value)
                         ?: return "Not a percent between 0 and 100: " + value
+                }
             }
         if (numeric != null) {
             val min = spec.minValue
@@ -665,15 +684,25 @@ public object DeepEditorPrefsConfig {
         value: String,
     ): String =
         when (spec.kind) {
-            DeepEditorPrefsValueKind.BOOLEAN -> (parseBoolean(value) ?: false).toString()
-            DeepEditorPrefsValueKind.ENUM -> spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
-            DeepEditorPrefsValueKind.STRING_LIST ->
+            DeepEditorPrefsValueKind.BOOLEAN -> {
+                (parseBoolean(value) ?: false).toString()
+            }
+
+            DeepEditorPrefsValueKind.ENUM -> {
+                spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
+            }
+
+            DeepEditorPrefsValueKind.STRING_LIST -> {
                 value
                     .split(',')
                     .map { it.trim() }
                     .filter { it.isNotEmpty() }
                     .joinToString(", ")
-            else -> value.trim()
+            }
+
+            else -> {
+                value.trim()
+            }
         }
 
     private fun quoteIfNeeded(value: String): String {

@@ -241,6 +241,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Font weight $weight is approximated with the nearest font family")
             }
         }
+
         "Image", "Avatar" -> {
             val src = node.androidFirstText("src", "image")
             if (src == null && node.prop("src") !is MtValue.Binding && node.kind == "Image") {
@@ -255,6 +256,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Remote avatar image falls back to initials")
             }
         }
+
         "Icon" -> {
             val icon = node.androidFirstText("icon", "name", "src")
             if (icon == null) {
@@ -265,6 +267,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Icon $icon is not in the known catalog; a placeholder is generated")
             }
         }
+
         "Slider", "Progress" -> {
             val min = node.androidNumberProp("min") ?: 0.0
             val max = node.androidNumberProp("max") ?: 1.0
@@ -282,6 +285,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Bound progress is normalized by the generated binding")
             }
         }
+
         "ComponentInstance" -> {
             val reference = node.androidFirstText("component", "name", "text")
             val component =
@@ -308,6 +312,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Children of a component instance cannot be slotted through an include")
             }
         }
+
         "Conditional" -> {
             if (node.prop("condition") == null && node.prop("visible") == null) {
                 diagnostics.add(
@@ -321,6 +326,7 @@ internal fun analyzeAndroidNode(
             }
             losses.add("Conditional visibility is toggled by the generated binding")
         }
+
         "Repeat", "List", "Grid" -> {
             if (node.prop("items") == null && node.children.isEmpty()) {
                 diagnostics.add(
@@ -339,6 +345,7 @@ internal fun analyzeAndroidNode(
                 losses.add("Grid item spans need a span size lookup in code")
             }
         }
+
         "Tabs" -> {
             if (androidBarItems(node).isEmpty()) {
                 diagnostics.add(
@@ -349,15 +356,18 @@ internal fun analyzeAndroidNode(
                 losses.add("Tab panels need a pager adapter wired in code")
             }
         }
+
         "BottomBar" -> {
             val count = androidBarItems(node).size
             if (count in 1..2 || count > 5) {
                 losses.add("Bottom navigation with $count items deviates from Material guidance")
             }
         }
+
         "Dialog" -> {
             losses.add("Dialog content is a separate layout shown by the generated binding")
         }
+
         "Scaffold" -> {
             val slots = node.children.mapNotNull { it.slot }.toSet()
             val unknown = slots - setOf("topBar", "bottomBar", "fab", "content")
@@ -372,6 +382,7 @@ internal fun analyzeAndroidNode(
                 )
             }
         }
+
         "Badge" -> {
             val count = node.androidNumberProp("count")?.toInt()
             if (count != null && count > 99) {
@@ -381,13 +392,17 @@ internal fun analyzeAndroidNode(
                 losses.add("Badge overlay position is fixed to the top end corner")
             }
         }
+
         "TextField" -> {
             val inputType = node.androidFirstText("inputType")
             if (inputType != null && androidInputTypes[androidCatalogKey(inputType)] == null) {
                 losses.add("Input type $inputType has no Android input type mapping")
             }
         }
-        else -> Unit
+
+        else -> {
+            Unit
+        }
     }
     if (parentKind == "Scaffold" &&
         node.slot == null &&

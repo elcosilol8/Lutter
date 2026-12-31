@@ -319,21 +319,48 @@ public fun parseVersionRange(text: String): VersionRange? {
     }
     val token = tokens.first()
     return when {
-        token.startsWith("^") -> SemVer.parse(token.drop(1))?.let { VersionRange.Caret(it) }
-        token.startsWith("~") -> SemVer.parse(token.drop(1))?.let { VersionRange.Tilde(it) }
-        token.startsWith(">=") -> SemVer.parse(token.drop(2))?.let { VersionRange.Comparator(">=", it) }
-        token.startsWith("<=") -> SemVer.parse(token.drop(2))?.let { VersionRange.Comparator("<=", it) }
-        token.startsWith("!=") -> SemVer.parse(token.drop(2))?.let { VersionRange.Comparator("!=", it) }
-        token.startsWith(">") -> SemVer.parse(token.drop(1))?.let { VersionRange.Comparator(">", it) }
-        token.startsWith("<") -> SemVer.parse(token.drop(1))?.let { VersionRange.Comparator("<", it) }
-        token.startsWith("=") -> SemVer.parse(token.drop(1))?.let { VersionRange.Exact(it) }
+        token.startsWith("^") -> {
+            SemVer.parse(token.drop(1))?.let { VersionRange.Caret(it) }
+        }
+
+        token.startsWith("~") -> {
+            SemVer.parse(token.drop(1))?.let { VersionRange.Tilde(it) }
+        }
+
+        token.startsWith(">=") -> {
+            SemVer.parse(token.drop(2))?.let { VersionRange.Comparator(">=", it) }
+        }
+
+        token.startsWith("<=") -> {
+            SemVer.parse(token.drop(2))?.let { VersionRange.Comparator("<=", it) }
+        }
+
+        token.startsWith("!=") -> {
+            SemVer.parse(token.drop(2))?.let { VersionRange.Comparator("!=", it) }
+        }
+
+        token.startsWith(">") -> {
+            SemVer.parse(token.drop(1))?.let { VersionRange.Comparator(">", it) }
+        }
+
+        token.startsWith("<") -> {
+            SemVer.parse(token.drop(1))?.let { VersionRange.Comparator("<", it) }
+        }
+
+        token.startsWith("=") -> {
+            SemVer.parse(token.drop(1))?.let { VersionRange.Exact(it) }
+        }
+
         token.endsWith(".x") || token.endsWith(".*") -> {
             val parts = token.dropLast(2).split('.')
             val major = parts.getOrNull(0)?.toIntOrNull()
             val minor = parts.getOrNull(1)?.toIntOrNull()
             if (major == null) null else VersionRange.Wildcard(major, minor)
         }
-        else -> SemVer.parse(token)?.let { VersionRange.Exact(it) }
+
+        else -> {
+            SemVer.parse(token)?.let { VersionRange.Exact(it) }
+        }
     }
 }
 

@@ -501,14 +501,23 @@ public data class MtDiagnosticBoard(
     /** One-line status for the status bar. */
     public fun statusLine(): String =
         when {
-            all.isEmpty() -> "No diagnostics"
-            hasErrors ->
+            all.isEmpty() -> {
+                "No diagnostics"
+            }
+
+            hasErrors -> {
                 errorCount.toString() + " errors, " +
                     warningCount.toString() + " warnings"
-            warningCount > 0 ->
+            }
+
+            warningCount > 0 -> {
                 warningCount.toString() + " warnings, " +
                     infoCount.toString() + " info"
-            else -> infoCount.toString() + " info"
+            }
+
+            else -> {
+                infoCount.toString() + " info"
+            }
         }
 
     /** True when export should be blocked: any unsuppressed error. */

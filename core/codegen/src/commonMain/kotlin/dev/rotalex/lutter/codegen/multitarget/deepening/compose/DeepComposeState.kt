@@ -45,14 +45,21 @@ public data class DeepStateSpec(
                 else -> "mutableStateOf"
             }
         return when (storage) {
-            DeepStateStorage.REMEMBER ->
+            DeepStateStorage.REMEMBER -> {
                 "var $safeName by remember { $factory($initialValue) }"
-            DeepStateStorage.REMEMBER_SAVEABLE ->
+            }
+
+            DeepStateStorage.REMEMBER_SAVEABLE -> {
                 "var $safeName by rememberSaveable { $factory($initialValue) }"
-            DeepStateStorage.VIEW_MODEL ->
+            }
+
+            DeepStateStorage.VIEW_MODEL -> {
                 "val $safeName by viewModel.$safeName.collectAsStateWithLifecycle()"
-            DeepStateStorage.STATE_FLOW ->
+            }
+
+            DeepStateStorage.STATE_FLOW -> {
                 "val $safeName by ${safeName}Flow.collectAsStateWithLifecycle()"
+            }
         }
     }
 
@@ -60,11 +67,17 @@ public data class DeepStateSpec(
     public fun imports(): Set<String> {
         val imports = mutableSetOf<String>()
         when (storage) {
-            DeepStateStorage.REMEMBER -> imports += "androidx.compose.runtime.remember"
-            DeepStateStorage.REMEMBER_SAVEABLE ->
+            DeepStateStorage.REMEMBER -> {
+                imports += "androidx.compose.runtime.remember"
+            }
+
+            DeepStateStorage.REMEMBER_SAVEABLE -> {
                 imports += "androidx.compose.runtime.saveable.rememberSaveable"
-            DeepStateStorage.VIEW_MODEL, DeepStateStorage.STATE_FLOW ->
+            }
+
+            DeepStateStorage.VIEW_MODEL, DeepStateStorage.STATE_FLOW -> {
                 imports += "androidx.lifecycle.compose.collectAsStateWithLifecycle"
+            }
         }
         if (storage == DeepStateStorage.REMEMBER ||
             storage == DeepStateStorage.REMEMBER_SAVEABLE

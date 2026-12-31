@@ -102,18 +102,40 @@ public sealed interface GuardExpr {
      */
     public fun print(): String =
         when (this) {
-            is Literal ->
+            is Literal -> {
                 when (value) {
                     is ProtoValue.Text -> "'" + value.value.replace("'", "\\'") + "'"
                     else -> value.display().ifEmpty { "null" }
                 }
-            is Variable -> name
-            is Not -> "!(" + inner.print() + ")"
-            is And -> "(" + left.print() + " && " + right.print() + ")"
-            is Or -> "(" + left.print() + " || " + right.print() + ")"
-            is Compare -> "(" + left.print() + " " + operator + " " + right.print() + ")"
-            is Arithmetic -> "(" + left.print() + " " + operator + " " + right.print() + ")"
-            is Call -> name + "(" + arguments.joinToString(", ") { it.print() } + ")"
+            }
+
+            is Variable -> {
+                name
+            }
+
+            is Not -> {
+                "!(" + inner.print() + ")"
+            }
+
+            is And -> {
+                "(" + left.print() + " && " + right.print() + ")"
+            }
+
+            is Or -> {
+                "(" + left.print() + " || " + right.print() + ")"
+            }
+
+            is Compare -> {
+                "(" + left.print() + " " + operator + " " + right.print() + ")"
+            }
+
+            is Arithmetic -> {
+                "(" + left.print() + " " + operator + " " + right.print() + ")"
+            }
+
+            is Call -> {
+                name + "(" + arguments.joinToString(", ") { it.print() } + ")"
+            }
         }
 }
 
@@ -128,9 +150,15 @@ public fun compareValues(
     val leftNumber = left.asNumber()
     val rightNumber = right.asNumber()
     return when (operator) {
-        "==" -> valuesEqual(left, right)
-        "!=" -> !valuesEqual(left, right)
-        "<" ->
+        "==" -> {
+            valuesEqual(left, right)
+        }
+
+        "!=" -> {
+            !valuesEqual(left, right)
+        }
+
+        "<" -> {
             if (leftNumber != null &&
                 rightNumber != null
             ) {
@@ -138,7 +166,9 @@ public fun compareValues(
             } else {
                 left.display() < right.display()
             }
-        "<=" ->
+        }
+
+        "<=" -> {
             if (leftNumber != null &&
                 rightNumber != null
             ) {
@@ -146,7 +176,9 @@ public fun compareValues(
             } else {
                 left.display() <= right.display()
             }
-        ">" ->
+        }
+
+        ">" -> {
             if (leftNumber != null &&
                 rightNumber != null
             ) {
@@ -154,7 +186,9 @@ public fun compareValues(
             } else {
                 left.display() > right.display()
             }
-        ">=" ->
+        }
+
+        ">=" -> {
             if (leftNumber != null &&
                 rightNumber != null
             ) {
@@ -162,7 +196,11 @@ public fun compareValues(
             } else {
                 left.display() >= right.display()
             }
-        else -> false
+        }
+
+        else -> {
+            false
+        }
     }
 }
 
@@ -404,10 +442,22 @@ public class GuardParser(
                 expect(")")
                 inner
             }
-            current == '\'' || current == '"' -> GuardExpr.Literal(ProtoValue.Text(parseQuoted(current)))
-            current.isDigit() || current == '.' -> GuardExpr.Literal(ProtoValue.Number(parseNumber()))
-            current.isLetter() || current == '_' -> parseIdentifierOrCall()
-            else -> fail("unexpected character " + current)
+
+            current == '\'' || current == '"' -> {
+                GuardExpr.Literal(ProtoValue.Text(parseQuoted(current)))
+            }
+
+            current.isDigit() || current == '.' -> {
+                GuardExpr.Literal(ProtoValue.Number(parseNumber()))
+            }
+
+            current.isLetter() || current == '_' -> {
+                parseIdentifierOrCall()
+            }
+
+            else -> {
+                fail("unexpected character " + current)
+            }
         }
     }
 
@@ -422,8 +472,14 @@ public class GuardParser(
                     builder.append(source[position])
                     position++
                 }
-                current == quote -> return builder.toString()
-                else -> builder.append(current)
+
+                current == quote -> {
+                    return builder.toString()
+                }
+
+                else -> {
+                    builder.append(current)
+                }
             }
         }
         fail("unterminated string literal")
@@ -455,9 +511,18 @@ public class GuardParser(
         }
         val name = source.substring(start, position)
         return when (name) {
-            "true" -> GuardExpr.Literal(ProtoValue.Bool(true))
-            "false" -> GuardExpr.Literal(ProtoValue.Bool(false))
-            "null" -> GuardExpr.Literal(ProtoValue.Null)
+            "true" -> {
+                GuardExpr.Literal(ProtoValue.Bool(true))
+            }
+
+            "false" -> {
+                GuardExpr.Literal(ProtoValue.Bool(false))
+            }
+
+            "null" -> {
+                GuardExpr.Literal(ProtoValue.Null)
+            }
+
             else -> {
                 if (peek() == '(') {
                     position++

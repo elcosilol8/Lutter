@@ -290,16 +290,35 @@ public object MtValidator {
         value: MtValue,
     ): Boolean =
         when (type) {
-            "text" -> value is MtValue.Text || value is MtValue.Binding
-            "number" -> value is MtValue.Number || value is MtValue.Binding
-            "bool" -> value is MtValue.Bool || value is MtValue.Binding
-            "color" ->
+            "text" -> {
+                value is MtValue.Text || value is MtValue.Binding
+            }
+
+            "number" -> {
+                value is MtValue.Number || value is MtValue.Binding
+            }
+
+            "bool" -> {
+                value is MtValue.Bool || value is MtValue.Binding
+            }
+
+            "color" -> {
                 value is MtValue.Color ||
                     value is MtValue.TokenRef ||
                     value is MtValue.Binding
-            "list" -> value is MtValue.ListValue || value is MtValue.Binding
-            "map" -> value is MtValue.MapValue || value is MtValue.Binding
-            else -> true
+            }
+
+            "list" -> {
+                value is MtValue.ListValue || value is MtValue.Binding
+            }
+
+            "map" -> {
+                value is MtValue.MapValue || value is MtValue.Binding
+            }
+
+            else -> {
+                true
+            }
         }
 
     private fun validateReferences(
@@ -636,6 +655,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.CONDITIONAL -> {
                 val condition = node.textProp("condition")
                 if (condition.isNotBlank() && MtExpressions.parseOrNull(condition) == null) {
@@ -658,6 +678,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.REPEAT -> {
                 val items = node.textProp("items")
                 if (items.isNotBlank() && !MtBindings.isValidPath(items)) {
@@ -670,6 +691,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.GRID -> {
                 val columns = node.numberProp("columns", 2.0)
                 if (!MtNumbers.isIntegral(columns) || columns < 1) {
@@ -682,6 +704,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.IMAGE -> {
                 if (options.requireAccessibilityLabels &&
                     node.textProp(MtProps.CONTENT_DESCRIPTION).isBlank()
@@ -695,6 +718,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.BUTTON, MtNodeKinds.CHIP, MtNodeKinds.FAB -> {
                 if (options.requireAccessibilityLabels &&
                     MtAccessibility.labelOf(node).isBlank()
@@ -720,6 +744,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.TEXT_FIELD -> {
                 if (node.textProp(MtProps.LABEL).isBlank() &&
                     node.textProp(MtProps.PLACEHOLDER).isBlank()
@@ -733,6 +758,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.SCAFFOLD -> {
                 val slots = node.children.mapNotNull { it.slot }
                 for (slot in slots.groupBy { it }.filterValues { it.size > 1 }.keys) {
@@ -747,6 +773,7 @@ public object MtValidator {
                     }
                 }
             }
+
             MtNodeKinds.TABS -> {
                 if (node.children.size == 1) {
                     diagnostics.add(
@@ -758,6 +785,7 @@ public object MtValidator {
                     )
                 }
             }
+
             MtNodeKinds.DIALOG -> {
                 val hasActions = node.children.any { it.slot == "actions" }
                 if (!hasActions) {

@@ -341,9 +341,18 @@ public object DrwRepeatEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "auto"
-                    "never" -> "hidden"
-                    "bouncing" -> "auto"
+                    "scrollable" -> {
+                        "auto"
+                    }
+
+                    "never" -> {
+                        "hidden"
+                    }
+
+                    "bouncing" -> {
+                        "auto"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

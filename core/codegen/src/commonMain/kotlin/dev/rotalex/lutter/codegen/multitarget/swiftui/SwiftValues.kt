@@ -82,42 +82,68 @@ public object SwiftValues {
     /** CGFloat literal for a length value. */
     public fun lengthExpr(value: MtValue?): String? =
         when (value) {
-            null, MtValue.Null -> null
-            is MtValue.Number -> doubleLiteral(value.value)
-            is MtValue.Text ->
+            null, MtValue.Null -> {
+                null
+            }
+
+            is MtValue.Number -> {
+                doubleLiteral(value.value)
+            }
+
+            is MtValue.Text -> {
                 value.value
                     .trim()
                     .removeSuffix("px")
                     .removeSuffix("pt")
                     .toDoubleOrNull()
                     ?.let { doubleLiteral(it) }
-            is MtValue.TokenRef -> tokenExpr(value.name)
-            else -> null
+            }
+
+            is MtValue.TokenRef -> {
+                tokenExpr(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** EdgeInsets expression for padding or margin values. */
     public fun insetsExpr(value: MtValue?): String? =
         when (value) {
-            null, MtValue.Null -> null
+            null, MtValue.Null -> {
+                null
+            }
+
             is MtValue.Number -> {
                 val side = doubleLiteral(value.value)
                 "EdgeInsets(top: $side, leading: $side, bottom: $side, trailing: $side)"
             }
+
             is MtValue.ListValue -> {
                 val parts = value.items.mapNotNull { lengthExpr(it) }
                 when (parts.size) {
-                    1 ->
+                    1 -> {
                         "EdgeInsets(top: ${parts[0]}, leading: ${parts[0]}, bottom: ${parts[0]}, trailing: " +
                             "${parts[0]})"
-                    2 ->
+                    }
+
+                    2 -> {
                         "EdgeInsets(top: ${parts[0]}, leading: ${parts[1]}, bottom: ${parts[0]}, trailing: " +
                             "${parts[1]})"
-                    4 ->
+                    }
+
+                    4 -> {
                         "EdgeInsets(top: ${parts[0]}, leading: ${parts[3]}, bottom: ${parts[2]}, trailing: " +
                             "${parts[1]})"
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
             }
+
             is MtValue.MapValue -> {
                 val top = lengthExpr(value.entries["top"]) ?: "0"
                 val bottom = lengthExpr(value.entries["bottom"]) ?: "0"
@@ -125,8 +151,14 @@ public object SwiftValues {
                 val trailing = lengthExpr(value.entries["end"] ?: value.entries["right"]) ?: "0"
                 "EdgeInsets(top: $top, leading: $leading, bottom: $bottom, trailing: $trailing)"
             }
-            is MtValue.TokenRef -> tokenExpr(value.name)
-            else -> null
+
+            is MtValue.TokenRef -> {
+                tokenExpr(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Color expression for an ARGB long. */
@@ -151,9 +183,18 @@ public object SwiftValues {
                 val b = hex[2].digitToIntOrNull(16) ?: return null
                 0xFF000000L or ((r * 17).toLong() shl 16) or ((g * 17).toLong() shl 8) or (b * 17).toLong()
             }
-            6 -> hex.toLongOrNull(16)?.let { 0xFF000000L or it }
-            8 -> hex.toLongOrNull(16)
-            else -> null
+
+            6 -> {
+                hex.toLongOrNull(16)?.let { 0xFF000000L or it }
+            }
+
+            8 -> {
+                hex.toLongOrNull(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -186,9 +227,18 @@ public object SwiftValues {
     /** Color expression for any IR value, or null. */
     public fun colorExpr(value: MtValue?): String? =
         when (value) {
-            null, MtValue.Null -> null
-            is MtValue.Color -> argbExpr(value.argb)
-            is MtValue.TokenRef -> tokenExpr(value.name)
+            null, MtValue.Null -> {
+                null
+            }
+
+            is MtValue.Color -> {
+                argbExpr(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                tokenExpr(value.name)
+            }
+
             is MtValue.Text -> {
                 val parsed = parseHexColor(value.value)
                 when {
@@ -197,7 +247,10 @@ public object SwiftValues {
                     else -> null
                 }
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
 
     /**
@@ -217,7 +270,9 @@ public object SwiftValues {
                 lower.contains("radius") ||
                 lower.contains("corner") ||
                 (lower.contains("size") && !lower.contains("font")) -> "Theme." + member
+
             lower.contains("font") -> "Theme." + member
+
             else -> "theme." + member
         }
     }
@@ -252,10 +307,22 @@ public object SwiftValues {
                 if (design != null) args += "design: $design"
                 ".system(" + args.joinToString(", ") + ")"
             }
-            textStyle != null && weight != null -> textStyle + ".weight($weight)"
-            textStyle != null -> textStyle
-            weight != null -> ".body.weight($weight)"
-            else -> null
+
+            textStyle != null && weight != null -> {
+                textStyle + ".weight($weight)"
+            }
+
+            textStyle != null -> {
+                textStyle
+            }
+
+            weight != null -> {
+                ".body.weight($weight)"
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -376,16 +443,32 @@ public object SwiftValues {
     ): String? {
         if (value != null) {
             return when (value) {
-                is MtValue.Text -> SwiftNames.stringLiteral(value.value)
-                is MtValue.Number -> doubleLiteral(value.value)
-                is MtValue.Bool -> value.value.toString()
-                is MtValue.Color -> argbExpr(value.argb)
-                is MtValue.ListValue ->
+                is MtValue.Text -> {
+                    SwiftNames.stringLiteral(value.value)
+                }
+
+                is MtValue.Number -> {
+                    doubleLiteral(value.value)
+                }
+
+                is MtValue.Bool -> {
+                    value.value.toString()
+                }
+
+                is MtValue.Color -> {
+                    argbExpr(value.argb)
+                }
+
+                is MtValue.ListValue -> {
                     "[" +
                         value.items.joinToString(", ") {
                             defaultExpr(typeName, it) ?: SwiftNames.stringLiteral(plainText(it))
                         } + "]"
-                else -> null
+                }
+
+                else -> {
+                    null
+                }
             }
         }
         return when (swiftType(typeName)) {

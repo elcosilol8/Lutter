@@ -23,17 +23,27 @@ class DeepMcpResponseShapingTest {
     fun shapeTextTruncates() {
         val shaped = DeepMcpResponseShaper.shapeText("x".repeat(4000), 100)
         assertTrue(shaped.truncated)
-        assertTrue(shaped.blocks.single().text.contains("truncated"))
-        assertTrue(shaped.blocks.single().text.length <= 400)
+        assertTrue(
+            shaped.blocks
+                .single()
+                .text
+                .contains("truncated"),
+        )
+        assertTrue(
+            shaped.blocks
+                .single()
+                .text.length <= 400,
+        )
     }
 
     /** Files within budget are included whole. */
     @Test
     fun shapeFilesIncludesContent() {
-        val files = listOf(
-            DeepMcpFilePayload("b.dart", "class B {}", "dart"),
-            DeepMcpFilePayload("a.dart", "class A {}", "dart"),
-        )
+        val files =
+            listOf(
+                DeepMcpFilePayload("b.dart", "class B {}", "dart"),
+                DeepMcpFilePayload("a.dart", "class A {}", "dart"),
+            )
         val shaped = DeepMcpResponseShaper.shapeFiles(files, 1000)
         assertFalse(shaped.truncated)
         assertEquals(2, shaped.blocks.size)
@@ -44,9 +54,10 @@ class DeepMcpResponseShapingTest {
     /** Files over budget are listed as omitted. */
     @Test
     fun shapeFilesOmitsOverBudget() {
-        val files = (1..5).map { index ->
-            DeepMcpFilePayload("f" + index + ".dart", "x".repeat(2000), "dart")
-        }
+        val files =
+            (1..5).map { index ->
+                DeepMcpFilePayload("f" + index + ".dart", "x".repeat(2000), "dart")
+            }
         val shaped = DeepMcpResponseShaper.shapeFiles(files, 600)
         assertTrue(shaped.truncated)
         assertTrue(shaped.omittedItems > 0)
@@ -58,8 +69,18 @@ class DeepMcpResponseShapingTest {
     fun shapeFilesSummaryOnly() {
         val files = listOf(DeepMcpFilePayload("a.dart", "secret body", "dart"))
         val shaped = DeepMcpResponseShaper.shapeFiles(files, 1000, includeContent = false)
-        assertTrue(shaped.blocks.single().text.contains("a.dart"))
-        assertFalse(shaped.blocks.single().text.contains("secret body"))
+        assertTrue(
+            shaped.blocks
+                .single()
+                .text
+                .contains("a.dart"),
+        )
+        assertFalse(
+            shaped.blocks
+                .single()
+                .text
+                .contains("secret body"),
+        )
     }
 
     /** List shaping pages with cursors. */
@@ -70,7 +91,12 @@ class DeepMcpResponseShapingTest {
         assertNotNull(first.nextCursor)
         assertEquals(15, first.omittedItems)
         val second = DeepMcpResponseShaper.shapeList(items, 10, first.nextCursor)
-        assertTrue(second.blocks.last().text.contains("item11"))
+        assertTrue(
+            second.blocks
+                .last()
+                .text
+                .contains("item11"),
+        )
         val third = DeepMcpResponseShaper.shapeList(items, 10, second.nextCursor)
         assertNull(third.nextCursor)
         assertEquals(0, third.omittedItems)
@@ -80,8 +106,18 @@ class DeepMcpResponseShapingTest {
     @Test
     fun shapeListInvalidCursor() {
         val shaped = DeepMcpResponseShaper.shapeList(listOf("a", "b"), 10, "bogus")
-        assertTrue(shaped.blocks.first().text.contains("invalid"))
-        assertTrue(shaped.blocks.last().text.contains("- a"))
+        assertTrue(
+            shaped.blocks
+                .first()
+                .text
+                .contains("invalid"),
+        )
+        assertTrue(
+            shaped.blocks
+                .last()
+                .text
+                .contains("- a"),
+        )
     }
 
     /** Tables cap rows and report omissions. */
@@ -91,16 +127,27 @@ class DeepMcpResponseShapingTest {
         val shaped = DeepMcpResponseShaper.shapeTable(listOf("Name", "Value"), rows, 3)
         assertTrue(shaped.truncated)
         assertEquals(7, shaped.omittedItems)
-        assertTrue(shaped.blocks.single().text.contains("Omitted 7 more rows"))
-        assertTrue(shaped.blocks.single().text.contains("v\\|pipe"))
+        assertTrue(
+            shaped.blocks
+                .single()
+                .text
+                .contains("Omitted 7 more rows"),
+        )
+        assertTrue(
+            shaped.blocks
+                .single()
+                .text
+                .contains("v\\|pipe"),
+        )
     }
 
     /** Map shaping sorts keys and redacts secrets. */
     @Test
     fun shapeMapRedacts() {
-        val shaped = DeepMcpResponseShaper.shapeMap(
-            mapOf("zeta" to "1", "alpha" to "token=abc123"),
-        )
+        val shaped =
+            DeepMcpResponseShaper.shapeMap(
+                mapOf("zeta" to "1", "alpha" to "token=abc123"),
+            )
         val text = shaped.blocks.single().text
         assertTrue(text.indexOf("alpha") < text.indexOf("zeta"))
         assertFalse(text.contains("abc123"))
@@ -109,9 +156,12 @@ class DeepMcpResponseShapingTest {
     /** Errors carry code, message and hint. */
     @Test
     fun shapeError() {
-        val shaped = DeepMcpResponseShaper.shapeError(
-            "document-not-found", "No document home", "Call list_documents first",
-        )
+        val shaped =
+            DeepMcpResponseShaper.shapeError(
+                "document-not-found",
+                "No document home",
+                "Call list_documents first",
+            )
         val text = shaped.blocks.single().text
         assertTrue(text.contains("[document-not-found]"))
         assertTrue(text.contains("Hint:"))

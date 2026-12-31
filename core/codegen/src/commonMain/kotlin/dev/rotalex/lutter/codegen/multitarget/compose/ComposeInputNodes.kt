@@ -360,13 +360,19 @@ internal fun composeBarItems(node: MtNode): List<Pair<String, String?>> {
     if (items is MtValue.ListValue) {
         return items.items.map { item ->
             when (item) {
-                is MtValue.Text -> item.value to null
+                is MtValue.Text -> {
+                    item.value to null
+                }
+
                 is MtValue.MapValue -> {
                     val label = (item.entries["label"] as? MtValue.Text)?.value ?: "Item"
                     val icon = (item.entries["icon"] as? MtValue.Text)?.value
                     label to icon
                 }
-                else -> "Item" to null
+
+                else -> {
+                    "Item" to null
+                }
             }
         }
     }

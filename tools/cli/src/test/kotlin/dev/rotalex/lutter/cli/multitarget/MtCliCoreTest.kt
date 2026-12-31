@@ -68,9 +68,10 @@ class CliJsonTest {
     /** Error positions are reported. */
     @Test
     fun errorPosition() {
-        val error = assertFailsWith<CliJsonException> {
-            CliJsonParser.parse("{\n  \"a\": tru\n}")
-        }
+        val error =
+            assertFailsWith<CliJsonException> {
+                CliJsonParser.parse("{\n  \"a\": tru\n}")
+            }
         assertEquals(2, error.line)
         assertTrue(error.column > 1)
     }
@@ -106,13 +107,14 @@ class MtDocumentCodecTest {
     /** Shorthand scalars decode as text, number and bool. */
     @Test
     fun shorthandValues() {
-        val document = MtDocumentCodec.decodeText(
-            """
-            {"id":"d","name":"D","screens":[{"id":"s","name":"S","route":"/s",
-            "root":{"id":"r","kind":"Column","props":{"padding":8,"visible":true},
-            "children":[{"id":"t","kind":"Text","props":{"text":"hi"}}]}}]}
-            """.trimIndent(),
-        )
+        val document =
+            MtDocumentCodec.decodeText(
+                """
+                {"id":"d","name":"D","screens":[{"id":"s","name":"S","route":"/s",
+                "root":{"id":"r","kind":"Column","props":{"padding":8,"visible":true},
+                "children":[{"id":"t","kind":"Text","props":{"text":"hi"}}]}}]}
+                """.trimIndent(),
+            )
         val root = document.screens[0].root
         assertEquals(MtValue.Number(8.0), root.prop("padding"))
         assertEquals(MtValue.Bool(true), root.prop("visible"))
@@ -122,15 +124,16 @@ class MtDocumentCodecTest {
     /** Tagged color, token and binding values decode. */
     @Test
     fun taggedValues() {
-        val document = MtDocumentCodec.decodeText(
-            """
-            {"id":"d","name":"D","screens":[{"id":"s","name":"S",
-            "root":{"id":"t","kind":"Text","props":{
-              "text":{"type":"binding","path":"user.name"},
-              "color":{"type":"color","value":"#FF112233"},
-              "background":{"type":"token","name":"color.surface"}}}}]}
-            """.trimIndent(),
-        )
+        val document =
+            MtDocumentCodec.decodeText(
+                """
+                {"id":"d","name":"D","screens":[{"id":"s","name":"S",
+                "root":{"id":"t","kind":"Text","props":{
+                  "text":{"type":"binding","path":"user.name"},
+                  "color":{"type":"color","value":"#FF112233"},
+                  "background":{"type":"token","name":"color.surface"}}}}]}
+                """.trimIndent(),
+            )
         val root = document.screens[0].root
         assertEquals(MtValue.Binding("user.name"), root.prop("text"))
         assertEquals(MtValue.Color(0xFF112233), root.prop("color"))
@@ -140,9 +143,10 @@ class MtDocumentCodecTest {
     /** Unknown fields fail with a path. */
     @Test
     fun unknownField() {
-        val error = assertFailsWith<MtDocumentDecodeException> {
-            MtDocumentCodec.decodeText("""{"id":"d","name":"D","banana":1}""")
-        }
+        val error =
+            assertFailsWith<MtDocumentDecodeException> {
+                MtDocumentCodec.decodeText("""{"id":"d","name":"D","banana":1}""")
+            }
         assertTrue(error.message!!.contains("banana"))
     }
 
@@ -246,32 +250,36 @@ class CliArgParserTest {
     @Test
     fun envDefaults() {
         val spec = MtCliCommands.VALIDATE
-        val fromEnv = CliArgParser.parse(
-            spec,
-            listOf("app.json"),
-            mapOf("LUTTER_FORMAT" to "json"),
-        )
+        val fromEnv =
+            CliArgParser.parse(
+                spec,
+                listOf("app.json"),
+                mapOf("LUTTER_FORMAT" to "json"),
+            )
         assertEquals("json", fromEnv.value("format"))
-        val overridden = CliArgParser.parse(
-            spec,
-            listOf("app.json", "--format", "human"),
-            mapOf("LUTTER_FORMAT" to "json"),
-        )
+        val overridden =
+            CliArgParser.parse(
+                spec,
+                listOf("app.json", "--format", "human"),
+                mapOf("LUTTER_FORMAT" to "json"),
+            )
         assertEquals("human", overridden.value("format"))
     }
 
     /** Command resolution handles aliases and suggestions. */
     @Test
     fun resolveCommand() {
-        val (spec, rest) = CliArgParser.resolveCommand(
-            listOf("codegen", "app.json"),
-            MtCliCommands.all,
-        )
+        val (spec, rest) =
+            CliArgParser.resolveCommand(
+                listOf("codegen", "app.json"),
+                MtCliCommands.all,
+            )
         assertEquals("generate", spec.name)
         assertEquals(listOf("app.json"), rest)
-        val error = assertFailsWith<CliUsageException> {
-            CliArgParser.resolveCommand(listOf("genrate"), MtCliCommands.all)
-        }
+        val error =
+            assertFailsWith<CliUsageException> {
+                CliArgParser.resolveCommand(listOf("genrate"), MtCliCommands.all)
+            }
         assertTrue(error.hint!!.contains("generate"))
     }
 
@@ -289,16 +297,17 @@ class MtProjectConfigTest {
     /** Configuration round-trips through JSON. */
     @Test
     fun roundTrip() {
-        val config = MtProjectConfig(
-            name = "shop",
-            document = "app.json",
-            outputDir = "out",
-            targets = listOf(MtTarget.FLUTTER, MtTarget.SWIFTUI),
-            strict = true,
-            format = "json",
-            documents = listOf("extra.json"),
-            targetOptions = mapOf(MtTarget.FLUTTER to mapOf("package" to "shop")),
-        )
+        val config =
+            MtProjectConfig(
+                name = "shop",
+                document = "app.json",
+                outputDir = "out",
+                targets = listOf(MtTarget.FLUTTER, MtTarget.SWIFTUI),
+                strict = true,
+                format = "json",
+                documents = listOf("extra.json"),
+                targetOptions = mapOf(MtTarget.FLUTTER to mapOf("package" to "shop")),
+            )
         val decoded = MtProjectConfig.decodeText(config.toText(), root = "/p")
         assertEquals(config.copy(root = "/p"), decoded)
     }
@@ -354,9 +363,10 @@ class MtCliEngineTest {
     fun projectInit() {
         val fs = InMemoryMtFileSystem()
         val engine = testEngine(fs)
-        val result = engine.run(
-            listOf("project", "init", "--name", "shop", "--target", "flutter,html-css"),
-        )
+        val result =
+            engine.run(
+                listOf("project", "init", "--name", "shop", "--target", "flutter,html-css"),
+            )
         assertEquals(0, result.exitCode, result.renderHuman())
         assertTrue(fs.exists("/project/lutter.json"))
         assertTrue(fs.exists("/project/document.json"))
@@ -414,13 +424,15 @@ class MtCliEngineTest {
     fun generateUnsafeBackendPath() {
         val fs = InMemoryMtFileSystem()
         seedProject(fs)
-        val engine = MtCliEngine(
-            backends = MtBackendRegistry(
-                listOf(FakeBackend(MtTarget.FLUTTER, unsafePath = true)),
-            ),
-            fs = fs,
-            cwd = "/project",
-        )
+        val engine =
+            MtCliEngine(
+                backends =
+                    MtBackendRegistry(
+                        listOf(FakeBackend(MtTarget.FLUTTER, unsafePath = true)),
+                    ),
+                fs = fs,
+                cwd = "/project",
+            )
         val result = engine.run(listOf("generate", "--target", "flutter"))
         assertEquals(CliExitCodes.BACKEND, result.exitCode)
         assertFalse(fs.exists("/project/escape.txt"))
@@ -592,15 +604,17 @@ class MtValidatorTest {
     /** Duplicate node ids, unknown tokens and bad bindings are errors. */
     @Test
     fun references() {
-        val root = node(
-            "root",
-            "Column",
-            children = listOf(
-                node("dup", "Text", "text" to MtValue.Text("a")),
-                node("dup", "Text", "text" to MtValue.TokenRef("color.missing")),
-                node("b", "Text", "text" to MtValue.Binding("not a path")),
-            ),
-        )
+        val root =
+            node(
+                "root",
+                "Column",
+                children =
+                    listOf(
+                        node("dup", "Text", "text" to MtValue.Text("a")),
+                        node("dup", "Text", "text" to MtValue.TokenRef("color.missing")),
+                        node("b", "Text", "text" to MtValue.Binding("not a path")),
+                    ),
+            )
         val found = codes(docWith(root))
         assertTrue("MT3052" in found)
         assertTrue("MT3060" in found)
@@ -612,10 +626,11 @@ class MtValidatorTest {
     fun sampleValidEverywhere() {
         val document = MtSampleDocument.create("shop")
         for (target in MtTarget.entries) {
-            val report = MtValidator.validate(
-                document,
-                MtValidationOptions(target = target),
-            )
+            val report =
+                MtValidator.validate(
+                    document,
+                    MtValidationOptions(target = target),
+                )
             assertEquals(0, report.errors, "$target: ${report.diagnostics}")
         }
     }

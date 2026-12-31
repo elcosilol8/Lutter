@@ -48,10 +48,12 @@ public object DpUri {
                         i += 1
                     }
                 }
+
                 char == '+' && plusAsSpace -> {
                     bytes += ' '.code.toByte()
                     i += 1
                 }
+
                 else -> {
                     for (byte in char.toString().encodeToByteArray()) bytes += byte
                     i += 1
@@ -206,8 +208,10 @@ public class DpRoutePattern2(
             .filter { it.isNotEmpty() }
             .map { part ->
                 when {
-                    part.startsWith("{") && part.endsWith("...}") ->
+                    part.startsWith("{") && part.endsWith("...}") -> {
                         Segment.Wildcard(part.substring(1, part.length - 4))
+                    }
+
                     part.startsWith("{") && part.endsWith("}") -> {
                         val inner = part.substring(1, part.length - 1)
                         val name = inner.substringBefore(":")
@@ -223,8 +227,14 @@ public class DpRoutePattern2(
                             }
                         Segment.Arg(name, type)
                     }
-                    part == "*" -> Segment.Wildcard("wildcard")
-                    else -> Segment.Literal(part)
+
+                    part == "*" -> {
+                        Segment.Wildcard("wildcard")
+                    }
+
+                    else -> {
+                        Segment.Literal(part)
+                    }
                 }
             }
 
@@ -270,6 +280,7 @@ public class DpRoutePattern2(
                     }
                     index += 1
                 }
+
                 is Segment.Arg -> {
                     if (index >= pathSegments.size) return null
                     val value = pathSegments[index]
@@ -277,6 +288,7 @@ public class DpRoutePattern2(
                     args[segment.name] = value
                     index += 1
                 }
+
                 is Segment.Wildcard -> {
                     args[segment.name] = pathSegments.drop(index).joinToString("/")
                     index = pathSegments.size
@@ -293,13 +305,20 @@ public class DpRoutePattern2(
         val parts =
             segments.map { segment ->
                 when (segment) {
-                    is Segment.Literal -> segment.value
-                    is Segment.Arg -> DpUri.encodeComponent(args[segment.name] ?: "")
-                    is Segment.Wildcard ->
+                    is Segment.Literal -> {
+                        segment.value
+                    }
+
+                    is Segment.Arg -> {
+                        DpUri.encodeComponent(args[segment.name] ?: "")
+                    }
+
+                    is Segment.Wildcard -> {
                         (args[segment.name] ?: "")
                             .split("/")
                             .filter { it.isNotEmpty() }
                             .joinToString("/") { DpUri.encodeComponent(it) }
+                    }
                 }
             }
         return parts.filter { it.isNotEmpty() }.joinToString("/", prefix = "/")
@@ -310,18 +329,36 @@ public class DpRoutePattern2(
         type: DpArgType,
     ): Boolean =
         when (type) {
-            DpArgType.Text -> value.isNotEmpty()
-            DpArgType.Int -> value.toIntOrNull() != null
-            DpArgType.Long -> value.toLongOrNull() != null
-            DpArgType.Double -> value.toDoubleOrNull() != null
-            DpArgType.Bool -> value == "true" || value == "false"
-            DpArgType.Slug ->
+            DpArgType.Text -> {
+                value.isNotEmpty()
+            }
+
+            DpArgType.Int -> {
+                value.toIntOrNull() != null
+            }
+
+            DpArgType.Long -> {
+                value.toLongOrNull() != null
+            }
+
+            DpArgType.Double -> {
+                value.toDoubleOrNull() != null
+            }
+
+            DpArgType.Bool -> {
+                value == "true" || value == "false"
+            }
+
+            DpArgType.Slug -> {
                 value.isNotEmpty() &&
                     value.all { it.isLowerCase() || it.isDigit() || it == '-' }
-            DpArgType.Uuid ->
+            }
+
+            DpArgType.Uuid -> {
                 value.length == 36 &&
                     value.count { it == '-' } == 4 &&
                     value.all { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' || it == '-' }
+            }
         }
 }
 

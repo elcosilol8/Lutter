@@ -75,8 +75,16 @@ class DeepCliTargetFitScorerTest {
         assertEquals(3, DeepCliTargetFitScorer.top(3).size)
         assertTrue(DeepCliTargetFitScorer.top(0).isEmpty())
         assertTrue(DeepCliTargetFitScorer.rank(minScore = 101.0).isEmpty())
-        assertEquals(DeepCliTargetFitScorer.rank().first().candidate.id,
-            DeepCliTargetFitScorer.top(1).single().candidate.id)
+        assertEquals(
+            DeepCliTargetFitScorer
+                .rank()
+                .first()
+                .candidate.id,
+            DeepCliTargetFitScorer
+                .top(1)
+                .single()
+                .candidate.id,
+        )
     }
 
     /** Explanation names the candidate and weakest area. */
@@ -94,12 +102,18 @@ class DeepCliTargetFitScorerTest {
         val frontier = DeepCliTargetFitScorer.paretoFrontier()
         assertTrue(frontier.isNotEmpty())
         for (member in frontier) {
-            assertTrue(DeepCliTargetFitScorer.candidates.none { other ->
-                other.id != member.id && DeepCliTargetFitScorer.dominates(other, member)
-            })
+            assertTrue(
+                DeepCliTargetFitScorer.candidates.none { other ->
+                    other.id != member.id && DeepCliTargetFitScorer.dominates(other, member)
+                },
+            )
         }
-        assertFalse(DeepCliTargetFitScorer.dominates(DeepCliTargetFitScorer.candidates.first(),
-            DeepCliTargetFitScorer.candidates.first()))
+        assertFalse(
+            DeepCliTargetFitScorer.dominates(
+                DeepCliTargetFitScorer.candidates.first(),
+                DeepCliTargetFitScorer.candidates.first(),
+            ),
+        )
     }
 
     /** Comparison covers every criterion plus the score. */

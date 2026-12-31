@@ -14,18 +14,43 @@ public object DeepCanonical {
      */
     public fun valueJson(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> quote(value.value)
-            is MtValue.Number -> numberJson(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> "{\"\$color\":" + value.argb + "}"
-            is MtValue.TokenRef -> "{\"\$token\":" + quote(value.name) + "}"
-            is MtValue.Binding -> "{\"\$binding\":" + quote(value.path) + "}"
-            is MtValue.ListValue -> value.items.joinToString(",", "[", "]") { valueJson(it) }
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                quote(value.value)
+            }
+
+            is MtValue.Number -> {
+                numberJson(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                "{\"\$color\":" + value.argb + "}"
+            }
+
+            is MtValue.TokenRef -> {
+                "{\"\$token\":" + quote(value.name) + "}"
+            }
+
+            is MtValue.Binding -> {
+                "{\"\$binding\":" + quote(value.path) + "}"
+            }
+
+            is MtValue.ListValue -> {
+                value.items.joinToString(",", "[", "]") { valueJson(it) }
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .sortedBy { it.key }
                     .joinToString(",", "{", "}") { quote(it.key) + ":" + valueJson(it.value) }
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     /**
@@ -49,20 +74,42 @@ public object DeepCanonical {
         builder.append('"')
         for (ch in raw) {
             when (ch) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                '\b' -> builder.append("\\b")
-                '\u000C' -> builder.append("\\f")
-                else ->
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                '\b' -> {
+                    builder.append("\\b")
+                }
+
+                '\u000C' -> {
+                    builder.append("\\f")
+                }
+
+                else -> {
                     if (ch.code < 0x20) {
                         builder.append("\\u")
                         builder.append(ch.code.toString(16).padStart(4, '0'))
                     } else {
                         builder.append(ch)
                     }
+                }
             }
         }
         builder.append('"')
@@ -144,22 +191,34 @@ public object DeepCanonical {
                         inString = false
                     }
                 }
+
                 ch == '"' -> {
                     inString = true
                     builder.append(ch)
                 }
+
                 ch == '{' || ch == '[' -> {
                     builder.append(ch)
                     indent++
                     builder.append('\n').append("  ".repeat(indent))
                 }
+
                 ch == '}' || ch == ']' -> {
                     indent--
                     builder.append('\n').append("  ".repeat(indent)).append(ch)
                 }
-                ch == ',' -> builder.append(ch).append('\n').append("  ".repeat(indent))
-                ch == ':' -> builder.append(": ")
-                else -> builder.append(ch)
+
+                ch == ',' -> {
+                    builder.append(ch).append('\n').append("  ".repeat(indent))
+                }
+
+                ch == ':' -> {
+                    builder.append(": ")
+                }
+
+                else -> {
+                    builder.append(ch)
+                }
             }
         }
         return builder.toString()

@@ -93,14 +93,20 @@ public object DfNames {
         for (index in raw.indices) {
             val ch = raw[index]
             when {
-                !ch.isLetterOrDigit() -> flush()
+                !ch.isLetterOrDigit() -> {
+                    flush()
+                }
+
                 ch.isUpperCase() &&
                     current.isNotEmpty() &&
                     (raw[index - 1].isLowerCase() || raw[index - 1].isDigit()) -> {
                     flush()
                     current.append(ch)
                 }
-                else -> current.append(ch)
+
+                else -> {
+                    current.append(ch)
+                }
             }
         }
         flush()

@@ -70,10 +70,12 @@ public object DpListDiffer {
                     i -= 1
                     j -= 1
                 }
+
                 j > 0 && (i == 0 || lcs[i][j - 1] >= lcs[i - 1][j]) -> {
                     reversed += DpListEdit.Insert(j - 1, listOf(new[j - 1]))
                     j -= 1
                 }
+
                 else -> {
                     reversed += DpListEdit.Remove(i - 1, 1)
                     i -= 1
@@ -113,13 +115,17 @@ public object DpListDiffer {
                     result[result.size - 1] =
                         DpListEdit.Insert(last.index, last.items + edit.items)
                 }
+
                 edit is DpListEdit.Remove &&
                     last is DpListEdit.Remove &&
                     edit.index == last.index -> {
                     result[result.size - 1] =
                         DpListEdit.Remove(last.index, last.count + edit.count)
                 }
-                else -> result += edit
+
+                else -> {
+                    result += edit
+                }
             }
         }
         return result

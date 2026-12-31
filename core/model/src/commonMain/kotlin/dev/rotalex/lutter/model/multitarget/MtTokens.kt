@@ -131,11 +131,17 @@ public object MtTokens {
         val broken = LinkedHashMap<String, String>()
         for (name in theme.tokens.keys) {
             when (val resolution = resolve(theme, name)) {
-                is MtTokenResolution.Missing ->
+                is MtTokenResolution.Missing -> {
                     broken[name] = "references missing token " + resolution.name
-                is MtTokenResolution.Cycle ->
+                }
+
+                is MtTokenResolution.Cycle -> {
                     broken[name] = "cycle " + resolution.chain.joinToString(" -> ")
-                is MtTokenResolution.Resolved -> Unit
+                }
+
+                is MtTokenResolution.Resolved -> {
+                    Unit
+                }
             }
         }
         return broken

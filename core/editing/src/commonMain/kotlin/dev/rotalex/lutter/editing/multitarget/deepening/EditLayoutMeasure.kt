@@ -259,19 +259,31 @@ public object EdFlexMath {
         val count = childSizes.size
         val (leading, between) =
             when (arrangement) {
-                "center" -> (free - gap * (count - 1)) / 2.0 to gap
-                "end" -> (free - gap * (count - 1)) to gap
-                "spaceBetween" ->
+                "center" -> {
+                    (free - gap * (count - 1)) / 2.0 to gap
+                }
+
+                "end" -> {
+                    (free - gap * (count - 1)) to gap
+                }
+
+                "spaceBetween" -> {
                     0.0 to if (count > 1) free / (count - 1) else 0.0
+                }
+
                 "spaceAround" -> {
                     val unit = free / count
                     unit / 2.0 to unit
                 }
+
                 "spaceEvenly" -> {
                     val unit = free / (count + 1)
                     unit to unit
                 }
-                else -> 0.0 to gap
+
+                else -> {
+                    0.0 to gap
+                }
             }
         val offsets = mutableListOf<Double>()
         var cursor = max(0.0, leading)
@@ -386,6 +398,7 @@ public object EdLayoutEstimator {
                         EdTextMeasure.measureHeight(text, fontSize, maxWidth),
                     )
                 }
+
                 "Button", "Chip" -> {
                     val label = node.textProp("label").ifEmpty { node.textProp("text") }
                     val fontSize = numberProp(node, "fontSize") ?: 14.0
@@ -394,38 +407,82 @@ public object EdLayoutEstimator {
                         if (node.kind == "Chip") 32.0 else 48.0,
                     )
                 }
-                "Icon" -> EdSize(24.0, 24.0)
-                "Avatar" -> EdSize(40.0, 40.0)
-                "Image" -> EdSize(declaredWidth ?: 160.0, declaredHeight ?: 120.0)
-                "Spacer" -> EdSize(declaredWidth ?: 8.0, declaredHeight ?: 8.0)
-                "Divider" ->
+
+                "Icon" -> {
+                    EdSize(24.0, 24.0)
+                }
+
+                "Avatar" -> {
+                    EdSize(40.0, 40.0)
+                }
+
+                "Image" -> {
+                    EdSize(declaredWidth ?: 160.0, declaredHeight ?: 120.0)
+                }
+
+                "Spacer" -> {
+                    EdSize(declaredWidth ?: 8.0, declaredHeight ?: 8.0)
+                }
+
+                "Divider" -> {
                     EdSize(
                         if (inner.hasBoundedWidth) inner.maxWidth else 100.0,
                         declaredHeight ?: 1.0,
                     )
-                "TextField" ->
+                }
+
+                "TextField" -> {
                     EdSize(
                         if (inner.hasBoundedWidth) inner.maxWidth else 240.0,
                         56.0,
                     )
-                "Switch" -> EdSize(52.0, 32.0)
-                "Checkbox" -> EdSize(40.0, 40.0)
-                "Slider" ->
+                }
+
+                "Switch" -> {
+                    EdSize(52.0, 32.0)
+                }
+
+                "Checkbox" -> {
+                    EdSize(40.0, 40.0)
+                }
+
+                "Slider" -> {
                     EdSize(
                         if (inner.hasBoundedWidth) inner.maxWidth else 200.0,
                         48.0,
                     )
-                "Fab" -> EdSize(56.0, 56.0)
-                "Progress" ->
+                }
+
+                "Fab" -> {
+                    EdSize(56.0, 56.0)
+                }
+
+                "Progress" -> {
                     EdSize(
                         if (inner.hasBoundedWidth) inner.maxWidth else 200.0,
                         4.0,
                     )
-                "Badge" -> EdSize(20.0, 20.0)
-                "Column", "List", "Scroll" -> measureColumn(node, inner)
-                "Row", "Tabs" -> measureRow(node, inner)
-                "Grid" -> measureGrid(node, inner)
-                else -> measureBox(node, inner)
+                }
+
+                "Badge" -> {
+                    EdSize(20.0, 20.0)
+                }
+
+                "Column", "List", "Scroll" -> {
+                    measureColumn(node, inner)
+                }
+
+                "Row", "Tabs" -> {
+                    measureRow(node, inner)
+                }
+
+                "Grid" -> {
+                    measureGrid(node, inner)
+                }
+
+                else -> {
+                    measureBox(node, inner)
+                }
             }
         var width = declaredWidth ?: (content.width + padding.horizontal)
         var height = declaredHeight ?: (content.height + padding.vertical)
@@ -529,9 +586,18 @@ public object EdLayoutEstimator {
         val inner = padding.applyTo(rect)
         val gap = numberProp(node, "gap") ?: 0.0
         when (node.kind) {
-            "Column", "List", "Scroll" -> placeColumn(node, inner, gap, out)
-            "Row", "Tabs" -> placeRow(node, inner, gap, out)
-            "Grid" -> placeGrid(node, inner, gap, out)
+            "Column", "List", "Scroll" -> {
+                placeColumn(node, inner, gap, out)
+            }
+
+            "Row", "Tabs" -> {
+                placeRow(node, inner, gap, out)
+            }
+
+            "Grid" -> {
+                placeGrid(node, inner, gap, out)
+            }
+
             else -> {
                 for (child in node.children) {
                     val size =

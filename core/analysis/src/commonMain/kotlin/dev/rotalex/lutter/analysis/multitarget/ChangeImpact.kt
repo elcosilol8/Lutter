@@ -183,12 +183,17 @@ public fun diffGeneratedSets(
         val before = oldByPath[path]
         val after = newByPath[path]
         when {
-            before == null && after != null ->
+            before == null && after != null -> {
                 result += OutputDiff(path, after.content.lines().size, 0, 0)
-            before != null && after == null ->
+            }
+
+            before != null && after == null -> {
                 result += OutputDiff(path, 0, before.content.lines().size, 0)
-            before != null && after != null ->
+            }
+
+            before != null && after != null -> {
                 result += diffGeneratedFile(before, after)
+            }
         }
     }
     return result

@@ -82,9 +82,18 @@ public object MtMerger {
         conflicts: MutableList<MtMergeConflict>,
     ): String =
         when {
-            ours == theirs -> ours
-            ours == base -> theirs
-            theirs == base -> ours
+            ours == theirs -> {
+                ours
+            }
+
+            ours == base -> {
+                theirs
+            }
+
+            theirs == base -> {
+                ours
+            }
+
             else -> {
                 conflicts.add(MtMergeConflict(nodeId, field, base, ours, theirs))
                 ours
@@ -134,6 +143,7 @@ public object MtMerger {
                         ),
                     )
                 }
+
                 ourScreen != null && theirScreen != null -> {
                     if (ourScreen != theirScreen) {
                         conflicts.add(
@@ -142,6 +152,7 @@ public object MtMerger {
                     }
                     result.add(ourScreen)
                 }
+
                 ourScreen != null -> {
                     if (baseScreen == null) {
                         result.add(ourScreen)
@@ -152,6 +163,7 @@ public object MtMerger {
                         result.add(ourScreen)
                     }
                 }
+
                 theirScreen != null -> {
                     if (baseScreen == null) {
                         result.add(theirScreen)
@@ -189,9 +201,18 @@ public object MtMerger {
             when {
                 ourItem != null && theirItem != null -> {
                     when {
-                        ourItem == theirItem -> result.add(ourItem)
-                        ourItem == baseItem -> result.add(theirItem)
-                        theirItem == baseItem -> result.add(ourItem)
+                        ourItem == theirItem -> {
+                            result.add(ourItem)
+                        }
+
+                        ourItem == baseItem -> {
+                            result.add(theirItem)
+                        }
+
+                        theirItem == baseItem -> {
+                            result.add(ourItem)
+                        }
+
                         else -> {
                             conflicts.add(
                                 MtMergeConflict(
@@ -206,9 +227,11 @@ public object MtMerger {
                         }
                     }
                 }
+
                 ourItem != null -> {
                     if (baseItem == null || ourItem != baseItem) result.add(ourItem)
                 }
+
                 theirItem != null -> {
                     if (baseItem == null || theirItem != baseItem) result.add(theirItem)
                 }
@@ -234,9 +257,18 @@ public object MtMerger {
             val theirValue = theirs.tokens[name]
             val merged =
                 when {
-                    ourValue == theirValue -> ourValue
-                    ourValue == baseValue -> theirValue
-                    theirValue == baseValue -> ourValue
+                    ourValue == theirValue -> {
+                        ourValue
+                    }
+
+                    ourValue == baseValue -> {
+                        theirValue
+                    }
+
+                    theirValue == baseValue -> {
+                        ourValue
+                    }
+
                     else -> {
                         conflicts.add(
                             MtMergeConflict(
@@ -287,6 +319,7 @@ public object MtMerger {
                         }
                     }
                 }
+
                 ourNode != null && baseNode != null -> {
                     val mergedProps = mergeProps(id, baseNode, ourNode, theirNode, conflicts)
                     if (mergedProps != ourNode.props) {
@@ -341,9 +374,18 @@ public object MtMerger {
             val theirValue = theirProps[name]
             val merged =
                 when {
-                    ourValue == theirValue -> ourValue
-                    ourValue == baseValue -> theirValue
-                    theirValue == baseValue -> ourValue
+                    ourValue == theirValue -> {
+                        ourValue
+                    }
+
+                    ourValue == baseValue -> {
+                        theirValue
+                    }
+
+                    theirValue == baseValue -> {
+                        ourValue
+                    }
+
                     else -> {
                         conflicts.add(
                             MtMergeConflict(

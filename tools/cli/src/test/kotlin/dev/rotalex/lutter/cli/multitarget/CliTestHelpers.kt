@@ -21,30 +21,40 @@ class FakeBackend(
     private val unsafePath: Boolean = false,
 ) : MtBackend {
     override fun generate(document: MtDocument): MtGenerationResult {
-        val files = if (unsafePath) {
-            listOf(MtGeneratedFile("../escape.txt", "bad"))
-        } else {
-            document.screens.map { screen ->
-                MtGeneratedFile(
-                    path = screen.name.lowercase() + "." + MtTargets.infoOf(target).extensions.first(),
-                    content = "generated ${MtTargets.idOf(target)} for ${screen.name}\n",
-                )
+        val files =
+            if (unsafePath) {
+                listOf(MtGeneratedFile("../escape.txt", "bad"))
+            } else {
+                document.screens.map { screen ->
+                    MtGeneratedFile(
+                        path = screen.name.lowercase() + "." + MtTargets.infoOf(target).extensions.first(),
+                        content = "generated ${MtTargets.idOf(target)} for ${screen.name}\n",
+                    )
+                }
             }
-        }
         return MtGenerationResult(target, files, diagnostics, losses)
     }
 }
 
 /** Builds a one-screen document around a root node. */
-fun docWith(root: MtNode, theme: MtTheme = MtTheme("default")): MtDocument = MtDocument(
-    id = MtId("doc"),
-    name = "Doc",
-    screens = listOf(MtScreen(MtId("home"), "Home", root, "/home")),
-    theme = theme,
-)
+fun docWith(
+    root: MtNode,
+    theme: MtTheme = MtTheme("default"),
+): MtDocument =
+    MtDocument(
+        id = MtId("doc"),
+        name = "Doc",
+        screens = listOf(MtScreen(MtId("home"), "Home", root, "/home")),
+        theme = theme,
+    )
 
 /** Builds a node with text props. */
-fun node(id: String, kind: String, vararg props: Pair<String, MtValue>, children: List<MtNode> = emptyList()): MtNode =
+fun node(
+    id: String,
+    kind: String,
+    vararg props: Pair<String, MtValue>,
+    children: List<MtNode> = emptyList(),
+): MtNode =
     MtNode(
         id = MtId(id),
         kind = kind,
@@ -53,20 +63,23 @@ fun node(id: String, kind: String, vararg props: Pair<String, MtValue>, children
     )
 
 /** Diagnostic codes produced for a document. */
-fun codes(document: MtDocument, target: MtTarget? = null): List<String> =
-    MtValidator.validate(document, MtValidationOptions(target = target)).diagnostics.map { it.code }
+fun codes(
+    document: MtDocument,
+    target: MtTarget? = null,
+): List<String> = MtValidator.validate(document, MtValidationOptions(target = target)).diagnostics.map { it.code }
 
 /** Engine wired to memory with every fake backend registered. */
 fun testEngine(
     fs: InMemoryMtFileSystem = InMemoryMtFileSystem(),
     env: Map<String, String> = emptyMap(),
     targets: List<MtTarget> = MtTarget.entries,
-): MtCliEngine = MtCliEngine(
-    backends = MtBackendRegistry(targets.map { FakeBackend(it) }),
-    fs = fs,
-    env = env,
-    cwd = "/project",
-)
+): MtCliEngine =
+    MtCliEngine(
+        backends = MtBackendRegistry(targets.map { FakeBackend(it) }),
+        fs = fs,
+        env = env,
+        cwd = "/project",
+    )
 
 /** Writes the sample document and a config into memory. */
 fun seedProject(fs: InMemoryMtFileSystem) {

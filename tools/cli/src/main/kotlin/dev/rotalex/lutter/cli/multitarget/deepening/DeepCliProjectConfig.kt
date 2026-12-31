@@ -38,7 +38,6 @@ public enum class DeepCliProjectValueKind {
 
     /** Percentage between 0 and 100, with optional percent sign. */
     PERCENT,
-
 }
 
 /** Declarative description of one project key. */
@@ -77,12 +76,13 @@ public data class DeepCliProjectParseError(
     val message: String,
 ) {
     /** Single line rendering with location when known. */
-    public fun render(): String = when {
-        line > 0 && key != null -> "line " + line + " (" + key + "): " + message
-        line > 0 -> "line " + line + ": " + message
-        key != null -> key + ": " + message
-        else -> message
-    }
+    public fun render(): String =
+        when {
+            line > 0 && key != null -> "line " + line + " (" + key + "): " + message
+            line > 0 -> "line " + line + ": " + message
+            key != null -> key + ": " + message
+            else -> message
+        }
 }
 
 /** Result of parsing one project text. */
@@ -113,8 +113,7 @@ public data class DeepCliProjectDiffEntry(
     val after: String?,
 ) {
     /** Single line rendering of the change. */
-    public fun render(): String =
-        key + ": " + (before ?: "<absent>") + " -> " + (after ?: "<absent>")
+    public fun render(): String = key + ": " + (before ?: "<absent>") + " -> " + (after ?: "<absent>")
 }
 
 /**
@@ -134,278 +133,279 @@ public object DeepCliProjectConfig {
     public const val ENV_PREFIX: String = "LUTTER_"
 
     /** Every known key, in declaration order. */
-    public val keys: List<DeepCliProjectKeySpec> = listOf(
-        DeepCliProjectKeySpec(
-            name = "project.name",
-            kind = DeepCliProjectValueKind.STRING,
-            defaultValue = "my-app",
-            description = "Project display name.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "project.document",
-            kind = DeepCliProjectValueKind.STRING,
-            defaultValue = "documents/home.json",
-            description = "Default document path.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "project.outputDir",
-            kind = DeepCliProjectValueKind.STRING,
-            defaultValue = "build/generated",
-            description = "Generated output directory.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "project.targets",
-            kind = DeepCliProjectValueKind.STRING_LIST,
-            defaultValue = "flutter, html-css",
-            description = "Default generation targets.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "generate.strict",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "false",
-            description = "Treat warnings as errors.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "generate.format",
-            kind = DeepCliProjectValueKind.ENUM,
-            defaultValue = "pretty",
-            description = "Output formatting style.",
-            choices = listOf("pretty", "compact"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "generate.parallelism",
-            kind = DeepCliProjectValueKind.INT,
-            defaultValue = "4",
-            description = "Parallel generation workers.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 32.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "generate.timeout",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "60s",
-            description = "Generation timeout.",
-            choices = emptyList(),
-            minValue = 1000.0,
-            maxValue = 3600000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "generate.maxFileSize",
-            kind = DeepCliProjectValueKind.SIZE,
-            defaultValue = "2MB",
-            description = "Largest generated file allowed.",
-            choices = emptyList(),
-            minValue = 1024.0,
-            maxValue = 104857600.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "watch.debounce",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "250ms",
-            description = "Watch debounce quiet period.",
-            choices = emptyList(),
-            minValue = 0.0,
-            maxValue = 10000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "watch.maxWait",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "2s",
-            description = "Watch maximum wait before rebuilding.",
-            choices = emptyList(),
-            minValue = 250.0,
-            maxValue = 60000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "watch.pollInterval",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "1s",
-            description = "Fallback polling interval for watch mode.",
-            choices = emptyList(),
-            minValue = 100.0,
-            maxValue = 60000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "export.bundle",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Bundle exports into an archive.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "export.archiveFormat",
-            kind = DeepCliProjectValueKind.ENUM,
-            defaultValue = "zip",
-            description = "Export archive format.",
-            choices = listOf("zip", "tar", "none"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "export.includeManifest",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Include the export manifest.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "export.compression",
-            kind = DeepCliProjectValueKind.PERCENT,
-            defaultValue = "80",
-            description = "Archive compression level percent.",
-            choices = emptyList(),
-            minValue = 0.0,
-            maxValue = 100.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "diagnostics.level",
-            kind = DeepCliProjectValueKind.ENUM,
-            defaultValue = "warning",
-            description = "Lowest diagnostic level shown.",
-            choices = listOf("error", "warning", "info"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "diagnostics.maxCount",
-            kind = DeepCliProjectValueKind.INT,
-            defaultValue = "100",
-            description = "Maximum diagnostics printed.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 10000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "diagnostics.failOnWarning",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "false",
-            description = "Fail commands on warnings.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "cache.enabled",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Enable the generation cache.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "cache.maxSize",
-            kind = DeepCliProjectValueKind.SIZE,
-            defaultValue = "256MB",
-            description = "Maximum cache size on disk.",
-            choices = emptyList(),
-            minValue = 1048576.0,
-            maxValue = 10737418240.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "cache.ttl",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "24h",
-            description = "Cache entry time to live.",
-            choices = emptyList(),
-            minValue = 60000.0,
-            maxValue = 604800000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "network.registry",
-            kind = DeepCliProjectValueKind.STRING,
-            defaultValue = "",
-            description = "Artifact registry base name.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "network.token",
-            kind = DeepCliProjectValueKind.STRING,
-            defaultValue = "",
-            description = "Registry access token.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = true,
-        ),
-        DeepCliProjectKeySpec(
-            name = "network.timeout",
-            kind = DeepCliProjectValueKind.DURATION,
-            defaultValue = "10s",
-            description = "Network operation timeout.",
-            choices = emptyList(),
-            minValue = 1000.0,
-            maxValue = 300000.0,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "ci.failFast",
-            kind = DeepCliProjectValueKind.BOOLEAN,
-            defaultValue = "false",
-            description = "Stop CI generation at the first failure.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepCliProjectKeySpec(
-            name = "ci.reportFormat",
-            kind = DeepCliProjectValueKind.ENUM,
-            defaultValue = "text",
-            description = "CI report format.",
-            choices = listOf("text", "json", "junit", "sarif"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-    )
+    public val keys: List<DeepCliProjectKeySpec> =
+        listOf(
+            DeepCliProjectKeySpec(
+                name = "project.name",
+                kind = DeepCliProjectValueKind.STRING,
+                defaultValue = "my-app",
+                description = "Project display name.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "project.document",
+                kind = DeepCliProjectValueKind.STRING,
+                defaultValue = "documents/home.json",
+                description = "Default document path.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "project.outputDir",
+                kind = DeepCliProjectValueKind.STRING,
+                defaultValue = "build/generated",
+                description = "Generated output directory.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "project.targets",
+                kind = DeepCliProjectValueKind.STRING_LIST,
+                defaultValue = "flutter, html-css",
+                description = "Default generation targets.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "generate.strict",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "false",
+                description = "Treat warnings as errors.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "generate.format",
+                kind = DeepCliProjectValueKind.ENUM,
+                defaultValue = "pretty",
+                description = "Output formatting style.",
+                choices = listOf("pretty", "compact"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "generate.parallelism",
+                kind = DeepCliProjectValueKind.INT,
+                defaultValue = "4",
+                description = "Parallel generation workers.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 32.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "generate.timeout",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "60s",
+                description = "Generation timeout.",
+                choices = emptyList(),
+                minValue = 1000.0,
+                maxValue = 3600000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "generate.maxFileSize",
+                kind = DeepCliProjectValueKind.SIZE,
+                defaultValue = "2MB",
+                description = "Largest generated file allowed.",
+                choices = emptyList(),
+                minValue = 1024.0,
+                maxValue = 104857600.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "watch.debounce",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "250ms",
+                description = "Watch debounce quiet period.",
+                choices = emptyList(),
+                minValue = 0.0,
+                maxValue = 10000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "watch.maxWait",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "2s",
+                description = "Watch maximum wait before rebuilding.",
+                choices = emptyList(),
+                minValue = 250.0,
+                maxValue = 60000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "watch.pollInterval",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "1s",
+                description = "Fallback polling interval for watch mode.",
+                choices = emptyList(),
+                minValue = 100.0,
+                maxValue = 60000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "export.bundle",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Bundle exports into an archive.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "export.archiveFormat",
+                kind = DeepCliProjectValueKind.ENUM,
+                defaultValue = "zip",
+                description = "Export archive format.",
+                choices = listOf("zip", "tar", "none"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "export.includeManifest",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Include the export manifest.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "export.compression",
+                kind = DeepCliProjectValueKind.PERCENT,
+                defaultValue = "80",
+                description = "Archive compression level percent.",
+                choices = emptyList(),
+                minValue = 0.0,
+                maxValue = 100.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "diagnostics.level",
+                kind = DeepCliProjectValueKind.ENUM,
+                defaultValue = "warning",
+                description = "Lowest diagnostic level shown.",
+                choices = listOf("error", "warning", "info"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "diagnostics.maxCount",
+                kind = DeepCliProjectValueKind.INT,
+                defaultValue = "100",
+                description = "Maximum diagnostics printed.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 10000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "diagnostics.failOnWarning",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "false",
+                description = "Fail commands on warnings.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "cache.enabled",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Enable the generation cache.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "cache.maxSize",
+                kind = DeepCliProjectValueKind.SIZE,
+                defaultValue = "256MB",
+                description = "Maximum cache size on disk.",
+                choices = emptyList(),
+                minValue = 1048576.0,
+                maxValue = 10737418240.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "cache.ttl",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "24h",
+                description = "Cache entry time to live.",
+                choices = emptyList(),
+                minValue = 60000.0,
+                maxValue = 604800000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "network.registry",
+                kind = DeepCliProjectValueKind.STRING,
+                defaultValue = "",
+                description = "Artifact registry base name.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "network.token",
+                kind = DeepCliProjectValueKind.STRING,
+                defaultValue = "",
+                description = "Registry access token.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = true,
+            ),
+            DeepCliProjectKeySpec(
+                name = "network.timeout",
+                kind = DeepCliProjectValueKind.DURATION,
+                defaultValue = "10s",
+                description = "Network operation timeout.",
+                choices = emptyList(),
+                minValue = 1000.0,
+                maxValue = 300000.0,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "ci.failFast",
+                kind = DeepCliProjectValueKind.BOOLEAN,
+                defaultValue = "false",
+                description = "Stop CI generation at the first failure.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepCliProjectKeySpec(
+                name = "ci.reportFormat",
+                kind = DeepCliProjectValueKind.ENUM,
+                defaultValue = "text",
+                description = "CI report format.",
+                choices = listOf("text", "json", "junit", "sarif"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+        )
 
     /** Key specification by name, or null when unknown. */
     public fun keySpec(name: String): DeepCliProjectKeySpec? = keys.firstOrNull { it.name == name }
@@ -424,7 +424,10 @@ public object DeepCliProjectConfig {
      * the last value and produce a warning. Unknown keys are reported
      * according to the strictness declared for this configuration.
      */
-    public fun parse(text: String, source: String = "inline"): DeepCliProjectParseResult {
+    public fun parse(
+        text: String,
+        source: String = "inline",
+    ): DeepCliProjectParseResult {
         val values = linkedMapOf<String, String>()
         val errors = mutableListOf<DeepCliProjectParseError>()
         val warnings = mutableListOf<String>()
@@ -454,14 +457,18 @@ public object DeepCliProjectConfig {
                 errors += DeepCliProjectParseError(lineNumber, null, "Empty key")
                 continue
             }
-            val key = if (SUPPORTS_SECTIONS && section.isNotEmpty() && '.' !in rawKey) {
-                section + "." + rawKey
-            } else {
-                rawKey
-            }
+            val key =
+                if (SUPPORTS_SECTIONS && section.isNotEmpty() && '.' !in rawKey) {
+                    section + "." + rawKey
+                } else {
+                    rawKey
+                }
             if (rawValue.length >= 2 && rawValue.startsWith("\"") && rawValue.endsWith("\"")) {
-                rawValue = rawValue.substring(1, rawValue.length - 1)
-                    .replace("\\\"", "\"").replace("\\\\", "\\")
+                rawValue =
+                    rawValue
+                        .substring(1, rawValue.length - 1)
+                        .replace("\\\"", "\"")
+                        .replace("\\\\", "\\")
             } else {
                 val commentAt = rawValue.indexOf(" " + COMMENT)
                 if (commentAt >= 0) rawValue = rawValue.substring(0, commentAt).trim()
@@ -533,7 +540,10 @@ public object DeepCliProjectConfig {
      * and values that need protection are double quoted. Parsing the
      * output reproduces the same effective values.
      */
-    public fun serialize(values: Map<String, String>, includeDefaults: Boolean = false): String {
+    public fun serialize(
+        values: Map<String, String>,
+        includeDefaults: Boolean = false,
+    ): String {
         val effective = if (includeDefaults) defaults() + values else values
         val lines = mutableListOf<String>()
         var currentSection: String? = null
@@ -551,10 +561,14 @@ public object DeepCliProjectConfig {
     }
 
     /** Differences between two value maps, in key declaration order. */
-    public fun diff(before: Map<String, String>, after: Map<String, String>): List<DeepCliProjectDiffEntry> {
+    public fun diff(
+        before: Map<String, String>,
+        after: Map<String, String>,
+    ): List<DeepCliProjectDiffEntry> {
         val changes = mutableListOf<DeepCliProjectDiffEntry>()
-        val orderedKeys = keys.map { it.name } +
-            (before.keys + after.keys).filter { keySpec(it) == null }.distinct().sorted()
+        val orderedKeys =
+            keys.map { it.name } +
+                (before.keys + after.keys).filter { keySpec(it) == null }.distinct().sorted()
         for (key in orderedKeys) {
             val oldValue = before[key]
             val newValue = after[key]
@@ -570,8 +584,7 @@ public object DeepCliProjectConfig {
         }
 
     /** Environment variable name that overrides the given key. */
-    public fun envNameFor(key: String): String =
-        ENV_PREFIX + key.uppercase().replace('.', '_').replace('-', '_')
+    public fun envNameFor(key: String): String = ENV_PREFIX + key.uppercase().replace('.', '_').replace('-', '_')
 
     /**
      * Values supplied through environment variables.
@@ -591,8 +604,7 @@ public object DeepCliProjectConfig {
     }
 
     /** Key name completions for a typed prefix, in declaration order. */
-    public fun completions(prefix: String): List<String> =
-        keys.map { it.name }.filter { it.startsWith(prefix) }
+    public fun completions(prefix: String): List<String> = keys.map { it.name }.filter { it.startsWith(prefix) }
 
     /** Human readable description of one key, or null when unknown. */
     public fun describe(key: String): String? {
@@ -612,50 +624,78 @@ public object DeepCliProjectConfig {
     }
 
     /** String value of a key from effective values. */
-    public fun stringOf(result: DeepCliProjectParseResult, key: String): String =
-        effective(result)[key] ?: keySpec(key)?.defaultValue ?: ""
+    public fun stringOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): String = effective(result)[key] ?: keySpec(key)?.defaultValue ?: ""
 
     /** Int value of a key, falling back to its default when unparsable. */
-    public fun intOf(result: DeepCliProjectParseResult, key: String): Int =
+    public fun intOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Int =
         stringOf(result, key).toIntOrNull()
             ?: keySpec(key)?.defaultValue?.toIntOrNull() ?: 0
 
     /** Long value of a key, falling back to its default when unparsable. */
-    public fun longOf(result: DeepCliProjectParseResult, key: String): Long =
+    public fun longOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Long =
         stringOf(result, key).toLongOrNull()
             ?: keySpec(key)?.defaultValue?.toLongOrNull() ?: 0L
 
     /** Double value of a key, falling back to its default when unparsable. */
-    public fun doubleOf(result: DeepCliProjectParseResult, key: String): Double =
+    public fun doubleOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Double =
         stringOf(result, key).toDoubleOrNull()
             ?: keySpec(key)?.defaultValue?.toDoubleOrNull() ?: 0.0
 
     /** Boolean value of a key using the accepted boolean spellings. */
-    public fun booleanOf(result: DeepCliProjectParseResult, key: String): Boolean =
+    public fun booleanOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Boolean =
         parseBoolean(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseBoolean(it) } ?: false
 
     /** List value of a key, split on commas with blanks removed. */
-    public fun listOf(result: DeepCliProjectParseResult, key: String): List<String> =
-        stringOf(result, key).split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    public fun listOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): List<String> = stringOf(result, key).split(',').map { it.trim() }.filter { it.isNotEmpty() }
 
     /** Duration value of a key in milliseconds. */
-    public fun durationMsOf(result: DeepCliProjectParseResult, key: String): Long =
+    public fun durationMsOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Long =
         parseDurationMs(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseDurationMs(it) } ?: 0L
 
     /** Size value of a key in bytes. */
-    public fun sizeBytesOf(result: DeepCliProjectParseResult, key: String): Long =
+    public fun sizeBytesOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Long =
         parseSizeBytes(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseSizeBytes(it) } ?: 0L
 
     /** Percent value of a key between 0 and 100. */
-    public fun percentOf(result: DeepCliProjectParseResult, key: String): Double =
+    public fun percentOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): Double =
         parsePercent(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parsePercent(it) } ?: 0.0
 
     /** Enum value of a key in its canonical choice spelling. */
-    public fun enumOf(result: DeepCliProjectParseResult, key: String): String {
+    public fun enumOf(
+        result: DeepCliProjectParseResult,
+        key: String,
+    ): String {
         val spec = keySpec(key) ?: return stringOf(result, key)
         val raw = stringOf(result, key)
         return spec.choices.firstOrNull { it.equals(raw, ignoreCase = true) } ?: raw
@@ -680,33 +720,62 @@ public object DeepCliProjectConfig {
         return problems
     }
 
-    private fun validateValue(spec: DeepCliProjectKeySpec, value: String): String? {
-        val numeric: Double? = when (spec.kind) {
-            DeepCliProjectValueKind.STRING -> null
-            DeepCliProjectValueKind.STRING_LIST -> null
-            DeepCliProjectValueKind.BOOLEAN -> {
-                if (parseBoolean(value) == null) return "Not a boolean: " + value
-                null
-            }
-            DeepCliProjectValueKind.ENUM -> {
-                if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
-                    return "Expected one of " + spec.choices.joinToString(", ") + ": " + value
+    private fun validateValue(
+        spec: DeepCliProjectKeySpec,
+        value: String,
+    ): String? {
+        val numeric: Double? =
+            when (spec.kind) {
+                DeepCliProjectValueKind.STRING -> {
+                    null
                 }
-                null
+
+                DeepCliProjectValueKind.STRING_LIST -> {
+                    null
+                }
+
+                DeepCliProjectValueKind.BOOLEAN -> {
+                    if (parseBoolean(value) == null) return "Not a boolean: " + value
+                    null
+                }
+
+                DeepCliProjectValueKind.ENUM -> {
+                    if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
+                        return "Expected one of " + spec.choices.joinToString(", ") + ": " + value
+                    }
+                    null
+                }
+
+                DeepCliProjectValueKind.INT -> {
+                    value.toIntOrNull()?.toDouble()
+                        ?: return "Not an integer: " + value
+                }
+
+                DeepCliProjectValueKind.LONG -> {
+                    value.toLongOrNull()?.toDouble()
+                        ?: return "Not a long integer: " + value
+                }
+
+                DeepCliProjectValueKind.DOUBLE -> {
+                    value.toDoubleOrNull()
+                        ?: return "Not a number: " + value
+                }
+
+                DeepCliProjectValueKind.DURATION -> {
+                    parseDurationMs(value)?.toDouble()
+                        ?: return "Not a duration such as 250ms or 5s: " + value
+                }
+
+                DeepCliProjectValueKind.SIZE -> {
+                    parseSizeBytes(value)?.toDouble()
+                        ?: return "Not a size such as 10KB or 4MB: " + value
+                }
+
+                DeepCliProjectValueKind.PERCENT -> {
+                    parsePercent(value)
+                        ?: return "Not a percent between 0 and 100: " + value
+                }
             }
-            DeepCliProjectValueKind.INT -> value.toIntOrNull()?.toDouble()
-                ?: return "Not an integer: " + value
-            DeepCliProjectValueKind.LONG -> value.toLongOrNull()?.toDouble()
-                ?: return "Not a long integer: " + value
-            DeepCliProjectValueKind.DOUBLE -> value.toDoubleOrNull()
-                ?: return "Not a number: " + value
-            DeepCliProjectValueKind.DURATION -> parseDurationMs(value)?.toDouble()
-                ?: return "Not a duration such as 250ms or 5s: " + value
-            DeepCliProjectValueKind.SIZE -> parseSizeBytes(value)?.toDouble()
-                ?: return "Not a size such as 10KB or 4MB: " + value
-            DeepCliProjectValueKind.PERCENT -> parsePercent(value)
-                ?: return "Not a percent between 0 and 100: " + value
-        }
         if (numeric != null) {
             val min = spec.minValue
             val max = spec.maxValue
@@ -720,52 +789,76 @@ public object DeepCliProjectConfig {
         return null
     }
 
-    private fun canonical(spec: DeepCliProjectKeySpec, value: String): String = when (spec.kind) {
-        DeepCliProjectValueKind.BOOLEAN -> (parseBoolean(value) ?: false).toString()
-        DeepCliProjectValueKind.ENUM -> spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
-        DeepCliProjectValueKind.STRING_LIST ->
-            value.split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString(", ")
-        else -> value.trim()
-    }
+    private fun canonical(
+        spec: DeepCliProjectKeySpec,
+        value: String,
+    ): String =
+        when (spec.kind) {
+            DeepCliProjectValueKind.BOOLEAN -> {
+                (parseBoolean(value) ?: false).toString()
+            }
+
+            DeepCliProjectValueKind.ENUM -> {
+                spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
+            }
+
+            DeepCliProjectValueKind.STRING_LIST -> {
+                value
+                    .split(',')
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .joinToString(", ")
+            }
+
+            else -> {
+                value.trim()
+            }
+        }
 
     private fun quoteIfNeeded(value: String): String {
-        val needsQuote = value.isEmpty() || value != value.trim() ||
-            value.contains(DELIMITER) || value.contains(COMMENT) || value.contains(' ')
+        val needsQuote =
+            value.isEmpty() || value != value.trim() ||
+                value.contains(DELIMITER) || value.contains(COMMENT) || value.contains(' ')
         if (!needsQuote) return value
         return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
     }
 
-    private fun parseBoolean(value: String): Boolean? = when (value.trim().lowercase()) {
-        "true", "yes", "on", "1" -> true
-        "false", "no", "off", "0" -> false
-        else -> null
-    }
+    private fun parseBoolean(value: String): Boolean? =
+        when (value.trim().lowercase()) {
+            "true", "yes", "on", "1" -> true
+            "false", "no", "off", "0" -> false
+            else -> null
+        }
 
     private fun parseDurationMs(value: String): Long? {
-        val match = Regex("^([0-9]+(?:\\.[0-9]+)?)(ms|s|m|h|d)$")
-            .matchEntire(value.trim().lowercase()) ?: return null
+        val match =
+            Regex("^([0-9]+(?:\\.[0-9]+)?)(ms|s|m|h|d)$")
+                .matchEntire(value.trim().lowercase()) ?: return null
         val amount = match.groupValues[1].toDoubleOrNull() ?: return null
-        val factor = when (match.groupValues[2]) {
-            "ms" -> 1.0
-            "s" -> 1000.0
-            "m" -> 60000.0
-            "h" -> 3600000.0
-            else -> 86400000.0
-        }
+        val factor =
+            when (match.groupValues[2]) {
+                "ms" -> 1.0
+                "s" -> 1000.0
+                "m" -> 60000.0
+                "h" -> 3600000.0
+                else -> 86400000.0
+            }
         return (amount * factor).toLong()
     }
 
     private fun parseSizeBytes(value: String): Long? {
-        val match = Regex("^([0-9]+(?:\\.[0-9]+)?)(b|kb|mb|gb|tb)$")
-            .matchEntire(value.trim().lowercase()) ?: return null
+        val match =
+            Regex("^([0-9]+(?:\\.[0-9]+)?)(b|kb|mb|gb|tb)$")
+                .matchEntire(value.trim().lowercase()) ?: return null
         val amount = match.groupValues[1].toDoubleOrNull() ?: return null
-        val factor = when (match.groupValues[2]) {
-            "b" -> 1.0
-            "kb" -> 1024.0
-            "mb" -> 1024.0 * 1024.0
-            "gb" -> 1024.0 * 1024.0 * 1024.0
-            else -> 1024.0 * 1024.0 * 1024.0 * 1024.0
-        }
+        val factor =
+            when (match.groupValues[2]) {
+                "b" -> 1.0
+                "kb" -> 1024.0
+                "mb" -> 1024.0 * 1024.0
+                "gb" -> 1024.0 * 1024.0 * 1024.0
+                else -> 1024.0 * 1024.0 * 1024.0 * 1024.0
+            }
         return (amount * factor).toLong()
     }
 

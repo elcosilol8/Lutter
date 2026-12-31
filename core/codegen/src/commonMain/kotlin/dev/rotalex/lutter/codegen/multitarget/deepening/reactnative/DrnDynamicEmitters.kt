@@ -350,9 +350,18 @@ public object DrnRepeatEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "true"
-                    "never" -> "false"
-                    "bouncing" -> "true"
+                    "scrollable" -> {
+                        "true"
+                    }
+
+                    "never" -> {
+                        "false"
+                    }
+
+                    "bouncing" -> {
+                        "true"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

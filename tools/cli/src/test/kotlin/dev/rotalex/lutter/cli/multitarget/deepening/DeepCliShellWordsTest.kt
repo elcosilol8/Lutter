@@ -12,10 +12,11 @@ class DeepCliShellWordsTest {
     /** POSIX tokenizing honors quotes and escapes. */
     @Test
     fun posixTokenize() {
-        val words = DeepCliShellWords.tokenize(
-            "lutter generate --name 'my app' \"two words\" plain\\ space",
-            DeepCliShell.BASH,
-        )
+        val words =
+            DeepCliShellWords.tokenize(
+                "lutter generate --name 'my app' \"two words\" plain\\ space",
+                DeepCliShell.BASH,
+            )
         assertEquals(
             listOf("lutter", "generate", "--name", "my app", "two words", "plain space"),
             words,
@@ -78,10 +79,11 @@ class DeepCliShellWordsTest {
     /** Compound lines split on top level operators only. */
     @Test
     fun splitChain() {
-        val segments = DeepCliShellWords.splitChain(
-            "lutter validate && lutter generate --name 'a && b' | tee log ; echo done",
-            DeepCliShell.BASH,
-        )
+        val segments =
+            DeepCliShellWords.splitChain(
+                "lutter validate && lutter generate --name 'a && b' | tee log ; echo done",
+                DeepCliShell.BASH,
+            )
         assertEquals(4, segments.size)
         assertEquals("", segments[0].operatorBefore)
         assertEquals("&&", segments[1].operatorBefore)

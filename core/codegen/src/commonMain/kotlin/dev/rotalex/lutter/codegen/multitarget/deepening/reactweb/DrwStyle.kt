@@ -54,10 +54,12 @@ public object DrwStyle {
                 builder.append("}")
                 builder.toString()
             }
-            DrwStyleStrategy.INLINE ->
+
+            DrwStyleStrategy.INLINE -> {
                 declarations.joinToString(", ", "{{ ", " }}") {
                     inlineEntry(it)
                 }
+            }
         }
 
     private fun inlineEntry(declaration: String): String {
@@ -81,11 +83,17 @@ public object DrwStyle {
         ctx: DrwContext,
     ): String? =
         when (ctx.options.strategy) {
-            DrwStyleStrategy.CSS_MODULE ->
+            DrwStyleStrategy.CSS_MODULE -> {
                 "className={styles." + DrwNames.identifier(className) + "}"
-            DrwStyleStrategy.GLOBAL_CSS ->
+            }
+
+            DrwStyleStrategy.GLOBAL_CSS -> {
                 "className=" + DrwValues.stringLiteral(DrwNames.kebabCase(className))
-            DrwStyleStrategy.INLINE -> null
+            }
+
+            DrwStyleStrategy.INLINE -> {
+                null
+            }
         }
 
     /**

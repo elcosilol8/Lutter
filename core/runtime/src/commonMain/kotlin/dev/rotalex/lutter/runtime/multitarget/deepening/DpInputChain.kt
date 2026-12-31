@@ -80,48 +80,113 @@ public object DpKeymap {
     ): String? {
         val command = if (macStyle) event.meta else event.ctrl
         return when (event.kind) {
-            DpKeyKind.Enter -> "submit"
-            DpKeyKind.Escape -> "dismiss"
-            DpKeyKind.Tab -> if (event.shift) "focusPrevious" else "focusNext"
-            DpKeyKind.Backspace ->
+            DpKeyKind.Enter -> {
+                "submit"
+            }
+
+            DpKeyKind.Escape -> {
+                "dismiss"
+            }
+
+            DpKeyKind.Tab -> {
+                if (event.shift) "focusPrevious" else "focusNext"
+            }
+
+            DpKeyKind.Backspace -> {
                 when {
                     command -> "deleteToLineStart"
                     event.alt -> "deleteWordBackward"
                     else -> "deleteBackward"
                 }
-            DpKeyKind.Delete -> if (event.alt) "deleteWordForward" else "deleteForward"
-            DpKeyKind.ArrowLeft ->
+            }
+
+            DpKeyKind.Delete -> {
+                if (event.alt) "deleteWordForward" else "deleteForward"
+            }
+
+            DpKeyKind.ArrowLeft -> {
                 when {
                     command && macStyle -> "lineStart"
                     event.alt || command -> "wordLeft"
                     else -> "moveLeft"
                 }
-            DpKeyKind.ArrowRight ->
+            }
+
+            DpKeyKind.ArrowRight -> {
                 when {
                     command && macStyle -> "lineEnd"
                     event.alt || command -> "wordRight"
                     else -> "moveRight"
                 }
-            DpKeyKind.ArrowUp -> if (command) "documentStart" else "moveUp"
-            DpKeyKind.ArrowDown -> if (command) "documentEnd" else "moveDown"
-            DpKeyKind.Home -> "lineStart"
-            DpKeyKind.End -> "lineEnd"
-            DpKeyKind.PageUp -> "pageUp"
-            DpKeyKind.PageDown -> "pageDown"
-            DpKeyKind.Character ->
+            }
+
+            DpKeyKind.ArrowUp -> {
+                if (command) "documentStart" else "moveUp"
+            }
+
+            DpKeyKind.ArrowDown -> {
+                if (command) "documentEnd" else "moveDown"
+            }
+
+            DpKeyKind.Home -> {
+                "lineStart"
+            }
+
+            DpKeyKind.End -> {
+                "lineEnd"
+            }
+
+            DpKeyKind.PageUp -> {
+                "pageUp"
+            }
+
+            DpKeyKind.PageDown -> {
+                "pageDown"
+            }
+
+            DpKeyKind.Character -> {
                 when {
-                    command && event.character?.lowercaseChar() == 'a' -> "selectAll"
-                    command && event.character?.lowercaseChar() == 'z' ->
+                    command && event.character?.lowercaseChar() == 'a' -> {
+                        "selectAll"
+                    }
+
+                    command && event.character?.lowercaseChar() == 'z' -> {
                         if (event.shift) "redo" else "undo"
-                    command && event.character?.lowercaseChar() == 'y' -> "redo"
-                    command && event.character?.lowercaseChar() == 'c' -> "copy"
-                    command && event.character?.lowercaseChar() == 'x' -> "cut"
-                    command && event.character?.lowercaseChar() == 'v' -> "paste"
-                    command && event.character?.lowercaseChar() == 'f' -> "find"
-                    command && event.character?.lowercaseChar() == 's' -> "save"
-                    else -> null
+                    }
+
+                    command && event.character?.lowercaseChar() == 'y' -> {
+                        "redo"
+                    }
+
+                    command && event.character?.lowercaseChar() == 'c' -> {
+                        "copy"
+                    }
+
+                    command && event.character?.lowercaseChar() == 'x' -> {
+                        "cut"
+                    }
+
+                    command && event.character?.lowercaseChar() == 'v' -> {
+                        "paste"
+                    }
+
+                    command && event.character?.lowercaseChar() == 'f' -> {
+                        "find"
+                    }
+
+                    command && event.character?.lowercaseChar() == 's' -> {
+                        "save"
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 }
@@ -246,10 +311,12 @@ public object DpChainSolver {
                 leading = unit
                 between = unit
             }
+
             Style.SpreadInside -> {
                 between = if (members.size > 1) remaining / (members.size - 1) else 0.0
                 if (members.size == 1) leading = remaining * bias
             }
+
             Style.Packed -> {
                 leading = remaining * bias.coerceIn(0.0, 1.0)
             }

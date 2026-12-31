@@ -95,18 +95,34 @@ public object MtStateSchema {
 
     private fun sampleValue(field: MtStateField): MtValue =
         when (field.inferredType) {
-            "bool" -> MtValue.Bool(false)
-            "number" -> MtValue.Number(0.0)
-            "color" -> MtValue.Color(MtColors.BLACK)
-            "list" ->
+            "bool" -> {
+                MtValue.Bool(false)
+            }
+
+            "number" -> {
+                MtValue.Number(0.0)
+            }
+
+            "color" -> {
+                MtValue.Color(MtColors.BLACK)
+            }
+
+            "list" -> {
                 MtValue.ListValue(
                     listOf(
                         MtValue.MapValue(mapOf("name" to MtValue.Text("Item 1"))),
                         MtValue.MapValue(mapOf("name" to MtValue.Text("Item 2"))),
                     ),
                 )
-            "text" -> MtValue.Text(sampleText(field.path))
-            else -> MtValue.Text("")
+            }
+
+            "text" -> {
+                MtValue.Text(sampleText(field.path))
+            }
+
+            else -> {
+                MtValue.Text("")
+            }
         }
 
     private fun sampleText(path: String): String {

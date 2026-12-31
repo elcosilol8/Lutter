@@ -33,9 +33,15 @@ public class ProtoPreview(
         val diagnostics = mutableListOf<ProtoDiagnostic>()
         var next = state.copy(step = state.step + 1)
         when (event) {
-            is ProtoEvent.ActivateNode -> next = activateNode(next, event.nodeId, effects, diagnostics)
-            is ProtoEvent.FireEdge -> next = fireEdgeById(next, event.edgeId, effects, diagnostics)
-            is ProtoEvent.GoTo ->
+            is ProtoEvent.ActivateNode -> {
+                next = activateNode(next, event.nodeId, effects, diagnostics)
+            }
+
+            is ProtoEvent.FireEdge -> {
+                next = fireEdgeById(next, event.edgeId, effects, diagnostics)
+            }
+
+            is ProtoEvent.GoTo -> {
                 next =
                     navigate(
                         next,
@@ -47,11 +53,28 @@ public class ProtoPreview(
                         effects,
                         diagnostics,
                     )
-            is ProtoEvent.OpenRoute -> next = openRoute(next, event.route, effects, diagnostics)
-            ProtoEvent.Back -> next = goBack(next, ProtoValue.Null, effects)
-            is ProtoEvent.RunActions -> next = runActions(next, event.actions, effects, diagnostics)
-            is ProtoEvent.SetVariable -> next = setVariable(next, event.name, event.value, effects)
-            is ProtoEvent.AdvanceTime -> next = advanceTime(next, event.millis, effects, diagnostics)
+            }
+
+            is ProtoEvent.OpenRoute -> {
+                next = openRoute(next, event.route, effects, diagnostics)
+            }
+
+            ProtoEvent.Back -> {
+                next = goBack(next, ProtoValue.Null, effects)
+            }
+
+            is ProtoEvent.RunActions -> {
+                next = runActions(next, event.actions, effects, diagnostics)
+            }
+
+            is ProtoEvent.SetVariable -> {
+                next = setVariable(next, event.name, event.value, effects)
+            }
+
+            is ProtoEvent.AdvanceTime -> {
+                next = advanceTime(next, event.millis, effects, diagnostics)
+            }
+
             ProtoEvent.Restart -> {
                 next = initialState().copy(step = state.step + 1)
                 graph.entry()?.let {
@@ -284,16 +307,31 @@ public class ProtoPreview(
             )
         val stack =
             when (mode) {
-                ProtoNavMode.PUSH, ProtoNavMode.MODAL -> state.stack + entry
-                ProtoNavMode.REPLACE -> state.stack.dropLast(1) + entry
-                ProtoNavMode.RESET_TO -> listOf(entry)
-                ProtoNavMode.SINGLE_TOP ->
+                ProtoNavMode.PUSH, ProtoNavMode.MODAL -> {
+                    state.stack + entry
+                }
+
+                ProtoNavMode.REPLACE -> {
+                    state.stack.dropLast(1) + entry
+                }
+
+                ProtoNavMode.RESET_TO -> {
+                    listOf(entry)
+                }
+
+                ProtoNavMode.SINGLE_TOP -> {
                     if (from == screenId) state.stack.dropLast(1) + entry else state.stack + entry
+                }
+
                 ProtoNavMode.TAB -> {
                     val existing = state.stack.indexOfLast { it.screenId == screenId }
                     if (existing >= 0) state.stack.take(existing + 1) else listOf(entry)
                 }
-                ProtoNavMode.POP -> state.stack.dropLast(1).ifEmpty { listOf(entry) }
+
+                ProtoNavMode.POP -> {
+                    state.stack.dropLast(1).ifEmpty { listOf(entry) }
+                }
+
                 ProtoNavMode.POP_TO -> {
                     val existing = state.stack.indexOfLast { it.screenId == screenId }
                     if (existing >= 0) state.stack.take(existing + 1) else state.stack + entry
@@ -336,7 +374,7 @@ public class ProtoPreview(
         diagnostics: MutableList<ProtoDiagnostic>,
     ): ProtoState =
         when (action) {
-            is ProtoAction.Navigate ->
+            is ProtoAction.Navigate -> {
                 navigate(
                     state,
                     action.screenId,
@@ -347,10 +385,20 @@ public class ProtoPreview(
                     effects,
                     diagnostics,
                 )
-            is ProtoAction.Back -> goBack(state, action.result, effects)
-            is ProtoAction.SetVariable -> setVariable(state, action.name, action.value, effects)
-            is ProtoAction.ToggleVariable ->
+            }
+
+            is ProtoAction.Back -> {
+                goBack(state, action.result, effects)
+            }
+
+            is ProtoAction.SetVariable -> {
+                setVariable(state, action.name, action.value, effects)
+            }
+
+            is ProtoAction.ToggleVariable -> {
                 setVariable(state, action.name, ProtoValue.Bool(!state.variable(action.name).truthy()), effects)
+            }
+
             is ProtoAction.IncrementVariable -> {
                 val current = state.variable(action.name).asNumber() ?: 0.0
                 var updated = current + action.delta
@@ -358,23 +406,28 @@ public class ProtoPreview(
                 action.max?.let { updated = minOf(updated, it) }
                 setVariable(state, action.name, ProtoValue.Number(updated), effects)
             }
+
             is ProtoAction.AppendText -> {
                 val current = state.variable(action.name).display()
                 val joined = if (current.isEmpty()) action.text else current + action.separator + action.text
                 setVariable(state, action.name, ProtoValue.Text(joined), effects)
             }
+
             is ProtoAction.ShowMessage -> {
                 effects += ProtoEffect.Message(action.text)
                 state.copy(lastMessage = action.text)
             }
+
             is ProtoAction.OpenExternal -> {
                 effects += ProtoEffect.External(action.destination)
                 state
             }
+
             is ProtoAction.OpenDialog -> {
                 effects += ProtoEffect.DialogChanged(action.nodeId, true)
                 state.copy(dialogs = state.dialogs + action.nodeId)
             }
+
             ProtoAction.CloseDialog -> {
                 val dialog = state.dialogs.lastOrNull()
                 if (dialog == null) {
@@ -384,7 +437,8 @@ public class ProtoPreview(
                     state.copy(dialogs = state.dialogs.dropLast(1))
                 }
             }
-            is ProtoAction.SelectTab ->
+
+            is ProtoAction.SelectTab -> {
                 navigate(
                     state,
                     action.screenId,
@@ -395,14 +449,24 @@ public class ProtoPreview(
                     effects,
                     diagnostics,
                 )
-            is ProtoAction.Sequence -> runActions(state, action.actions, effects, diagnostics)
-            is ProtoAction.Conditional ->
+            }
+
+            is ProtoAction.Sequence -> {
+                runActions(state, action.actions, effects, diagnostics)
+            }
+
+            is ProtoAction.Conditional -> {
                 if (evaluateGuard(action.guard, state.variables)) {
                     runActions(state, action.thenActions, effects, diagnostics)
                 } else {
                     runActions(state, action.elseActions, effects, diagnostics)
                 }
-            is ProtoAction.Delay -> state.copy(simulatedMillis = state.simulatedMillis + action.millis.coerceAtLeast(0))
+            }
+
+            is ProtoAction.Delay -> {
+                state.copy(simulatedMillis = state.simulatedMillis + action.millis.coerceAtLeast(0))
+            }
+
             ProtoAction.ResetVariables -> {
                 var next = state
                 for ((name, value) in graph.initialVariables()) {
@@ -573,7 +637,7 @@ public sealed interface ProtoAssertion {
      */
     public fun check(state: ProtoState): String? =
         when (this) {
-            is OnScreen ->
+            is OnScreen -> {
                 if (state.currentScreenId() ==
                     screenId
                 ) {
@@ -581,7 +645,9 @@ public sealed interface ProtoAssertion {
                 } else {
                     "expected screen " + screenId + " but was " + state.currentScreenId()
                 }
-            is VariableEquals ->
+            }
+
+            is VariableEquals -> {
                 if (valuesEqual(state.variable(name), value)) {
                     null
                 } else {
@@ -590,7 +656,9 @@ public sealed interface ProtoAssertion {
                         " but was " +
                         state.variable(name).display()
                 }
-            is StackDepth ->
+            }
+
+            is StackDepth -> {
                 if (state.depth() ==
                     depth
                 ) {
@@ -598,8 +666,15 @@ public sealed interface ProtoAssertion {
                 } else {
                     "expected depth " + depth + " but was " + state.depth()
                 }
-            is GuardHolds -> if (evaluateGuard(guard, state.variables)) null else "guard did not hold: " + guard
-            Finished -> if (state.finished) null else "preview not finished"
+            }
+
+            is GuardHolds -> {
+                if (evaluateGuard(guard, state.variables)) null else "guard did not hold: " + guard
+            }
+
+            Finished -> {
+                if (state.finished) null else "preview not finished"
+            }
         }
 }
 
@@ -727,10 +802,22 @@ public fun deserializeProtoState(text: String): ProtoState {
     val dialogs = mutableListOf<String>()
     for (line in text.lines()) {
         when {
-            line.startsWith("step=") -> step = line.drop(5).toIntOrNull() ?: 0
-            line.startsWith("millis=") -> millis = line.drop(7).toLongOrNull() ?: 0
-            line.startsWith("tab=") -> tab = line.drop(4).ifEmpty { null }
-            line.startsWith("finished=") -> finished = line.drop(9) == "true"
+            line.startsWith("step=") -> {
+                step = line.drop(5).toIntOrNull() ?: 0
+            }
+
+            line.startsWith("millis=") -> {
+                millis = line.drop(7).toLongOrNull() ?: 0
+            }
+
+            line.startsWith("tab=") -> {
+                tab = line.drop(4).ifEmpty { null }
+            }
+
+            line.startsWith("finished=") -> {
+                finished = line.drop(9) == "true"
+            }
+
             line.startsWith("stack=") -> {
                 val parts = line.drop(6).split('|')
                 if (parts.isNotEmpty()) {
@@ -749,11 +836,15 @@ public fun deserializeProtoState(text: String): ProtoState {
                         )
                 }
             }
+
             line.startsWith("var=") -> {
                 val body = line.drop(4)
                 variables[urlDecode(body.substringBefore('='))] = decodeProtoValue(body.substringAfter('=', "z:"))
             }
-            line.startsWith("dialog=") -> dialogs += urlDecode(line.drop(7))
+
+            line.startsWith("dialog=") -> {
+                dialogs += urlDecode(line.drop(7))
+            }
         }
     }
     return ProtoState(

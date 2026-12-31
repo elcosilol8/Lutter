@@ -111,17 +111,45 @@ public class MtLayoutEngine(
         val inner = applySizeProps(node, constraints)
         val measured =
             when (node.kind) {
-                "Column", "List" -> measureLinear(node, inner, MtAxis.Vertical, direction)
-                "Row", "TopBar", "BottomBar", "Tabs" ->
+                "Column", "List" -> {
+                    measureLinear(node, inner, MtAxis.Vertical, direction)
+                }
+
+                "Row", "TopBar", "BottomBar", "Tabs" -> {
                     measureLinear(node, inner, MtAxis.Horizontal, direction)
-                "Box", "Badge" -> measureBox(node, inner, direction)
-                "Grid" -> measureGrid(node, inner, direction)
-                "Scroll" -> measureScroll(node, inner, direction)
-                "Card", "Dialog" -> measurePaddedColumn(node, inner, direction)
-                "Scaffold" -> measureScaffold(node, inner, direction)
-                "Text" -> measureText(node, inner)
-                "Button", "Chip", "Fab", "ListItem" -> measureControl(node, inner, direction)
-                else -> measureLeaf(node, inner, direction)
+                }
+
+                "Box", "Badge" -> {
+                    measureBox(node, inner, direction)
+                }
+
+                "Grid" -> {
+                    measureGrid(node, inner, direction)
+                }
+
+                "Scroll" -> {
+                    measureScroll(node, inner, direction)
+                }
+
+                "Card", "Dialog" -> {
+                    measurePaddedColumn(node, inner, direction)
+                }
+
+                "Scaffold" -> {
+                    measureScaffold(node, inner, direction)
+                }
+
+                "Text" -> {
+                    measureText(node, inner)
+                }
+
+                "Button", "Chip", "Fab", "ListItem" -> {
+                    measureControl(node, inner, direction)
+                }
+
+                else -> {
+                    measureLeaf(node, inner, direction)
+                }
             }
         val sized = finalizeSize(node, inner, measured)
         if (sized.size.width > constraints.maxWidth + 0.5 && constraints.hasBoundedWidth) {
@@ -184,11 +212,17 @@ public class MtLayoutEngine(
         if (aspect > 0.0) {
             size =
                 when {
-                    node.hasProp("width") || node.bool("fillMaxWidth") ->
+                    node.hasProp("width") || node.bool("fillMaxWidth") -> {
                         MtSize(size.width, size.width / aspect)
-                    node.hasProp("height") || node.bool("fillMaxHeight") ->
+                    }
+
+                    node.hasProp("height") || node.bool("fillMaxHeight") -> {
                         MtSize(size.height * aspect, size.height)
-                    else -> size
+                    }
+
+                    else -> {
+                        size
+                    }
                 }
         }
         val constrained = constraints.constrain(size)
@@ -297,11 +331,13 @@ public class MtLayoutEngine(
         val fillMain =
             (vertical && node.bool("fillMaxHeight")) ||
                 (!vertical && node.bool("fillMaxWidth")) ||
-                ((
-                    arrangement == MtArrangement.SpaceBetween ||
-                        arrangement == MtArrangement.SpaceAround ||
-                        arrangement == MtArrangement.SpaceEvenly
-                ) && maxMain != MT_UNBOUNDED) ||
+                (
+                    (
+                        arrangement == MtArrangement.SpaceBetween ||
+                            arrangement == MtArrangement.SpaceAround ||
+                            arrangement == MtArrangement.SpaceEvenly
+                    ) && maxMain != MT_UNBOUNDED
+                ) ||
                 node.kind in setOf("TopBar", "BottomBar", "Tabs", "List")
         val mainSize =
             when {
@@ -473,9 +509,18 @@ public class MtLayoutEngine(
     ): List<Double> {
         if (count == 0) return emptyList()
         return when (arrangement) {
-            MtArrangement.Start -> List(count) { it * gap }
-            MtArrangement.Center -> List(count) { leftover / 2.0 + it * gap }
-            MtArrangement.End -> List(count) { leftover + it * gap }
+            MtArrangement.Start -> {
+                List(count) { it * gap }
+            }
+
+            MtArrangement.Center -> {
+                List(count) { leftover / 2.0 + it * gap }
+            }
+
+            MtArrangement.End -> {
+                List(count) { leftover + it * gap }
+            }
+
             MtArrangement.SpaceBetween -> {
                 if (count == 1) {
                     listOf(0.0)
@@ -483,10 +528,12 @@ public class MtLayoutEngine(
                     List(count) { it * (gap + leftover / (count - 1)) }
                 }
             }
+
             MtArrangement.SpaceAround -> {
                 val unit = leftover / count
                 List(count) { unit / 2.0 + it * (gap + unit) }
             }
+
             MtArrangement.SpaceEvenly -> {
                 val unit = leftover / (count + 1)
                 List(count) { unit + it * (gap + unit) }
@@ -579,11 +626,21 @@ public class MtLayoutEngine(
         val minCell = node.number("minCellWidth", 0.0)
         val columns =
             when {
-                node.hasProp("columns") -> node.number("columns").toInt().coerceAtLeast(1)
-                minCell > 0.0 && inner.hasBoundedWidth ->
+                node.hasProp("columns") -> {
+                    node.number("columns").toInt().coerceAtLeast(1)
+                }
+
+                minCell > 0.0 && inner.hasBoundedWidth -> {
                     max(1, ((inner.maxWidth + gap) / (minCell + gap)).toInt())
-                inner.hasBoundedWidth -> MtWindowClasses.suggestedColumns(inner.maxWidth)
-                else -> max(1, children.size)
+                }
+
+                inner.hasBoundedWidth -> {
+                    MtWindowClasses.suggestedColumns(inner.maxWidth)
+                }
+
+                else -> {
+                    max(1, children.size)
+                }
             }
         val cellWidth =
             if (inner.hasBoundedWidth) {
@@ -904,26 +961,33 @@ public class MtLayoutEngine(
             }
         val intrinsic =
             when (node.kind) {
-                "Fab" ->
+                "Fab" -> {
                     MtSize(
                         max(node.spec.intrinsicWidth, labelWidth + iconWidth + padding.horizontal),
                         node.spec.intrinsicHeight,
                     )
-                "Chip" ->
+                }
+
+                "Chip" -> {
                     MtSize(
                         labelWidth + iconWidth + padding.horizontal,
                         max(node.spec.intrinsicHeight, textHeight + padding.vertical),
                     )
-                "ListItem" ->
+                }
+
+                "ListItem" -> {
                     MtSize(
                         if (constraints.hasBoundedWidth) constraints.maxWidth else labelWidth + 72.0,
                         max(node.spec.intrinsicHeight, textHeight + padding.vertical),
                     )
-                else ->
+                }
+
+                else -> {
                     MtSize(
                         labelWidth + iconWidth + padding.horizontal,
                         max(node.spec.intrinsicHeight, textHeight + padding.vertical),
                     )
+                }
             }
         val placedChildren =
             if (node.kind == "ListItem" && children.isNotEmpty()) {
@@ -972,12 +1036,14 @@ public class MtLayoutEngine(
     ): MtSize {
         val spec = node.spec
         return when (node.kind) {
-            "Spacer" ->
+            "Spacer" -> {
                 MtSize(
                     node.number("width", spec.intrinsicWidth),
                     node.number("height", spec.intrinsicHeight),
                 )
-            "Divider" ->
+            }
+
+            "Divider" -> {
                 if (node.text("axis") == "vertical") {
                     MtSize(node.number("thickness", 1.0), constraints.maxHeight.takeIf { it != MT_UNBOUNDED } ?: 0.0)
                 } else {
@@ -986,27 +1052,40 @@ public class MtLayoutEngine(
                         node.number("thickness", 1.0),
                     )
                 }
+            }
+
             "Image" -> {
                 val aspect = node.number("aspectRatio", 4.0 / 3.0)
                 val width = node.number("width", spec.intrinsicWidth)
                 MtSize(width, node.number("height", width / aspect))
             }
+
             "Icon" -> {
                 val size = node.number("size", spec.intrinsicWidth)
                 MtSize(size, size)
             }
+
             "Avatar" -> {
                 val size = node.number("size", spec.intrinsicWidth)
                 MtSize(size, size)
             }
-            "Switch" -> MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
-            "Checkbox" -> MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
-            "Slider" ->
+
+            "Switch" -> {
+                MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
+            }
+
+            "Checkbox" -> {
+                MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
+            }
+
+            "Slider" -> {
                 MtSize(
                     if (constraints.hasBoundedWidth) constraints.maxWidth else spec.intrinsicWidth,
                     spec.intrinsicHeight,
                 )
-            "Progress" ->
+            }
+
+            "Progress" -> {
                 if (node.text("variant") == "circular") {
                     val size = node.number("size", 40.0)
                     MtSize(size, size)
@@ -1016,7 +1095,9 @@ public class MtLayoutEngine(
                         node.number("thickness", spec.intrinsicHeight),
                     )
                 }
-            "TextField" ->
+            }
+
+            "TextField" -> {
                 MtSize(
                     if (node.bool("fillMaxWidth") && constraints.hasBoundedWidth) {
                         constraints.maxWidth
@@ -1029,12 +1110,17 @@ public class MtLayoutEngine(
                         spec.intrinsicHeight
                     },
                 )
+            }
+
             "Badge" -> {
                 val style = MtTextStyle.fromNode(node, 11.0)
                 val textWidth = textLayouter.measurer.measureWidth(node.text("text"), style)
                 MtSize(max(spec.intrinsicWidth, textWidth + 8.0), spec.intrinsicHeight)
             }
-            else -> MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
+
+            else -> {
+                MtSize(spec.intrinsicWidth, spec.intrinsicHeight)
+            }
         }
     }
 

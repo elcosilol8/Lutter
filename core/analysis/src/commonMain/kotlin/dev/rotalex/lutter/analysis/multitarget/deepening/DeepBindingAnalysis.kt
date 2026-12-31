@@ -53,12 +53,21 @@ public object DeepBindingAnalysis {
         out: MutableList<DeepBindingRead>,
     ) {
         when (value) {
-            is MtValue.Binding -> out.add(DeepBindingRead(entry, value.path, propName))
-            is MtValue.ListValue ->
+            is MtValue.Binding -> {
+                out.add(DeepBindingRead(entry, value.path, propName))
+            }
+
+            is MtValue.ListValue -> {
                 value.items.forEach { collectReads(entry, propName, it, out) }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values.forEach { collectReads(entry, propName, it, out) }
-            else -> Unit
+            }
+
+            else -> {
+                Unit
+            }
         }
     }
 

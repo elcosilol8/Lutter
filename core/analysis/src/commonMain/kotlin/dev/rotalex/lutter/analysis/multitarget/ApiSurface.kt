@@ -207,19 +207,50 @@ public data class ApiChange(
      */
     public fun migrationNote(): String =
         when (kind) {
-            ApiChangeKind.REMOVED -> "Remove usages of " + qualifiedName + " or migrate to its replacement."
-            ApiChangeKind.PARAMETER_ADDED_REQUIRED ->
+            ApiChangeKind.REMOVED -> {
+                "Remove usages of " + qualifiedName + " or migrate to its replacement."
+            }
+
+            ApiChangeKind.PARAMETER_ADDED_REQUIRED -> {
                 "Pass the new required parameter when calling " + qualifiedName +
                     "."
-            ApiChangeKind.PARAMETER_REMOVED -> "Drop the removed argument at call sites of " + qualifiedName + "."
-            ApiChangeKind.PARAMETER_TYPE_CHANGED -> "Convert arguments of " + qualifiedName + " to the new type."
-            ApiChangeKind.RETURN_TYPE_CHANGED -> "Adapt code consuming the result of " + qualifiedName + "."
-            ApiChangeKind.VISIBILITY_NARROWED -> qualifiedName + " is no longer accessible; use a public alternative."
-            ApiChangeKind.BECAME_FINAL -> "Stop subclassing or overriding " + qualifiedName + "."
-            ApiChangeKind.BECAME_ABSTRACT -> "Implement the new abstract member of " + qualifiedName + "."
-            ApiChangeKind.DEPRECATED -> "Plan migration away from " + qualifiedName + "."
-            ApiChangeKind.KIND_CHANGED -> "Rework usages of " + qualifiedName + " for its new kind."
-            else -> "Review usages of " + qualifiedName + "."
+            }
+
+            ApiChangeKind.PARAMETER_REMOVED -> {
+                "Drop the removed argument at call sites of " + qualifiedName + "."
+            }
+
+            ApiChangeKind.PARAMETER_TYPE_CHANGED -> {
+                "Convert arguments of " + qualifiedName + " to the new type."
+            }
+
+            ApiChangeKind.RETURN_TYPE_CHANGED -> {
+                "Adapt code consuming the result of " + qualifiedName + "."
+            }
+
+            ApiChangeKind.VISIBILITY_NARROWED -> {
+                qualifiedName + " is no longer accessible; use a public alternative."
+            }
+
+            ApiChangeKind.BECAME_FINAL -> {
+                "Stop subclassing or overriding " + qualifiedName + "."
+            }
+
+            ApiChangeKind.BECAME_ABSTRACT -> {
+                "Implement the new abstract member of " + qualifiedName + "."
+            }
+
+            ApiChangeKind.DEPRECATED -> {
+                "Plan migration away from " + qualifiedName + "."
+            }
+
+            ApiChangeKind.KIND_CHANGED -> {
+                "Rework usages of " + qualifiedName + " for its new kind."
+            }
+
+            else -> {
+                "Review usages of " + qualifiedName + "."
+            }
         }
 }
 
@@ -247,10 +278,13 @@ public data class ApiDiff(
     public fun requiredBump(): BumpKind =
         when {
             hasBreaking() -> BumpKind.MAJOR
+
             changes.any {
                 it.kind == ApiChangeKind.ADDED || it.kind == ApiChangeKind.PARAMETER_ADDED_OPTIONAL
             } -> BumpKind.MINOR
+
             changes.isNotEmpty() -> BumpKind.PATCH
+
             else -> BumpKind.NONE
         }
 
@@ -413,7 +447,7 @@ public object ApiDiffer {
                 val position = new.parameters.indexOf(parameter)
                 val renamed = old.parameters.getOrNull(position)
                 when {
-                    renamed != null && renamed.name !in newByName && renamed.type == parameter.type ->
+                    renamed != null && renamed.name !in newByName && renamed.type == parameter.type -> {
                         changes +=
                             ApiChange(
                                 name,
@@ -421,10 +455,15 @@ public object ApiDiffer {
                                 true,
                                 renamed.name + " -> " + parameter.name,
                             )
-                    parameter.hasDefault || parameter.isVararg ->
+                    }
+
+                    parameter.hasDefault || parameter.isVararg -> {
                         changes += ApiChange(name, ApiChangeKind.PARAMETER_ADDED_OPTIONAL, false, parameter.name)
-                    else ->
+                    }
+
+                    else -> {
                         changes += ApiChange(name, ApiChangeKind.PARAMETER_ADDED_REQUIRED, true, parameter.name)
+                    }
                 }
             } else if (before.type != parameter.type) {
                 val widening = isSubtypeName(before.type, parameter.type)

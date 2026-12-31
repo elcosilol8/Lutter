@@ -123,10 +123,12 @@ public object MtIds {
                     builder.append(ch.lowercaseChar())
                     previousWasLower = false
                 }
+
                 ch.isLetterOrDigit() -> {
                     builder.append(ch.lowercaseChar())
                     previousWasLower = ch.isLowerCase()
                 }
+
                 else -> {
                     if (builder.isNotEmpty() && builder.last() != '_') builder.append('_')
                     previousWasLower = false

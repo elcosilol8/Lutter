@@ -147,6 +147,7 @@ internal fun composeTypographyLines(
                 ctx.imports.add("androidx.compose.ui.unit.sp")
                 arguments.add("fontSize = " + composeFormatNumber(value.value) + ".sp")
             }
+
             is MtValue.MapValue -> {
                 ctx.imports.add("androidx.compose.material3.TextStyle")
                 val size = value.entries["fontSize"] as? MtValue.Number
@@ -172,7 +173,10 @@ internal fun composeTypographyLines(
                     if (expr != null) arguments.add("fontWeight = $expr")
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
     }
     val lines = mutableListOf<String>()
@@ -201,13 +205,20 @@ internal fun composeShapeLines(
         val role = composeShapeRole(composeUnscopedTokenName(tokenName)) ?: continue
         val radius =
             when (value) {
-                is MtValue.Number -> value.value
-                is MtValue.Text ->
+                is MtValue.Number -> {
+                    value.value
+                }
+
+                is MtValue.Text -> {
                     value.value
                         .removeSuffix("dp")
                         .trim()
                         .toDoubleOrNull()
-                else -> null
+                }
+
+                else -> {
+                    null
+                }
             } ?: continue
         shapes[role] = radius
     }
@@ -269,35 +280,44 @@ internal fun composeTokenDeclaration(
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             "val $property: Color = " + composeColorLiteral(argb)
         }
+
         ComposeTokenKind.SPACING, ComposeTokenKind.RADIUS -> {
             val number = (value as? MtValue.Number)?.value ?: return null
             ctx.imports.add("androidx.compose.ui.unit.Dp")
             ctx.imports.add("androidx.compose.ui.unit.dp")
             "val $property: Dp = " + composeFormatNumber(number) + ".dp"
         }
+
         ComposeTokenKind.FONT_SIZE -> {
             val number = (value as? MtValue.Number)?.value ?: return null
             ctx.imports.add("androidx.compose.ui.unit.TextUnit")
             ctx.imports.add("androidx.compose.ui.unit.sp")
             "val $property: TextUnit = " + composeFormatNumber(number) + ".sp"
         }
+
         ComposeTokenKind.TEXT -> {
             val text = (value as? MtValue.Text)?.value ?: return null
             "val $property: String = " + composeKotlinStringLiteral(text)
         }
+
         ComposeTokenKind.BOOLEAN -> {
             val bool = (value as? MtValue.Bool)?.value ?: return null
             "val $property: Boolean = $bool"
         }
+
         ComposeTokenKind.NUMBER -> {
             val number = (value as? MtValue.Number)?.value ?: return null
             "val $property: Double = " + composeFormatNumber(number) + ".0"
         }
+
         ComposeTokenKind.TYPOGRAPHY -> {
             val text = (value as? MtValue.Text)?.value ?: return null
             "val $property: String = " + composeKotlinStringLiteral(text)
         }
-        else -> null
+
+        else -> {
+            null
+        }
     }
 
 /** Theme wrapper composable selecting light or dark scheme. */

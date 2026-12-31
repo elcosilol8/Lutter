@@ -172,9 +172,15 @@ public object DfExpr {
             }
             if (inString) continue
             when (ch) {
-                '(', '[' -> depth++
-                ')', ']' -> depth--
-                '?' ->
+                '(', '[' -> {
+                    depth++
+                }
+
+                ')', ']' -> {
+                    depth--
+                }
+
+                '?' -> {
                     if (depth == 0 &&
                         question < 0 &&
                         source.getOrNull(index + 1) != '?' &&
@@ -182,7 +188,9 @@ public object DfExpr {
                     ) {
                         question = index
                     }
-                ':' ->
+                }
+
+                ':' -> {
                     if (depth == 0 && question >= 0) {
                         return Triple(
                             source.substring(0, question),
@@ -190,6 +198,7 @@ public object DfExpr {
                             source.substring(index + 1),
                         )
                     }
+                }
             }
         }
         return null
@@ -206,10 +215,18 @@ public object DfExpr {
         while (index <= source.length - operator.length) {
             val ch = source[index]
             when {
-                ch == '\'' && (index == 0 || source[index - 1] != '\\') ->
+                ch == '\'' && (index == 0 || source[index - 1] != '\\') -> {
                     inString = !inString
-                !inString && (ch == '(' || ch == '[') -> depth++
-                !inString && (ch == ')' || ch == ']') -> depth--
+                }
+
+                !inString && (ch == '(' || ch == '[') -> {
+                    depth++
+                }
+
+                !inString && (ch == ')' || ch == ']') -> {
+                    depth--
+                }
+
                 !inString &&
                     depth == 0 &&
                     index > 0 &&
@@ -238,19 +255,25 @@ public object DfExpr {
                     inString = !inString
                     current.append(ch)
                 }
+
                 !inString && (ch == '(' || ch == '[') -> {
                     depth++
                     current.append(ch)
                 }
+
                 !inString && (ch == ')' || ch == ']') -> {
                     depth--
                     current.append(ch)
                 }
+
                 !inString && ch == ',' && depth == 0 -> {
                     parts += current.toString().trim()
                     current = StringBuilder()
                 }
-                else -> current.append(ch)
+
+                else -> {
+                    current.append(ch)
+                }
             }
         }
         val tail = current.toString().trim()

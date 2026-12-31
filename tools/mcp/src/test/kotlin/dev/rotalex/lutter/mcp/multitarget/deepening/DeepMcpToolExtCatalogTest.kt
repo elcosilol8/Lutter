@@ -24,7 +24,13 @@ class DeepMcpToolExtCatalogTest {
     /** Entry ids are unique. */
     @Test
     fun idsAreUnique() {
-        assertEquals(DeepMcpToolExtCatalog.entries.size, DeepMcpToolExtCatalog.entries.map { it.id }.distinct().size)
+        assertEquals(
+            DeepMcpToolExtCatalog.entries.size,
+            DeepMcpToolExtCatalog.entries
+                .map { it.id }
+                .distinct()
+                .size,
+        )
     }
 
     /** Lookup by id returns the entry. */

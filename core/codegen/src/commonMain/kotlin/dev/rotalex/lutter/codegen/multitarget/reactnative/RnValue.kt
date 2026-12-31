@@ -21,29 +21,51 @@ internal object RnValue {
     ): TokenGroup {
         val lower = name.lowercase()
         return when {
-            value is MtValue.Color -> TokenGroup.COLORS
+            value is MtValue.Color -> {
+                TokenGroup.COLORS
+            }
+
             lower.startsWith("color") ||
                 lower.contains("surface") ||
                 lower.contains("primary") ||
                 lower.contains("secondary") ||
                 lower.contains("background") ||
-                (lower.contains("on") && lower.length > 2 && lower[2].isUpperCase()) -> TokenGroup.COLORS
+                (lower.contains("on") && lower.length > 2 && lower[2].isUpperCase()) -> {
+                TokenGroup.COLORS
+            }
+
             lower.startsWith("spacing") ||
                 lower.startsWith("space") ||
                 lower.startsWith("gap") ||
                 lower.startsWith("padding") ||
-                lower.startsWith("margin") -> TokenGroup.SPACING
+                lower.startsWith("margin") -> {
+                TokenGroup.SPACING
+            }
+
             lower.startsWith("font") ||
                 lower.startsWith("text") ||
                 lower.startsWith("type") ||
-                (lower.contains("size") && lower.contains("font")) -> TokenGroup.TYPOGRAPHY
+                (lower.contains("size") && lower.contains("font")) -> {
+                TokenGroup.TYPOGRAPHY
+            }
+
             lower.startsWith("radius") ||
                 lower.startsWith("corner") ||
-                lower.startsWith("shape") -> TokenGroup.RADII
-            lower.startsWith("elevation") || lower.startsWith("shadow") ->
+                lower.startsWith("shape") -> {
+                TokenGroup.RADII
+            }
+
+            lower.startsWith("elevation") || lower.startsWith("shadow") -> {
                 TokenGroup.ELEVATION
-            value is MtValue.Text && isHexColor(value.value) -> TokenGroup.COLORS
-            else -> TokenGroup.OTHER
+            }
+
+            value is MtValue.Text && isHexColor(value.value) -> {
+                TokenGroup.COLORS
+            }
+
+            else -> {
+                TokenGroup.OTHER
+            }
         }
     }
 
@@ -147,13 +169,18 @@ internal object RnValue {
             val optional = segment.endsWith("?")
             val cleaned = segment.removeSuffix("?")
             when {
-                cleaned.isNotEmpty() && cleaned.all { it.isDigit() } ->
+                cleaned.isNotEmpty() && cleaned.all { it.isDigit() } -> {
                     builder.append("[").append(cleaned).append("]")
+                }
+
                 RnNames.isIdentifier(cleaned) -> {
                     if (optional) builder.append("?")
                     builder.append(".").append(RnNames.avoidReserved(cleaned))
                 }
-                else -> builder.append(".").append(RnNames.camel(cleaned))
+
+                else -> {
+                    builder.append(".").append(RnNames.camel(cleaned))
+                }
             }
         }
         return builder.toString()
@@ -207,28 +234,45 @@ internal object RnValue {
     /** Numeric value of a prop, accepting numeric text as a fallback. */
     fun numberOrNull(value: MtValue?): Double? =
         when (value) {
-            is MtValue.Number -> value.value
-            is MtValue.Text ->
+            is MtValue.Number -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 value.value
                     .trim()
                     .removeSuffix("dp")
                     .removeSuffix("px")
                     .toDoubleOrNull()
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Boolean value of a prop, accepting common text forms. */
     fun boolOrNull(value: MtValue?): Boolean? =
         when (value) {
-            is MtValue.Bool -> value.value
-            is MtValue.Text ->
+            is MtValue.Bool -> {
+                value.value
+            }
+
+            is MtValue.Text -> {
                 when (value.value.trim().lowercase()) {
                     "true", "yes", "1" -> true
                     "false", "no", "0" -> false
                     else -> null
                 }
-            is MtValue.Number -> value.value != 0.0
-            else -> null
+            }
+
+            is MtValue.Number -> {
+                value.value != 0.0
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Text value of a prop when it is a literal string. */
@@ -240,16 +284,29 @@ internal object RnValue {
         params: Set<String> = emptySet(),
     ): String? =
         when (value) {
-            is MtValue.Color -> RnFormat.stringLiteral(colorString(value.argb))
-            is MtValue.TokenRef -> tokenExpr(value.name)
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                RnFormat.stringLiteral(colorString(value.argb))
+            }
+
+            is MtValue.TokenRef -> {
+                tokenExpr(value.name)
+            }
+
+            is MtValue.Text -> {
                 if (isHexColor(value.value)) {
                     RnFormat.stringLiteral(normalizeHexColor(value.value))
                 } else {
                     RnFormat.stringLiteral(value.value)
                 }
-            is MtValue.Binding -> bindingExpr(value.path, params)
-            else -> null
+            }
+
+            is MtValue.Binding -> {
+                bindingExpr(value.path, params)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Dimension expression: number, percent text, token or binding. */
@@ -258,7 +315,10 @@ internal object RnValue {
         params: Set<String> = emptySet(),
     ): String? =
         when (value) {
-            is MtValue.Number -> RnFormat.number(value.value)
+            is MtValue.Number -> {
+                RnFormat.number(value.value)
+            }
+
             is MtValue.Text -> {
                 val trimmed = value.value.trim()
                 when {
@@ -268,9 +328,18 @@ internal object RnValue {
                     else -> numberOrNull(value)?.let { RnFormat.number(it) }
                 }
             }
-            is MtValue.TokenRef -> tokenExpr(value.name)
-            is MtValue.Binding -> bindingExpr(value.path, params)
-            else -> null
+
+            is MtValue.TokenRef -> {
+                tokenExpr(value.name)
+            }
+
+            is MtValue.Binding -> {
+                bindingExpr(value.path, params)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** JSX inner content for a text-like prop. */
@@ -292,24 +361,45 @@ internal object RnValue {
         params: Set<String> = emptySet(),
     ): String =
         when (value) {
-            is MtValue.Bool -> if (value.value) "true" else "false"
+            is MtValue.Bool -> {
+                if (value.value) "true" else "false"
+            }
+
             is MtValue.Text -> {
                 val trimmed = value.value.trim()
                 when {
-                    trimmed == "true" || trimmed == "false" -> trimmed
-                    trimmed.startsWith("!") ->
+                    trimmed == "true" || trimmed == "false" -> {
+                        trimmed
+                    }
+
+                    trimmed.startsWith("!") -> {
                         "!" + bindingExpr(trimmed.removePrefix("!"), params)
+                    }
+
                     trimmed.contains("==") ||
                         trimmed.contains("!=") ||
                         trimmed.contains(">=") ||
-                        trimmed.contains("<=") ->
+                        trimmed.contains("<=") -> {
                         sanitizeComparison(trimmed, params)
-                    else -> bindingExpr(trimmed, params)
+                    }
+
+                    else -> {
+                        bindingExpr(trimmed, params)
+                    }
                 }
             }
-            is MtValue.Binding -> bindingExpr(value.path, params)
-            null, MtValue.Null -> "true"
-            else -> expr(value, params)
+
+            is MtValue.Binding -> {
+                bindingExpr(value.path, params)
+            }
+
+            null, MtValue.Null -> {
+                "true"
+            }
+
+            else -> {
+                expr(value, params)
+            }
         }
 
     /** Sanitizes a simple comparison written as text. */
@@ -331,11 +421,21 @@ internal object RnValue {
                     }
                 val rightExpr =
                     when {
-                        right.toDoubleOrNull() != null -> right
-                        right == "true" || right == "false" || right == "null" -> right
-                        right.startsWith("'") || right.startsWith("\"") ->
+                        right.toDoubleOrNull() != null -> {
+                            right
+                        }
+
+                        right == "true" || right == "false" || right == "null" -> {
+                            right
+                        }
+
+                        right.startsWith("'") || right.startsWith("\"") -> {
                             RnFormat.stringLiteral(right.trim('\'', '"'))
-                        else -> bindingExpr(right, params)
+                        }
+
+                        else -> {
+                            bindingExpr(right, params)
+                        }
                     }
                 val jsOperator =
                     if (operator == "==") {

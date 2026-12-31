@@ -88,10 +88,12 @@ public class DpSpring(
                         b * kotlin.math.sin(damped * t)
                 )
             }
+
             isCriticallyDamped -> {
                 val envelope = kotlin.math.exp(-w * t)
                 envelope * (displacement + (velocity + w * displacement) * t)
             }
+
             else -> {
                 val root = w * kotlin.math.sqrt(zeta * zeta - 1.0)
                 val r1 = -zeta * w + root

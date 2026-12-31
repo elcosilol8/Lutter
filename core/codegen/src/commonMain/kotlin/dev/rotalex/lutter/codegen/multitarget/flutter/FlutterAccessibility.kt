@@ -113,6 +113,7 @@ public object FlutterAccessibility {
                     )
                 }
             }
+
             "Image" -> {
                 if (node.textOrNull("contentDescription") == null &&
                     node.boolPropOrNull("excludeSemantics") != true
@@ -125,6 +126,7 @@ public object FlutterAccessibility {
                     )
                 }
             }
+
             "Button", "Fab", "Chip" -> {
                 val hasLabel =
                     node.textOrNull("text") != null ||
@@ -140,6 +142,7 @@ public object FlutterAccessibility {
                     )
                 }
             }
+
             "TextField" -> {
                 if (node.textOrNull("label") == null &&
                     node.textOrNull("placeholder") == null
@@ -151,6 +154,7 @@ public object FlutterAccessibility {
                     )
                 }
             }
+
             "Text" -> {
                 val size = node.numberPropOrNull("fontSize")
                 if (size != null && size < MIN_TEXT_SIZE) {
@@ -178,7 +182,10 @@ public object FlutterAccessibility {
                     }
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         if (isTappable(node)) {
             val width = node.numberPropOrNull("width")
@@ -212,13 +219,17 @@ public object FlutterAccessibility {
         document: MtDocument,
     ): Long? =
         when (value) {
-            is MtValue.TokenRef ->
+            is MtValue.TokenRef -> {
                 document.theme.tokens.entries
                     .firstOrNull {
                         FlutterColors.normalizeTokenName(it.key) ==
                             FlutterColors.normalizeTokenName(value.name)
                     }?.let { FlutterThemeGenerator.colorArgb(it.value) }
-            else -> FlutterThemeGenerator.colorArgb(value)
+            }
+
+            else -> {
+                FlutterThemeGenerator.colorArgb(value)
+            }
         }
 
     /**

@@ -8,10 +8,10 @@ internal class ComposeImportCollector {
     private val imports = linkedSetOf<String>()
 
     /**
- * Deterministic source writer and import collection for generated Compose code.
- *
- * Adds one or more fully qualified imports.
- */
+     * Deterministic source writer and import collection for generated Compose code.
+     *
+     * Adds one or more fully qualified imports.
+     */
     fun add(vararg values: String) {
         for (value in values) if (value.isNotBlank()) imports.add(value)
     }

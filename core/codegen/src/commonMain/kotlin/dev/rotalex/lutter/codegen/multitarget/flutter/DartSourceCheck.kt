@@ -60,26 +60,42 @@ public object DartSourceCheck {
                         inString = null
                     }
                 }
-                inLineComment -> Unit
+
+                inLineComment -> {
+                    Unit
+                }
+
                 inBlockComment -> {
                     if (ch == '*' && next == '/') {
                         inBlockComment = false
                         index++
                     }
                 }
+
                 inString != null -> {
                     when {
                         ch == '\\' -> index++
                         ch == inString -> inString = null
                     }
                 }
-                ch == '/' && next == '/' -> inLineComment = true
+
+                ch == '/' && next == '/' -> {
+                    inLineComment = true
+                }
+
                 ch == '/' && next == '*' -> {
                     inBlockComment = true
                     index++
                 }
-                ch == '\'' || ch == '"' -> inString = ch
-                ch == '(' || ch == '[' || ch == '{' -> stack += ch to line
+
+                ch == '\'' || ch == '"' -> {
+                    inString = ch
+                }
+
+                ch == '(' || ch == '[' || ch == '{' -> {
+                    stack += ch to line
+                }
+
                 ch == ')' || ch == ']' || ch == '}' -> {
                     val expected =
                         when (ch) {

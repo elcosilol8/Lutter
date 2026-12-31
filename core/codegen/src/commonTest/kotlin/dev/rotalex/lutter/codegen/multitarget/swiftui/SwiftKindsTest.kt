@@ -19,96 +19,149 @@ object SwiftKindFixtures {
         val text = MtNode(MtId("label"), "Text", listOf(MtProp("text", MtValue.Text("Hello"))))
         val props =
             when (kind) {
-                "Text" -> listOf(MtProp("text", MtValue.Text("Hello")))
-                "Button" ->
+                "Text" -> {
+                    listOf(MtProp("text", MtValue.Text("Hello")))
+                }
+
+                "Button" -> {
                     listOf(
                         MtProp("text", MtValue.Text("Save")),
                         MtProp("onClick", MtValue.Text("save")),
                     )
-                "Image" ->
+                }
+
+                "Image" -> {
                     listOf(
                         MtProp("src", MtValue.Text("https:example.com/a.png")),
                         MtProp("alt", MtValue.Text("A picture")),
                     )
-                "Icon" ->
+                }
+
+                "Icon" -> {
                     listOf(
                         MtProp("icon", MtValue.Text("home")),
                         MtProp("contentDescription", MtValue.Text("Home")),
                     )
-                "TextField" ->
+                }
+
+                "TextField" -> {
                     listOf(
                         MtProp("label", MtValue.Text("Email")),
                         MtProp("placeholder", MtValue.Text("you@example.com")),
                         MtProp("inputType", MtValue.Text("email")),
                     )
-                "Switch", "Checkbox" ->
+                }
+
+                "Switch", "Checkbox" -> {
                     listOf(
                         MtProp("label", MtValue.Text("Notifications")),
                         MtProp("checked", MtValue.Bool(true)),
                     )
-                "Slider" ->
+                }
+
+                "Slider" -> {
                     listOf(
                         MtProp("label", MtValue.Text("Volume")),
                         MtProp("value", MtValue.Number(40.0)),
                         MtProp("min", MtValue.Number(0.0)),
                         MtProp("max", MtValue.Number(100.0)),
                     )
-                "ListItem" ->
+                }
+
+                "ListItem" -> {
                     listOf(
                         MtProp("text", MtValue.Text("Row title")),
                         MtProp("supportingText", MtValue.Text("Row detail")),
                         MtProp("route", MtValue.Text("home")),
                     )
-                "TopBar" -> listOf(MtProp("title", MtValue.Text("Home")))
-                "Chip" ->
+                }
+
+                "TopBar" -> {
+                    listOf(MtProp("title", MtValue.Text("Home")))
+                }
+
+                "Chip" -> {
                     listOf(
                         MtProp("label", MtValue.Text("Filter")),
                         MtProp("selected", MtValue.Bool(true)),
                         MtProp("onClick", MtValue.Text("toggleFilter")),
                     )
-                "Fab" ->
+                }
+
+                "Fab" -> {
                     listOf(
                         MtProp("icon", MtValue.Text("plus")),
                         MtProp("label", MtValue.Text("Create")),
                         MtProp("onClick", MtValue.Text("create")),
                     )
-                "Dialog" ->
+                }
+
+                "Dialog" -> {
                     listOf(
                         MtProp("title", MtValue.Text("Confirm")),
                         MtProp("text", MtValue.Text("Are you sure?")),
                         MtProp("triggerLabel", MtValue.Text("Open")),
                     )
-                "Progress" ->
+                }
+
+                "Progress" -> {
                     listOf(
                         MtProp("value", MtValue.Number(0.5)),
                         MtProp("label", MtValue.Text("Loading")),
                     )
-                "Avatar" -> listOf(MtProp("label", MtValue.Text("Ada Lovelace")))
-                "Badge" -> listOf(MtProp("value", MtValue.Number(3.0)))
-                "Grid" -> listOf(MtProp("columns", MtValue.Number(2.0)))
-                "ComponentInstance" ->
+                }
+
+                "Avatar" -> {
+                    listOf(MtProp("label", MtValue.Text("Ada Lovelace")))
+                }
+
+                "Badge" -> {
+                    listOf(MtProp("value", MtValue.Number(3.0)))
+                }
+
+                "Grid" -> {
+                    listOf(MtProp("columns", MtValue.Number(2.0)))
+                }
+
+                "ComponentInstance" -> {
                     listOf(
                         MtProp("component", MtValue.Text("GreetingCard")),
                         MtProp("title", MtValue.Text("Hello")),
                     )
-                "Conditional" ->
+                }
+
+                "Conditional" -> {
                     listOf(
                         MtProp("condition", MtValue.Binding("user.isAdmin")),
                     )
-                "Repeat" ->
+                }
+
+                "Repeat" -> {
                     listOf(
                         MtProp("items", MtValue.Binding("items")),
                         MtProp("itemVar", MtValue.Text("item")),
                     )
-                "Column", "Row" -> listOf(MtProp("gap", MtValue.Number(8.0)))
-                else -> emptyList()
+                }
+
+                "Column", "Row" -> {
+                    listOf(MtProp("gap", MtValue.Number(8.0)))
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         val children =
             when (kind) {
-                "Column", "Row", "Box", "Card", "Scroll", "Grid", "Conditional", "Repeat" ->
+                "Column", "Row", "Box", "Card", "Scroll", "Grid", "Conditional", "Repeat" -> {
                     listOf(text)
-                "List" -> listOf(node("ListItem"))
-                "Tabs" ->
+                }
+
+                "List" -> {
+                    listOf(node("ListItem"))
+                }
+
+                "Tabs" -> {
                     listOf(
                         MtNode(
                             MtId("tab-home"),
@@ -129,7 +182,9 @@ object SwiftKindFixtures {
                             listOf(text),
                         ),
                     )
-                "BottomBar" ->
+                }
+
+                "BottomBar" -> {
                     listOf(
                         MtNode(
                             MtId("nav-home"),
@@ -141,7 +196,9 @@ object SwiftKindFixtures {
                             ),
                         ),
                     )
-                "Scaffold" ->
+                }
+
+                "Scaffold" -> {
                     listOf(
                         MtNode(MtId("bar"), "TopBar", listOf(MtProp("title", MtValue.Text("Home"))), slot = "topBar"),
                         text.copy(slot = "content"),
@@ -153,7 +210,9 @@ object SwiftKindFixtures {
                             slot = "fab",
                         ),
                     )
-                "Dialog" ->
+                }
+
+                "Dialog" -> {
                     listOf(
                         MtNode(
                             MtId("confirm"),
@@ -165,7 +224,11 @@ object SwiftKindFixtures {
                             slot = "actions",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         return MtNode(MtId("node-" + kind.lowercase()), kind, props, children)
     }

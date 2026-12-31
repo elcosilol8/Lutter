@@ -61,8 +61,14 @@ public object HtmlEscaping {
                 ch.isLetterOrDigit() || ch == '-' || ch == '_' -> {
                     if (index == 0 && ch.isDigit()) out.append('\\').append(ch) else out.append(ch)
                 }
-                ch.code >= 0x80 -> out.append(ch)
-                else -> out.append('\\').append(ch)
+
+                ch.code >= 0x80 -> {
+                    out.append(ch)
+                }
+
+                else -> {
+                    out.append('\\').append(ch)
+                }
             }
         }
         return if (out.isEmpty()) "mt" else out.toString()
@@ -73,15 +79,42 @@ public object HtmlEscaping {
         val out = StringBuilder(value.length + 8)
         for (ch in value) {
             when (ch) {
-                '\'' -> out.append("\\'")
-                '"' -> out.append("\\\"")
-                '\\' -> out.append("\\\\")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
-                '<' -> out.append("\\x3c")
-                '>' -> out.append("\\x3e")
-                '&' -> out.append("\\x26")
+                '\'' -> {
+                    out.append("\\'")
+                }
+
+                '"' -> {
+                    out.append("\\\"")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
+                '<' -> {
+                    out.append("\\x3c")
+                }
+
+                '>' -> {
+                    out.append("\\x3e")
+                }
+
+                '&' -> {
+                    out.append("\\x26")
+                }
+
                 else -> {
                     if (ch.code < 0x20 || ch.code == 0x2028 || ch.code == 0x2029) {
                         out.append("\\u").append(ch.code.toString(16).padStart(4, '0'))
@@ -157,6 +190,7 @@ public object HtmlEscaping {
                     out.append(ch)
                     lastDash = false
                 }
+
                 !lastDash -> {
                     out.append('-')
                     lastDash = true
@@ -185,10 +219,14 @@ public object HtmlEscaping {
                     if (index > 0 && out.isNotEmpty() && out.last() != '-') out.append('-')
                     out.append(ch.lowercaseChar())
                 }
+
                 ch == '_' || ch == ' ' || ch == '.' -> {
                     if (out.isNotEmpty() && out.last() != '-') out.append('-')
                 }
-                else -> out.append(ch.lowercaseChar())
+
+                else -> {
+                    out.append(ch.lowercaseChar())
+                }
             }
         }
         while (out.isNotEmpty() && out.last() == '-') out.deleteAt(out.length - 1)
@@ -222,12 +260,30 @@ public object HtmlEscaping {
         val out = StringBuilder(value.length + 8)
         for (ch in value) {
             when (ch) {
-                '"' -> out.append("\\\"")
-                '\\' -> out.append("\\\\")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
-                '\b' -> out.append("\\b")
+                '"' -> {
+                    out.append("\\\"")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
+                '\b' -> {
+                    out.append("\\b")
+                }
+
                 else -> {
                     if (ch.code < 0x20) {
                         out.append("\\u").append(ch.code.toString(16).padStart(4, '0'))

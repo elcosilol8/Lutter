@@ -20,14 +20,33 @@ internal object RnStories {
     fun controlFor(param: MtParam): String {
         val type = param.type.trim().lowercase()
         return when {
-            type in setOf("bool", "boolean") -> "boolean"
-            type in setOf("int", "integer", "long", "double", "float", "number") ->
+            type in setOf("bool", "boolean") -> {
+                "boolean"
+            }
+
+            type in setOf("int", "integer", "long", "double", "float", "number") -> {
                 "number"
-            type == "color" -> "color"
-            type.startsWith("list") || type.endsWith("[]") -> "object"
-            type.startsWith("map") -> "object"
-            type.contains("->") -> "action"
-            else -> "text"
+            }
+
+            type == "color" -> {
+                "color"
+            }
+
+            type.startsWith("list") || type.endsWith("[]") -> {
+                "object"
+            }
+
+            type.startsWith("map") -> {
+                "object"
+            }
+
+            type.contains("->") -> {
+                "action"
+            }
+
+            else -> {
+                "text"
+            }
         }
     }
 

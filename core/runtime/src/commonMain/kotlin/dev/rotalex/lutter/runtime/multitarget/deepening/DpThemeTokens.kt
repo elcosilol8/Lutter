@@ -178,7 +178,10 @@ public class DpThemeScope(
         val token = raw(name, variant) ?: return null
         val result =
             when (token) {
-                is DpToken.Alias -> resolveInternal(token.target, variant, visiting)
+                is DpToken.Alias -> {
+                    resolveInternal(token.target, variant, visiting)
+                }
+
                 is DpToken.DerivedColor -> {
                     val base = resolveInternal(token.base, variant, visiting)
                     val baseColor = (base as? DpToken.ColorValue)?.color
@@ -195,6 +198,7 @@ public class DpThemeScope(
                         )
                     }
                 }
+
                 is DpToken.ScaledDimension -> {
                     val base = resolveInternal(token.base, variant, visiting)
                     val baseDp =
@@ -206,7 +210,10 @@ public class DpThemeScope(
                         DpToken.DimensionValue(baseDp * token.factor + token.offset)
                     }
                 }
-                else -> token
+
+                else -> {
+                    token
+                }
             }
         visiting.remove(name)
         return result
@@ -299,17 +306,22 @@ public class DpThemeScope(
                         problems += "Token $name is part of an alias cycle"
                     }
                 }
+
                 is DpToken.DerivedColor -> {
                     if (resolve(name, variant) == null) {
                         problems += "Token $name derives from unresolvable ${rawToken.base}"
                     }
                 }
+
                 is DpToken.ScaledDimension -> {
                     if (resolve(name, variant) == null) {
                         problems += "Token $name scales unresolvable ${rawToken.base}"
                     }
                 }
-                else -> Unit
+
+                else -> {
+                    Unit
+                }
             }
         }
         return problems
@@ -358,7 +370,7 @@ public object DpTokenCodec {
         kind: DpTokenKind,
     ): DpToken? =
         when (value) {
-            is MtValue.Color ->
+            is MtValue.Color -> {
                 DpToken.ColorValue(
                     MtColor(
                         alpha = ((value.argb shr 24) and 0xFF).toInt(),
@@ -367,15 +379,27 @@ public object DpTokenCodec {
                         blue = (value.argb and 0xFF).toInt(),
                     ),
                 )
-            is MtValue.Number ->
+            }
+
+            is MtValue.Number -> {
                 when (kind) {
                     DpTokenKind.Dimension -> DpToken.DimensionValue(value.value)
                     DpTokenKind.Duration -> DpToken.DurationValue(value.value.toLong())
                     else -> DpToken.NumberValue(value.value)
                 }
-            is MtValue.Text -> DpToken.TextValue(value.value)
-            is MtValue.TokenRef -> DpToken.Alias(value.name)
-            else -> null
+            }
+
+            is MtValue.Text -> {
+                DpToken.TextValue(value.value)
+            }
+
+            is MtValue.TokenRef -> {
+                DpToken.Alias(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 }
 

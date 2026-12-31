@@ -47,33 +47,44 @@ internal fun composeSizeParts(
 ) {
     val fillWidth = node.prop("fillMaxWidth")
     when (fillWidth) {
-        is MtValue.Bool ->
+        is MtValue.Bool -> {
             if (fillWidth.value) {
                 ctx.imports.add("androidx.compose.foundation.layout.fillMaxWidth")
                 parts.add("fillMaxWidth()")
             }
+        }
+
         is MtValue.Number -> {
             ctx.imports.add("androidx.compose.foundation.layout.fillMaxWidth")
             parts.add("fillMaxWidth(" + composeFloatLiteral(fillWidth.value.coerceIn(0.0, 1.0)) + ")")
         }
+
         is MtValue.Binding -> {
             ctx.imports.add("androidx.compose.foundation.layout.fillMaxWidth")
             parts.add("fillMaxWidth(if (" + composeBindingExpr(fillWidth.path, ctx) + ") 1f else 0f)")
         }
-        else -> Unit
+
+        else -> {
+            Unit
+        }
     }
     val fillHeight = node.prop("fillMaxHeight")
     when (fillHeight) {
-        is MtValue.Bool ->
+        is MtValue.Bool -> {
             if (fillHeight.value) {
                 ctx.imports.add("androidx.compose.foundation.layout.fillMaxHeight")
                 parts.add("fillMaxHeight()")
             }
+        }
+
         is MtValue.Number -> {
             ctx.imports.add("androidx.compose.foundation.layout.fillMaxHeight")
             parts.add("fillMaxHeight(" + composeFloatLiteral(fillHeight.value.coerceIn(0.0, 1.0)) + ")")
         }
-        else -> Unit
+
+        else -> {
+            Unit
+        }
     }
     val width = composeDpExpr(node, ctx, "width")
     if (width != null) {
@@ -151,28 +162,54 @@ internal fun composeInsetsValueExpr(
     ctx: ComposeEmitContext,
 ): String? =
     when (value) {
-        is MtValue.Number -> composeDpValueExpr(value, ctx)
-        is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-        is MtValue.Binding -> composeBindingExpr(value.path, ctx)
+        is MtValue.Number -> {
+            composeDpValueExpr(value, ctx)
+        }
+
+        is MtValue.TokenRef -> {
+            composeTokenExpr(value.name, ctx)
+        }
+
+        is MtValue.Binding -> {
+            composeBindingExpr(value.path, ctx)
+        }
+
         is MtValue.ListValue -> {
             val items = value.items.map { composeDpValueExpr(it, ctx) }
             when (items.size) {
-                0 -> null
-                1 -> items[0]
-                2 -> "horizontal = " + items[0] + ", vertical = " + items[1]
-                else ->
+                0 -> {
+                    null
+                }
+
+                1 -> {
+                    items[0]
+                }
+
+                2 -> {
+                    "horizontal = " + items[0] + ", vertical = " + items[1]
+                }
+
+                else -> {
                     "start = " + items[0] + ", top = " + items[1] +
                         ", end = " + items.getOrElse(2) { items[0] } +
                         ", bottom = " + items.getOrElse(3) { items[1] }
+                }
             }
         }
+
         is MtValue.MapValue -> {
             val sides = listOf("start", "left", "top", "end", "right", "bottom", "horizontal", "vertical", "all")
             val present = sides.filter { value.entries.containsKey(it) }
             when {
-                present.isEmpty() -> null
-                present == listOf("all") -> composeDpValueExpr(value.entries.getValue("all"), ctx)
-                else ->
+                present.isEmpty() -> {
+                    null
+                }
+
+                present == listOf("all") -> {
+                    composeDpValueExpr(value.entries.getValue("all"), ctx)
+                }
+
+                else -> {
                     present.joinToString(", ") { side ->
                         val mapped =
                             when (side) {
@@ -182,8 +219,10 @@ internal fun composeInsetsValueExpr(
                             }
                         mapped + " = " + composeDpValueExpr(value.entries.getValue(side), ctx)
                     }
+                }
             }
         }
+
         is MtValue.Text -> {
             val numeric =
                 value.value
@@ -196,7 +235,10 @@ internal fun composeInsetsValueExpr(
                 composeTokenExpr(value.value, ctx)
             }
         }
-        else -> null
+
+        else -> {
+            null
+        }
     }
 
 /** Shape expression from corner radius or shape variant properties. */
@@ -211,15 +253,18 @@ internal fun composeShapeExpr(
                 ctx.imports.add("androidx.compose.foundation.shape.CircleShape")
                 "CircleShape"
             }
+
             "rectangle", "rect", "none" -> {
                 ctx.imports.add("androidx.compose.ui.graphics.RectangleShape")
                 "RectangleShape"
             }
-            else ->
+
+            else -> {
                 composeShapeRole(variant)?.let { role ->
                     ctx.imports.add("androidx.compose.material3.MaterialTheme")
                     "MaterialTheme.shapes.$role"
                 }
+            }
         }
     }
     val radius = composeDpExpr(node, ctx, "cornerRadius", "radius") ?: return null

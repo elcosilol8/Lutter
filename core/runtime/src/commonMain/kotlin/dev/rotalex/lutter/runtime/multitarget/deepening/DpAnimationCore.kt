@@ -72,10 +72,14 @@ public data class DpTween<T>(
         val cycle = local / durationMs
         val within = (local % durationMs).toDouble() / durationMs
         return when (repeatMode) {
-            DpRepeatMode.Once -> minOf(1.0, local.toDouble() / durationMs)
+            DpRepeatMode.Once -> {
+                minOf(1.0, local.toDouble() / durationMs)
+            }
+
             DpRepeatMode.Restart -> {
                 if (cycle >= repeatCount) 1.0 else within
             }
+
             DpRepeatMode.Reverse -> {
                 if (cycle >= repeatCount) {
                     if (repeatCount % 2 == 0) 0.0 else 1.0
@@ -85,9 +89,14 @@ public data class DpTween<T>(
                     1.0 - within
                 }
             }
-            DpRepeatMode.Infinite -> within
-            DpRepeatMode.InfiniteReverse ->
+
+            DpRepeatMode.Infinite -> {
+                within
+            }
+
+            DpRepeatMode.InfiniteReverse -> {
                 if (cycle % 2L == 0L) within else 1.0 - within
+            }
         }
     }
 
@@ -118,7 +127,10 @@ public data class DpTween<T>(
                     val local = maxOf(0L, elapsedMs - delayMs)
                     if ((local / durationMs) % 2L == 0L) 1.0 else -1.0
                 }
-                else -> 1.0
+
+                else -> {
+                    1.0
+                }
             }
         return curve.derivative(progress) * direction * 1000.0 / durationMs
     }

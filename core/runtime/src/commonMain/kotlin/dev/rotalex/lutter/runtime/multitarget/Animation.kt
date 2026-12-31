@@ -58,36 +58,108 @@ public enum class MtEasing {
     public fun transform(t: Double): Double {
         val clamped = t.coerceIn(0.0, 1.0)
         return when (this) {
-            Linear -> t
-            QuadIn -> t * t
-            QuadOut -> 1.0 - (1.0 - t) * (1.0 - t)
-            QuadInOut -> if (t < 0.5) 2.0 * t * t else 1.0 - (-2.0 * t + 2.0).pow(2) / 2.0
-            CubicIn -> t * t * t
-            CubicOut -> 1.0 - (1.0 - t).pow(3)
-            CubicInOut -> if (t < 0.5) 4.0 * t * t * t else 1.0 - (-2.0 * t + 2.0).pow(3) / 2.0
-            QuartIn -> t.pow(4)
-            QuartOut -> 1.0 - (1.0 - t).pow(4)
-            QuartInOut -> if (t < 0.5) 8.0 * t.pow(4) else 1.0 - (-2.0 * t + 2.0).pow(4) / 2.0
-            QuintIn -> t.pow(5)
-            QuintOut -> 1.0 - (1.0 - t).pow(5)
-            QuintInOut -> if (t < 0.5) 16.0 * t.pow(5) else 1.0 - (-2.0 * t + 2.0).pow(5) / 2.0
-            SineIn -> 1.0 - cos(t * PI / 2.0)
-            SineOut -> sin(t * PI / 2.0)
-            SineInOut -> -(cos(PI * t) - 1.0) / 2.0
-            ExpoIn -> if (t == 0.0) 0.0 else 2.0.pow(10.0 * t - 10.0)
-            ExpoOut -> if (t == 1.0) 1.0 else 1.0 - 2.0.pow(-10.0 * t)
-            ExpoInOut ->
+            Linear -> {
+                t
+            }
+
+            QuadIn -> {
+                t * t
+            }
+
+            QuadOut -> {
+                1.0 - (1.0 - t) * (1.0 - t)
+            }
+
+            QuadInOut -> {
+                if (t < 0.5) 2.0 * t * t else 1.0 - (-2.0 * t + 2.0).pow(2) / 2.0
+            }
+
+            CubicIn -> {
+                t * t * t
+            }
+
+            CubicOut -> {
+                1.0 - (1.0 - t).pow(3)
+            }
+
+            CubicInOut -> {
+                if (t < 0.5) 4.0 * t * t * t else 1.0 - (-2.0 * t + 2.0).pow(3) / 2.0
+            }
+
+            QuartIn -> {
+                t.pow(4)
+            }
+
+            QuartOut -> {
+                1.0 - (1.0 - t).pow(4)
+            }
+
+            QuartInOut -> {
+                if (t < 0.5) 8.0 * t.pow(4) else 1.0 - (-2.0 * t + 2.0).pow(4) / 2.0
+            }
+
+            QuintIn -> {
+                t.pow(5)
+            }
+
+            QuintOut -> {
+                1.0 - (1.0 - t).pow(5)
+            }
+
+            QuintInOut -> {
+                if (t < 0.5) 16.0 * t.pow(5) else 1.0 - (-2.0 * t + 2.0).pow(5) / 2.0
+            }
+
+            SineIn -> {
+                1.0 - cos(t * PI / 2.0)
+            }
+
+            SineOut -> {
+                sin(t * PI / 2.0)
+            }
+
+            SineInOut -> {
+                -(cos(PI * t) - 1.0) / 2.0
+            }
+
+            ExpoIn -> {
+                if (t == 0.0) 0.0 else 2.0.pow(10.0 * t - 10.0)
+            }
+
+            ExpoOut -> {
+                if (t == 1.0) 1.0 else 1.0 - 2.0.pow(-10.0 * t)
+            }
+
+            ExpoInOut -> {
                 when {
-                    t == 0.0 -> 0.0
-                    t == 1.0 -> 1.0
-                    t < 0.5 ->
+                    t == 0.0 -> {
+                        0.0
+                    }
+
+                    t == 1.0 -> {
+                        1.0
+                    }
+
+                    t < 0.5 -> {
                         2.0
                             .pow(20.0 * t - 10.0) / 2.0
-                    ; else -> (2.0 - 2.0.pow(-20.0 * t + 10.0)) / 2.0
+                    }
+
+                    else -> {
+                        (2.0 - 2.0.pow(-20.0 * t + 10.0)) / 2.0
+                    }
                 }
-            CircIn -> 1.0 - sqrt(1.0 - t * t)
-            CircOut -> sqrt(1.0 - (t - 1.0) * (t - 1.0))
-            CircInOut ->
+            }
+
+            CircIn -> {
+                1.0 - sqrt(1.0 - t * t)
+            }
+
+            CircOut -> {
+                sqrt(1.0 - (t - 1.0) * (t - 1.0))
+            }
+
+            CircInOut -> {
                 if (t < 0.5) {
                     (1.0 - sqrt(1.0 - (2.0 * t).pow(2))) / 2.0
                 } else {
@@ -101,31 +173,51 @@ public enum class MtEasing {
                         ) + 1.0
                     ) / 2.0
                 }
-            BackIn -> 2.70158 * t * t * t - 1.70158 * t * t
-            BackOut -> 1.0 + 2.70158 * (t - 1.0).pow(3) + 1.70158 * (t - 1.0).pow(2)
-            BackInOut ->
+            }
+
+            BackIn -> {
+                2.70158 * t * t * t - 1.70158 * t * t
+            }
+
+            BackOut -> {
+                1.0 + 2.70158 * (t - 1.0).pow(3) + 1.70158 * (t - 1.0).pow(2)
+            }
+
+            BackInOut -> {
                 if (t < 0.5) {
                     ((2.0 * t).pow(2) * (3.59491 * 2.0 * t - 2.59491)) / 2.0
                 } else {
                     ((2.0 * t - 2.0).pow(2) * (3.59491 * (t * 2.0 - 2.0) + 2.59491) + 2.0) / 2.0
                 }
-            ElasticOut ->
+            }
+
+            ElasticOut -> {
                 if (t == 0.0 || t == 1.0) {
                     t
                 } else {
                     2.0
                         .pow(-10.0 * t) * sin((t * 10.0 - 0.75) * (2.0 * PI / 3.0)) + 1.0
                 }
-            ElasticIn ->
+            }
+
+            ElasticIn -> {
                 if (t == 0.0 || t == 1.0) {
                     t
                 } else {
                     -2.0
                         .pow(10.0 * t - 10.0) * sin((t * 10.0 - 10.75) * (2.0 * PI / 3.0))
                 }
-            BounceOut -> bounceOut(t)
-            BounceIn -> 1.0 - bounceOut(1.0 - t)
-            BounceInOut ->
+            }
+
+            BounceOut -> {
+                bounceOut(t)
+            }
+
+            BounceIn -> {
+                1.0 - bounceOut(1.0 - t)
+            }
+
+            BounceInOut -> {
                 if (t < 0.5) {
                     (1.0 - bounceOut(1.0 - 2.0 * t)) / 2.0
                 } else {
@@ -134,11 +226,27 @@ public enum class MtEasing {
                             bounceOut(2.0 * t - 1.0)
                     ) / 2.0
                 }
-            Decelerate -> 1.0 - (1.0 - t).pow(2)
-            Accelerate -> t * t
-            FastOutSlowIn -> cubicBezier(t, 0.4, 0.0, 0.2, 1.0)
-            LinearOutSlowIn -> cubicBezier(t, 0.0, 0.0, 0.2, 1.0)
-            FastOutLinearIn -> cubicBezier(t, 0.4, 0.0, 1.0, 1.0)
+            }
+
+            Decelerate -> {
+                1.0 - (1.0 - t).pow(2)
+            }
+
+            Accelerate -> {
+                t * t
+            }
+
+            FastOutSlowIn -> {
+                cubicBezier(t, 0.4, 0.0, 0.2, 1.0)
+            }
+
+            LinearOutSlowIn -> {
+                cubicBezier(t, 0.0, 0.0, 0.2, 1.0)
+            }
+
+            FastOutLinearIn -> {
+                cubicBezier(t, 0.4, 0.0, 1.0, 1.0)
+            }
         }
     }
 
@@ -164,15 +272,20 @@ private fun bounceOut(t: Double): Double {
     val n1 = 7.5625
     val d1 = 2.75
     return when {
-        t < 1.0 / d1 -> n1 * t * t
+        t < 1.0 / d1 -> {
+            n1 * t * t
+        }
+
         t < 2.0 / d1 -> {
             val u = t - 1.5 / d1
             n1 * u * u + 0.75
         }
+
         t < 2.5 / d1 -> {
             val u = t - 2.25 / d1
             n1 * u * u + 0.9375
         }
+
         else -> {
             val u = t - 2.625 / d1
             n1 * u * u + 0.984375
@@ -276,9 +389,14 @@ public data class MtTween(
         val cycle = active / durationMs
         val within = (active % durationMs).toDouble() / durationMs
         return when (repeatMode) {
-            MtRepeatMode.Once -> if (active >= durationMs) 1.0 else within
-            MtRepeatMode.Restart, MtRepeatMode.Infinite ->
+            MtRepeatMode.Once -> {
+                if (active >= durationMs) 1.0 else within
+            }
+
+            MtRepeatMode.Restart, MtRepeatMode.Infinite -> {
                 if (repeatMode == MtRepeatMode.Restart && cycle >= repeatCount) 1.0 else within
+            }
+
             MtRepeatMode.Reverse, MtRepeatMode.InfiniteReverse -> {
                 if (repeatMode == MtRepeatMode.Reverse && cycle >= repeatCount) {
                     if (repeatCount % 2 == 0) 0.0 else 1.0

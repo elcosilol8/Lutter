@@ -1624,7 +1624,7 @@ public object MtLosses {
         for (node in MtDocumentOps.allNodes(document)) {
             val support = MtCapabilities.support(target, node.kind)
             when {
-                support == null ->
+                support == null -> {
                     losses.add(
                         Loss(
                             node.id,
@@ -1633,7 +1633,9 @@ public object MtLosses {
                             "Unknown kind " + node.kind + " cannot be generated for " + target.label,
                         ),
                     )
-                support.level != MtSupportLevel.NATIVE ->
+                }
+
+                support.level != MtSupportLevel.NATIVE -> {
                     losses.add(
                         Loss(
                             node.id,
@@ -1642,6 +1644,7 @@ public object MtLosses {
                             node.kind + " on " + target.label + ": " + support.note,
                         ),
                     )
+                }
             }
             losses.addAll(propLosses(node, target))
         }
@@ -1656,18 +1659,26 @@ public object MtLosses {
         for (prop in node.props) {
             val reason =
                 when {
-                    target == MtTarget.ANDROID_XML && prop.value is MtValue.Binding ->
+                    target == MtTarget.ANDROID_XML && prop.value is MtValue.Binding -> {
                         "Bindings need data binding expressions in XML"
+                    }
+
                     target == MtTarget.HTML_CSS &&
                         prop.name == MtProps.ON_CLICK &&
                         MtActions.parse(node.textProp(MtProps.ON_CLICK))?.verb !in
-                        listOf("navigate", "push", null) ->
+                        listOf("navigate", "push", null) -> {
                         "Static HTML cannot dispatch action " + node.textProp(MtProps.ON_CLICK)
+                    }
+
                     target == MtTarget.ANDROID_XML &&
                         prop.name == "weight" &&
-                        node.kind !in listOf(MtNodeKinds.COLUMN, MtNodeKinds.ROW) ->
+                        node.kind !in listOf(MtNodeKinds.COLUMN, MtNodeKinds.ROW) -> {
                         "Layout weight only applies inside linear layouts"
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
             if (reason != null) {
                 losses.add(Loss(node.id, node.kind, MtSupportLevel.PARTIAL, reason))

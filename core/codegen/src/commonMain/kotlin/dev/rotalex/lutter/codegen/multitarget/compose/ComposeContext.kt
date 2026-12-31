@@ -21,10 +21,10 @@ internal class ComposeEmitContext(
     val component: MtComponent? = null,
 ) {
     /**
- * Emission context shared by the Compose node emitters.
- *
- * Imports requested while emitting the current file.
- */
+     * Emission context shared by the Compose node emitters.
+     *
+     * Imports requested while emitting the current file.
+     */
     val imports = ComposeImportCollector()
 
     /** Allocator for local variable names inside the current function. */
@@ -58,27 +58,41 @@ internal class ComposeEmitContext(
 /** Returns a numeric property value, accepting numeric text as well. */
 internal fun MtNode.composeNumberProp(name: String): Double? =
     when (val value = prop(name)) {
-        is MtValue.Number -> value.value
-        is MtValue.Text ->
+        is MtValue.Number -> {
+            value.value
+        }
+
+        is MtValue.Text -> {
             value.value
                 .removeSuffix("dp")
                 .removeSuffix("sp")
                 .trim()
                 .toDoubleOrNull()
-        else -> null
+        }
+
+        else -> {
+            null
+        }
     }
 
 /** Returns a boolean property value, accepting boolean text as well. */
 internal fun MtNode.composeBoolProp(name: String): Boolean? =
     when (val value = prop(name)) {
-        is MtValue.Bool -> value.value
-        is MtValue.Text ->
+        is MtValue.Bool -> {
+            value.value
+        }
+
+        is MtValue.Text -> {
             when (value.value.lowercase()) {
                 "true", "yes", "1" -> true
                 "false", "no", "0" -> false
                 else -> null
             }
-        else -> null
+        }
+
+        else -> {
+            null
+        }
     }
 
 /** Returns the first present text property among the given names. */

@@ -113,6 +113,7 @@ public object FlutterLosses {
                     )
                 }
             }
+
             "Text" -> {
                 val family = node.textOrNull("fontFamily")
                 if (family != null) {
@@ -132,6 +133,7 @@ public object FlutterLosses {
                     }
                 }
             }
+
             "Image" -> {
                 val src = node.textOrNull("src")
                 if (src != null && src.endsWith(".svg", ignoreCase = true)) {
@@ -142,6 +144,7 @@ public object FlutterLosses {
                     )
                 }
             }
+
             "List" -> {
                 if (node.boolPropOrNull("virtualized") == false && node.children.size > 50) {
                     report.lossAt(
@@ -150,6 +153,7 @@ public object FlutterLosses {
                     )
                 }
             }
+
             "Dialog" -> {
                 if (node.boolPropOrNull("dismissible") == false) {
                     report.lossAt(
@@ -158,6 +162,7 @@ public object FlutterLosses {
                     )
                 }
             }
+
             "Scaffold" -> {
                 val drawers = node.children.count { it.slot == "drawer" }
                 if (drawers > 1) {
@@ -167,7 +172,10 @@ public object FlutterLosses {
                     )
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         val elevation = node.numberPropOrNull("elevation")
         if (elevation != null &&

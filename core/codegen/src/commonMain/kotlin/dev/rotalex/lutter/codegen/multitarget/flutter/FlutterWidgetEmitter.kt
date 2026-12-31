@@ -30,28 +30,79 @@ public class FlutterWidgetEmitter(
     ): DartExpr {
         val raw =
             when (node.kind) {
-                "Column" -> emitFlex(node, depth, horizontal = false)
-                "Row" -> emitFlex(node, depth, horizontal = true)
-                "Box" -> emitBox(node, depth)
-                "Text" -> emitText(node, depth)
-                "Button" -> emitButton(node, depth)
-                "Image" -> emitImage(node, depth)
-                "Icon" -> emitIcon(node, depth)
-                "Spacer" -> emitSpacer(node)
-                "Divider" -> emitDivider(node, depth)
-                "Progress" -> emitProgress(node, depth)
-                "Avatar" -> emitAvatar(node, depth)
-                "Badge" -> emitBadge(node, depth)
-                "Conditional" -> emitConditional(node, depth)
-                "Repeat" -> emitRepeat(node, depth, inListLiteral)
-                "ComponentInstance" -> emitComponentInstance(node, depth)
-                "Switch", "Checkbox", "Slider", "TextField", "Chip", "Fab" ->
+                "Column" -> {
+                    emitFlex(node, depth, horizontal = false)
+                }
+
+                "Row" -> {
+                    emitFlex(node, depth, horizontal = true)
+                }
+
+                "Box" -> {
+                    emitBox(node, depth)
+                }
+
+                "Text" -> {
+                    emitText(node, depth)
+                }
+
+                "Button" -> {
+                    emitButton(node, depth)
+                }
+
+                "Image" -> {
+                    emitImage(node, depth)
+                }
+
+                "Icon" -> {
+                    emitIcon(node, depth)
+                }
+
+                "Spacer" -> {
+                    emitSpacer(node)
+                }
+
+                "Divider" -> {
+                    emitDivider(node, depth)
+                }
+
+                "Progress" -> {
+                    emitProgress(node, depth)
+                }
+
+                "Avatar" -> {
+                    emitAvatar(node, depth)
+                }
+
+                "Badge" -> {
+                    emitBadge(node, depth)
+                }
+
+                "Conditional" -> {
+                    emitConditional(node, depth)
+                }
+
+                "Repeat" -> {
+                    emitRepeat(node, depth, inListLiteral)
+                }
+
+                "ComponentInstance" -> {
+                    emitComponentInstance(node, depth)
+                }
+
+                "Switch", "Checkbox", "Slider", "TextField", "Chip", "Fab" -> {
                     FlutterControls.emit(this, node, depth)
+                }
+
                 "Card", "List", "ListItem", "TopBar", "BottomBar", "Tabs",
                 "Dialog", "Scaffold", "Scroll", "Grid",
-                ->
+                -> {
                     FlutterContainers.emit(this, node, depth)
-                else -> emitUnknown(node)
+                }
+
+                else -> {
+                    emitUnknown(node)
+                }
             }
         return FlutterLayout.wrapCommon(
             node,
@@ -310,27 +361,35 @@ public class FlutterWidgetEmitter(
         val tint = node.prop("color")?.let { context.colorExpression(it, node) }
         val call =
             when (srcValue) {
-                is MtValue.Binding ->
+                is MtValue.Binding -> {
                     DartCall("Image.network", context.options.lineLength)
                         .positional(scope.bindingExpression(srcValue.path, node))
+                }
+
                 is MtValue.Text -> {
                     val src = srcValue.value
                     val resource = context.resolveResource(src)
                     when {
-                        resource != null && resource.kind == "image" ->
+                        resource != null && resource.kind == "image" -> {
                             DartCall("Image.asset", context.options.lineLength)
                                 .positional(
                                     "AppAssets.${DartNames.identifier(resource.name)}",
                                     isConst = true,
                                 )
-                        src.startsWith("http://") || src.startsWith("https://") ->
+                        }
+
+                        src.startsWith("http://") || src.startsWith("https://") -> {
                             DartCall("Image.network", context.options.lineLength)
                                 .positional(DartLiteral.string(src), isConst = true)
-                        else ->
+                        }
+
+                        else -> {
                             DartCall("Image.asset", context.options.lineLength)
                                 .positional(DartLiteral.string(src), isConst = true)
+                        }
                     }
                 }
+
                 else -> {
                     report.warning(
                         FlutterDiagnosticCode.MISSING_RESOURCE,
@@ -397,8 +456,14 @@ public class FlutterWidgetEmitter(
                 if (height != null) call.named("height", DartLiteral.number(height), isConst = true)
                 call.render()
             }
-            flex == 1 -> DartExpr.const("Spacer()")
-            else -> DartExpr.const("Spacer(flex: $flex)")
+
+            flex == 1 -> {
+                DartExpr.const("Spacer()")
+            }
+
+            else -> {
+                DartExpr.const("Spacer(flex: $flex)")
+            }
         }
     }
 
@@ -435,18 +500,24 @@ public class FlutterWidgetEmitter(
             }
         val call = DartCall(widget, context.options.lineLength)
         when (val value = node.prop("value")) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 call.named(
                     "value",
                     DartLiteral.number(value.value.coerceIn(0.0, 1.0)),
                     isConst = true,
                 )
-            is MtValue.Binding ->
+            }
+
+            is MtValue.Binding -> {
                 call.named(
                     "value",
                     scope.bindingExpression(value.path, node),
                 )
-            else -> Unit
+            }
+
+            else -> {
+                Unit
+            }
         }
         node.prop("color")?.let { colorValue ->
             context.colorExpression(colorValue, node)?.let { call.named("color", it) }
@@ -549,9 +620,18 @@ public class FlutterWidgetEmitter(
     ): DartExpr {
         val condition =
             when (val value = node.prop("condition")) {
-                is MtValue.Binding -> scope.bindingExpression(value.path, node).code
-                is MtValue.Bool -> DartLiteral.bool(value.value)
-                is MtValue.Text -> value.value
+                is MtValue.Binding -> {
+                    scope.bindingExpression(value.path, node).code
+                }
+
+                is MtValue.Bool -> {
+                    DartLiteral.bool(value.value)
+                }
+
+                is MtValue.Text -> {
+                    value.value
+                }
+
                 else -> {
                     report.warning(
                         FlutterDiagnosticCode.PROP_TYPE_MISMATCH,
@@ -602,12 +682,20 @@ public class FlutterWidgetEmitter(
         val itemName = DartNames.identifier(node.textOrNull("itemName") ?: "item", "item")
         val itemsCode =
             when (val items = node.prop("items")) {
-                is MtValue.Binding -> scope.bindingExpression(items.path, node).code
-                is MtValue.ListValue ->
+                is MtValue.Binding -> {
+                    scope.bindingExpression(items.path, node).code
+                }
+
+                is MtValue.ListValue -> {
                     DartLiteral.list(items.items) { reference ->
                         scope.valueExpression(reference, node).code
                     }
-                is MtValue.Number -> "List.generate(${items.value.toInt()}, (index) => index)"
+                }
+
+                is MtValue.Number -> {
+                    "List.generate(${items.value.toInt()}, (index) => index)"
+                }
+
                 else -> {
                     val count = node.numberPropOrNull("count")?.toInt()
                     if (count != null) {
@@ -670,11 +758,13 @@ public class FlutterWidgetEmitter(
         for (param in component.params) {
             val value = arguments[param.name]
             when {
-                value != null ->
+                value != null -> {
                     call.named(
                         DartNames.identifier(param.name),
                         scope.valueExpression(value, node),
                     )
+                }
+
                 param.required && param.default == null -> {
                     report.error(
                         FlutterDiagnosticCode.PROP_TYPE_MISMATCH,
@@ -688,7 +778,10 @@ public class FlutterWidgetEmitter(
                         isConst = true,
                     )
                 }
-                else -> Unit
+
+                else -> {
+                    Unit
+                }
             }
         }
         for (argumentName in arguments.keys) {

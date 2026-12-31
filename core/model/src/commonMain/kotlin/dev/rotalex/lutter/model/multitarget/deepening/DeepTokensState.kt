@@ -91,9 +91,18 @@ public object DeepTokens {
                 val result = resolve(theme, value.name)
                 if (result is DeepTokenResult.Resolved) result.value else value
             }
-            is MtValue.ListValue -> MtValue.ListValue(value.items.map { substitute(theme, it) })
-            is MtValue.MapValue -> MtValue.MapValue(value.entries.mapValues { substitute(theme, it.value) })
-            else -> value
+
+            is MtValue.ListValue -> {
+                MtValue.ListValue(value.items.map { substitute(theme, it) })
+            }
+
+            is MtValue.MapValue -> {
+                MtValue.MapValue(value.entries.mapValues { substitute(theme, it.value) })
+            }
+
+            else -> {
+                value
+            }
         }
 
     /**
@@ -247,11 +256,16 @@ public object DeepStateInference {
     ): String =
         when {
             prop in setOf("checked", "enabled", "visible", "selected") -> "boolean"
+
             prop in setOf("value", "fontSize", "width", "height", "padding", "gap") &&
                 kind != "TextField" -> "number"
+
             prop in setOf("text", "label", "title", "placeholder") -> "string"
+
             prop in setOf("color", "background") -> "color"
+
             prop == "items" -> "list"
+
             else -> "unknown"
         }
 
@@ -417,15 +431,20 @@ public object DeepNavigation {
         document.screens.firstOrNull()?.let { stack.add(it.route) }
         for (action in actions) {
             when {
-                action == "back" -> if (stack.size > 1) stack.removeAt(stack.lastIndex)
+                action == "back" -> {
+                    if (stack.size > 1) stack.removeAt(stack.lastIndex)
+                }
+
                 action.startsWith("route:") -> {
                     val target = action.removePrefix("route:")
                     if (target in routes && stack.size < maxDepth) stack.add(target)
                 }
+
                 action.startsWith("replace:") -> {
                     val target = action.removePrefix("replace:")
                     if (target in routes && stack.isNotEmpty()) stack[stack.lastIndex] = target
                 }
+
                 action == "root" -> {
                     val first = stack.firstOrNull()
                     stack.clear()

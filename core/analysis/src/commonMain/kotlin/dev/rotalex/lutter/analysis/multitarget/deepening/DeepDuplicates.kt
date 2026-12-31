@@ -49,19 +49,43 @@ public object DeepStructuralHash {
      */
     public fun canonicalValue(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "t:" + escape(value.value)
-            is MtValue.Number -> "n:" + canonicalNumber(value.value)
-            is MtValue.Bool -> "b:" + value.value
-            is MtValue.Color -> "c:" + value.argb.toString(16)
-            is MtValue.TokenRef -> "k:" + value.name
-            is MtValue.Binding -> "d:" + value.path
-            is MtValue.ListValue ->
+            is MtValue.Text -> {
+                "t:" + escape(value.value)
+            }
+
+            is MtValue.Number -> {
+                "n:" + canonicalNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                "b:" + value.value
+            }
+
+            is MtValue.Color -> {
+                "c:" + value.argb.toString(16)
+            }
+
+            is MtValue.TokenRef -> {
+                "k:" + value.name
+            }
+
+            is MtValue.Binding -> {
+                "d:" + value.path
+            }
+
+            is MtValue.ListValue -> {
                 value.items.joinToString(",", "l:[", "]") { canonicalValue(it) }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.entries
                     .sortedBy { it.key }
                     .joinToString(",", "m:{", "}") { it.key + "=" + canonicalValue(it.value) }
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     /**

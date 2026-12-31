@@ -12,8 +12,10 @@ class DeepMcpRequestValidatorTest {
     /** Field declarations are internally consistent. */
     @Test
     fun declarationsValid() {
-        assertTrue(DeepMcpRequestValidator.validateDeclarations().isEmpty(),
-            DeepMcpRequestValidator.validateDeclarations().joinToString())
+        assertTrue(
+            DeepMcpRequestValidator.validateDeclarations().isEmpty(),
+            DeepMcpRequestValidator.validateDeclarations().joinToString(),
+        )
     }
 
     /** Validator declares the expected fields. */
@@ -100,15 +102,22 @@ class DeepMcpRequestValidatorTest {
     fun canonicalization() {
         for (spec in DeepMcpRequestValidator.fields) {
             when (spec.kind) {
-                DeepMcpRequestFieldKind.BOOLEAN ->
+                DeepMcpRequestFieldKind.BOOLEAN -> {
                     assertEquals("true", DeepMcpRequestValidator.canonical(spec, "yes"))
-                DeepMcpRequestFieldKind.STRING_LIST ->
+                }
+
+                DeepMcpRequestFieldKind.STRING_LIST -> {
                     assertEquals("a, b", DeepMcpRequestValidator.canonical(spec, "a, b, a"))
+                }
+
                 DeepMcpRequestFieldKind.ENUM -> {
                     val choice = spec.choices.first()
                     assertEquals(choice, DeepMcpRequestValidator.canonical(spec, choice.uppercase()))
                 }
-                else -> Unit
+
+                else -> {
+                    Unit
+                }
             }
         }
     }
@@ -117,17 +126,19 @@ class DeepMcpRequestValidatorTest {
     @Test
     fun badValuesRejected() {
         for (spec in DeepMcpRequestValidator.fields) {
-            val bad = when (spec.kind) {
-                DeepMcpRequestFieldKind.INT, DeepMcpRequestFieldKind.DOUBLE -> "not-a-number"
-                DeepMcpRequestFieldKind.BOOLEAN -> "maybe"
-                DeepMcpRequestFieldKind.ENUM -> "not-a-choice-zzz"
-                DeepMcpRequestFieldKind.IDENTIFIER -> "Not Valid!"
-                DeepMcpRequestFieldKind.PATH -> "../escape"
-                else -> null
-            }
+            val bad =
+                when (spec.kind) {
+                    DeepMcpRequestFieldKind.INT, DeepMcpRequestFieldKind.DOUBLE -> "not-a-number"
+                    DeepMcpRequestFieldKind.BOOLEAN -> "maybe"
+                    DeepMcpRequestFieldKind.ENUM -> "not-a-choice-zzz"
+                    DeepMcpRequestFieldKind.IDENTIFIER -> "Not Valid!"
+                    DeepMcpRequestFieldKind.PATH -> "../escape"
+                    else -> null
+                }
             if (bad != null) {
                 assertTrue(
-                    DeepMcpRequestValidator.validateField(spec, bad)
+                    DeepMcpRequestValidator
+                        .validateField(spec, bad)
                         .any { it.severity == DeepMcpRequestSeverity.ERROR },
                 )
             }

@@ -230,7 +230,10 @@ public class DpBinding<A, B>(
                 }
                 forwardCount += 1
             }
-            is DpConversion.Error -> error = converted.message
+
+            is DpConversion.Error -> {
+                error = converted.message
+            }
         }
     }
 
@@ -252,6 +255,7 @@ public class DpBinding<A, B>(
                 backwardCount += 1
                 true
             }
+
             is DpConversion.Error -> {
                 error = converted.message
                 false
@@ -303,13 +307,16 @@ public class DpPathStore(
         for (segment in parsePath(path)) {
             current =
                 when (segment) {
-                    is Segment.Key ->
+                    is Segment.Key -> {
                         (current as? MtValue.MapValue)?.entries?.get(segment.name)
                             ?: return MtValue.Null
-                    is Segment.Index ->
+                    }
+
+                    is Segment.Index -> {
                         (current as? MtValue.ListValue)
                             ?.items
                             ?.getOrNull(segment.index) ?: return MtValue.Null
+                    }
                 }
         }
         return current
@@ -328,6 +335,7 @@ public class DpPathStore(
                         if (segment.name !in map.entries) return false
                         map.entries.getValue(segment.name)
                     }
+
                     is Segment.Index -> {
                         val list = current as? MtValue.ListValue ?: return false
                         list.items.getOrNull(segment.index) ?: return false
@@ -421,6 +429,7 @@ public class DpPathStore(
                         }
                     }
                 }
+
                 is MtValue.ListValue -> {
                     if (value.items.isEmpty()) {
                         if (prefix.isNotEmpty()) result += prefix
@@ -430,7 +439,10 @@ public class DpPathStore(
                         }
                     }
                 }
-                else -> result += prefix
+
+                else -> {
+                    result += prefix
+                }
             }
         }
         walk(root, "")
@@ -465,6 +477,7 @@ public class DpPathStore(
                     flushKey()
                     i += 1
                 }
+
                 '[' -> {
                     flushKey()
                     val close = path.indexOf(']', i)
@@ -477,6 +490,7 @@ public class DpPathStore(
                         if (i < path.length && path[i] == '.') i += 1
                     }
                 }
+
                 else -> {
                     current.append(char)
                     i += 1
@@ -499,6 +513,7 @@ public class DpPathStore(
                 val child = map[head.name] ?: MtValue.MapValue(emptyMap())
                 MtValue.MapValue(map + (head.name to writeAt(child, segments.drop(1), value)))
             }
+
             is Segment.Index -> {
                 val list = (current as? MtValue.ListValue)?.items ?: emptyList()
                 val padded =
@@ -530,6 +545,7 @@ public class DpPathStore(
                     MtValue.MapValue(map + (head.name to removeAt(child, segments.drop(1))))
                 }
             }
+
             is Segment.Index -> {
                 val list = (current as? MtValue.ListValue)?.items ?: return current
                 if (head.index !in list.indices) return current
@@ -603,9 +619,11 @@ public object DpConverters {
                     "true", "yes", "on",
                     "1",
                     -> DpConversion.Ok(true)
+
                     "false", "no", "off",
                     "0",
                     -> DpConversion.Ok(false)
+
                     else -> DpConversion.Error("Not a boolean: " + value)
                 }
             },
@@ -795,9 +813,12 @@ public object DpConverters {
                 DpConversion.Ok(
                     when {
                         value == 0 -> "None"
+
                         value
                             == 1 -> "One"
+
                         value < 1000 -> value.toString()
+
                         else -> formatNumber(value / 1000.0) + "k"
                     },
                 )

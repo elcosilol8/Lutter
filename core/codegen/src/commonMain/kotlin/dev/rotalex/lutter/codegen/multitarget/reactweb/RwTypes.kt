@@ -65,12 +65,21 @@ internal object RwTypes {
         val trimmed = raw.trim()
         val lower = trimmed.lowercase()
         return when {
-            lower.startsWith("list<") && trimmed.endsWith(">") ->
+            lower.startsWith("list<") && trimmed.endsWith(">") -> {
                 trimmed.substring(5, trimmed.length - 1)
-            lower.startsWith("array<") && trimmed.endsWith(">") ->
+            }
+
+            lower.startsWith("array<") && trimmed.endsWith(">") -> {
                 trimmed.substring(6, trimmed.length - 1)
-            trimmed.endsWith("[]") -> trimmed.dropLast(2)
-            else -> "unknown"
+            }
+
+            trimmed.endsWith("[]") -> {
+                trimmed.dropLast(2)
+            }
+
+            else -> {
+                "unknown"
+            }
         }
     }
 
@@ -87,13 +96,20 @@ internal object RwTypes {
         var start = 0
         for (index in raw.indices) {
             when (raw[index]) {
-                '<' -> depth++
-                '>' -> depth--
-                ',' ->
+                '<' -> {
+                    depth++
+                }
+
+                '>' -> {
+                    depth--
+                }
+
+                ',' -> {
                     if (depth == 0) {
                         parts += raw.substring(start, index)
                         start = index + 1
                     }
+                }
             }
         }
         parts += raw.substring(start)
@@ -108,7 +124,10 @@ internal object RwTypes {
         val core = trimmed.removeSuffix("?").trim()
         val base =
             when {
-                isListType(core) -> "ReadonlyArray<" + tsType(listElementType(core)) + ">"
+                isListType(core) -> {
+                    "ReadonlyArray<" + tsType(listElementType(core)) + ">"
+                }
+
                 isMapType(core) -> {
                     val inner = core.substringAfter('<').substringBeforeLast('>')
                     val parts = splitTopLevel(inner)
@@ -118,11 +137,19 @@ internal object RwTypes {
                         "Record<string, unknown>"
                     }
                 }
-                core.contains('|') ->
+
+                core.contains('|') -> {
                     splitTopLevel(core.replace('|', ','))
                         .joinToString(" | ") { tsType(it) }
-                core.contains("->") -> functionType(core)
-                else -> scalarTypes[core.lowercase()] ?: RwNames.pascal(core)
+                }
+
+                core.contains("->") -> {
+                    functionType(core)
+                }
+
+                else -> {
+                    scalarTypes[core.lowercase()] ?: RwNames.pascal(core)
+                }
             }
         return if (nullable && base != "unknown") base + " | null" else base
     }
@@ -145,19 +172,40 @@ internal object RwTypes {
     /** Infers a type from a literal value. */
     fun inferFromValue(value: MtValue?): String =
         when (value) {
-            is MtValue.Text -> "string"
-            is MtValue.Number -> "number"
-            is MtValue.Bool -> "boolean"
-            is MtValue.Color -> "string"
-            is MtValue.TokenRef -> "string"
+            is MtValue.Text -> {
+                "string"
+            }
+
+            is MtValue.Number -> {
+                "number"
+            }
+
+            is MtValue.Bool -> {
+                "boolean"
+            }
+
+            is MtValue.Color -> {
+                "string"
+            }
+
+            is MtValue.TokenRef -> {
+                "string"
+            }
+
             is MtValue.ListValue -> {
                 val element =
                     value.items.firstOrNull()?.let { inferFromValue(it) }
                         ?: "unknown"
                 "ReadonlyArray<$element>"
             }
-            is MtValue.MapValue -> "Record<string, unknown>"
-            else -> "unknown"
+
+            is MtValue.MapValue -> {
+                "Record<string, unknown>"
+            }
+
+            else -> {
+                "unknown"
+            }
         }
 
     /** One props interface member for a parameter. */
@@ -200,11 +248,21 @@ internal object RwTypes {
             .mapNotNull { segment ->
                 val trimmed = segment.trim()
                 when {
-                    trimmed.startsWith(":") -> RwNames.identifier(trimmed.removePrefix(":"))
-                    trimmed.startsWith("{") && trimmed.endsWith("}") ->
+                    trimmed.startsWith(":") -> {
+                        RwNames.identifier(trimmed.removePrefix(":"))
+                    }
+
+                    trimmed.startsWith("{") && trimmed.endsWith("}") -> {
                         RwNames.identifier(trimmed.trim('{', '}'))
-                    trimmed == "*" -> "splat"
-                    else -> null
+                    }
+
+                    trimmed == "*" -> {
+                        "splat"
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
             }.distinct()
 

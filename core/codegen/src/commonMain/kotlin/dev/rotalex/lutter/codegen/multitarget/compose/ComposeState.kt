@@ -63,11 +63,26 @@ internal fun composeStateDefault(
             else -> null
         }
     return when (type) {
-        "Boolean" -> (sibling ?: false).toString()
-        "Float" -> composeFloatLiteral(node.composeNumberProp("value") ?: 0.0)
-        "Double" -> composeFormatNumber(node.composeNumberProp(propName) ?: 0.0) + ".0"
-        "Int" -> composeFormatNumber(node.composeNumberProp(propName) ?: 0.0)
-        "List<String>" -> "emptyList()"
+        "Boolean" -> {
+            (sibling ?: false).toString()
+        }
+
+        "Float" -> {
+            composeFloatLiteral(node.composeNumberProp("value") ?: 0.0)
+        }
+
+        "Double" -> {
+            composeFormatNumber(node.composeNumberProp(propName) ?: 0.0) + ".0"
+        }
+
+        "Int" -> {
+            composeFormatNumber(node.composeNumberProp(propName) ?: 0.0)
+        }
+
+        "List<String>" -> {
+            "emptyList()"
+        }
+
         else -> {
             val text = node.composeFirstText("text", "label", "value")
             if (text != null && propName in setOf("text", "label", "value")) {
@@ -144,6 +159,7 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
                         ?: composeNodeVariableName(node.id.value, "text")
                 add("on" + composePascalCase(field, "Text") + "Change", "value: String", node.id.value)
             }
+
             "Switch", "Checkbox", "Chip" -> {
                 val binding =
                     node.prop("checked") as? MtValue.Binding
@@ -153,6 +169,7 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
                         ?: composeNodeVariableName(node.id.value, "checked")
                 add("on" + composePascalCase(field, "Checked") + "Change", "checked: Boolean", node.id.value)
             }
+
             "Slider" -> {
                 val binding = node.prop("value") as? MtValue.Binding
                 val field =
@@ -160,6 +177,7 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
                         ?: composeNodeVariableName(node.id.value, "value")
                 add("on" + composePascalCase(field, "Value") + "Change", "value: Float", node.id.value)
             }
+
             "Tabs", "BottomBar" -> {
                 add(
                     "on" + composePascalCase(node.id.value, "Selection") + "Selected",
@@ -167,7 +185,10 @@ internal fun collectComposeCallbacks(root: MtNode): List<ComposeCallbackMethod> 
                     node.id.value,
                 )
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         for (child in node.children) visit(child)
     }

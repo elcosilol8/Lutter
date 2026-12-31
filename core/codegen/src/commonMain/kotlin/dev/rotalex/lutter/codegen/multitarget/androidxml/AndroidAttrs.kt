@@ -15,6 +15,7 @@ internal fun androidDefaultWidth(node: MtNode): String =
         "Tabs", "Scaffold", "Scroll", "Grid", "TextField", "Slider", "Progress",
         "Divider", "Repeat", "Conditional", "ComponentInstance",
         -> "match_parent"
+
         else -> "wrap_content"
     }
 

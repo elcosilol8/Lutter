@@ -226,11 +226,17 @@ public fun deepXmlIsTwoWayBindingExpression(value: String): Boolean = value.trim
 public fun deepXmlBindingInnerExpression(value: String): String {
     val text = value.trim()
     return when {
-        text.startsWith("@={") && text.endsWith("}") ->
+        text.startsWith("@={") && text.endsWith("}") -> {
             text.substring(3, text.length - 1).trim()
-        text.startsWith("@{") && text.endsWith("}") ->
+        }
+
+        text.startsWith("@{") && text.endsWith("}") -> {
             text.substring(2, text.length - 1).trim()
-        else -> text
+        }
+
+        else -> {
+            text
+        }
     }
 }
 

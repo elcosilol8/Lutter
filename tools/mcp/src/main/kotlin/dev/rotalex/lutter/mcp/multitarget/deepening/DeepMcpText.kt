@@ -10,15 +10,19 @@ package dev.rotalex.lutter.mcp.multitarget.deepening
  * Text helpers shared by deepening MCP tools.
  */
 public object DeepMcpText {
-
     /** Lowercase kebab-case slug built from arbitrary text. */
     public fun slugify(text: String): String =
-        text.trim().lowercase()
+        text
+            .trim()
+            .lowercase()
             .replace(Regex("[^a-z0-9]+"), "-")
             .trim('-')
 
     /** Classic Levenshtein edit distance between two strings. */
-    public fun levenshtein(first: String, second: String): Int {
+    public fun levenshtein(
+        first: String,
+        second: String,
+    ): Int {
         if (first == second) return 0
         if (first.isEmpty()) return second.length
         if (second.isEmpty()) return first.length
@@ -27,8 +31,9 @@ public object DeepMcpText {
         for (i in 1..first.length) {
             current[0] = i
             for (j in 1..second.length) {
-                val substitution = previous[j - 1] +
-                    if (first[i - 1] == second[j - 1]) 0 else 1
+                val substitution =
+                    previous[j - 1] +
+                        if (first[i - 1] == second[j - 1]) 0 else 1
                 current[j] = minOf(previous[j] + 1, current[j - 1] + 1, substitution)
             }
             val swap = previous
@@ -43,13 +48,34 @@ public object DeepMcpText {
         val builder = StringBuilder()
         for (char in text) {
             when (char) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                '\b' -> builder.append("\\b")
-                '\u000C' -> builder.append("\\f")
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                '\b' -> {
+                    builder.append("\\b")
+                }
+
+                '\u000C' -> {
+                    builder.append("\\f")
+                }
+
                 else -> {
                     if (char.code < 0x20) {
                         builder.append("\\u")
@@ -82,7 +108,10 @@ public object DeepMcpText {
     }
 
     /** Truncates the middle of long text with an omission marker. */
-    public fun truncateMiddle(text: String, maxLength: Int): String {
+    public fun truncateMiddle(
+        text: String,
+        maxLength: Int,
+    ): String {
         if (maxLength <= 0) return ""
         if (text.length <= maxLength) return text
         val marker = "\n... [truncated " + (text.length - maxLength) + " chars] ...\n"
@@ -96,7 +125,10 @@ public object DeepMcpText {
     }
 
     /** Keeps the head of long text and marks the omitted tail. */
-    public fun truncateTail(text: String, maxLength: Int): String {
+    public fun truncateTail(
+        text: String,
+        maxLength: Int,
+    ): String {
         if (maxLength <= 0) return ""
         if (text.length <= maxLength) return text
         val marker = "\n... [truncated " + (text.length - maxLength) + " chars]"
@@ -110,7 +142,10 @@ public object DeepMcpText {
      * Line oriented truncation keeps generated code readable because cut
      * points never land inside a line.
      */
-    public fun summarizeLines(text: String, maxLines: Int): String {
+    public fun summarizeLines(
+        text: String,
+        maxLines: Int,
+    ): String {
         if (maxLines <= 0) return ""
         val lines = text.lines()
         if (lines.size <= maxLines) return text
@@ -161,9 +196,10 @@ public object DeepMcpText {
      */
     public fun redactSecrets(text: String): String {
         var result = text
-        result = result.replace(
-            Regex("(?i)(token|password|passwd|secret|api[_-]?key)(\\s*[:=]\\s*)\\S+"),
-        ) { match -> match.groupValues[1] + match.groupValues[2] + "***" }
+        result =
+            result.replace(
+                Regex("(?i)(token|password|passwd|secret|api[_-]?key)(\\s*[:=]\\s*)\\S+"),
+            ) { match -> match.groupValues[1] + match.groupValues[2] + "***" }
         result = result.replace(Regex("(?i)bearer\\s+[A-Za-z0-9._-]+"), "Bearer ***")
         result = result.replace(Regex("\\b[0-9a-fA-F]{40,}\\b"), "***")
         return result
@@ -173,7 +209,10 @@ public object DeepMcpText {
     public fun containsSecret(text: String): Boolean = redactSecrets(text) != text
 
     /** Percentage label with one decimal, safe for zero totals. */
-    public fun percentLabel(part: Int, total: Int): String {
+    public fun percentLabel(
+        part: Int,
+        total: Int,
+    ): String {
         if (total <= 0) return "0.0%"
         val percent = kotlin.math.round(part.toDouble() / total.toDouble() * 1000.0) / 10.0
         return percent.toString() + "%"
@@ -191,25 +230,34 @@ public object DeepMcpText {
             unitIndex++
         }
         val rounded = kotlin.math.round(value * 10.0) / 10.0
-        val shown = if (rounded % 1.0 == 0.0) {
-            rounded.toInt().toString()
-        } else {
-            rounded.toString()
-        }
+        val shown =
+            if (rounded % 1.0 == 0.0) {
+                rounded.toInt().toString()
+            } else {
+                rounded.toString()
+            }
         return shown + " " + units[unitIndex]
     }
 
     /** Word wraps text to a maximum width without splitting long words. */
-    public fun wrapText(text: String, width: Int): String {
+    public fun wrapText(
+        text: String,
+        width: Int,
+    ): String {
         require(width > 0) { "Width must be positive" }
         val lines = mutableListOf<String>()
         for (paragraph in text.split("\n")) {
             var current = StringBuilder()
             for (word in paragraph.split(' ').filter { it.isNotEmpty() }) {
                 when {
-                    current.isEmpty() -> current.append(word)
-                    current.length + 1 + word.length <= width ->
+                    current.isEmpty() -> {
+                        current.append(word)
+                    }
+
+                    current.length + 1 + word.length <= width -> {
                         current.append(' ').append(word)
+                    }
+
                     else -> {
                         lines += current.toString()
                         current = StringBuilder(word)
@@ -222,8 +270,10 @@ public object DeepMcpText {
     }
 
     /** Bullet list with a configurable marker. */
-    public fun bulletList(items: List<String>, marker: String = "-"): String =
-        items.joinToString("\n") { marker + " " + it }
+    public fun bulletList(
+        items: List<String>,
+        marker: String = "-",
+    ): String = items.joinToString("\n") { marker + " " + it }
 
     /** Aligned key value lines, with keys padded to a common width. */
     public fun keyValues(pairs: List<Pair<String, String>>): String {
@@ -235,6 +285,5 @@ public object DeepMcpText {
     }
 
     /** Score formatted with one decimal place. */
-    public fun formatScore(value: Double): String =
-        (kotlin.math.round(value * 10.0) / 10.0).toString()
+    public fun formatScore(value: Double): String = (kotlin.math.round(value * 10.0) / 10.0).toString()
 }

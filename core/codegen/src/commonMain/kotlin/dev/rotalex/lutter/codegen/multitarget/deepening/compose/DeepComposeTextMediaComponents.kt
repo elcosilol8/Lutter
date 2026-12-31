@@ -815,7 +815,7 @@ public object AvatarDeepEmitter {
         val trailing = ""
         val avatarContent =
             when {
-                props.image.isNotEmpty() ->
+                props.image.isNotEmpty() -> {
                     "Image(painter = " + deepResolveImageExpression(props.image) +
                         ", contentDescription = " +
                         if (props.contentDescription.isEmpty()) {
@@ -824,11 +824,17 @@ public object AvatarDeepEmitter {
                             deepStringLiteral(props.contentDescription) +
                                 ", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())"
                         }
-                props.initials.isNotEmpty() ->
+                }
+
+                props.initials.isNotEmpty() -> {
                     "Text(" + deepStringLiteral(props.initials) + ", color = " +
                         deepResolveColorExpression(props.contentColor) +
                         ")"
-                else -> ""
+                }
+
+                else -> {
+                    ""
+                }
             }
         val code = deepFormatCall("Box", args, avatarContent, options)
         val pool = requiredImports(props) + deepComposeImportPool

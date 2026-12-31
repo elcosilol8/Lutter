@@ -38,7 +38,6 @@ public enum class DeepMcpServerValueKind {
 
     /** Percentage between 0 and 100, with optional percent sign. */
     PERCENT,
-
 }
 
 /** Declarative description of one MCP server key. */
@@ -77,12 +76,13 @@ public data class DeepMcpServerParseError(
     val message: String,
 ) {
     /** Single line rendering with location when known. */
-    public fun render(): String = when {
-        line > 0 && key != null -> "line " + line + " (" + key + "): " + message
-        line > 0 -> "line " + line + ": " + message
-        key != null -> key + ": " + message
-        else -> message
-    }
+    public fun render(): String =
+        when {
+            line > 0 && key != null -> "line " + line + " (" + key + "): " + message
+            line > 0 -> "line " + line + ": " + message
+            key != null -> key + ": " + message
+            else -> message
+        }
 }
 
 /** Result of parsing one MCP server text. */
@@ -113,8 +113,7 @@ public data class DeepMcpServerDiffEntry(
     val after: String?,
 ) {
     /** Single line rendering of the change. */
-    public fun render(): String =
-        key + ": " + (before ?: "<absent>") + " -> " + (after ?: "<absent>")
+    public fun render(): String = key + ": " + (before ?: "<absent>") + " -> " + (after ?: "<absent>")
 }
 
 /**
@@ -134,168 +133,169 @@ public object DeepMcpServerConfig {
     public const val ENV_PREFIX: String = "MCP_LUTTER_"
 
     /** Every known key, in declaration order. */
-    public val keys: List<DeepMcpServerKeySpec> = listOf(
-        DeepMcpServerKeySpec(
-            name = "server.name",
-            kind = DeepMcpServerValueKind.STRING,
-            defaultValue = "lutter-mcp",
-            description = "Server display name.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "server.transport",
-            kind = DeepMcpServerValueKind.ENUM,
-            defaultValue = "stdio",
-            description = "Transport the server listens on.",
-            choices = listOf("stdio", "http"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "limits.maxRequestSize",
-            kind = DeepMcpServerValueKind.SIZE,
-            defaultValue = "1MB",
-            description = "Largest accepted request size.",
-            choices = emptyList(),
-            minValue = 1024.0,
-            maxValue = 67108864.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "limits.maxResponseTokens",
-            kind = DeepMcpServerValueKind.INT,
-            defaultValue = "6000",
-            description = "Token budget per tool response.",
-            choices = emptyList(),
-            minValue = 100.0,
-            maxValue = 100000.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "limits.timeout",
-            kind = DeepMcpServerValueKind.DURATION,
-            defaultValue = "30s",
-            description = "Per call timeout.",
-            choices = emptyList(),
-            minValue = 1000.0,
-            maxValue = 600000.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "security.allowlist",
-            kind = DeepMcpServerValueKind.STRING_LIST,
-            defaultValue = "documents, exports",
-            description = "Allowed document roots.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "security.token",
-            kind = DeepMcpServerValueKind.STRING,
-            defaultValue = "",
-            description = "Optional shared access token.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = true,
-        ),
-        DeepMcpServerKeySpec(
-            name = "tools.enabled",
-            kind = DeepMcpServerValueKind.STRING_LIST,
-            defaultValue = "read, validate, generate",
-            description = "Enabled tool groups.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "tools.readOnly",
-            kind = DeepMcpServerValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Restrict the server to read only tools.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "logging.level",
-            kind = DeepMcpServerValueKind.ENUM,
-            defaultValue = "info",
-            description = "Lowest log level emitted.",
-            choices = listOf("error", "warning", "info", "debug"),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "logging.redact",
-            kind = DeepMcpServerValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Redact secrets from log output.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "cache.enabled",
-            kind = DeepMcpServerValueKind.BOOLEAN,
-            defaultValue = "true",
-            description = "Cache document decodings.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "cache.ttl",
-            kind = DeepMcpServerValueKind.DURATION,
-            defaultValue = "5m",
-            description = "Cache entry time to live.",
-            choices = emptyList(),
-            minValue = 1000.0,
-            maxValue = 3600000.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "pagination.defaultPageSize",
-            kind = DeepMcpServerValueKind.INT,
-            defaultValue = "25",
-            description = "Default list page size.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 200.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "pagination.maxPageSize",
-            kind = DeepMcpServerValueKind.INT,
-            defaultValue = "200",
-            description = "Maximum list page size.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 1000.0,
-            secret = false,
-        ),
-        DeepMcpServerKeySpec(
-            name = "budget.sessionTokens",
-            kind = DeepMcpServerValueKind.INT,
-            defaultValue = "60000",
-            description = "Token budget per session.",
-            choices = emptyList(),
-            minValue = 1000.0,
-            maxValue = 10000000.0,
-            secret = false,
-        ),
-    )
+    public val keys: List<DeepMcpServerKeySpec> =
+        listOf(
+            DeepMcpServerKeySpec(
+                name = "server.name",
+                kind = DeepMcpServerValueKind.STRING,
+                defaultValue = "lutter-mcp",
+                description = "Server display name.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "server.transport",
+                kind = DeepMcpServerValueKind.ENUM,
+                defaultValue = "stdio",
+                description = "Transport the server listens on.",
+                choices = listOf("stdio", "http"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "limits.maxRequestSize",
+                kind = DeepMcpServerValueKind.SIZE,
+                defaultValue = "1MB",
+                description = "Largest accepted request size.",
+                choices = emptyList(),
+                minValue = 1024.0,
+                maxValue = 67108864.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "limits.maxResponseTokens",
+                kind = DeepMcpServerValueKind.INT,
+                defaultValue = "6000",
+                description = "Token budget per tool response.",
+                choices = emptyList(),
+                minValue = 100.0,
+                maxValue = 100000.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "limits.timeout",
+                kind = DeepMcpServerValueKind.DURATION,
+                defaultValue = "30s",
+                description = "Per call timeout.",
+                choices = emptyList(),
+                minValue = 1000.0,
+                maxValue = 600000.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "security.allowlist",
+                kind = DeepMcpServerValueKind.STRING_LIST,
+                defaultValue = "documents, exports",
+                description = "Allowed document roots.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "security.token",
+                kind = DeepMcpServerValueKind.STRING,
+                defaultValue = "",
+                description = "Optional shared access token.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = true,
+            ),
+            DeepMcpServerKeySpec(
+                name = "tools.enabled",
+                kind = DeepMcpServerValueKind.STRING_LIST,
+                defaultValue = "read, validate, generate",
+                description = "Enabled tool groups.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "tools.readOnly",
+                kind = DeepMcpServerValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Restrict the server to read only tools.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "logging.level",
+                kind = DeepMcpServerValueKind.ENUM,
+                defaultValue = "info",
+                description = "Lowest log level emitted.",
+                choices = listOf("error", "warning", "info", "debug"),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "logging.redact",
+                kind = DeepMcpServerValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Redact secrets from log output.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "cache.enabled",
+                kind = DeepMcpServerValueKind.BOOLEAN,
+                defaultValue = "true",
+                description = "Cache document decodings.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "cache.ttl",
+                kind = DeepMcpServerValueKind.DURATION,
+                defaultValue = "5m",
+                description = "Cache entry time to live.",
+                choices = emptyList(),
+                minValue = 1000.0,
+                maxValue = 3600000.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "pagination.defaultPageSize",
+                kind = DeepMcpServerValueKind.INT,
+                defaultValue = "25",
+                description = "Default list page size.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 200.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "pagination.maxPageSize",
+                kind = DeepMcpServerValueKind.INT,
+                defaultValue = "200",
+                description = "Maximum list page size.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 1000.0,
+                secret = false,
+            ),
+            DeepMcpServerKeySpec(
+                name = "budget.sessionTokens",
+                kind = DeepMcpServerValueKind.INT,
+                defaultValue = "60000",
+                description = "Token budget per session.",
+                choices = emptyList(),
+                minValue = 1000.0,
+                maxValue = 10000000.0,
+                secret = false,
+            ),
+        )
 
     /** Key specification by name, or null when unknown. */
     public fun keySpec(name: String): DeepMcpServerKeySpec? = keys.firstOrNull { it.name == name }
@@ -314,7 +314,10 @@ public object DeepMcpServerConfig {
      * the last value and produce a warning. Unknown keys are reported
      * according to the strictness declared for this configuration.
      */
-    public fun parse(text: String, source: String = "inline"): DeepMcpServerParseResult {
+    public fun parse(
+        text: String,
+        source: String = "inline",
+    ): DeepMcpServerParseResult {
         val values = linkedMapOf<String, String>()
         val errors = mutableListOf<DeepMcpServerParseError>()
         val warnings = mutableListOf<String>()
@@ -344,14 +347,18 @@ public object DeepMcpServerConfig {
                 errors += DeepMcpServerParseError(lineNumber, null, "Empty key")
                 continue
             }
-            val key = if (SUPPORTS_SECTIONS && section.isNotEmpty() && '.' !in rawKey) {
-                section + "." + rawKey
-            } else {
-                rawKey
-            }
+            val key =
+                if (SUPPORTS_SECTIONS && section.isNotEmpty() && '.' !in rawKey) {
+                    section + "." + rawKey
+                } else {
+                    rawKey
+                }
             if (rawValue.length >= 2 && rawValue.startsWith("\"") && rawValue.endsWith("\"")) {
-                rawValue = rawValue.substring(1, rawValue.length - 1)
-                    .replace("\\\"", "\"").replace("\\\\", "\\")
+                rawValue =
+                    rawValue
+                        .substring(1, rawValue.length - 1)
+                        .replace("\\\"", "\"")
+                        .replace("\\\\", "\\")
             } else {
                 val commentAt = rawValue.indexOf(" " + COMMENT)
                 if (commentAt >= 0) rawValue = rawValue.substring(0, commentAt).trim()
@@ -423,7 +430,10 @@ public object DeepMcpServerConfig {
      * and values that need protection are double quoted. Parsing the
      * output reproduces the same effective values.
      */
-    public fun serialize(values: Map<String, String>, includeDefaults: Boolean = false): String {
+    public fun serialize(
+        values: Map<String, String>,
+        includeDefaults: Boolean = false,
+    ): String {
         val effective = if (includeDefaults) defaults() + values else values
         val lines = mutableListOf<String>()
         var currentSection: String? = null
@@ -441,10 +451,14 @@ public object DeepMcpServerConfig {
     }
 
     /** Differences between two value maps, in key declaration order. */
-    public fun diff(before: Map<String, String>, after: Map<String, String>): List<DeepMcpServerDiffEntry> {
+    public fun diff(
+        before: Map<String, String>,
+        after: Map<String, String>,
+    ): List<DeepMcpServerDiffEntry> {
         val changes = mutableListOf<DeepMcpServerDiffEntry>()
-        val orderedKeys = keys.map { it.name } +
-            (before.keys + after.keys).filter { keySpec(it) == null }.distinct().sorted()
+        val orderedKeys =
+            keys.map { it.name } +
+                (before.keys + after.keys).filter { keySpec(it) == null }.distinct().sorted()
         for (key in orderedKeys) {
             val oldValue = before[key]
             val newValue = after[key]
@@ -460,8 +474,7 @@ public object DeepMcpServerConfig {
         }
 
     /** Environment variable name that overrides the given key. */
-    public fun envNameFor(key: String): String =
-        ENV_PREFIX + key.uppercase().replace('.', '_').replace('-', '_')
+    public fun envNameFor(key: String): String = ENV_PREFIX + key.uppercase().replace('.', '_').replace('-', '_')
 
     /**
      * Values supplied through environment variables.
@@ -481,8 +494,7 @@ public object DeepMcpServerConfig {
     }
 
     /** Key name completions for a typed prefix, in declaration order. */
-    public fun completions(prefix: String): List<String> =
-        keys.map { it.name }.filter { it.startsWith(prefix) }
+    public fun completions(prefix: String): List<String> = keys.map { it.name }.filter { it.startsWith(prefix) }
 
     /** Human readable description of one key, or null when unknown. */
     public fun describe(key: String): String? {
@@ -502,50 +514,78 @@ public object DeepMcpServerConfig {
     }
 
     /** String value of a key from effective values. */
-    public fun stringOf(result: DeepMcpServerParseResult, key: String): String =
-        effective(result)[key] ?: keySpec(key)?.defaultValue ?: ""
+    public fun stringOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): String = effective(result)[key] ?: keySpec(key)?.defaultValue ?: ""
 
     /** Int value of a key, falling back to its default when unparsable. */
-    public fun intOf(result: DeepMcpServerParseResult, key: String): Int =
+    public fun intOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Int =
         stringOf(result, key).toIntOrNull()
             ?: keySpec(key)?.defaultValue?.toIntOrNull() ?: 0
 
     /** Long value of a key, falling back to its default when unparsable. */
-    public fun longOf(result: DeepMcpServerParseResult, key: String): Long =
+    public fun longOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Long =
         stringOf(result, key).toLongOrNull()
             ?: keySpec(key)?.defaultValue?.toLongOrNull() ?: 0L
 
     /** Double value of a key, falling back to its default when unparsable. */
-    public fun doubleOf(result: DeepMcpServerParseResult, key: String): Double =
+    public fun doubleOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Double =
         stringOf(result, key).toDoubleOrNull()
             ?: keySpec(key)?.defaultValue?.toDoubleOrNull() ?: 0.0
 
     /** Boolean value of a key using the accepted boolean spellings. */
-    public fun booleanOf(result: DeepMcpServerParseResult, key: String): Boolean =
+    public fun booleanOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Boolean =
         parseBoolean(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseBoolean(it) } ?: false
 
     /** List value of a key, split on commas with blanks removed. */
-    public fun listOf(result: DeepMcpServerParseResult, key: String): List<String> =
-        stringOf(result, key).split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    public fun listOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): List<String> = stringOf(result, key).split(',').map { it.trim() }.filter { it.isNotEmpty() }
 
     /** Duration value of a key in milliseconds. */
-    public fun durationMsOf(result: DeepMcpServerParseResult, key: String): Long =
+    public fun durationMsOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Long =
         parseDurationMs(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseDurationMs(it) } ?: 0L
 
     /** Size value of a key in bytes. */
-    public fun sizeBytesOf(result: DeepMcpServerParseResult, key: String): Long =
+    public fun sizeBytesOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Long =
         parseSizeBytes(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parseSizeBytes(it) } ?: 0L
 
     /** Percent value of a key between 0 and 100. */
-    public fun percentOf(result: DeepMcpServerParseResult, key: String): Double =
+    public fun percentOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): Double =
         parsePercent(stringOf(result, key))
             ?: keySpec(key)?.defaultValue?.let { parsePercent(it) } ?: 0.0
 
     /** Enum value of a key in its canonical choice spelling. */
-    public fun enumOf(result: DeepMcpServerParseResult, key: String): String {
+    public fun enumOf(
+        result: DeepMcpServerParseResult,
+        key: String,
+    ): String {
         val spec = keySpec(key) ?: return stringOf(result, key)
         val raw = stringOf(result, key)
         return spec.choices.firstOrNull { it.equals(raw, ignoreCase = true) } ?: raw
@@ -570,33 +610,62 @@ public object DeepMcpServerConfig {
         return problems
     }
 
-    private fun validateValue(spec: DeepMcpServerKeySpec, value: String): String? {
-        val numeric: Double? = when (spec.kind) {
-            DeepMcpServerValueKind.STRING -> null
-            DeepMcpServerValueKind.STRING_LIST -> null
-            DeepMcpServerValueKind.BOOLEAN -> {
-                if (parseBoolean(value) == null) return "Not a boolean: " + value
-                null
-            }
-            DeepMcpServerValueKind.ENUM -> {
-                if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
-                    return "Expected one of " + spec.choices.joinToString(", ") + ": " + value
+    private fun validateValue(
+        spec: DeepMcpServerKeySpec,
+        value: String,
+    ): String? {
+        val numeric: Double? =
+            when (spec.kind) {
+                DeepMcpServerValueKind.STRING -> {
+                    null
                 }
-                null
+
+                DeepMcpServerValueKind.STRING_LIST -> {
+                    null
+                }
+
+                DeepMcpServerValueKind.BOOLEAN -> {
+                    if (parseBoolean(value) == null) return "Not a boolean: " + value
+                    null
+                }
+
+                DeepMcpServerValueKind.ENUM -> {
+                    if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
+                        return "Expected one of " + spec.choices.joinToString(", ") + ": " + value
+                    }
+                    null
+                }
+
+                DeepMcpServerValueKind.INT -> {
+                    value.toIntOrNull()?.toDouble()
+                        ?: return "Not an integer: " + value
+                }
+
+                DeepMcpServerValueKind.LONG -> {
+                    value.toLongOrNull()?.toDouble()
+                        ?: return "Not a long integer: " + value
+                }
+
+                DeepMcpServerValueKind.DOUBLE -> {
+                    value.toDoubleOrNull()
+                        ?: return "Not a number: " + value
+                }
+
+                DeepMcpServerValueKind.DURATION -> {
+                    parseDurationMs(value)?.toDouble()
+                        ?: return "Not a duration such as 250ms or 5s: " + value
+                }
+
+                DeepMcpServerValueKind.SIZE -> {
+                    parseSizeBytes(value)?.toDouble()
+                        ?: return "Not a size such as 10KB or 4MB: " + value
+                }
+
+                DeepMcpServerValueKind.PERCENT -> {
+                    parsePercent(value)
+                        ?: return "Not a percent between 0 and 100: " + value
+                }
             }
-            DeepMcpServerValueKind.INT -> value.toIntOrNull()?.toDouble()
-                ?: return "Not an integer: " + value
-            DeepMcpServerValueKind.LONG -> value.toLongOrNull()?.toDouble()
-                ?: return "Not a long integer: " + value
-            DeepMcpServerValueKind.DOUBLE -> value.toDoubleOrNull()
-                ?: return "Not a number: " + value
-            DeepMcpServerValueKind.DURATION -> parseDurationMs(value)?.toDouble()
-                ?: return "Not a duration such as 250ms or 5s: " + value
-            DeepMcpServerValueKind.SIZE -> parseSizeBytes(value)?.toDouble()
-                ?: return "Not a size such as 10KB or 4MB: " + value
-            DeepMcpServerValueKind.PERCENT -> parsePercent(value)
-                ?: return "Not a percent between 0 and 100: " + value
-        }
         if (numeric != null) {
             val min = spec.minValue
             val max = spec.maxValue
@@ -610,52 +679,76 @@ public object DeepMcpServerConfig {
         return null
     }
 
-    private fun canonical(spec: DeepMcpServerKeySpec, value: String): String = when (spec.kind) {
-        DeepMcpServerValueKind.BOOLEAN -> (parseBoolean(value) ?: false).toString()
-        DeepMcpServerValueKind.ENUM -> spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
-        DeepMcpServerValueKind.STRING_LIST ->
-            value.split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString(", ")
-        else -> value.trim()
-    }
+    private fun canonical(
+        spec: DeepMcpServerKeySpec,
+        value: String,
+    ): String =
+        when (spec.kind) {
+            DeepMcpServerValueKind.BOOLEAN -> {
+                (parseBoolean(value) ?: false).toString()
+            }
+
+            DeepMcpServerValueKind.ENUM -> {
+                spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
+            }
+
+            DeepMcpServerValueKind.STRING_LIST -> {
+                value
+                    .split(',')
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .joinToString(", ")
+            }
+
+            else -> {
+                value.trim()
+            }
+        }
 
     private fun quoteIfNeeded(value: String): String {
-        val needsQuote = value.isEmpty() || value != value.trim() ||
-            value.contains(DELIMITER) || value.contains(COMMENT) || value.contains(' ')
+        val needsQuote =
+            value.isEmpty() || value != value.trim() ||
+                value.contains(DELIMITER) || value.contains(COMMENT) || value.contains(' ')
         if (!needsQuote) return value
         return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
     }
 
-    private fun parseBoolean(value: String): Boolean? = when (value.trim().lowercase()) {
-        "true", "yes", "on", "1" -> true
-        "false", "no", "off", "0" -> false
-        else -> null
-    }
+    private fun parseBoolean(value: String): Boolean? =
+        when (value.trim().lowercase()) {
+            "true", "yes", "on", "1" -> true
+            "false", "no", "off", "0" -> false
+            else -> null
+        }
 
     private fun parseDurationMs(value: String): Long? {
-        val match = Regex("^([0-9]+(?:\\.[0-9]+)?)(ms|s|m|h|d)$")
-            .matchEntire(value.trim().lowercase()) ?: return null
+        val match =
+            Regex("^([0-9]+(?:\\.[0-9]+)?)(ms|s|m|h|d)$")
+                .matchEntire(value.trim().lowercase()) ?: return null
         val amount = match.groupValues[1].toDoubleOrNull() ?: return null
-        val factor = when (match.groupValues[2]) {
-            "ms" -> 1.0
-            "s" -> 1000.0
-            "m" -> 60000.0
-            "h" -> 3600000.0
-            else -> 86400000.0
-        }
+        val factor =
+            when (match.groupValues[2]) {
+                "ms" -> 1.0
+                "s" -> 1000.0
+                "m" -> 60000.0
+                "h" -> 3600000.0
+                else -> 86400000.0
+            }
         return (amount * factor).toLong()
     }
 
     private fun parseSizeBytes(value: String): Long? {
-        val match = Regex("^([0-9]+(?:\\.[0-9]+)?)(b|kb|mb|gb|tb)$")
-            .matchEntire(value.trim().lowercase()) ?: return null
+        val match =
+            Regex("^([0-9]+(?:\\.[0-9]+)?)(b|kb|mb|gb|tb)$")
+                .matchEntire(value.trim().lowercase()) ?: return null
         val amount = match.groupValues[1].toDoubleOrNull() ?: return null
-        val factor = when (match.groupValues[2]) {
-            "b" -> 1.0
-            "kb" -> 1024.0
-            "mb" -> 1024.0 * 1024.0
-            "gb" -> 1024.0 * 1024.0 * 1024.0
-            else -> 1024.0 * 1024.0 * 1024.0 * 1024.0
-        }
+        val factor =
+            when (match.groupValues[2]) {
+                "b" -> 1.0
+                "kb" -> 1024.0
+                "mb" -> 1024.0 * 1024.0
+                "gb" -> 1024.0 * 1024.0 * 1024.0
+                else -> 1024.0 * 1024.0 * 1024.0 * 1024.0
+            }
         return (amount * factor).toLong()
     }
 

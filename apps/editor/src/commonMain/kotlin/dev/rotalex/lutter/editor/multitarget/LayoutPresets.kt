@@ -276,7 +276,10 @@ public object MtBaseline {
                             ?: 0.0
                     longestWord
                 }
-                else -> (node.intrinsic ?: MtIntrinsicSizes.forKind(node.kind)).width
+
+                else -> {
+                    (node.intrinsic ?: MtIntrinsicSizes.forKind(node.kind)).width
+                }
             }
         }
         val childMins =
@@ -285,13 +288,18 @@ public object MtBaseline {
             }
         val content =
             when (layout.direction) {
-                MtLayoutDirection.HORIZONTAL ->
+                MtLayoutDirection.HORIZONTAL -> {
                     mtStackExtent(childMins, layout.gap)
+                }
+
                 MtLayoutDirection.GRID -> {
                     val cell = childMins.maxOrNull() ?: 0.0
                     cell * layout.gridColumns + layout.gap * (layout.gridColumns - 1)
                 }
-                else -> childMins.maxOrNull() ?: 0.0
+
+                else -> {
+                    childMins.maxOrNull() ?: 0.0
+                }
             }
         return content + layout.padding.horizontal
     }

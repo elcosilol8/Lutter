@@ -84,292 +84,308 @@ public data class DeepMcpRoutingScored(
  */
 public object DeepMcpRoutingScorer {
     /** Scoring criteria, in declaration order. */
-    public val criteria: List<DeepMcpRoutingCriterion> = listOf(
-        DeepMcpRoutingCriterion(
-            id = "detail",
-            label = "Detail",
-            description = "How much detail the result contains.",
-            weight = 2.5,
-            minValue = 1.0,
-            maxValue = 10.0,
-            higherIsBetter = true,
-            unit = "points",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "speed",
-            label = "Speed",
-            description = "How fast the tool typically answers.",
-            weight = 2.0,
-            minValue = 1.0,
-            maxValue = 10.0,
-            higherIsBetter = true,
-            unit = "points",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "safety",
-            label = "Safety",
-            description = "How safe the tool is to call speculatively.",
-            weight = 2.0,
-            minValue = 1.0,
-            maxValue = 10.0,
-            higherIsBetter = true,
-            unit = "points",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "generation-power",
-            label = "Generation power",
-            description = "Ability to produce generated code.",
-            weight = 2.0,
-            minValue = 0.0,
-            maxValue = 10.0,
-            higherIsBetter = true,
-            unit = "points",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "diagnostic-depth",
-            label = "Diagnostic depth",
-            description = "Depth of diagnostic explanation.",
-            weight = 1.5,
-            minValue = 0.0,
-            maxValue = 10.0,
-            higherIsBetter = true,
-            unit = "points",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "cost-tokens",
-            label = "Cost tokens",
-            description = "Expected response cost in budget tokens.",
-            weight = 2.0,
-            minValue = 5.0,
-            maxValue = 300.0,
-            higherIsBetter = false,
-            unit = "tokens",
-        ),
-        DeepMcpRoutingCriterion(
-            id = "item-capacity",
-            label = "Item capacity",
-            description = "Items the tool can return in one call.",
-            weight = 1.0,
-            minValue = 5.0,
-            maxValue = 200.0,
-            higherIsBetter = true,
-            unit = "items",
-        ),
-    )
+    public val criteria: List<DeepMcpRoutingCriterion> =
+        listOf(
+            DeepMcpRoutingCriterion(
+                id = "detail",
+                label = "Detail",
+                description = "How much detail the result contains.",
+                weight = 2.5,
+                minValue = 1.0,
+                maxValue = 10.0,
+                higherIsBetter = true,
+                unit = "points",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "speed",
+                label = "Speed",
+                description = "How fast the tool typically answers.",
+                weight = 2.0,
+                minValue = 1.0,
+                maxValue = 10.0,
+                higherIsBetter = true,
+                unit = "points",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "safety",
+                label = "Safety",
+                description = "How safe the tool is to call speculatively.",
+                weight = 2.0,
+                minValue = 1.0,
+                maxValue = 10.0,
+                higherIsBetter = true,
+                unit = "points",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "generation-power",
+                label = "Generation power",
+                description = "Ability to produce generated code.",
+                weight = 2.0,
+                minValue = 0.0,
+                maxValue = 10.0,
+                higherIsBetter = true,
+                unit = "points",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "diagnostic-depth",
+                label = "Diagnostic depth",
+                description = "Depth of diagnostic explanation.",
+                weight = 1.5,
+                minValue = 0.0,
+                maxValue = 10.0,
+                higherIsBetter = true,
+                unit = "points",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "cost-tokens",
+                label = "Cost tokens",
+                description = "Expected response cost in budget tokens.",
+                weight = 2.0,
+                minValue = 5.0,
+                maxValue = 300.0,
+                higherIsBetter = false,
+                unit = "tokens",
+            ),
+            DeepMcpRoutingCriterion(
+                id = "item-capacity",
+                label = "Item capacity",
+                description = "Items the tool can return in one call.",
+                weight = 1.0,
+                minValue = 5.0,
+                maxValue = 200.0,
+                higherIsBetter = true,
+                unit = "items",
+            ),
+        )
 
     /** Candidates, in declaration order. */
-    public val candidates: List<DeepMcpRoutingCandidate> = listOf(
-        DeepMcpRoutingCandidate(
-            id = "list-documents",
-            title = "List Documents",
-            summary = "Lists documents with screen and node counts.",
-            tags = listOf("read", "list", "discovery"),
-            values = mapOf(
-                "detail" to 3.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 1.0,
-                "cost-tokens" to 15.0,
-                "item-capacity" to 100.0,
+    public val candidates: List<DeepMcpRoutingCandidate> =
+        listOf(
+            DeepMcpRoutingCandidate(
+                id = "list-documents",
+                title = "List Documents",
+                summary = "Lists documents with screen and node counts.",
+                tags = listOf("read", "list", "discovery"),
+                values =
+                    mapOf(
+                        "detail" to 3.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 1.0,
+                        "cost-tokens" to 15.0,
+                        "item-capacity" to 100.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "read-document",
-            title = "Read Document",
-            summary = "Returns the full document JSON and statistics.",
-            tags = listOf("read", "document", "full"),
-            values = mapOf(
-                "detail" to 10.0,
-                "speed" to 7.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 2.0,
-                "cost-tokens" to 120.0,
-                "item-capacity" to 5.0,
+            DeepMcpRoutingCandidate(
+                id = "read-document",
+                title = "Read Document",
+                summary = "Returns the full document JSON and statistics.",
+                tags = listOf("read", "document", "full"),
+                values =
+                    mapOf(
+                        "detail" to 10.0,
+                        "speed" to 7.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 2.0,
+                        "cost-tokens" to 120.0,
+                        "item-capacity" to 5.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "validate-document",
-            title = "Validate Document",
-            summary = "Typed diagnostics for structure, values and target fit.",
-            tags = listOf("validate", "diagnostics"),
-            values = mapOf(
-                "detail" to 7.0,
-                "speed" to 8.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 8.0,
-                "cost-tokens" to 60.0,
-                "item-capacity" to 50.0,
+            DeepMcpRoutingCandidate(
+                id = "validate-document",
+                title = "Validate Document",
+                summary = "Typed diagnostics for structure, values and target fit.",
+                tags = listOf("validate", "diagnostics"),
+                values =
+                    mapOf(
+                        "detail" to 7.0,
+                        "speed" to 8.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 8.0,
+                        "cost-tokens" to 60.0,
+                        "item-capacity" to 50.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "generate-code",
-            title = "Generate Code",
-            summary = "Generates code for one target and returns files inline.",
-            tags = listOf("generate", "code", "target"),
-            values = mapOf(
-                "detail" to 9.0,
-                "speed" to 5.0,
-                "safety" to 9.0,
-                "generation-power" to 10.0,
-                "diagnostic-depth" to 3.0,
-                "cost-tokens" to 220.0,
-                "item-capacity" to 50.0,
+            DeepMcpRoutingCandidate(
+                id = "generate-code",
+                title = "Generate Code",
+                summary = "Generates code for one target and returns files inline.",
+                tags = listOf("generate", "code", "target"),
+                values =
+                    mapOf(
+                        "detail" to 9.0,
+                        "speed" to 5.0,
+                        "safety" to 9.0,
+                        "generation-power" to 10.0,
+                        "diagnostic-depth" to 3.0,
+                        "cost-tokens" to 220.0,
+                        "item-capacity" to 50.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "diagnose-document",
-            title = "Diagnose Document",
-            summary = "Health, backend availability, losses and label coverage.",
-            tags = listOf("diagnose", "health", "losses"),
-            values = mapOf(
-                "detail" to 8.0,
-                "speed" to 6.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 10.0,
-                "cost-tokens" to 90.0,
-                "item-capacity" to 20.0,
+            DeepMcpRoutingCandidate(
+                id = "diagnose-document",
+                title = "Diagnose Document",
+                summary = "Health, backend availability, losses and label coverage.",
+                tags = listOf("diagnose", "health", "losses"),
+                values =
+                    mapOf(
+                        "detail" to 8.0,
+                        "speed" to 6.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 10.0,
+                        "cost-tokens" to 90.0,
+                        "item-capacity" to 20.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "list-targets",
-            title = "List Targets",
-            summary = "Lists targets with language and backend registration.",
-            tags = listOf("read", "targets", "discovery"),
-            values = mapOf(
-                "detail" to 3.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 0.0,
-                "cost-tokens" to 10.0,
-                "item-capacity" to 20.0,
+            DeepMcpRoutingCandidate(
+                id = "list-targets",
+                title = "List Targets",
+                summary = "Lists targets with language and backend registration.",
+                tags = listOf("read", "targets", "discovery"),
+                values =
+                    mapOf(
+                        "detail" to 3.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 0.0,
+                        "cost-tokens" to 10.0,
+                        "item-capacity" to 20.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "describe-target",
-            title = "Describe Target",
-            summary = "Capabilities and limitations of one target.",
-            tags = listOf("read", "targets", "detail"),
-            values = mapOf(
-                "detail" to 5.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 2.0,
-                "cost-tokens" to 15.0,
-                "item-capacity" to 5.0,
+            DeepMcpRoutingCandidate(
+                id = "describe-target",
+                title = "Describe Target",
+                summary = "Capabilities and limitations of one target.",
+                tags = listOf("read", "targets", "detail"),
+                values =
+                    mapOf(
+                        "detail" to 5.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 2.0,
+                        "cost-tokens" to 15.0,
+                        "item-capacity" to 5.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "document-stats",
-            title = "Document Stats",
-            summary = "Node, screen and kind statistics for a document.",
-            tags = listOf("read", "stats", "document"),
-            values = mapOf(
-                "detail" to 5.0,
-                "speed" to 9.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 2.0,
-                "cost-tokens" to 25.0,
-                "item-capacity" to 20.0,
+            DeepMcpRoutingCandidate(
+                id = "document-stats",
+                title = "Document Stats",
+                summary = "Node, screen and kind statistics for a document.",
+                tags = listOf("read", "stats", "document"),
+                values =
+                    mapOf(
+                        "detail" to 5.0,
+                        "speed" to 9.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 2.0,
+                        "cost-tokens" to 25.0,
+                        "item-capacity" to 20.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "list-screens",
-            title = "List Screens",
-            summary = "Screens with node counts and route names.",
-            tags = listOf("read", "screens", "list"),
-            values = mapOf(
-                "detail" to 4.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 0.0,
-                "cost-tokens" to 20.0,
-                "item-capacity" to 100.0,
+            DeepMcpRoutingCandidate(
+                id = "list-screens",
+                title = "List Screens",
+                summary = "Screens with node counts and route names.",
+                tags = listOf("read", "screens", "list"),
+                values =
+                    mapOf(
+                        "detail" to 4.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 0.0,
+                        "cost-tokens" to 20.0,
+                        "item-capacity" to 100.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "search-nodes",
-            title = "Search Nodes",
-            summary = "Finds nodes by kind, text or property presence.",
-            tags = listOf("search", "nodes", "find"),
-            values = mapOf(
-                "detail" to 6.0,
-                "speed" to 8.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 1.0,
-                "cost-tokens" to 40.0,
-                "item-capacity" to 200.0,
+            DeepMcpRoutingCandidate(
+                id = "search-nodes",
+                title = "Search Nodes",
+                summary = "Finds nodes by kind, text or property presence.",
+                tags = listOf("search", "nodes", "find"),
+                values =
+                    mapOf(
+                        "detail" to 6.0,
+                        "speed" to 8.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 1.0,
+                        "cost-tokens" to 40.0,
+                        "item-capacity" to 200.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "list-kinds",
-            title = "List Kinds",
-            summary = "Node kind catalog by category with prop summaries.",
-            tags = listOf("read", "kinds", "catalog"),
-            values = mapOf(
-                "detail" to 5.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 1.0,
-                "cost-tokens" to 30.0,
-                "item-capacity" to 200.0,
+            DeepMcpRoutingCandidate(
+                id = "list-kinds",
+                title = "List Kinds",
+                summary = "Node kind catalog by category with prop summaries.",
+                tags = listOf("read", "kinds", "catalog"),
+                values =
+                    mapOf(
+                        "detail" to 5.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 1.0,
+                        "cost-tokens" to 30.0,
+                        "item-capacity" to 200.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "explain-diagnostic",
-            title = "Explain Diagnostic",
-            summary = "Explains one diagnostic code with fix guidance.",
-            tags = listOf("diagnostics", "explain", "help"),
-            values = mapOf(
-                "detail" to 6.0,
-                "speed" to 10.0,
-                "safety" to 10.0,
-                "generation-power" to 0.0,
-                "diagnostic-depth" to 7.0,
-                "cost-tokens" to 18.0,
-                "item-capacity" to 5.0,
+            DeepMcpRoutingCandidate(
+                id = "explain-diagnostic",
+                title = "Explain Diagnostic",
+                summary = "Explains one diagnostic code with fix guidance.",
+                tags = listOf("diagnostics", "explain", "help"),
+                values =
+                    mapOf(
+                        "detail" to 6.0,
+                        "speed" to 10.0,
+                        "safety" to 10.0,
+                        "generation-power" to 0.0,
+                        "diagnostic-depth" to 7.0,
+                        "cost-tokens" to 18.0,
+                        "item-capacity" to 5.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "compare-targets",
-            title = "Compare Targets",
-            summary = "Scores every target for one document side by side.",
-            tags = listOf("analyze", "targets", "compare"),
-            values = mapOf(
-                "detail" to 8.0,
-                "speed" to 6.0,
-                "safety" to 10.0,
-                "generation-power" to 2.0,
-                "diagnostic-depth" to 6.0,
-                "cost-tokens" to 80.0,
-                "item-capacity" to 20.0,
+            DeepMcpRoutingCandidate(
+                id = "compare-targets",
+                title = "Compare Targets",
+                summary = "Scores every target for one document side by side.",
+                tags = listOf("analyze", "targets", "compare"),
+                values =
+                    mapOf(
+                        "detail" to 8.0,
+                        "speed" to 6.0,
+                        "safety" to 10.0,
+                        "generation-power" to 2.0,
+                        "diagnostic-depth" to 6.0,
+                        "cost-tokens" to 80.0,
+                        "item-capacity" to 20.0,
+                    ),
             ),
-        ),
-        DeepMcpRoutingCandidate(
-            id = "export-bundle-plan",
-            title = "Export Bundle Plan",
-            summary = "Plans bundle contents, checksums and archive layout.",
-            tags = listOf("export", "bundle", "plan"),
-            values = mapOf(
-                "detail" to 7.0,
-                "speed" to 5.0,
-                "safety" to 9.0,
-                "generation-power" to 6.0,
-                "diagnostic-depth" to 3.0,
-                "cost-tokens" to 100.0,
-                "item-capacity" to 50.0,
+            DeepMcpRoutingCandidate(
+                id = "export-bundle-plan",
+                title = "Export Bundle Plan",
+                summary = "Plans bundle contents, checksums and archive layout.",
+                tags = listOf("export", "bundle", "plan"),
+                values =
+                    mapOf(
+                        "detail" to 7.0,
+                        "speed" to 5.0,
+                        "safety" to 9.0,
+                        "generation-power" to 6.0,
+                        "diagnostic-depth" to 3.0,
+                        "cost-tokens" to 100.0,
+                        "item-capacity" to 50.0,
+                    ),
             ),
-        ),
-    )
+        )
 
     /** Candidate with the given id, or null when unknown. */
     public fun candidateById(id: String): DeepMcpRoutingCandidate? = candidates.firstOrNull { it.id == id }
@@ -383,7 +399,10 @@ public object DeepMcpRoutingScorer {
      * Values outside the declared range clamp to the ends, and criteria
      * where lower is better are inverted after clamping.
      */
-    public fun normalized(criterion: DeepMcpRoutingCriterion, value: Double): Double {
+    public fun normalized(
+        criterion: DeepMcpRoutingCriterion,
+        value: Double,
+    ): Double {
         val span = criterion.maxValue - criterion.minValue
         if (span <= 0.0) return 0.0
         val ratio = ((value - criterion.minValue) / span).coerceIn(0.0, 1.0)
@@ -391,13 +410,14 @@ public object DeepMcpRoutingScorer {
     }
 
     /** Letter grade for a 0 to 100 score. */
-    public fun gradeFor(score: Double): String = when {
-        score >= 85.0 -> "A"
-        score >= 70.0 -> "B"
-        score >= 55.0 -> "C"
-        score >= 40.0 -> "D"
-        else -> "E"
-    }
+    public fun gradeFor(score: Double): String =
+        when {
+            score >= 85.0 -> "A"
+            score >= 70.0 -> "B"
+            score >= 55.0 -> "C"
+            score >= 40.0 -> "D"
+            else -> "E"
+        }
 
     /**
      * Scores one candidate, optionally overriding criterion weights.
@@ -410,28 +430,32 @@ public object DeepMcpRoutingScorer {
         candidate: DeepMcpRoutingCandidate,
         weightOverrides: Map<String, Double> = emptyMap(),
     ): DeepMcpRoutingScored {
-        val weights = criteria.associate { criterion ->
-            criterion.id to (weightOverrides[criterion.id] ?: criterion.weight)
-                .coerceAtLeast(0.0)
-        }
-        val totalWeight = weights.values.sum()
-        val contributions = criteria.map { criterion ->
-            val raw = candidate.values[criterion.id]
-            val normalized = if (raw == null) 0.0 else normalized(criterion, raw)
-            val weight = weights[criterion.id] ?: 0.0
-            val points = if (totalWeight <= 0.0) {
-                0.0
-            } else {
-                normalized * weight / totalWeight * 100.0
+        val weights =
+            criteria.associate { criterion ->
+                criterion.id to
+                    (weightOverrides[criterion.id] ?: criterion.weight)
+                        .coerceAtLeast(0.0)
             }
-            DeepMcpRoutingContribution(
-                criterionId = criterion.id,
-                rawValue = raw ?: criterion.minValue,
-                normalized = normalized,
-                weight = weight,
-                points = points,
-            )
-        }
+        val totalWeight = weights.values.sum()
+        val contributions =
+            criteria.map { criterion ->
+                val raw = candidate.values[criterion.id]
+                val normalized = if (raw == null) 0.0 else normalized(criterion, raw)
+                val weight = weights[criterion.id] ?: 0.0
+                val points =
+                    if (totalWeight <= 0.0) {
+                        0.0
+                    } else {
+                        normalized * weight / totalWeight * 100.0
+                    }
+                DeepMcpRoutingContribution(
+                    criterionId = criterion.id,
+                    rawValue = raw ?: criterion.minValue,
+                    normalized = normalized,
+                    weight = weight,
+                    points = points,
+                )
+            }
         val total = contributions.sumOf { it.points }
         return DeepMcpRoutingScored(candidate, total, gradeFor(total), contributions)
     }
@@ -450,17 +474,16 @@ public object DeepMcpRoutingScorer {
             )
 
     /** Best candidates, at most limit of them. */
-    public fun top(limit: Int): List<DeepMcpRoutingScored> =
-        if (limit <= 0) emptyList() else rank().take(limit)
+    public fun top(limit: Int): List<DeepMcpRoutingScored> = if (limit <= 0) emptyList() else rank().take(limit)
 
     /** Ranked candidates carrying the given tag. */
-    public fun rankedWithTag(tag: String): List<DeepMcpRoutingScored> =
-        rank().filter { it.candidate.hasTag(tag) }
+    public fun rankedWithTag(tag: String): List<DeepMcpRoutingScored> = rank().filter { it.candidate.hasTag(tag) }
 
     /** Human readable explanation of one candidate score. */
     public fun explain(candidateId: String): String {
-        val candidate = candidateById(candidateId)
-            ?: return "Unknown candidate: " + candidateId
+        val candidate =
+            candidateById(candidateId)
+                ?: return "Unknown candidate: " + candidateId
         val scored = score(candidate)
         val lines = mutableListOf<String>()
         lines += candidate.title + ": " + formatScore(scored.score) +
@@ -474,8 +497,10 @@ public object DeepMcpRoutingScorer {
                 " -> " + formatScore(contribution.points) + " points"
         }
         scored.weakest()?.let { weakest ->
-            lines += "Weakest: " + (criterionById(weakest.criterionId)?.label
-                ?: weakest.criterionId)
+            lines += "Weakest: " + (
+                criterionById(weakest.criterionId)?.label
+                    ?: weakest.criterionId
+            )
         }
         return lines.joinToString("\n")
     }
@@ -493,7 +518,10 @@ public object DeepMcpRoutingScorer {
         }
 
     /** True when the first candidate dominates the second on all criteria. */
-    public fun dominates(first: DeepMcpRoutingCandidate, second: DeepMcpRoutingCandidate): Boolean {
+    public fun dominates(
+        first: DeepMcpRoutingCandidate,
+        second: DeepMcpRoutingCandidate,
+    ): Boolean {
         var strictlyBetter = false
         for (criterion in criteria) {
             val firstValue = first.values[criterion.id]?.let { normalized(criterion, it) } ?: 0.0
@@ -505,7 +533,10 @@ public object DeepMcpRoutingScorer {
     }
 
     /** Per criterion comparison lines between two candidates. */
-    public fun compare(firstId: String, secondId: String): List<String> {
+    public fun compare(
+        firstId: String,
+        secondId: String,
+    ): List<String> {
         val first = candidateById(firstId) ?: return listOf("Unknown candidate: " + firstId)
         val second = candidateById(secondId) ?: return listOf("Unknown candidate: " + secondId)
         val lines = mutableListOf<String>()
@@ -515,11 +546,12 @@ public object DeepMcpRoutingScorer {
             val secondRaw = second.values[criterion.id]
             val firstNorm = firstRaw?.let { normalized(criterion, it) } ?: 0.0
             val secondNorm = secondRaw?.let { normalized(criterion, it) } ?: 0.0
-            val winner = when {
-                firstNorm > secondNorm -> first.title
-                secondNorm > firstNorm -> second.title
-                else -> "tie"
-            }
+            val winner =
+                when {
+                    firstNorm > secondNorm -> first.title
+                    secondNorm > firstNorm -> second.title
+                    else -> "tie"
+                }
             lines += criterion.label + ": " + firstRaw + " vs " + secondRaw +
                 " " + criterion.unit + " -> " + winner
         }
@@ -534,11 +566,17 @@ public object DeepMcpRoutingScorer {
      * Returns one line per candidate whose rank moves, which shows how
      * sensitive the ranking is to that criterion.
      */
-    public fun sensitivity(criterionId: String, factor: Double): List<String> {
-        val criterion = criterionById(criterionId)
-            ?: return listOf("Unknown criterion: " + criterionId)
-        val baseRanks = rank().withIndex()
-            .associate { it.value.candidate.id to it.index + 1 }
+    public fun sensitivity(
+        criterionId: String,
+        factor: Double,
+    ): List<String> {
+        val criterion =
+            criterionById(criterionId)
+                ?: return listOf("Unknown criterion: " + criterionId)
+        val baseRanks =
+            rank()
+                .withIndex()
+                .associate { it.value.candidate.id to it.index + 1 }
         val adjusted = rank(mapOf(criterionId to criterion.weight * factor))
         val lines = mutableListOf<String>()
         for ((index, scored) in adjusted.withIndex()) {
@@ -554,9 +592,10 @@ public object DeepMcpRoutingScorer {
     /** Average normalized value per criterion across candidates. */
     public fun criterionAverages(): Map<String, Double> =
         criteria.associate { criterion ->
-            val values = candidates.mapNotNull { candidate ->
-                candidate.values[criterion.id]?.let { normalized(criterion, it) }
-            }
+            val values =
+                candidates.mapNotNull { candidate ->
+                    candidate.values[criterion.id]?.let { normalized(criterion, it) }
+                }
             criterion.id to if (values.isEmpty()) 0.0 else values.average()
         }
 

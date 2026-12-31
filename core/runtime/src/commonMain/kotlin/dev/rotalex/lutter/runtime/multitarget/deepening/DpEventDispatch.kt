@@ -436,6 +436,7 @@ public class DpTapRecognizer(
                     state = DpGestureState.Possible
                 }
             }
+
             DpPointerPhase.Move -> {
                 val down = downSample ?: return
                 if (sample.position.distanceTo(down.position) > slop) {
@@ -443,6 +444,7 @@ public class DpTapRecognizer(
                     downSample = null
                 }
             }
+
             DpPointerPhase.Up -> {
                 val down = downSample ?: return
                 downSample = null
@@ -461,6 +463,7 @@ public class DpTapRecognizer(
                     tapCount = 0
                 }
             }
+
             DpPointerPhase.Cancel -> {
                 downSample = null
                 tapCount = 0
@@ -515,6 +518,7 @@ public class DpLongPressRecognizer(
                 pressDurationMs = 0L
                 if (isTerminal) state = DpGestureState.Possible
             }
+
             DpPointerPhase.Move -> {
                 val down = downSample ?: return
                 position = sample.position
@@ -529,6 +533,7 @@ public class DpLongPressRecognizer(
                 checkDuration(sample.timestampMs)
                 if (state == DpGestureState.Began) transition(DpGestureState.Changed)
             }
+
             DpPointerPhase.Up -> {
                 val down = downSample ?: return
                 pressDurationMs = sample.timestampMs - down.timestampMs
@@ -539,6 +544,7 @@ public class DpLongPressRecognizer(
                     transition(DpGestureState.Failed)
                 }
             }
+
             DpPointerPhase.Cancel -> {
                 downSample = null
                 transition(DpGestureState.Cancelled)

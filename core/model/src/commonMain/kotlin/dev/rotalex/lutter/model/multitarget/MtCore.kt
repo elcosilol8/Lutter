@@ -116,6 +116,7 @@ public data class MtId(
                         builder.append(ch)
                         lastDash = false
                     }
+
                     !lastDash && builder.isNotEmpty() -> {
                         builder.append('-')
                         lastDash = true

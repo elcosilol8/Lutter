@@ -89,17 +89,41 @@ public object DeepReferences {
      */
     public fun ofValue(value: MtValue): DeepValueReferences =
         when (value) {
-            is MtValue.Text -> DeepValueReferences(textValues = listOf(value.value))
-            is MtValue.TokenRef -> DeepValueReferences(tokenNames = setOf(value.name))
-            is MtValue.Binding -> DeepValueReferences(bindingPaths = setOf(value.path))
-            is MtValue.ListValue ->
+            is MtValue.Text -> {
+                DeepValueReferences(textValues = listOf(value.value))
+            }
+
+            is MtValue.TokenRef -> {
+                DeepValueReferences(tokenNames = setOf(value.name))
+            }
+
+            is MtValue.Binding -> {
+                DeepValueReferences(bindingPaths = setOf(value.path))
+            }
+
+            is MtValue.ListValue -> {
                 value.items.fold(DeepValueReferences()) { acc, item -> acc + ofValue(item) }
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values.fold(DeepValueReferences()) { acc, item -> acc + ofValue(item) }
-            is MtValue.Number -> DeepValueReferences()
-            is MtValue.Bool -> DeepValueReferences()
-            is MtValue.Color -> DeepValueReferences()
-            MtValue.Null -> DeepValueReferences()
+            }
+
+            is MtValue.Number -> {
+                DeepValueReferences()
+            }
+
+            is MtValue.Bool -> {
+                DeepValueReferences()
+            }
+
+            is MtValue.Color -> {
+                DeepValueReferences()
+            }
+
+            MtValue.Null -> {
+                DeepValueReferences()
+            }
         }
 
     /**
@@ -167,7 +191,10 @@ public object DeepReferences {
             for (prop in node.props) {
                 val text = (prop.value as? MtValue.Text)?.value ?: continue
                 when (prop.name) {
-                    "route", "targetRoute" -> if (text.isNotEmpty()) result.add(text)
+                    "route", "targetRoute" -> {
+                        if (text.isNotEmpty()) result.add(text)
+                    }
+
                     "onClick" -> {
                         if (text.startsWith("navigate:")) {
                             result.add(text.removePrefix("navigate:"))

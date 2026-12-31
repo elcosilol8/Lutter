@@ -20,14 +20,33 @@ internal object RnGeneratedTests {
         param.default?.let { return RnValue.expr(it) }
         val type = param.type.trim().lowercase()
         return when {
-            type.startsWith("list") || type.endsWith("[]") -> "[]"
-            type.startsWith("map") -> "{}"
-            type.contains("->") || type in setOf("callback", "action", "handler") ->
+            type.startsWith("list") || type.endsWith("[]") -> {
+                "[]"
+            }
+
+            type.startsWith("map") -> {
+                "{}"
+            }
+
+            type.contains("->") || type in setOf("callback", "action", "handler") -> {
                 "jest.fn()"
-            type in setOf("int", "integer", "long", "double", "float", "number") -> "1"
-            type in setOf("bool", "boolean") -> "true"
-            type == "color" -> "'#6750A4'"
-            else -> RnFormat.stringLiteral("Sample " + RnNames.humanize(param.name))
+            }
+
+            type in setOf("int", "integer", "long", "double", "float", "number") -> {
+                "1"
+            }
+
+            type in setOf("bool", "boolean") -> {
+                "true"
+            }
+
+            type == "color" -> {
+                "'#6750A4'"
+            }
+
+            else -> {
+                RnFormat.stringLiteral("Sample " + RnNames.humanize(param.name))
+            }
         }
     }
 
@@ -61,6 +80,7 @@ internal object RnGeneratedTests {
                     val value = RnValue.nodeText(node, "text", "label", "title")
                     if (value.isNotEmpty() && value !in texts) texts += value
                 }
+
                 "Tabs" -> {
                     val labels =
                         (node.prop("tabs") as? MtValue.ListValue)?.items

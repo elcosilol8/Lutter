@@ -91,15 +91,20 @@ public object SwListForm {
         val minCell = SwProps.num(node, "minCellWidth", 0.0)
         val gap = SwProps.num(node, "gap", 12.0)
         return when {
-            columns > 0 ->
+            columns > 0 -> {
                 "Array(repeating: GridItem(.flexible(), spacing: " +
                     SwValues.number(gap) + "), count: " + columns + ")"
-            minCell > 0.0 ->
+            }
+
+            minCell > 0.0 -> {
                 "[GridItem(.adaptive(minimum: " + SwValues.number(minCell) +
                     "), spacing: " + SwValues.number(gap) + ")]"
-            else ->
+            }
+
+            else -> {
                 "[GridItem(.adaptive(minimum: 160), spacing: " +
                     SwValues.number(gap) + ")]"
+            }
         }
     }
 

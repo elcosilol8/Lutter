@@ -298,6 +298,7 @@ public object EdOps {
                     removed = EdTree.find(tree, op.nodeId),
                 )
             }
+
             is EdOp.MoveNode -> {
                 val parent = EdTree.parentOf(tree, op.nodeId)
                 op.copy(
@@ -305,6 +306,7 @@ public object EdOps {
                     oldIndex = parent?.children?.indexOfFirst { it.id == op.nodeId } ?: -1,
                 )
             }
+
             is EdOp.SetProp -> {
                 val node = EdTree.find(tree, op.nodeId)
                 op.copy(
@@ -312,19 +314,26 @@ public object EdOps {
                     hadPrevious = node?.hasProp(op.name) == true,
                 )
             }
-            is EdOp.SetKind ->
+
+            is EdOp.SetKind -> {
                 op.copy(
                     previousKind = EdTree.find(tree, op.nodeId)?.kind ?: "",
                 )
-            is EdOp.SetSlot ->
+            }
+
+            is EdOp.SetSlot -> {
                 op.copy(
                     previousSlot = EdTree.find(tree, op.nodeId)?.slot,
                 )
-            is EdOp.ReplaceSubtree ->
+            }
+
+            is EdOp.ReplaceSubtree -> {
                 op.copy(
                     previous = EdTree.find(tree, op.nodeId),
                 )
-            is EdOp.ReorderChildren ->
+            }
+
+            is EdOp.ReorderChildren -> {
                 op.copy(
                     previousOrder =
                         EdTree
@@ -332,9 +341,19 @@ public object EdOps {
                             ?.children
                             ?.map { it.id } ?: emptyList(),
                 )
-            is EdOp.Batch -> EdOp.Batch(captureBatch(tree, op.ops))
-            is EdOp.InsertNode -> op
-            EdOp.NoOp -> op
+            }
+
+            is EdOp.Batch -> {
+                EdOp.Batch(captureBatch(tree, op.ops))
+            }
+
+            is EdOp.InsertNode -> {
+                op
+            }
+
+            EdOp.NoOp -> {
+                op
+            }
         }
 
     private fun captureBatch(
@@ -364,10 +383,22 @@ public object EdOps {
         op: EdOp,
     ): EdOpResult =
         when (op) {
-            EdOp.NoOp -> EdOpResult.Applied(tree)
-            is EdOp.InsertNode -> applyInsert(tree, op)
-            is EdOp.RemoveNode -> applyRemove(tree, op)
-            is EdOp.MoveNode -> applyMove(tree, op)
+            EdOp.NoOp -> {
+                EdOpResult.Applied(tree)
+            }
+
+            is EdOp.InsertNode -> {
+                applyInsert(tree, op)
+            }
+
+            is EdOp.RemoveNode -> {
+                applyRemove(tree, op)
+            }
+
+            is EdOp.MoveNode -> {
+                applyMove(tree, op)
+            }
+
             is EdOp.SetProp -> {
                 if (!EdTree.contains(tree, op.nodeId)) {
                     rejected("node-not-found", "No node " + op.nodeId.value)
@@ -383,6 +414,7 @@ public object EdOps {
                     )
                 }
             }
+
             is EdOp.SetKind -> {
                 if (op.kind.isBlank()) {
                     rejected("blank-kind", "Kind must not be blank")
@@ -394,6 +426,7 @@ public object EdOps {
                     )
                 }
             }
+
             is EdOp.SetSlot -> {
                 if (!EdTree.contains(tree, op.nodeId)) {
                     rejected("node-not-found", "No node " + op.nodeId.value)
@@ -403,6 +436,7 @@ public object EdOps {
                     )
                 }
             }
+
             is EdOp.ReplaceSubtree -> {
                 if (!EdTree.contains(tree, op.nodeId)) {
                     rejected("node-not-found", "No node " + op.nodeId.value)
@@ -424,6 +458,7 @@ public object EdOps {
                     }
                 }
             }
+
             is EdOp.ReorderChildren -> {
                 val parent =
                     EdTree.find(tree, op.parentId)
@@ -437,7 +472,10 @@ public object EdOps {
                     },
                 )
             }
-            is EdOp.Batch -> applyBatch(tree, op.ops)
+
+            is EdOp.Batch -> {
+                applyBatch(tree, op.ops)
+            }
         }
 
     private fun rejected(
@@ -521,6 +559,7 @@ public object EdOps {
         for ((position, op) in ops.withIndex()) {
             when (val result = apply(current, op)) {
                 is EdOpResult.Applied -> current = result.tree
+
                 is EdOpResult.Rejected -> return EdOpResult.Rejected(
                     result.code,
                     "Batch step " + position + " (" + op.kindName + "): " +
@@ -537,14 +576,19 @@ public object EdOps {
      */
     public fun invert(op: EdOp): EdOp =
         when (op) {
-            EdOp.NoOp -> EdOp.NoOp
-            is EdOp.InsertNode ->
+            EdOp.NoOp -> {
+                EdOp.NoOp
+            }
+
+            is EdOp.InsertNode -> {
                 EdOp.RemoveNode(
                     nodeId = op.node.id,
                     parentId = op.parentId,
                     index = op.index,
                     removed = op.node,
                 )
+            }
+
             is EdOp.RemoveNode -> {
                 val removed = op.removed
                 val parentId = op.parentId
@@ -554,6 +598,7 @@ public object EdOps {
                     EdOp.InsertNode(parentId, op.index, removed)
                 }
             }
+
             is EdOp.MoveNode -> {
                 val oldParent = op.oldParentId
                 if (oldParent == null) {
@@ -568,7 +613,8 @@ public object EdOps {
                     )
                 }
             }
-            is EdOp.SetProp ->
+
+            is EdOp.SetProp -> {
                 EdOp.SetProp(
                     nodeId = op.nodeId,
                     name = op.name,
@@ -576,8 +622,16 @@ public object EdOps {
                     previous = op.value,
                     hadPrevious = op.value != null,
                 )
-            is EdOp.SetKind -> EdOp.SetKind(op.nodeId, op.previousKind, op.kind)
-            is EdOp.SetSlot -> EdOp.SetSlot(op.nodeId, op.previousSlot, op.slot)
+            }
+
+            is EdOp.SetKind -> {
+                EdOp.SetKind(op.nodeId, op.previousKind, op.kind)
+            }
+
+            is EdOp.SetSlot -> {
+                EdOp.SetSlot(op.nodeId, op.previousSlot, op.slot)
+            }
+
             is EdOp.ReplaceSubtree -> {
                 val previous = op.previous
                 if (previous == null) {
@@ -586,13 +640,18 @@ public object EdOps {
                     EdOp.ReplaceSubtree(previous.id, previous, op.replacement)
                 }
             }
-            is EdOp.ReorderChildren ->
+
+            is EdOp.ReorderChildren -> {
                 EdOp.ReorderChildren(
                     op.parentId,
                     op.previousOrder,
                     op.order,
                 )
-            is EdOp.Batch -> EdOp.Batch(op.ops.asReversed().map { invert(it) })
+            }
+
+            is EdOp.Batch -> {
+                EdOp.Batch(op.ops.asReversed().map { invert(it) })
+            }
         }
 
     /**
@@ -647,7 +706,10 @@ public object EdOps {
                     else -> EdOp.Batch(flat)
                 }
             }
-            else -> op
+
+            else -> {
+                op
+            }
         }
 
     /**

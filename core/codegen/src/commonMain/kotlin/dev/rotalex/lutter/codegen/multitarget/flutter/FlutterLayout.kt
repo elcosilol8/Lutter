@@ -338,12 +338,14 @@ public object FlutterLayout {
         if ("visible" in handledProps) return expr
         val visible = node.prop("visible") ?: return expr
         return when (visible) {
-            is MtValue.Bool ->
+            is MtValue.Bool -> {
                 if (visible.value) {
                     expr
                 } else {
                     DartExpr.const("SizedBox.shrink()")
                 }
+            }
+
             is MtValue.Binding -> {
                 val condition = scope.bindingExpression(visible.path, node)
                 DartCall("Visibility")
@@ -351,7 +353,10 @@ public object FlutterLayout {
                     .named("child", expr)
                     .render(depth)
             }
-            else -> expr
+
+            else -> {
+                expr
+            }
         }
     }
 

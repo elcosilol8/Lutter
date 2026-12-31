@@ -32,7 +32,6 @@ public enum class DeepMcpRequestFieldKind {
 
     /** Relative path without parent traversal segments. */
     PATH,
-
 }
 
 /** Severity of a validation issue. */
@@ -82,8 +81,7 @@ public data class DeepMcpRequestIssue(
     val severity: DeepMcpRequestSeverity,
 ) {
     /** Single line rendering of the issue. */
-    public fun render(): String =
-        severity.name.lowercase() + " " + field + " [" + code + "]: " + message
+    public fun render(): String = severity.name.lowercase() + " " + field + " [" + code + "]: " + message
 }
 
 /**
@@ -102,12 +100,10 @@ public data class DeepMcpRequestValidationResult(
     val isValid: Boolean get() = issues.none { it.severity == DeepMcpRequestSeverity.ERROR }
 
     /** Error severity issues only. */
-    public fun errors(): List<DeepMcpRequestIssue> =
-        issues.filter { it.severity == DeepMcpRequestSeverity.ERROR }
+    public fun errors(): List<DeepMcpRequestIssue> = issues.filter { it.severity == DeepMcpRequestSeverity.ERROR }
 
     /** Warning severity issues only. */
-    public fun warnings(): List<DeepMcpRequestIssue> =
-        issues.filter { it.severity == DeepMcpRequestSeverity.WARNING }
+    public fun warnings(): List<DeepMcpRequestIssue> = issues.filter { it.severity == DeepMcpRequestSeverity.WARNING }
 
     /** Canonical value for a field, or null when absent. */
     public fun value(field: String): String? = values[field]
@@ -116,12 +112,13 @@ public data class DeepMcpRequestValidationResult(
     public fun intValue(field: String): Int? = values[field]?.toIntOrNull()
 
     /** Boolean value for a field, or null when absent. */
-    public fun booleanValue(field: String): Boolean? =
-        values[field]?.let { it == "true" }
+    public fun booleanValue(field: String): Boolean? = values[field]?.let { it == "true" }
 
     /** List value for a field, split on commas. */
     public fun listValue(field: String): List<String> =
-        values[field]?.split(',')?.map { it.trim() }
+        values[field]
+            ?.split(',')
+            ?.map { it.trim() }
             ?.filter { it.isNotEmpty() } ?: emptyList()
 }
 
@@ -130,230 +127,240 @@ public data class DeepMcpRequestValidationResult(
  */
 public object DeepMcpRequestValidator {
     /** Every known field, in declaration order. */
-    public val fields: List<DeepMcpRequestFieldSpec> = listOf(
-        DeepMcpRequestFieldSpec(
-            name = "tool",
-            kind = DeepMcpRequestFieldKind.IDENTIFIER,
-            required = false,
-            description = "Tool name being called.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "document",
-            kind = DeepMcpRequestFieldKind.STRING,
-            required = false,
-            description = "Document id or path in the store.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 1,
-            maxLength = 256,
-            pattern = null,
-            defaultValue = "home",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "target",
-            kind = DeepMcpRequestFieldKind.ENUM,
-            required = false,
-            description = "Generation target slug.",
-            choices = listOf("compose-mp", "flutter", "react-native", "react-web", "html-css", "swiftui",
-                "android-xml"),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "targets",
-            kind = DeepMcpRequestFieldKind.STRING_LIST,
-            required = false,
-            description = "Generation target slugs.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "flutter, html-css",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "strict",
-            kind = DeepMcpRequestFieldKind.BOOLEAN,
-            required = false,
-            description = "Treat warnings as failures.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "false",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "includeContent",
-            kind = DeepMcpRequestFieldKind.BOOLEAN,
-            required = false,
-            description = "Include file contents in results.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "true",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "limit",
-            kind = DeepMcpRequestFieldKind.INT,
-            required = false,
-            description = "Maximum items to return.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 500.0,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "50",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "cursor",
-            kind = DeepMcpRequestFieldKind.STRING,
-            required = false,
-            description = "Pagination cursor.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 128,
-            pattern = "^[A-Za-z0-9._-]+\$",
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "code",
-            kind = DeepMcpRequestFieldKind.STRING,
-            required = false,
-            description = "Diagnostic code.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 16,
-            pattern = "^MT-D[0-9]{3}\$",
-            defaultValue = "MT-D201",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "format",
-            kind = DeepMcpRequestFieldKind.ENUM,
-            required = false,
-            description = "Result format.",
-            choices = listOf("text", "json", "markdown"),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "text",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "category",
-            kind = DeepMcpRequestFieldKind.IDENTIFIER,
-            required = false,
-            description = "Catalog category filter.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "query",
-            kind = DeepMcpRequestFieldKind.STRING,
-            required = false,
-            description = "Search query text.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 256,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "kind",
-            kind = DeepMcpRequestFieldKind.IDENTIFIER,
-            required = false,
-            description = "Node kind filter.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "screen",
-            kind = DeepMcpRequestFieldKind.IDENTIFIER,
-            required = false,
-            description = "Screen identifier filter.",
-            choices = emptyList(),
-            minValue = null,
-            maxValue = null,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = null,
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "maxTokens",
-            kind = DeepMcpRequestFieldKind.INT,
-            required = false,
-            description = "Response token budget.",
-            choices = emptyList(),
-            minValue = 100.0,
-            maxValue = 50000.0,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "6000",
-        ),
-        DeepMcpRequestFieldSpec(
-            name = "pageSize",
-            kind = DeepMcpRequestFieldKind.INT,
-            required = false,
-            description = "List page size.",
-            choices = emptyList(),
-            minValue = 1.0,
-            maxValue = 200.0,
-            minLength = 0,
-            maxLength = 0,
-            pattern = null,
-            defaultValue = "25",
-        ),
-    )
+    public val fields: List<DeepMcpRequestFieldSpec> =
+        listOf(
+            DeepMcpRequestFieldSpec(
+                name = "tool",
+                kind = DeepMcpRequestFieldKind.IDENTIFIER,
+                required = false,
+                description = "Tool name being called.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "document",
+                kind = DeepMcpRequestFieldKind.STRING,
+                required = false,
+                description = "Document id or path in the store.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 1,
+                maxLength = 256,
+                pattern = null,
+                defaultValue = "home",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "target",
+                kind = DeepMcpRequestFieldKind.ENUM,
+                required = false,
+                description = "Generation target slug.",
+                choices =
+                    listOf(
+                        "compose-mp",
+                        "flutter",
+                        "react-native",
+                        "react-web",
+                        "html-css",
+                        "swiftui",
+                        "android-xml",
+                    ),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "targets",
+                kind = DeepMcpRequestFieldKind.STRING_LIST,
+                required = false,
+                description = "Generation target slugs.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "flutter, html-css",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "strict",
+                kind = DeepMcpRequestFieldKind.BOOLEAN,
+                required = false,
+                description = "Treat warnings as failures.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "false",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "includeContent",
+                kind = DeepMcpRequestFieldKind.BOOLEAN,
+                required = false,
+                description = "Include file contents in results.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "true",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "limit",
+                kind = DeepMcpRequestFieldKind.INT,
+                required = false,
+                description = "Maximum items to return.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 500.0,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "50",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "cursor",
+                kind = DeepMcpRequestFieldKind.STRING,
+                required = false,
+                description = "Pagination cursor.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 128,
+                pattern = "^[A-Za-z0-9._-]+\$",
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "code",
+                kind = DeepMcpRequestFieldKind.STRING,
+                required = false,
+                description = "Diagnostic code.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 16,
+                pattern = "^MT-D[0-9]{3}\$",
+                defaultValue = "MT-D201",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "format",
+                kind = DeepMcpRequestFieldKind.ENUM,
+                required = false,
+                description = "Result format.",
+                choices = listOf("text", "json", "markdown"),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "text",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "category",
+                kind = DeepMcpRequestFieldKind.IDENTIFIER,
+                required = false,
+                description = "Catalog category filter.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "query",
+                kind = DeepMcpRequestFieldKind.STRING,
+                required = false,
+                description = "Search query text.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 256,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "kind",
+                kind = DeepMcpRequestFieldKind.IDENTIFIER,
+                required = false,
+                description = "Node kind filter.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "screen",
+                kind = DeepMcpRequestFieldKind.IDENTIFIER,
+                required = false,
+                description = "Screen identifier filter.",
+                choices = emptyList(),
+                minValue = null,
+                maxValue = null,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = null,
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "maxTokens",
+                kind = DeepMcpRequestFieldKind.INT,
+                required = false,
+                description = "Response token budget.",
+                choices = emptyList(),
+                minValue = 100.0,
+                maxValue = 50000.0,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "6000",
+            ),
+            DeepMcpRequestFieldSpec(
+                name = "pageSize",
+                kind = DeepMcpRequestFieldKind.INT,
+                required = false,
+                description = "List page size.",
+                choices = emptyList(),
+                minValue = 1.0,
+                maxValue = 200.0,
+                minLength = 0,
+                maxLength = 0,
+                pattern = null,
+                defaultValue = "25",
+            ),
+        )
 
     /** Extra required fields per tool, beyond global requirements. */
-    public val requiredByGroup: Map<String, List<String>> = mapOf(
-        "generate_code" to listOf("document", "target"),
-        "read_document" to listOf("document"),
-        "list_documents" to emptyList(),
-        "validate_document" to listOf("document"),
-        "search_nodes" to listOf("document"),
-        "describe_target" to listOf("target"),
-        "explain_diagnostic" to listOf("code"),
-        "export_bundle" to listOf("document", "targets"),
-        "compare_targets" to listOf("document"),
-    )
+    public val requiredByGroup: Map<String, List<String>> =
+        mapOf(
+            "generate_code" to listOf("document", "target"),
+            "read_document" to listOf("document"),
+            "list_documents" to emptyList(),
+            "validate_document" to listOf("document"),
+            "search_nodes" to listOf("document"),
+            "describe_target" to listOf("target"),
+            "explain_diagnostic" to listOf("code"),
+            "export_bundle" to listOf("document", "targets"),
+            "compare_targets" to listOf("document"),
+        )
 
     /** Field specification by name, or null when unknown. */
     public fun fieldSpec(name: String): DeepMcpRequestFieldSpec? = fields.firstOrNull { it.name == name }
@@ -369,12 +376,16 @@ public object DeepMcpRequestValidator {
     }
 
     /** Required fields missing from the input, in declaration order. */
-    public fun missingRequired(input: Map<String, String>, group: String? = null): List<String> {
-        val required = if (group == null) {
-            fields.filter { it.required }.map { it.name }
-        } else {
-            requiredFieldsFor(group)
-        }
+    public fun missingRequired(
+        input: Map<String, String>,
+        group: String? = null,
+    ): List<String> {
+        val required =
+            if (group == null) {
+                fields.filter { it.required }.map { it.name }
+            } else {
+                requiredFieldsFor(group)
+            }
         return required.filter { input[it].isNullOrBlank() }
     }
 
@@ -398,20 +409,22 @@ public object DeepMcpRequestValidator {
         val issues = mutableListOf<DeepMcpRequestIssue>()
         val values = linkedMapOf<String, String>()
         for (name in unknownFields(input)) {
-            issues += DeepMcpRequestIssue(
-                field = name,
-                code = "unknown-field",
-                message = "Unknown field: " + name,
-                severity = if (strictUnknown) DeepMcpRequestSeverity.ERROR else DeepMcpRequestSeverity.WARNING,
-            )
+            issues +=
+                DeepMcpRequestIssue(
+                    field = name,
+                    code = "unknown-field",
+                    message = "Unknown field: " + name,
+                    severity = if (strictUnknown) DeepMcpRequestSeverity.ERROR else DeepMcpRequestSeverity.WARNING,
+                )
         }
         if (group != null && group !in requiredByGroup) {
-            issues += DeepMcpRequestIssue(
-                field = "tool",
-                code = "unknown-tool",
-                message = "Unknown tool: " + group,
-                severity = DeepMcpRequestSeverity.ERROR,
-            )
+            issues +=
+                DeepMcpRequestIssue(
+                    field = "tool",
+                    code = "unknown-tool",
+                    message = "Unknown tool: " + group,
+                    severity = DeepMcpRequestSeverity.ERROR,
+                )
         }
         for (spec in fields) {
             val raw = input[spec.name]?.trim()
@@ -420,12 +433,13 @@ public object DeepMcpRequestValidator {
                 if (fallback != null) {
                     values[spec.name] = canonical(spec, fallback)
                 } else if (spec.required) {
-                    issues += DeepMcpRequestIssue(
-                        field = spec.name,
-                        code = "missing-required",
-                        message = "Missing required field: " + spec.name,
-                        severity = DeepMcpRequestSeverity.ERROR,
-                    )
+                    issues +=
+                        DeepMcpRequestIssue(
+                            field = spec.name,
+                            code = "missing-required",
+                            message = "Missing required field: " + spec.name,
+                            severity = DeepMcpRequestSeverity.ERROR,
+                        )
                 }
                 continue
             }
@@ -439,13 +453,15 @@ public object DeepMcpRequestValidator {
             for (name in requiredByGroup[group] ?: emptyList()) {
                 if (input[name].isNullOrBlank() && name !in values) {
                     if (issues.none { it.field == name && it.code == "missing-required" }) {
-                        issues += DeepMcpRequestIssue(
-                            field = name,
-                            code = "missing-required",
-                            message = "Field " + name + " is required for " +
-                                "tool" + " " + group,
-                            severity = DeepMcpRequestSeverity.ERROR,
-                        )
+                        issues +=
+                            DeepMcpRequestIssue(
+                                field = name,
+                                code = "missing-required",
+                                message =
+                                    "Field " + name + " is required for " +
+                                        "tool" + " " + group,
+                                severity = DeepMcpRequestSeverity.ERROR,
+                            )
                     }
                 }
             }
@@ -454,10 +470,17 @@ public object DeepMcpRequestValidator {
     }
 
     /** Issues for a single field value; empty when the value is acceptable. */
-    public fun validateField(spec: DeepMcpRequestFieldSpec, rawValue: String): List<DeepMcpRequestIssue> {
+    public fun validateField(
+        spec: DeepMcpRequestFieldSpec,
+        rawValue: String,
+    ): List<DeepMcpRequestIssue> {
         val value = rawValue.trim()
         val issues = mutableListOf<DeepMcpRequestIssue>()
-        fun error(code: String, message: String) {
+
+        fun error(
+            code: String,
+            message: String,
+        ) {
             issues += DeepMcpRequestIssue(spec.name, code, message, DeepMcpRequestSeverity.ERROR)
         }
         if (value.length < spec.minLength) {
@@ -471,7 +494,10 @@ public object DeepMcpRequestValidator {
             error("pattern-mismatch", "Does not match pattern " + pattern)
         }
         when (spec.kind) {
-            DeepMcpRequestFieldKind.STRING -> Unit
+            DeepMcpRequestFieldKind.STRING -> {
+                Unit
+            }
+
             DeepMcpRequestFieldKind.INT -> {
                 val parsed = parseInt(value)
                 if (parsed == null) {
@@ -480,6 +506,7 @@ public object DeepMcpRequestValidator {
                     checkRange(spec, parsed.toDouble())?.let { error("out-of-range", it) }
                 }
             }
+
             DeepMcpRequestFieldKind.DOUBLE -> {
                 val parsed = value.toDoubleOrNull()
                 if (parsed == null) {
@@ -488,11 +515,13 @@ public object DeepMcpRequestValidator {
                     checkRange(spec, parsed)?.let { error("out-of-range", it) }
                 }
             }
+
             DeepMcpRequestFieldKind.BOOLEAN -> {
                 if (parseBoolean(value) == null) {
                     error("not-a-boolean", "Not a boolean: " + value)
                 }
             }
+
             DeepMcpRequestFieldKind.ENUM -> {
                 if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
                     error(
@@ -501,25 +530,29 @@ public object DeepMcpRequestValidator {
                     )
                 }
             }
+
             DeepMcpRequestFieldKind.STRING_LIST -> {
                 val items = value.split(',').map { it.trim() }
                 if (items.any { it.isEmpty() }) {
                     error("empty-list-item", "List contains an empty item")
                 }
                 if (items.size != items.distinct().size) {
-                    issues += DeepMcpRequestIssue(
-                        spec.name,
-                        "duplicate-list-item",
-                        "List contains duplicates; they will be removed",
-                        DeepMcpRequestSeverity.WARNING,
-                    )
+                    issues +=
+                        DeepMcpRequestIssue(
+                            spec.name,
+                            "duplicate-list-item",
+                            "List contains duplicates; they will be removed",
+                            DeepMcpRequestSeverity.WARNING,
+                        )
                 }
             }
+
             DeepMcpRequestFieldKind.IDENTIFIER -> {
                 if (!Regex("^[a-z][a-z0-9_-]*$").matches(value)) {
                     error("bad-identifier", "Not a lowercase identifier: " + value)
                 }
             }
+
             DeepMcpRequestFieldKind.PATH -> {
                 val segments = value.split('/')
                 if (value.startsWith("/") || segments.any { it == ".." }) {
@@ -534,20 +567,40 @@ public object DeepMcpRequestValidator {
     }
 
     /** Canonical form of a value that already passed validation. */
-    public fun canonical(spec: DeepMcpRequestFieldSpec, rawValue: String): String {
+    public fun canonical(
+        spec: DeepMcpRequestFieldSpec,
+        rawValue: String,
+    ): String {
         val value = rawValue.trim()
         return when (spec.kind) {
-            DeepMcpRequestFieldKind.BOOLEAN -> (parseBoolean(value) ?: false).toString()
-            DeepMcpRequestFieldKind.ENUM ->
+            DeepMcpRequestFieldKind.BOOLEAN -> {
+                (parseBoolean(value) ?: false).toString()
+            }
+
+            DeepMcpRequestFieldKind.ENUM -> {
                 spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
-            DeepMcpRequestFieldKind.INT -> (parseInt(value) ?: 0).toString()
-            DeepMcpRequestFieldKind.STRING_LIST -> value.split(',')
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
-                .distinct()
-                .joinToString(", ")
-            DeepMcpRequestFieldKind.PATH -> value.removePrefix("./").trimEnd('/')
-            else -> value
+            }
+
+            DeepMcpRequestFieldKind.INT -> {
+                (parseInt(value) ?: 0).toString()
+            }
+
+            DeepMcpRequestFieldKind.STRING_LIST -> {
+                value
+                    .split(',')
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .joinToString(", ")
+            }
+
+            DeepMcpRequestFieldKind.PATH -> {
+                value.removePrefix("./").trimEnd('/')
+            }
+
+            else -> {
+                value
+            }
         }
     }
 
@@ -556,17 +609,18 @@ public object DeepMcpRequestValidator {
         val values = linkedMapOf<String, String>()
         for (spec in fields) {
             val fallback = spec.defaultValue
-            values[spec.name] = when {
-                fallback != null -> fallback
-                spec.choices.isNotEmpty() -> spec.choices.first()
-                spec.kind == DeepMcpRequestFieldKind.INT -> "1"
-                spec.kind == DeepMcpRequestFieldKind.DOUBLE -> "1.5"
-                spec.kind == DeepMcpRequestFieldKind.BOOLEAN -> "true"
-                spec.kind == DeepMcpRequestFieldKind.IDENTIFIER -> "example-id"
-                spec.kind == DeepMcpRequestFieldKind.PATH -> "docs/example.json"
-                spec.kind == DeepMcpRequestFieldKind.STRING_LIST -> "alpha, beta"
-                else -> "example"
-            }
+            values[spec.name] =
+                when {
+                    fallback != null -> fallback
+                    spec.choices.isNotEmpty() -> spec.choices.first()
+                    spec.kind == DeepMcpRequestFieldKind.INT -> "1"
+                    spec.kind == DeepMcpRequestFieldKind.DOUBLE -> "1.5"
+                    spec.kind == DeepMcpRequestFieldKind.BOOLEAN -> "true"
+                    spec.kind == DeepMcpRequestFieldKind.IDENTIFIER -> "example-id"
+                    spec.kind == DeepMcpRequestFieldKind.PATH -> "docs/example.json"
+                    spec.kind == DeepMcpRequestFieldKind.STRING_LIST -> "alpha, beta"
+                    else -> "example"
+                }
         }
         return values
     }
@@ -602,7 +656,8 @@ public object DeepMcpRequestValidator {
                 problems += "Inverted range: " + spec.name
             }
             val fallback = spec.defaultValue
-            if (fallback != null && validateField(spec, fallback)
+            if (fallback != null &&
+                validateField(spec, fallback)
                     .any { it.severity == DeepMcpRequestSeverity.ERROR }
             ) {
                 problems += "Default does not validate: " + spec.name
@@ -618,7 +673,10 @@ public object DeepMcpRequestValidator {
         return problems
     }
 
-    private fun checkRange(spec: DeepMcpRequestFieldSpec, value: Double): String? {
+    private fun checkRange(
+        spec: DeepMcpRequestFieldSpec,
+        value: Double,
+    ): String? {
         val min = spec.minValue
         val max = spec.maxValue
         if (min != null && value < min) return "Below minimum " + min + ": " + value
@@ -636,9 +694,10 @@ public object DeepMcpRequestValidator {
         return asDouble.toInt()
     }
 
-    private fun parseBoolean(value: String): Boolean? = when (value.trim().lowercase()) {
-        "true", "yes", "on", "1" -> true
-        "false", "no", "off", "0" -> false
-        else -> null
-    }
+    private fun parseBoolean(value: String): Boolean? =
+        when (value.trim().lowercase()) {
+            "true", "yes", "on", "1" -> true
+            "false", "no", "off", "0" -> false
+            else -> null
+        }
 }

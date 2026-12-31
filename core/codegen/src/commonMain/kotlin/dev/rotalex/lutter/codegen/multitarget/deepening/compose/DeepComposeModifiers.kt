@@ -364,29 +364,40 @@ public fun deepParseModifierChain(chain: String): List<String> {
                 current.append(char)
                 escaped = false
             }
+
             char == '\\' && inString -> {
                 current.append(char)
                 escaped = true
             }
+
             char == '"' -> {
                 current.append(char)
                 inString = !inString
             }
-            inString -> current.append(char)
+
+            inString -> {
+                current.append(char)
+            }
+
             char == '(' || char == '{' || char == '[' -> {
                 depth += 1
                 current.append(char)
             }
+
             char == ')' || char == '}' || char == ']' -> {
                 depth -= 1
                 current.append(char)
             }
+
             char == '.' && depth == 0 -> {
                 val part = current.toString().trim()
                 if (part.isNotEmpty()) parts += part
                 current.clear()
             }
-            else -> current.append(char)
+
+            else -> {
+                current.append(char)
+            }
         }
     }
     val tail = current.toString().trim()

@@ -112,14 +112,16 @@ public fun deepXmlValidateResourceRefs(
     for (value in values) {
         val ref = deepXmlParseResourceRef(value)
         when {
-            ref == null && (value.startsWith("@") || value.startsWith("?")) ->
+            ref == null && (value.startsWith("@") || value.startsWith("?")) -> {
                 diagnostics +=
                     DeepXmlDiagnostic(
                         code = "resource.malformed",
                         message = "Malformed resource reference: $value",
                         prop = prop,
                     )
-            ref != null && ref.type !in deepXmlResourceTypes ->
+            }
+
+            ref != null && ref.type !in deepXmlResourceTypes -> {
                 diagnostics +=
                     DeepXmlDiagnostic(
                         code = "resource.unknownType",
@@ -127,15 +129,18 @@ public fun deepXmlValidateResourceRefs(
                         severity = DeepXmlSeverity.WARNING,
                         prop = prop,
                     )
+            }
+
             ref != null &&
                 !deepXmlIsValidResourceName(ref.name) &&
-                !(ref.type == "style" && ref.name.all { it.isLetterOrDigit() || it == '_' || it == '.' }) ->
+                !(ref.type == "style" && ref.name.all { it.isLetterOrDigit() || it == '_' || it == '.' }) -> {
                 diagnostics +=
                     DeepXmlDiagnostic(
                         code = "resource.invalidName",
                         message = "Invalid resource entry name '${ref.name}' in $value",
                         prop = prop,
                     )
+            }
         }
     }
     return diagnostics
@@ -165,11 +170,21 @@ public fun deepXmlCollectDocumentRefs(source: String): List<DeepXmlResourceRef> 
 public fun deepXmlResolveColorValue(raw: String): String {
     val text = raw.trim()
     return when {
-        text.startsWith("#") -> deepXmlNormalizeColor(text)
-        deepXmlIsResourceRef(text) -> text
-        text.startsWith("color") || text.startsWith("android:color") ->
+        text.startsWith("#") -> {
+            deepXmlNormalizeColor(text)
+        }
+
+        deepXmlIsResourceRef(text) -> {
+            text
+        }
+
+        text.startsWith("color") || text.startsWith("android:color") -> {
             "?attr/$text"
-        else -> deepXmlNormalizeColor(text)
+        }
+
+        else -> {
+            deepXmlNormalizeColor(text)
+        }
     }
 }
 

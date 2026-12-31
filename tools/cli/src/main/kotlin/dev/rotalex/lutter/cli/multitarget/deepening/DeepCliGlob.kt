@@ -24,7 +24,6 @@ public data class DeepCliGlobPattern(
 
 /** Glob matching, brace expansion and ignore rule evaluation. */
 public object DeepCliGlob {
-
     /** Maximum brace expansions produced for one pattern. */
     public const val MAX_BRACE_EXPANSIONS: Int = 256
 
@@ -35,7 +34,10 @@ public object DeepCliGlob {
         val segments = mutableListOf<String>()
         for (segment in unified.split('/')) {
             when (segment) {
-                "", "." -> Unit
+                "", "." -> {
+                    Unit
+                }
+
                 ".." -> {
                     if (segments.isNotEmpty() && segments.last() != "..") {
                         segments.removeAt(segments.size - 1)
@@ -43,7 +45,10 @@ public object DeepCliGlob {
                         segments += segment
                     }
                 }
-                else -> segments += segment
+
+                else -> {
+                    segments += segment
+                }
             }
         }
         val joined = segments.joinToString("/")
@@ -111,13 +116,22 @@ public object DeepCliGlob {
         return null
     }
 
-    private fun findBraceClose(pattern: String, open: Int): Int? {
+    private fun findBraceClose(
+        pattern: String,
+        open: Int,
+    ): Int? {
         var depth = 0
         var index = open
         while (index < pattern.length) {
             when (pattern[index]) {
-                '\\' -> index++
-                '{' -> depth++
+                '\\' -> {
+                    index++
+                }
+
+                '{' -> {
+                    depth++
+                }
+
                 '}' -> {
                     depth--
                     if (depth == 0) return index
@@ -135,9 +149,18 @@ public object DeepCliGlob {
         var index = 0
         while (index < text.length) {
             when (text[index]) {
-                '\\' -> index++
-                '{' -> depth++
-                '}' -> depth--
+                '\\' -> {
+                    index++
+                }
+
+                '{' -> {
+                    depth++
+                }
+
+                '}' -> {
+                    depth--
+                }
+
                 ',' -> {
                     if (depth == 0) {
                         parts += text.substring(start, index)
@@ -152,14 +175,20 @@ public object DeepCliGlob {
     }
 
     /** True when a path matches a glob pattern, braces included. */
-    public fun matches(pattern: String, path: String): Boolean {
+    public fun matches(
+        pattern: String,
+        path: String,
+    ): Boolean {
         val normalized = normalizePath(path)
         return expandBraces(pattern).any { expanded ->
             matchExpanded(expanded, normalized)
         }
     }
 
-    private fun matchExpanded(pattern: String, path: String): Boolean {
+    private fun matchExpanded(
+        pattern: String,
+        path: String,
+    ): Boolean {
         val cleanPattern = pattern.removePrefix("/")
         val patternSegments = cleanPattern.split('/').filter { it.isNotEmpty() }
         val pathSegments = path.split('/').filter { it.isNotEmpty() }
@@ -196,9 +225,16 @@ public object DeepCliGlob {
      * negation, and backslash escaping. Matching is a memoized dynamic
      * program so adversarial patterns stay polynomial.
      */
-    public fun segmentMatches(pattern: String, segment: String): Boolean {
+    public fun segmentMatches(
+        pattern: String,
+        segment: String,
+    ): Boolean {
         val memo = mutableMapOf<Pair<Int, Int>, Boolean>()
-        fun match(patternIndex: Int, segmentIndex: Int): Boolean {
+
+        fun match(
+            patternIndex: Int,
+            segmentIndex: Int,
+        ): Boolean {
             val key = patternIndex to segmentIndex
             memo[key]?.let { return it }
             val result = computeMatch(pattern, patternIndex, segment, segmentIndex, ::match)
@@ -222,8 +258,12 @@ public object DeepCliGlob {
                 while (next < pattern.length && pattern[next] == '*') next++
                 (segmentIndex..segment.length).any { recurse(next, it) }
             }
-            '?' -> segmentIndex < segment.length &&
-                recurse(patternIndex + 1, segmentIndex + 1)
+
+            '?' -> {
+                segmentIndex < segment.length &&
+                    recurse(patternIndex + 1, segmentIndex + 1)
+            }
+
             '\\' -> {
                 if (patternIndex + 1 >= pattern.length) {
                     segmentIndex < segment.length && segment[segmentIndex] == '\\' &&
@@ -234,6 +274,7 @@ public object DeepCliGlob {
                         recurse(patternIndex + 2, segmentIndex + 1)
                 }
             }
+
             '[' -> {
                 val close = classClose(pattern, patternIndex)
                 if (close < 0 || segmentIndex >= segment.length) {
@@ -245,12 +286,18 @@ public object DeepCliGlob {
                         recurse(close + 1, segmentIndex + 1)
                 }
             }
-            else -> segmentIndex < segment.length && segment[segmentIndex] == char &&
-                recurse(patternIndex + 1, segmentIndex + 1)
+
+            else -> {
+                segmentIndex < segment.length && segment[segmentIndex] == char &&
+                    recurse(patternIndex + 1, segmentIndex + 1)
+            }
         }
     }
 
-    private fun classClose(pattern: String, open: Int): Int {
+    private fun classClose(
+        pattern: String,
+        open: Int,
+    ): Int {
         var index = open + 1
         if (index < pattern.length && (pattern[index] == '!' || pattern[index] == '^')) {
             index++
@@ -263,7 +310,10 @@ public object DeepCliGlob {
         return -1
     }
 
-    private fun classMatches(body: String, char: Char): Boolean {
+    private fun classMatches(
+        body: String,
+        char: Char,
+    ): Boolean {
         var text = body
         var negated = false
         if (text.startsWith("!") || text.startsWith("^")) {
@@ -278,10 +328,12 @@ public object DeepCliGlob {
                     if (char == text[index + 1]) matched = true
                     index += 2
                 }
+
                 index + 2 < text.length && text[index + 1] == '-' -> {
                     if (char in text[index]..text[index + 2]) matched = true
                     index += 3
                 }
+
                 else -> {
                     if (char == text[index]) matched = true
                     index++
@@ -292,8 +344,10 @@ public object DeepCliGlob {
     }
 
     /** True when any pattern matches the path. */
-    public fun matchesAny(patterns: List<String>, path: String): Boolean =
-        patterns.any { matches(it, path) }
+    public fun matchesAny(
+        patterns: List<String>,
+        path: String,
+    ): Boolean = patterns.any { matches(it, path) }
 
     /**
      * Evaluates ignore rules with last match wins semantics.
@@ -301,7 +355,11 @@ public object DeepCliGlob {
      * Unanchored patterns match at any depth, directory patterns match
      * everything below the directory, and negated patterns re-include.
      */
-    public fun isIgnored(patternLines: List<String>, path: String, isDirectory: Boolean): Boolean {
+    public fun isIgnored(
+        patternLines: List<String>,
+        path: String,
+        isDirectory: Boolean,
+    ): Boolean {
         val normalized = normalizePath(path)
         var ignored = false
         for (line in patternLines) {
@@ -317,7 +375,10 @@ public object DeepCliGlob {
         return ignored
     }
 
-    private fun matchesRule(parsed: DeepCliGlobPattern, path: String): Boolean {
+    private fun matchesRule(
+        parsed: DeepCliGlobPattern,
+        path: String,
+    ): Boolean {
         if (matches(parsed.pattern, path)) return true
         if (!parsed.anchored) {
             val segments = path.split('/')
@@ -343,9 +404,10 @@ public object DeepCliGlob {
         patternLines: List<String>,
         paths: List<String>,
         directories: Set<String> = emptySet(),
-    ): List<String> = paths.filter { path ->
-        !isIgnored(patternLines, path, path in directories)
-    }
+    ): List<String> =
+        paths.filter { path ->
+            !isIgnored(patternLines, path, path in directories)
+        }
 
     /** Static directory prefix before the first magic segment. */
     public fun staticPrefix(pattern: String): String {
@@ -365,13 +427,14 @@ public object DeepCliGlob {
     public fun specificity(pattern: String): Int {
         var score = 0
         for (char in pattern) {
-            score += when (char) {
-                '*' -> -4
-                '?' -> -2
-                '[', '{' -> -1
-                '/' -> 2
-                else -> 1
-            }
+            score +=
+                when (char) {
+                    '*' -> -4
+                    '?' -> -2
+                    '[', '{' -> -1
+                    '/' -> 2
+                    else -> 1
+                }
         }
         return score
     }
@@ -390,12 +453,16 @@ public object DeepCliGlob {
         var index = 0
         while (index < pattern.length) {
             when (pattern[index]) {
-                '\\' -> index++
+                '\\' -> {
+                    index++
+                }
+
                 '[' -> {
                     if (classClose(pattern, index) < 0) {
                         problems += "Unclosed character class at " + index
                     }
                 }
+
                 '{' -> {
                     val close = findBraceClose(pattern, index)
                     if (close == null) {

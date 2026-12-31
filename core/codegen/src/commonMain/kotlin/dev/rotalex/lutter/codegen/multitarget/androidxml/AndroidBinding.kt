@@ -207,29 +207,51 @@ internal fun androidUpdateStatement(
     imports: MutableSet<String>,
 ): String? =
     when {
-        node.kind == "TextField" && propName in setOf("value", "text") ->
+        node.kind == "TextField" && propName in setOf("value", "text") -> {
             "if ($property.text.toString() != state.$field) $property.setText(state.$field)"
+        }
+
         propName in setOf("text", "label", "title", "headline", "supportingText") &&
-            node.kind in setOf("Text", "Button", "Chip", "Switch", "Checkbox", "ListItem", "TopBar") ->
+            node.kind in setOf("Text", "Button", "Chip", "Switch", "Checkbox", "ListItem", "TopBar") -> {
             if (node.kind == "TopBar") {
                 "$property.title = state.$field"
             } else {
                 "$property.text = state.$field"
             }
+        }
+
         propName in setOf("checked", "selected") &&
-            node.kind in setOf("Switch", "Checkbox", "Chip", "Card") ->
+            node.kind in setOf("Switch", "Checkbox", "Chip", "Card") -> {
             "$property.isChecked = state.$field"
-        node.kind == "Slider" && propName == "value" ->
+        }
+
+        node.kind == "Slider" && propName == "value" -> {
             "$property.value = state.$field.coerceIn($property.valueFrom, $property.valueTo)"
-        node.kind == "Progress" && propName == "value" ->
+        }
+
+        node.kind == "Progress" && propName == "value" -> {
             "$property.progress = (state.$field * $property.max).toInt().coerceIn(0, $property.max)"
-        propName == "visible" ->
+        }
+
+        propName == "visible" -> {
             "$property.visibility = if (state.$field) View.VISIBLE else View.GONE"
-        propName == "enabled" -> "$property.isEnabled = state.$field"
-        propName == "contentDescription" -> "$property.contentDescription = state.$field"
-        node.kind == "Tabs" && propName == "selectedIndex" ->
+        }
+
+        propName == "enabled" -> {
+            "$property.isEnabled = state.$field"
+        }
+
+        propName == "contentDescription" -> {
+            "$property.contentDescription = state.$field"
+        }
+
+        node.kind == "Tabs" && propName == "selectedIndex" -> {
             "$property.getTabAt(state.$field)?.select()"
-        else -> null
+        }
+
+        else -> {
+            null
+        }
     }
 
 /** Listener wiring statements for interactive views. */
@@ -249,11 +271,13 @@ internal fun androidListenerWiringLines(
         val route = node.androidFirstText("route")
         val action = node.androidFirstText("onClick", "action")
         when {
-            route != null && "onNavigate" in methods ->
+            route != null && "onNavigate" in methods -> {
                 lines.add(
                     "        $property.setOnClickListener { listener.onNavigate(" +
                         androidKotlinStringLiteral(route) + ") }",
                 )
+            }
+
             action != null -> {
                 val method = androidCamelCase(action, "onAction")
                 if (method in methods) {
@@ -282,6 +306,7 @@ internal fun androidListenerWiringLines(
                     lines.add("        })")
                 }
             }
+
             "Switch", "Checkbox", "Chip" -> {
                 val method = androidChangeListenerName(node, "checked")
                 if (method in methods) {
@@ -290,6 +315,7 @@ internal fun androidListenerWiringLines(
                     )
                 }
             }
+
             "Slider" -> {
                 val method = androidChangeListenerName(node, "value")
                 if (method in methods) {
@@ -299,6 +325,7 @@ internal fun androidListenerWiringLines(
                     )
                 }
             }
+
             "Tabs" -> {
                 val method = "on" + androidPascalCase(node.id.value, "Selection") + "Selected"
                 if (method in methods) {
@@ -312,6 +339,7 @@ internal fun androidListenerWiringLines(
                     lines.add("        })")
                 }
             }
+
             "BottomBar" -> {
                 val method = "on" + androidPascalCase(node.id.value, "Selection") + "Selected"
                 val items = androidBarItems(node)
@@ -335,6 +363,7 @@ internal fun androidListenerWiringLines(
                     lines.add("        }")
                 }
             }
+
             "TopBar" -> {
                 val actions = node.androidSlotChildren("actions")
                 if (actions.isNotEmpty()) {
@@ -351,11 +380,17 @@ internal fun androidListenerWiringLines(
                         val actionName = actionNode.androidFirstText("onClick", "action")
                         val body =
                             when {
-                                routeValue != null ->
+                                routeValue != null -> {
                                     "listener.onNavigate(" + androidKotlinStringLiteral(routeValue) + ")"
-                                actionName != null ->
+                                }
+
+                                actionName != null -> {
                                     "listener." + androidCamelCase(actionName, "onAction") + "()"
-                                else -> "Unit"
+                                }
+
+                                else -> {
+                                    "Unit"
+                                }
                             }
                         lines.add("                R.id.$menuId -> { $body; true }")
                     }
@@ -374,7 +409,10 @@ internal fun androidListenerWiringLines(
                     lines.add("        $property.setNavigationOnClickListener { $body }")
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
     }
     if (lines.isEmpty()) {

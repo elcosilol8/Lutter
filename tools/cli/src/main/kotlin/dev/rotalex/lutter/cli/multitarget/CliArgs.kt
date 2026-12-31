@@ -246,8 +246,14 @@ public object CliArgParser {
         while (index < tokens.size) {
             val token = tokens[index]
             when {
-                onlyPositional -> positionals += token
-                token == "--" -> onlyPositional = true
+                onlyPositional -> {
+                    positionals += token
+                }
+
+                token == "--" -> {
+                    onlyPositional = true
+                }
+
                 token.startsWith("--") && token.length > 2 -> {
                     val body = token.substring(2)
                     val equals = body.indexOf('=')
@@ -256,13 +262,17 @@ public object CliArgParser {
                     val option = byName[name] ?: throw unknownOption(spec, name, allOptions)
                     index = consumeValue(option, inline, tokens, index, values)
                 }
+
                 token.startsWith("-") &&
                     token.length > 1 &&
                     token != "-" &&
                     !token[1].isDigit() -> {
                     index = consumeShort(spec, token, tokens, index, byShort, allOptions, values)
                 }
-                else -> positionals += token
+
+                else -> {
+                    positionals += token
+                }
             }
             index++
         }
@@ -284,7 +294,9 @@ public object CliArgParser {
             val flagValue =
                 when (inline?.lowercase()) {
                     null, "true", "1", "yes" -> "true"
+
                     "false", "0", "no" -> "false"
+
                     else -> throw CliUsageException(
                         "Option --${option.name} is a flag and takes no value, got '$inline'",
                     )
@@ -355,13 +367,20 @@ public object CliArgParser {
             if (values.containsKey(option.name)) continue
             val fromEnv = option.envVar?.let { env[it] }?.takeIf { it.isNotEmpty() }
             when {
-                fromEnv != null && option.kind == CliOptionKind.BOOLEAN ->
+                fromEnv != null && option.kind == CliOptionKind.BOOLEAN -> {
                     values[option.name] =
                         mutableListOf(
                             if (fromEnv.lowercase() in setOf("0", "false", "no")) "false" else "true",
                         )
-                fromEnv != null -> values[option.name] = mutableListOf(fromEnv)
-                option.default != null -> values[option.name] = mutableListOf(option.default)
+                }
+
+                fromEnv != null -> {
+                    values[option.name] = mutableListOf(fromEnv)
+                }
+
+                option.default != null -> {
+                    values[option.name] = mutableListOf(option.default)
+                }
             }
         }
     }

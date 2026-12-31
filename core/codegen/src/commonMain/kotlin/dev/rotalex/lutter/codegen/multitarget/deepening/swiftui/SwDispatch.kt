@@ -157,38 +157,131 @@ public object SwDispatch {
     /** Declared losses for one node. */
     public fun losses(node: MtNode): List<SwLoss> =
         when (node.kind) {
-            "Column" -> SwKindColumn.losses(node)
-            "Row" -> SwKindRow.losses(node)
-            "Box" -> SwKindBox.losses(node)
-            "Text" -> SwKindText.losses(node)
-            "Button" -> SwKindButton.losses(node)
-            "Image" -> SwKindImage.losses(node)
-            "Icon" -> SwKindIcon.losses(node)
-            "TextField" -> SwKindTextField.losses(node)
-            "Switch" -> SwKindSwitch.losses(node)
-            "Checkbox" -> SwKindCheckbox.losses(node)
-            "Slider" -> SwKindSlider.losses(node)
-            "Card" -> SwKindCard.losses(node)
-            "List" -> SwKindList.losses(node)
-            "ListItem" -> SwKindListItem.losses(node)
-            "TopBar" -> SwKindTopBar.losses(node)
-            "BottomBar" -> SwKindBottomBar.losses(node)
-            "Tabs" -> SwKindTabs.losses(node)
-            "Chip" -> SwKindChip.losses(node)
-            "Fab" -> SwKindFab.losses(node)
-            "Dialog" -> SwKindDialog.losses(node)
-            "Spacer" -> SwKindSpacer.losses(node)
-            "Divider" -> SwKindDivider.losses(node)
-            "Progress" -> SwKindProgress.losses(node)
-            "Avatar" -> SwKindAvatar.losses(node)
-            "Badge" -> SwKindBadge.losses(node)
-            "Scaffold" -> SwKindScaffold.losses(node)
-            "Scroll" -> SwKindScroll.losses(node)
-            "Grid" -> SwKindGrid.losses(node)
-            "ComponentInstance" -> SwKindComponentInstance.losses(node)
-            "Conditional" -> SwKindConditional.losses(node)
-            "Repeat" -> SwKindRepeat.losses(node)
-            else ->
+            "Column" -> {
+                SwKindColumn.losses(node)
+            }
+
+            "Row" -> {
+                SwKindRow.losses(node)
+            }
+
+            "Box" -> {
+                SwKindBox.losses(node)
+            }
+
+            "Text" -> {
+                SwKindText.losses(node)
+            }
+
+            "Button" -> {
+                SwKindButton.losses(node)
+            }
+
+            "Image" -> {
+                SwKindImage.losses(node)
+            }
+
+            "Icon" -> {
+                SwKindIcon.losses(node)
+            }
+
+            "TextField" -> {
+                SwKindTextField.losses(node)
+            }
+
+            "Switch" -> {
+                SwKindSwitch.losses(node)
+            }
+
+            "Checkbox" -> {
+                SwKindCheckbox.losses(node)
+            }
+
+            "Slider" -> {
+                SwKindSlider.losses(node)
+            }
+
+            "Card" -> {
+                SwKindCard.losses(node)
+            }
+
+            "List" -> {
+                SwKindList.losses(node)
+            }
+
+            "ListItem" -> {
+                SwKindListItem.losses(node)
+            }
+
+            "TopBar" -> {
+                SwKindTopBar.losses(node)
+            }
+
+            "BottomBar" -> {
+                SwKindBottomBar.losses(node)
+            }
+
+            "Tabs" -> {
+                SwKindTabs.losses(node)
+            }
+
+            "Chip" -> {
+                SwKindChip.losses(node)
+            }
+
+            "Fab" -> {
+                SwKindFab.losses(node)
+            }
+
+            "Dialog" -> {
+                SwKindDialog.losses(node)
+            }
+
+            "Spacer" -> {
+                SwKindSpacer.losses(node)
+            }
+
+            "Divider" -> {
+                SwKindDivider.losses(node)
+            }
+
+            "Progress" -> {
+                SwKindProgress.losses(node)
+            }
+
+            "Avatar" -> {
+                SwKindAvatar.losses(node)
+            }
+
+            "Badge" -> {
+                SwKindBadge.losses(node)
+            }
+
+            "Scaffold" -> {
+                SwKindScaffold.losses(node)
+            }
+
+            "Scroll" -> {
+                SwKindScroll.losses(node)
+            }
+
+            "Grid" -> {
+                SwKindGrid.losses(node)
+            }
+
+            "ComponentInstance" -> {
+                SwKindComponentInstance.losses(node)
+            }
+
+            "Conditional" -> {
+                SwKindConditional.losses(node)
+            }
+
+            "Repeat" -> {
+                SwKindRepeat.losses(node)
+            }
+
+            else -> {
                 listOf(
                     SwLoss(
                         "swiftui.unknown-kind",
@@ -196,5 +289,6 @@ public object SwDispatch {
                         "Unknown kind " + node.kind + " has no SwiftUI emitter.",
                     ),
                 )
+            }
         }
 }

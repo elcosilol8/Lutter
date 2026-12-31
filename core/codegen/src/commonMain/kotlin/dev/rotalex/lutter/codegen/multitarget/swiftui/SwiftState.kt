@@ -31,20 +31,32 @@ public object SwiftState {
     /** Swift type and default for a stateful kind. */
     public fun fieldShape(node: MtNode): Pair<String, String> =
         when (node.kind) {
-            "TextField" ->
+            "TextField" -> {
                 "String" to
                     SwiftNames.stringLiteral(
                         SwiftValues.firstString(node, "value", "text"),
                     )
-            "Switch", "Checkbox" -> "Bool" to SwiftValues.bool(node, "checked").toString()
+            }
+
+            "Switch", "Checkbox" -> {
+                "Bool" to SwiftValues.bool(node, "checked").toString()
+            }
+
             "Slider" -> {
                 val min = SwiftValues.number(node, "min") ?: 0.0
                 val max = SwiftValues.number(node, "max") ?: 100.0
                 val value = (SwiftValues.number(node, "value") ?: min).coerceIn(min, maxOf(min, max))
                 "Double" to SwiftValues.doubleLiteral(value)
             }
-            "Tabs" -> "Int" to (SwiftValues.number(node, "selectedIndex")?.toInt() ?: 0).toString()
-            "Dialog" -> "Bool" to SwiftValues.bool(node, "open").toString()
+
+            "Tabs" -> {
+                "Int" to (SwiftValues.number(node, "selectedIndex")?.toInt() ?: 0).toString()
+            }
+
+            "Dialog" -> {
+                "Bool" to SwiftValues.bool(node, "open").toString()
+            }
+
             "Conditional" -> {
                 val literal = node.prop("condition")
                 val visible = node.prop("visible")
@@ -56,12 +68,16 @@ public object SwiftState {
                     }
                 "Bool" to initial.toString()
             }
+
             "Repeat" -> {
                 val items = (node.prop("items") as? MtValue.ListValue)?.items
                 val literals = items?.map { SwiftNames.stringLiteral(SwiftValues.plainText(it)) }
                 "[String]" to ("[" + (literals?.joinToString(", ") ?: "") + "]")
             }
-            else -> "String" to SwiftNames.stringLiteral(SwiftValues.string(node, "text"))
+
+            else -> {
+                "String" to SwiftNames.stringLiteral(SwiftValues.string(node, "text"))
+            }
         }
 
     /** Binding prop name that drives state for a kind, when one exists. */

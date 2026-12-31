@@ -259,13 +259,21 @@ public fun diffFingerprints(
             val before = old.units[id]
             val after = new.units[id]
             when {
-                before == null && after != null ->
+                before == null && after != null -> {
                     UnitChange(id, after.kind, ChangeKind.ADDED, null, after.hash)
-                before != null && after == null ->
+                }
+
+                before != null && after == null -> {
                     UnitChange(id, before.kind, ChangeKind.REMOVED, before.hash, null)
-                before != null && after != null && before.hash != after.hash ->
+                }
+
+                before != null && after != null && before.hash != after.hash -> {
                     UnitChange(id, after.kind, ChangeKind.MODIFIED, before.hash, after.hash)
-                else -> UnitChange(id, after?.kind ?: before!!.kind, ChangeKind.UNCHANGED, before?.hash, after?.hash)
+                }
+
+                else -> {
+                    UnitChange(id, after?.kind ?: before!!.kind, ChangeKind.UNCHANGED, before?.hash, after?.hash)
+                }
             }
         }
     return FingerprintDiff(changes)
@@ -607,11 +615,15 @@ public enum class ChangeCategory {
 public fun classifyPropChange(propName: String): ChangeCategory =
     when (propName) {
         "text", "label", "placeholder", "contentDescription" -> ChangeCategory.TEXT
+
         "color", "background", "fontSize", "fontWeight", "padding", "margin", "gap",
         "cornerRadius", "elevation", "alignment", "arrangement",
         -> ChangeCategory.STYLE
+
         "route", "onClick" -> ChangeCategory.ROUTE
+
         "src", "icon" -> ChangeCategory.RESOURCE
+
         else -> ChangeCategory.STRUCTURE
     }
 

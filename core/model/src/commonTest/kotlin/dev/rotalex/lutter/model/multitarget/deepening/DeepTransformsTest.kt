@@ -4,9 +4,9 @@ import dev.rotalex.lutter.model.multitarget.MtDocument
 import dev.rotalex.lutter.model.multitarget.MtId
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
-import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class DeepTransformsTest {
     @Test

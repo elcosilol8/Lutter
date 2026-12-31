@@ -139,15 +139,25 @@ internal object RnTheme {
     /** Color expression for a token value, or null when not a color. */
     fun colorTokenExpr(value: MtValue): String? =
         when (value) {
-            is MtValue.Color -> RnFormat.stringLiteral(RnValue.colorString(value.argb))
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                RnFormat.stringLiteral(RnValue.colorString(value.argb))
+            }
+
+            is MtValue.Text -> {
                 if (RnValue.isHexColor(value.value)) {
                     RnFormat.stringLiteral(RnValue.normalizeHexColor(value.value))
                 } else {
                     RnFormat.stringLiteral(value.value)
                 }
-            is MtValue.TokenRef -> RnValue.tokenExpr(value.name)
-            else -> null
+            }
+
+            is MtValue.TokenRef -> {
+                RnValue.tokenExpr(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Numeric expression for a token value. */

@@ -150,9 +150,18 @@ public fun deserializeProtoGraph(text: String): ProtoGraph? {
     val edges = mutableListOf<ProtoEdge>()
     for (line in lines.drop(1)) {
         when {
-            line.startsWith("document=") -> documentId = urlDecode(line.drop(9))
-            line.startsWith("name=") -> name = urlDecode(line.drop(5))
-            line.startsWith("entry=") -> entry = urlDecode(line.drop(6))
+            line.startsWith("document=") -> {
+                documentId = urlDecode(line.drop(9))
+            }
+
+            line.startsWith("name=") -> {
+                name = urlDecode(line.drop(5))
+            }
+
+            line.startsWith("entry=") -> {
+                entry = urlDecode(line.drop(6))
+            }
+
             line.startsWith("variable=") -> {
                 val parts = line.drop(9).split('|')
                 if (parts.size < 3) return null
@@ -163,6 +172,7 @@ public fun deserializeProtoGraph(text: String): ProtoGraph? {
                         persistent = parts[2] == "true",
                     )
             }
+
             line.startsWith("screen=") -> {
                 val parts = line.drop(7).split('|')
                 if (parts.size < 6) return null
@@ -176,6 +186,7 @@ public fun deserializeProtoGraph(text: String): ProtoGraph? {
                         nodeIds = if (parts[5].isEmpty()) emptyList() else parts[5].split(',').map { urlDecode(it) },
                     )
             }
+
             line.startsWith("edge=") -> {
                 val parts = line.drop(5).split('|')
                 if (parts.size < 10) return null
@@ -196,7 +207,10 @@ public fun deserializeProtoGraph(text: String): ProtoGraph? {
                         label = urlDecode(parts[9]),
                     )
             }
-            else -> return null
+
+            else -> {
+                return null
+            }
         }
     }
     return ProtoGraph(documentId, name, screens, edges, variables, entry)

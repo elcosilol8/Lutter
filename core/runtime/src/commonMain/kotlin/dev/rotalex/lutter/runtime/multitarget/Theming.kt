@@ -728,12 +728,19 @@ public class MtThemeResolver(
     ): MtColor {
         val resolved = resolveValue(value) ?: return fallback
         return when (resolved) {
-            is MtValue.Color -> MtColor.fromArgb(resolved.argb)
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                MtColor.fromArgb(resolved.argb)
+            }
+
+            is MtValue.Text -> {
                 MtColor.parse(resolved.value)
                     ?: resolveToken(resolved.value)?.let { color(it, fallback) }
                     ?: fallback
-            else -> fallback
+            }
+
+            else -> {
+                fallback
+            }
         }
     }
 

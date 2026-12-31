@@ -84,12 +84,30 @@ public fun deepStringLiteral(value: String): String {
     builder.append('"')
     for (char in value) {
         when (char) {
-            '"' -> builder.append("\\\"")
-            '\\' -> builder.append("\\\\")
-            '\n' -> builder.append("\\n")
-            '\r' -> builder.append("\\r")
-            '\t' -> builder.append("\\t")
-            '$' -> builder.append("\\$")
+            '"' -> {
+                builder.append("\\\"")
+            }
+
+            '\\' -> {
+                builder.append("\\\\")
+            }
+
+            '\n' -> {
+                builder.append("\\n")
+            }
+
+            '\r' -> {
+                builder.append("\\r")
+            }
+
+            '\t' -> {
+                builder.append("\\t")
+            }
+
+            '$' -> {
+                builder.append("\\$")
+            }
+
             else -> {
                 if (char.code < 0x20 || char.code == 0x7f) {
                     builder.append("\\u")
@@ -236,9 +254,15 @@ public fun deepFormatCall(
     val fits = singleLine.length <= options.maxLineWidth && args.none { '\n' in it }
     val head =
         when {
-            args.isEmpty() -> "$name("
-            fits -> singleLine.removeSuffix(")") + if (trailingLambda.isEmpty()) ")" else ")"
-            else ->
+            args.isEmpty() -> {
+                "$name("
+            }
+
+            fits -> {
+                singleLine.removeSuffix(")") + if (trailingLambda.isEmpty()) ")" else ")"
+            }
+
+            else -> {
                 buildString {
                     append(name).append("(\n")
                     args.forEachIndexed { index, arg ->
@@ -248,6 +272,7 @@ public fun deepFormatCall(
                     }
                     append(")")
                 }
+            }
         }
     if (trailingLambda.isEmpty()) return head
     val body = deepIndentLines(trailingLambda.trim('\n'), options.indentWidth)

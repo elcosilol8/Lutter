@@ -76,10 +76,12 @@ public object SwNames {
                     current.append(ch)
                     previousLower = false
                 }
+
                 ch.isLetterOrDigit() -> {
                     current.append(ch)
                     previousLower = ch.isLowerCase() || ch.isDigit()
                 }
+
                 else -> {
                     if (current.isNotEmpty()) out += current.toString()
                     current.clear()

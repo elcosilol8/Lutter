@@ -486,12 +486,17 @@ public object DeepEditorShortcutCatalog {
                 val tokenScore =
                     when {
                         entry.title.lowercase().contains(token) -> 5
+
                         entry.id.contains(token) -> 4
+
                         entry.tags.any { it.contains(token) } -> 3
+
                         entry.category.label
                             .lowercase()
                             .contains(token) -> 2
+
                         entry.summary.lowercase().contains(token) -> 1
+
                         else -> 0
                     }
                 if (tokenScore == 0) {

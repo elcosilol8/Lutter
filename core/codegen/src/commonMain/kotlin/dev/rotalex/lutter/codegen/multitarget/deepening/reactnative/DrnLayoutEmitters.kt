@@ -122,11 +122,26 @@ public object DrnColumnEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "'flex-start'"
-                    "center" -> "'center'"
-                    "end" -> "'flex-end'"
-                    "stretch" -> "'stretch'"
-                    "baseline" -> "'baseline'"
+                    "start" -> {
+                        "'flex-start'"
+                    }
+
+                    "center" -> {
+                        "'center'"
+                    }
+
+                    "end" -> {
+                        "'flex-end'"
+                    }
+
+                    "stretch" -> {
+                        "'stretch'"
+                    }
+
+                    "baseline" -> {
+                        "'baseline'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -448,11 +463,26 @@ public object DrnRowEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "'flex-start'"
-                    "center" -> "'center'"
-                    "end" -> "'flex-end'"
-                    "stretch" -> "'stretch'"
-                    "baseline" -> "'baseline'"
+                    "start" -> {
+                        "'flex-start'"
+                    }
+
+                    "center" -> {
+                        "'center'"
+                    }
+
+                    "end" -> {
+                        "'flex-end'"
+                    }
+
+                    "stretch" -> {
+                        "'stretch'"
+                    }
+
+                    "baseline" -> {
+                        "'baseline'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -836,9 +866,18 @@ public object DrnBoxEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "'visible'"
-                    "hardedge" -> "'hidden'"
-                    "antialias" -> "'hidden'"
+                    "none" -> {
+                        "'visible'"
+                    }
+
+                    "hardedge" -> {
+                        "'hidden'"
+                    }
+
+                    "antialias" -> {
+                        "'hidden'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

@@ -26,9 +26,13 @@ internal object RwNavigation {
     fun routerPattern(path: String): String =
         path.split('/').joinToString("/") { segment ->
             when {
-                segment.startsWith("{") && segment.endsWith("}") ->
+                segment.startsWith("{") && segment.endsWith("}") -> {
                     ":" + RwNames.identifier(segment.trim('{', '}'))
-                else -> segment
+                }
+
+                else -> {
+                    segment
+                }
             }
         }
 

@@ -87,14 +87,21 @@ public object HcCssLayout {
         val columns = HcProps.int(node, "columns", 0)
         val minCell = HcProps.num(node, "minCellWidth", 0.0)
         when {
-            columns > 0 -> out += HcDecl("grid-template-columns", "repeat(" + columns + ", minmax(0, 1fr))")
-            minCell > 0.0 ->
+            columns > 0 -> {
+                out += HcDecl("grid-template-columns", "repeat(" + columns + ", minmax(0, 1fr))")
+            }
+
+            minCell > 0.0 -> {
                 out +=
                     HcDecl(
                         "grid-template-columns",
                         "repeat(auto-fill, minmax(" + HcValues.px(minCell) + ", 1fr))",
                     )
-            else -> out += HcDecl("grid-template-columns", "repeat(auto-fill, minmax(160px, 1fr))")
+            }
+
+            else -> {
+                out += HcDecl("grid-template-columns", "repeat(auto-fill, minmax(160px, 1fr))")
+            }
         }
         val gap = HcProps.num(node, "gap", 12.0)
         out += HcDecl("gap", HcValues.px(gap))
@@ -140,7 +147,11 @@ public object HcCssLayout {
                 out += HcDecl("overflow-x", "auto")
                 out += HcDecl("overflow-y", "hidden")
             }
-            "both" -> out += HcDecl("overflow", "auto")
+
+            "both" -> {
+                out += HcDecl("overflow", "auto")
+            }
+
             else -> {
                 out += HcDecl("overflow-y", "auto")
                 out += HcDecl("overflow-x", "hidden")
@@ -186,18 +197,22 @@ public object HcCssLayout {
                 out += HcDecl("top", "0")
                 out += HcDecl("inset-inline-start", "0")
             }
+
             "topEnd" -> {
                 out += HcDecl("top", "0")
                 out += HcDecl("inset-inline-end", "0")
             }
+
             "bottomStart" -> {
                 out += HcDecl("bottom", "0")
                 out += HcDecl("inset-inline-start", "0")
             }
+
             "bottomEnd" -> {
                 out += HcDecl("bottom", "0")
                 out += HcDecl("inset-inline-end", "0")
             }
+
             "center" -> {
                 out += HcDecl("top", "50%")
                 out += HcDecl("left", "50%")

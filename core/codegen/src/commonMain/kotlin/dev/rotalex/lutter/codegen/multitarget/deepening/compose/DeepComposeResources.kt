@@ -133,15 +133,37 @@ public fun deepSanitizeResourceName(
 public fun deepResolveResourceExpression(raw: String): String {
     val ref = deepParseResourceRef(raw) ?: return deepStringLiteral(raw)
     return when (ref.kind) {
-        DeepResourceKind.STRING -> "stringResource(${ref.renderRField()})"
-        DeepResourceKind.PLURALS -> "pluralStringResource(${ref.renderRField()}, 1)"
-        DeepResourceKind.STRING_ARRAY -> "stringArrayResource(${ref.renderRField()})"
-        DeepResourceKind.DRAWABLE, DeepResourceKind.MIPMAP ->
+        DeepResourceKind.STRING -> {
+            "stringResource(${ref.renderRField()})"
+        }
+
+        DeepResourceKind.PLURALS -> {
+            "pluralStringResource(${ref.renderRField()}, 1)"
+        }
+
+        DeepResourceKind.STRING_ARRAY -> {
+            "stringArrayResource(${ref.renderRField()})"
+        }
+
+        DeepResourceKind.DRAWABLE, DeepResourceKind.MIPMAP -> {
             "painterResource(${ref.renderRField()})"
-        DeepResourceKind.COLOR -> "colorResource(${ref.renderRField()})"
-        DeepResourceKind.DIMEN -> "dimensionResource(${ref.renderRField()})"
-        DeepResourceKind.FONT -> "FontFamily(Font(${ref.renderRField()}))"
-        else -> ref.renderRField()
+        }
+
+        DeepResourceKind.COLOR -> {
+            "colorResource(${ref.renderRField()})"
+        }
+
+        DeepResourceKind.DIMEN -> {
+            "dimensionResource(${ref.renderRField()})"
+        }
+
+        DeepResourceKind.FONT -> {
+            "FontFamily(Font(${ref.renderRField()}))"
+        }
+
+        else -> {
+            ref.renderRField()
+        }
     }
 }
 
@@ -149,39 +171,77 @@ public fun deepResolveResourceExpression(raw: String): String {
 public fun deepResourceImports(raw: String): Set<String> {
     val ref = deepParseResourceRef(raw) ?: return emptySet()
     return when (ref.kind) {
-        DeepResourceKind.STRING -> setOf("androidx.compose.ui.res.stringResource")
-        DeepResourceKind.PLURALS -> setOf("androidx.compose.ui.res.pluralStringResource")
-        DeepResourceKind.STRING_ARRAY -> setOf("androidx.compose.ui.res.stringArrayResource")
-        DeepResourceKind.DRAWABLE, DeepResourceKind.MIPMAP ->
+        DeepResourceKind.STRING -> {
+            setOf("androidx.compose.ui.res.stringResource")
+        }
+
+        DeepResourceKind.PLURALS -> {
+            setOf("androidx.compose.ui.res.pluralStringResource")
+        }
+
+        DeepResourceKind.STRING_ARRAY -> {
+            setOf("androidx.compose.ui.res.stringArrayResource")
+        }
+
+        DeepResourceKind.DRAWABLE, DeepResourceKind.MIPMAP -> {
             setOf("androidx.compose.ui.res.painterResource")
-        DeepResourceKind.COLOR -> setOf("androidx.compose.ui.res.colorResource")
-        DeepResourceKind.DIMEN -> setOf("androidx.compose.ui.res.dimensionResource")
-        DeepResourceKind.FONT ->
+        }
+
+        DeepResourceKind.COLOR -> {
+            setOf("androidx.compose.ui.res.colorResource")
+        }
+
+        DeepResourceKind.DIMEN -> {
+            setOf("androidx.compose.ui.res.dimensionResource")
+        }
+
+        DeepResourceKind.FONT -> {
             setOf(
                 "androidx.compose.ui.text.font.Font",
                 "androidx.compose.ui.text.font.FontFamily",
             )
-        else -> emptySet()
+        }
+
+        else -> {
+            emptySet()
+        }
     }
 }
 
 /** Resolves a text value that may be a literal, a `@string` reference or a binding name. */
 public fun deepResolveTextExpression(raw: String): String =
     when {
-        deepIsResourceRef(raw) -> deepResolveResourceExpression(raw)
-        raw.startsWith("{") && raw.endsWith("}") ->
+        deepIsResourceRef(raw) -> {
+            deepResolveResourceExpression(raw)
+        }
+
+        raw.startsWith("{") && raw.endsWith("}") -> {
             deepSanitizeIdentifier(raw.substring(1, raw.length - 1), "text")
-        else -> deepStringLiteral(raw)
+        }
+
+        else -> {
+            deepStringLiteral(raw)
+        }
     }
 
 /** Resolves an image source that may be a drawable reference, a URL or a binding name. */
 public fun deepResolveImageExpression(raw: String): String =
     when {
-        deepIsResourceRef(raw) -> deepResolveResourceExpression(raw)
-        raw.startsWith("http") -> "rememberAsyncImagePainter(" + deepStringLiteral(raw) + ")"
-        raw.startsWith("{") && raw.endsWith("}") ->
+        deepIsResourceRef(raw) -> {
+            deepResolveResourceExpression(raw)
+        }
+
+        raw.startsWith("http") -> {
+            "rememberAsyncImagePainter(" + deepStringLiteral(raw) + ")"
+        }
+
+        raw.startsWith("{") && raw.endsWith("}") -> {
             deepSanitizeIdentifier(raw.substring(1, raw.length - 1), "image")
-        else -> "painterResource(R.drawable." + deepSanitizeResourceName(raw) + ")"
+        }
+
+        else -> {
+            "painterResource(R.drawable." + deepSanitizeResourceName(raw) + ")"
+        }
     }
 
 /** Resolves a color value that may be hex, a `@color` reference or a theme role name. */
@@ -254,14 +314,16 @@ public fun deepValidateResourceRefs(
     for (value in values) {
         val ref = deepParseResourceRef(value)
         when {
-            ref == null && (value.startsWith("@") || value.startsWith("R.")) ->
+            ref == null && (value.startsWith("@") || value.startsWith("R.")) -> {
                 diagnostics +=
                     DeepDiagnostic(
                         code = "resource.malformed",
                         message = "Malformed resource reference: $value",
                         prop = prop,
                     )
-            ref != null && ref.kind == DeepResourceKind.UNKNOWN ->
+            }
+
+            ref != null && ref.kind == DeepResourceKind.UNKNOWN -> {
                 diagnostics +=
                     DeepDiagnostic(
                         code = "resource.unknownType",
@@ -269,13 +331,16 @@ public fun deepValidateResourceRefs(
                         severity = DeepSeverity.WARNING,
                         prop = prop,
                     )
-            ref != null && !deepIsValidResourceName(ref.name) ->
+            }
+
+            ref != null && !deepIsValidResourceName(ref.name) -> {
                 diagnostics +=
                     DeepDiagnostic(
                         code = "resource.invalidName",
                         message = "Invalid resource entry name '${ref.name}' in $value",
                         prop = prop,
                     )
+            }
         }
     }
     return diagnostics

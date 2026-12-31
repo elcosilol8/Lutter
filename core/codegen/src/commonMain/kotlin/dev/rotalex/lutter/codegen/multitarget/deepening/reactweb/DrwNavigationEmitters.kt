@@ -453,9 +453,18 @@ public object DrwBottomBarEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "always" -> "block"
-                    "selected" -> "block"
-                    "never" -> "none"
+                    "always" -> {
+                        "block"
+                    }
+
+                    "selected" -> {
+                        "block"
+                    }
+
+                    "never" -> {
+                        "none"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

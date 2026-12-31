@@ -20,10 +20,10 @@ public class ComposeMpBackend(
     override val target: MtTarget = MtTarget.COMPOSE_MP
 
     /**
- * Additive Compose Multiplatform backend entry point.
- *
- * Generates every Compose file for a document.
- */
+     * Additive Compose Multiplatform backend entry point.
+     *
+     * Generates every Compose file for a document.
+     */
     override fun generate(document: MtDocument): MtGenerationResult {
         val normalized = options.normalized()
         val analysis = analyzeComposeDocument(document, normalized)

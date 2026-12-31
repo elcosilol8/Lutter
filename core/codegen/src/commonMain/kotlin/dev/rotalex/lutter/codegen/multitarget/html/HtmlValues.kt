@@ -142,18 +142,36 @@ public object HtmlValues {
                 val b = hex[2].digitToIntOrNull(16) ?: return null
                 0xFF000000L or ((r * 17).toLong() shl 16) or ((g * 17).toLong() shl 8) or (b * 17).toLong()
             }
-            6 -> hex.toLongOrNull(16)?.let { 0xFF000000L or it }
-            8 -> hex.toLongOrNull(16)
-            else -> null
+
+            6 -> {
+                hex.toLongOrNull(16)?.let { 0xFF000000L or it }
+            }
+
+            8 -> {
+                hex.toLongOrNull(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
     /** CSS colour for any IR value, or null when it cannot be a colour. */
     public fun colorCss(value: MtValue?): String? =
         when (value) {
-            null, MtValue.Null -> null
-            is MtValue.Color -> argbToCss(value.argb)
-            is MtValue.TokenRef -> tokenVar(value.name)
+            null, MtValue.Null -> {
+                null
+            }
+
+            is MtValue.Color -> {
+                argbToCss(value.argb)
+            }
+
+            is MtValue.TokenRef -> {
+                tokenVar(value.name)
+            }
+
             is MtValue.Text -> {
                 val parsed = parseHexColor(value.value)
                 when {
@@ -163,8 +181,14 @@ public object HtmlValues {
                     else -> null
                 }
             }
-            is MtValue.Binding -> "var(--mt-binding-" + HtmlEscaping.kebab(value.path.substringAfterLast('.')) + ")"
-            else -> null
+
+            is MtValue.Binding -> {
+                "var(--mt-binding-" + HtmlEscaping.kebab(value.path.substringAfterLast('.')) + ")"
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Named CSS colours accepted verbatim from text props. */
@@ -210,10 +234,22 @@ public object HtmlValues {
      */
     public fun insetsCss(value: MtValue?): String? =
         when (value) {
-            null, MtValue.Null -> null
-            is MtValue.Number -> px(value.value)
-            is MtValue.Text -> sanitiseLengthText(value.value)
-            is MtValue.TokenRef -> tokenVar(value.name)
+            null, MtValue.Null -> {
+                null
+            }
+
+            is MtValue.Number -> {
+                px(value.value)
+            }
+
+            is MtValue.Text -> {
+                sanitiseLengthText(value.value)
+            }
+
+            is MtValue.TokenRef -> {
+                tokenVar(value.name)
+            }
+
             is MtValue.ListValue -> {
                 val parts = value.items.mapNotNull { lengthCss(it) }
                 when (parts.size) {
@@ -222,6 +258,7 @@ public object HtmlValues {
                     else -> null
                 }
             }
+
             is MtValue.MapValue -> {
                 val top = lengthCss(value.entries["top"]) ?: "0"
                 val right = lengthCss(value.entries["right"] ?: value.entries["end"]) ?: "0"
@@ -229,7 +266,10 @@ public object HtmlValues {
                 val left = lengthCss(value.entries["left"] ?: value.entries["start"]) ?: "0"
                 "$top $right $bottom $left"
             }
-            else -> null
+
+            else -> {
+                null
+            }
         }
 
     /** Per-side inset declarations with logical properties for RTL safety. */

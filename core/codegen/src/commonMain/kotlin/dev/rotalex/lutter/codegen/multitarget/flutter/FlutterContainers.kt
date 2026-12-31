@@ -126,12 +126,19 @@ public object FlutterContainers {
         val itemName = DartNames.identifier(repeat.textOrNull("itemName") ?: "item", "item")
         val itemsCode =
             when (val items = repeat.prop("items")) {
-                is MtValue.Binding -> scope.bindingExpression(items.path, repeat).code
-                is MtValue.ListValue ->
+                is MtValue.Binding -> {
+                    scope.bindingExpression(items.path, repeat).code
+                }
+
+                is MtValue.ListValue -> {
                     DartLiteral.list(items.items) { reference ->
                         scope.valueExpression(reference, repeat).code
                     }
-                else -> "const []"
+                }
+
+                else -> {
+                    "const []"
+                }
             }
         val body = scope.withItem(itemName) { emitter.emit(template, depth + 2) }
         val bodyCode =
@@ -312,11 +319,15 @@ public object FlutterContainers {
             }
         val statements = mutableListOf<String>()
         when {
-            binding != null ->
+            binding != null -> {
                 scope
                     .bindingAssignment(binding, "index", node)
                     ?.let { statements += it }
-            local != null -> statements += "setState(() { ${local.name} = index; });"
+            }
+
+            local != null -> {
+                statements += "setState(() { ${local.name} = index; });"
+            }
         }
         node.textOrNull("onChanged")?.let {
             statements += FlutterActions.statements(it, scope, node)
@@ -483,15 +494,27 @@ public object FlutterContainers {
         val bodyChildren = mutableListOf<MtNode>()
         for (child in node.children) {
             when {
-                child.slot == "topBar" || child.slot == "appBar" || child.kind == "TopBar" ->
+                child.slot == "topBar" || child.slot == "appBar" || child.kind == "TopBar" -> {
                     appBar = child
-                child.slot == "bottomBar" || child.kind == "BottomBar" ->
+                }
+
+                child.slot == "bottomBar" || child.kind == "BottomBar" -> {
                     bottomBar = child
+                }
+
                 child.slot == "fab" ||
                     child.slot == "floatingActionButton" ||
-                    child.kind == "Fab" -> fab = child
-                child.slot == "drawer" -> drawer = child
-                else -> bodyChildren += child
+                    child.kind == "Fab" -> {
+                    fab = child
+                }
+
+                child.slot == "drawer" -> {
+                    drawer = child
+                }
+
+                else -> {
+                    bodyChildren += child
+                }
             }
         }
         val call = DartCall("Scaffold", scope.context.options.lineLength)

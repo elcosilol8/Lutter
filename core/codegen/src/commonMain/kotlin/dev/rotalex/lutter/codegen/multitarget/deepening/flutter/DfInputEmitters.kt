@@ -1382,12 +1382,30 @@ public object DfTextFieldEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "text" -> "TextInputType.text"
-                    "email" -> "TextInputType.emailAddress"
-                    "number" -> "TextInputType.number"
-                    "phone" -> "TextInputType.phone"
-                    "url" -> "TextInputType.url"
-                    "multiline" -> "TextInputType.multiline"
+                    "text" -> {
+                        "TextInputType.text"
+                    }
+
+                    "email" -> {
+                        "TextInputType.emailAddress"
+                    }
+
+                    "number" -> {
+                        "TextInputType.number"
+                    }
+
+                    "phone" -> {
+                        "TextInputType.phone"
+                    }
+
+                    "url" -> {
+                        "TextInputType.url"
+                    }
+
+                    "multiline" -> {
+                        "TextInputType.multiline"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -2038,9 +2056,18 @@ public object DfFabEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "circle" -> "CircleBorder()"
-                    "rounded" -> "RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))"
-                    "square" -> "RoundedRectangleBorder()"
+                    "circle" -> {
+                        "CircleBorder()"
+                    }
+
+                    "rounded" -> {
+                        "RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))"
+                    }
+
+                    "square" -> {
+                        "RoundedRectangleBorder()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

@@ -110,14 +110,33 @@ public object DocNaming {
     public fun validate(name: String): String? {
         val trimmed = name.trim()
         return when {
-            trimmed.isEmpty() -> "name must not be blank"
-            trimmed.length > MAX_NAME_LENGTH -> "name exceeds $MAX_NAME_LENGTH characters"
-            trimmed.any { it in "\\/:*?\"<>|" } -> "name contains a path separator or reserved character"
-            trimmed.startsWith(".") -> "name must not start with a dot"
-            trimmed.endsWith(".") -> "name must not end with a dot"
-            trimmed.lowercase() in reserved && trimmed.lowercase() != "untitled" ->
+            trimmed.isEmpty() -> {
+                "name must not be blank"
+            }
+
+            trimmed.length > MAX_NAME_LENGTH -> {
+                "name exceeds $MAX_NAME_LENGTH characters"
+            }
+
+            trimmed.any { it in "\\/:*?\"<>|" } -> {
+                "name contains a path separator or reserved character"
+            }
+
+            trimmed.startsWith(".") -> {
+                "name must not start with a dot"
+            }
+
+            trimmed.endsWith(".") -> {
+                "name must not end with a dot"
+            }
+
+            trimmed.lowercase() in reserved && trimmed.lowercase() != "untitled" -> {
                 "name is reserved by the operating system"
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -167,6 +186,7 @@ public object DocNaming {
                     builder.append(ch)
                     lastDash = false
                 }
+
                 !lastDash && builder.isNotEmpty() -> {
                     builder.append('-')
                     lastDash = true
@@ -252,14 +272,26 @@ public data class DocQuery(
             for (token in raw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }) {
                 val lower = token.lowercase()
                 when {
-                    lower.startsWith("tag:") -> tag = token.substring(4)
+                    lower.startsWith("tag:") -> {
+                        tag = token.substring(4)
+                    }
+
                     lower.startsWith("target:") -> {
                         val name = token.substring(7).uppercase().replace('-', '_')
                         target = MtTarget.values().firstOrNull { it.name == name }
                     }
-                    lower == "fav" || lower == "favorite" || lower == "favorites" -> favorites = true
-                    lower == "trashed" || lower == "trash" -> trashed = true
-                    else -> terms += lower
+
+                    lower == "fav" || lower == "favorite" || lower == "favorites" -> {
+                        favorites = true
+                    }
+
+                    lower == "trashed" || lower == "trash" -> {
+                        trashed = true
+                    }
+
+                    else -> {
+                        terms += lower
+                    }
                 }
             }
             return DocQuery(terms, tag, target, favorites, trashed)
@@ -534,16 +566,35 @@ public class DocWorkspace(
                 }
             }
         return when (sort) {
-            DocSort.RECENT -> filtered.sortedByDescending { it.modifiedAtMs }
-            DocSort.OLDEST -> filtered.sortedBy { it.modifiedAtMs }
-            DocSort.NAME_ASC -> filtered.sortedBy { it.name.lowercase() }
-            DocSort.NAME_DESC -> filtered.sortedByDescending { it.name.lowercase() }
-            DocSort.SIZE_DESC -> filtered.sortedByDescending { it.sizeBytes }
-            DocSort.SCREENS_DESC -> filtered.sortedByDescending { it.screenCount }
-            DocSort.FAVORITES_FIRST ->
+            DocSort.RECENT -> {
+                filtered.sortedByDescending { it.modifiedAtMs }
+            }
+
+            DocSort.OLDEST -> {
+                filtered.sortedBy { it.modifiedAtMs }
+            }
+
+            DocSort.NAME_ASC -> {
+                filtered.sortedBy { it.name.lowercase() }
+            }
+
+            DocSort.NAME_DESC -> {
+                filtered.sortedByDescending { it.name.lowercase() }
+            }
+
+            DocSort.SIZE_DESC -> {
+                filtered.sortedByDescending { it.sizeBytes }
+            }
+
+            DocSort.SCREENS_DESC -> {
+                filtered.sortedByDescending { it.screenCount }
+            }
+
+            DocSort.FAVORITES_FIRST -> {
                 filtered.sortedWith(
                     compareByDescending<DocEntry> { it.favorite }.thenByDescending { it.modifiedAtMs },
                 )
+            }
         }
     }
 
@@ -1772,8 +1823,14 @@ public object DocBatch {
         for (id in ids) {
             val entry = workspace.byId(id)
             when {
-                entry == null -> failed[id] = "document not found"
-                entry.favorite -> succeeded += id
+                entry == null -> {
+                    failed[id] = "document not found"
+                }
+
+                entry.favorite -> {
+                    succeeded += id
+                }
+
                 else -> {
                     workspace.toggleFavorite(id)
                     succeeded += id

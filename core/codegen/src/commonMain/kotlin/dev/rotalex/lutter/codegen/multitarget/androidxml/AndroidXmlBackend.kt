@@ -20,10 +20,10 @@ public class AndroidXmlBackend(
     override val target: MtTarget = MtTarget.ANDROID_XML
 
     /**
- * Android Views XML backend entry point.
- *
- * Generates every Android file for a document.
- */
+     * Android Views XML backend entry point.
+     *
+     * Generates every Android file for a document.
+     */
     override fun generate(document: MtDocument): MtGenerationResult {
         val normalized = options.normalized()
         val analysis = analyzeAndroidDocument(document, normalized)
@@ -114,12 +114,16 @@ public class AndroidXmlBackend(
                     files.add(generateAndroidFragmentFile(document, screen, normalized))
                 }
             }
+
             AndroidHostType.ACTIVITY_PER_SCREEN -> {
                 for (screen in document.screens) {
                     files.add(generateAndroidActivityFile(document, screen, normalized))
                 }
             }
-            AndroidHostType.LAYOUTS_ONLY -> Unit
+
+            AndroidHostType.LAYOUTS_ONLY -> {
+                Unit
+            }
         }
         if (normalized.generateReadme) {
             files.add(generateAndroidReadme(document, normalized, files, analysis))

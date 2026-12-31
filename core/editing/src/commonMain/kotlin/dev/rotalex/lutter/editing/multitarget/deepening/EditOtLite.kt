@@ -234,6 +234,7 @@ public object EdOtTransform {
                     return EdOtTransformResult(mine.copy(newIndex = mine.newIndex - 1))
                 }
             }
+
             theirs is EdOp.InsertNode -> {
                 if (mine is EdOp.InsertNode && mine.parentId == theirs.parentId) {
                     if (theirs.index < mine.index ||
@@ -249,6 +250,7 @@ public object EdOtTransform {
                     return EdOtTransformResult(mine.copy(newIndex = mine.newIndex + 1))
                 }
             }
+
             theirs is EdOp.SetProp && mine is EdOp.SetProp -> {
                 if (mine.nodeId == theirs.nodeId && mine.name == theirs.name) {
                     return if (mineWins) {
@@ -258,6 +260,7 @@ public object EdOtTransform {
                     }
                 }
             }
+
             theirs is EdOp.SetKind && mine is EdOp.SetKind -> {
                 if (mine.nodeId == theirs.nodeId) {
                     return if (mineWins) {
@@ -267,6 +270,7 @@ public object EdOtTransform {
                     }
                 }
             }
+
             theirs is EdOp.MoveNode && mine is EdOp.MoveNode -> {
                 if (mine.nodeId == theirs.nodeId) {
                     return if (mineWins) {
@@ -281,6 +285,7 @@ public object EdOtTransform {
                     return EdOtTransformResult(mine.copy(newIndex = mine.newIndex + 1))
                 }
             }
+
             theirs is EdOp.ReplaceSubtree -> {
                 if (mine.touchedIds.contains(theirs.nodeId) &&
                     mine !is EdOp.ReplaceSubtree

@@ -410,7 +410,10 @@ public object MtPaths {
         val parts = mutableListOf<String>()
         for (segment in replaced.split('/')) {
             when (segment) {
-                "", "." -> Unit
+                "", "." -> {
+                    Unit
+                }
+
                 ".." -> {
                     if (parts.isNotEmpty() && parts.last() != "..") {
                         parts.removeAt(parts.lastIndex)
@@ -418,7 +421,10 @@ public object MtPaths {
                         parts += segment
                     }
                 }
-                else -> parts += segment
+
+                else -> {
+                    parts += segment
+                }
             }
         }
         val joined = parts.joinToString("/")

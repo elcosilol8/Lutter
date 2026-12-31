@@ -75,7 +75,7 @@ public object DeepColumnIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Column").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Column", ignoreCase = true) ->
+                id.equals("Column", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -84,7 +84,9 @@ public object DeepColumnIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -93,7 +95,9 @@ public object DeepColumnIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -102,7 +106,11 @@ public object DeepColumnIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -204,7 +212,7 @@ public object DeepRowIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Row").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Row", ignoreCase = true) ->
+                id.equals("Row", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -213,7 +221,9 @@ public object DeepRowIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -222,7 +232,9 @@ public object DeepRowIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -231,7 +243,11 @@ public object DeepRowIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -305,7 +321,7 @@ public object DeepBoxIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Box").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Box", ignoreCase = true) ->
+                id.equals("Box", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -314,7 +330,9 @@ public object DeepBoxIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -323,7 +341,9 @@ public object DeepBoxIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -332,7 +352,11 @@ public object DeepBoxIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -406,8 +430,11 @@ public object DeepTextNonBlankTextRule : DeepRule {
         DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "text")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -416,7 +443,9 @@ public object DeepTextNonBlankTextRule : DeepRule {
                             "Provide visible text text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -425,7 +454,11 @@ public object DeepTextNonBlankTextRule : DeepRule {
                             "Trim the text text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -531,7 +564,7 @@ public object DeepTextIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Text", ignoreCase = true) ->
+                id.equals("Text", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -540,7 +573,9 @@ public object DeepTextIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -549,7 +584,9 @@ public object DeepTextIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -558,7 +595,11 @@ public object DeepTextIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -632,8 +673,11 @@ public object DeepButtonNonBlankLabelRule : DeepRule {
         DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "label")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -642,7 +686,9 @@ public object DeepButtonNonBlankLabelRule : DeepRule {
                             "Provide visible label text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -651,7 +697,11 @@ public object DeepButtonNonBlankLabelRule : DeepRule {
                             "Trim the label text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -757,7 +807,7 @@ public object DeepButtonIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Button", ignoreCase = true) ->
+                id.equals("Button", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -766,7 +816,9 @@ public object DeepButtonIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -775,7 +827,9 @@ public object DeepButtonIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -784,7 +838,11 @@ public object DeepButtonIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -858,8 +916,11 @@ public object DeepImageNonBlankSrcRule : DeepRule {
         DeepCheck.ofKind(document, "Image").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "src")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -868,7 +929,9 @@ public object DeepImageNonBlankSrcRule : DeepRule {
                             "Provide visible src text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -877,7 +940,11 @@ public object DeepImageNonBlankSrcRule : DeepRule {
                             "Trim the src text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -983,7 +1050,7 @@ public object DeepImageIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Image").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Image", ignoreCase = true) ->
+                id.equals("Image", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -992,7 +1059,9 @@ public object DeepImageIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1001,7 +1070,9 @@ public object DeepImageIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1010,7 +1081,11 @@ public object DeepImageIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1084,8 +1159,11 @@ public object DeepIconNonBlankIconRule : DeepRule {
         DeepCheck.ofKind(document, "Icon").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "icon")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1094,7 +1172,9 @@ public object DeepIconNonBlankIconRule : DeepRule {
                             "Provide visible icon text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1103,7 +1183,11 @@ public object DeepIconNonBlankIconRule : DeepRule {
                             "Trim the icon text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1209,7 +1293,7 @@ public object DeepIconIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Icon").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Icon", ignoreCase = true) ->
+                id.equals("Icon", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1218,7 +1302,9 @@ public object DeepIconIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1227,7 +1313,9 @@ public object DeepIconIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1236,7 +1324,11 @@ public object DeepIconIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1310,8 +1402,11 @@ public object DeepTextFieldNonBlankLabelRule : DeepRule {
         DeepCheck.ofKind(document, "TextField").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "label")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1320,7 +1415,9 @@ public object DeepTextFieldNonBlankLabelRule : DeepRule {
                             "Provide visible label text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1329,7 +1426,11 @@ public object DeepTextFieldNonBlankLabelRule : DeepRule {
                             "Trim the label text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1435,7 +1536,7 @@ public object DeepTextFieldIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "TextField").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("TextField", ignoreCase = true) ->
+                id.equals("TextField", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1444,7 +1545,9 @@ public object DeepTextFieldIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1453,7 +1556,9 @@ public object DeepTextFieldIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1462,7 +1567,11 @@ public object DeepTextFieldIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1564,7 +1673,7 @@ public object DeepSwitchIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Switch").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Switch", ignoreCase = true) ->
+                id.equals("Switch", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1573,7 +1682,9 @@ public object DeepSwitchIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1582,7 +1693,9 @@ public object DeepSwitchIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1591,7 +1704,11 @@ public object DeepSwitchIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1693,7 +1810,7 @@ public object DeepCheckboxIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Checkbox").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Checkbox", ignoreCase = true) ->
+                id.equals("Checkbox", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1702,7 +1819,9 @@ public object DeepCheckboxIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1711,7 +1830,9 @@ public object DeepCheckboxIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1720,7 +1841,11 @@ public object DeepCheckboxIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -1878,7 +2003,7 @@ public object DeepSliderIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Slider").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Slider", ignoreCase = true) ->
+                id.equals("Slider", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1887,7 +2012,9 @@ public object DeepSliderIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1896,7 +2023,9 @@ public object DeepSliderIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1905,7 +2034,11 @@ public object DeepSliderIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2007,7 +2140,7 @@ public object DeepCardIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Card").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Card", ignoreCase = true) ->
+                id.equals("Card", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2016,7 +2149,9 @@ public object DeepCardIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2025,7 +2160,9 @@ public object DeepCardIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2034,7 +2171,11 @@ public object DeepCardIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2162,7 +2303,7 @@ public object DeepListIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "List").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("List", ignoreCase = true) ->
+                id.equals("List", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2171,7 +2312,9 @@ public object DeepListIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2180,7 +2323,9 @@ public object DeepListIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2189,7 +2334,11 @@ public object DeepListIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2263,7 +2412,7 @@ public object DeepListItemIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "ListItem").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("ListItem", ignoreCase = true) ->
+                id.equals("ListItem", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2272,7 +2421,9 @@ public object DeepListItemIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2281,7 +2432,9 @@ public object DeepListItemIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2290,7 +2443,11 @@ public object DeepListItemIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2336,8 +2493,11 @@ public object DeepTopBarNonBlankTitleRule : DeepRule {
         DeepCheck.ofKind(document, "TopBar").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "title")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2346,7 +2506,9 @@ public object DeepTopBarNonBlankTitleRule : DeepRule {
                             "Provide visible title text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2355,7 +2517,11 @@ public object DeepTopBarNonBlankTitleRule : DeepRule {
                             "Trim the title text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2461,7 +2627,7 @@ public object DeepTopBarIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "TopBar").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("TopBar", ignoreCase = true) ->
+                id.equals("TopBar", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2470,7 +2636,9 @@ public object DeepTopBarIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2479,7 +2647,9 @@ public object DeepTopBarIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2488,7 +2658,11 @@ public object DeepTopBarIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2590,7 +2764,7 @@ public object DeepBottomBarIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "BottomBar").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("BottomBar", ignoreCase = true) ->
+                id.equals("BottomBar", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2599,7 +2773,9 @@ public object DeepBottomBarIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2608,7 +2784,9 @@ public object DeepBottomBarIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2617,7 +2795,11 @@ public object DeepBottomBarIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2719,7 +2901,7 @@ public object DeepTabsIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Tabs").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Tabs", ignoreCase = true) ->
+                id.equals("Tabs", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2728,7 +2910,9 @@ public object DeepTabsIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2737,7 +2921,9 @@ public object DeepTabsIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2746,7 +2932,11 @@ public object DeepTabsIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2820,8 +3010,11 @@ public object DeepChipNonBlankLabelRule : DeepRule {
         DeepCheck.ofKind(document, "Chip").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "label")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2830,7 +3023,9 @@ public object DeepChipNonBlankLabelRule : DeepRule {
                             "Provide visible label text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2839,7 +3034,11 @@ public object DeepChipNonBlankLabelRule : DeepRule {
                             "Trim the label text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -2945,7 +3144,7 @@ public object DeepChipIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Chip").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Chip", ignoreCase = true) ->
+                id.equals("Chip", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2954,7 +3153,9 @@ public object DeepChipIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2963,7 +3164,9 @@ public object DeepChipIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2972,7 +3175,11 @@ public object DeepChipIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3046,8 +3253,11 @@ public object DeepFabNonBlankIconRule : DeepRule {
         DeepCheck.ofKind(document, "Fab").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "icon")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3056,7 +3266,9 @@ public object DeepFabNonBlankIconRule : DeepRule {
                             "Provide visible icon text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3065,7 +3277,11 @@ public object DeepFabNonBlankIconRule : DeepRule {
                             "Trim the icon text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3171,7 +3387,7 @@ public object DeepFabIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Fab").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Fab", ignoreCase = true) ->
+                id.equals("Fab", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3180,7 +3396,9 @@ public object DeepFabIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3189,7 +3407,9 @@ public object DeepFabIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3198,7 +3418,11 @@ public object DeepFabIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3272,8 +3496,11 @@ public object DeepDialogNonBlankTitleRule : DeepRule {
         DeepCheck.ofKind(document, "Dialog").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "title")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3282,7 +3509,9 @@ public object DeepDialogNonBlankTitleRule : DeepRule {
                             "Provide visible title text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3291,7 +3520,11 @@ public object DeepDialogNonBlankTitleRule : DeepRule {
                             "Trim the title text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3425,7 +3658,7 @@ public object DeepDialogIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Dialog").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Dialog", ignoreCase = true) ->
+                id.equals("Dialog", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3434,7 +3667,9 @@ public object DeepDialogIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3443,7 +3678,9 @@ public object DeepDialogIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3452,7 +3689,11 @@ public object DeepDialogIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3526,7 +3767,7 @@ public object DeepSpacerIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Spacer").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Spacer", ignoreCase = true) ->
+                id.equals("Spacer", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3535,7 +3776,9 @@ public object DeepSpacerIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3544,7 +3787,9 @@ public object DeepSpacerIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3553,7 +3798,11 @@ public object DeepSpacerIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3627,7 +3876,7 @@ public object DeepDividerIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Divider").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Divider", ignoreCase = true) ->
+                id.equals("Divider", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3636,7 +3885,9 @@ public object DeepDividerIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3645,7 +3896,9 @@ public object DeepDividerIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3654,7 +3907,11 @@ public object DeepDividerIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3728,7 +3985,7 @@ public object DeepProgressIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Progress").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Progress", ignoreCase = true) ->
+                id.equals("Progress", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3737,7 +3994,9 @@ public object DeepProgressIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3746,7 +4005,9 @@ public object DeepProgressIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3755,7 +4016,11 @@ public object DeepProgressIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3829,7 +4094,7 @@ public object DeepAvatarIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Avatar").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Avatar", ignoreCase = true) ->
+                id.equals("Avatar", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3838,7 +4103,9 @@ public object DeepAvatarIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3847,7 +4114,9 @@ public object DeepAvatarIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3856,7 +4125,11 @@ public object DeepAvatarIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -3930,7 +4203,7 @@ public object DeepBadgeIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Badge").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Badge", ignoreCase = true) ->
+                id.equals("Badge", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3939,7 +4212,9 @@ public object DeepBadgeIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3948,7 +4223,9 @@ public object DeepBadgeIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3957,7 +4234,11 @@ public object DeepBadgeIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4059,7 +4340,7 @@ public object DeepScaffoldIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Scaffold").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Scaffold", ignoreCase = true) ->
+                id.equals("Scaffold", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4068,7 +4349,9 @@ public object DeepScaffoldIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4077,7 +4360,9 @@ public object DeepScaffoldIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4086,7 +4371,11 @@ public object DeepScaffoldIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4188,7 +4477,7 @@ public object DeepScrollIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Scroll").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Scroll", ignoreCase = true) ->
+                id.equals("Scroll", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4197,7 +4486,9 @@ public object DeepScrollIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4206,7 +4497,9 @@ public object DeepScrollIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4215,7 +4508,11 @@ public object DeepScrollIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4345,7 +4642,7 @@ public object DeepGridIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Grid").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Grid", ignoreCase = true) ->
+                id.equals("Grid", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4354,7 +4651,9 @@ public object DeepGridIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4363,7 +4662,9 @@ public object DeepGridIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4372,7 +4673,11 @@ public object DeepGridIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4449,8 +4754,11 @@ public object DeepComponentInstanceNonBlankComponentRule : DeepRule {
         DeepCheck.ofKind(document, "ComponentInstance").flatMap { ctx ->
             val value = DeepCheck.text(ctx.node, "component")
             when {
-                value == null -> emptyList()
-                value.isBlank() ->
+                value == null -> {
+                    emptyList()
+                }
+
+                value.isBlank() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4459,7 +4767,9 @@ public object DeepComponentInstanceNonBlankComponentRule : DeepRule {
                             "Provide visible component text",
                         ),
                     )
-                value.trim() != value ->
+                }
+
+                value.trim() != value -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4468,7 +4778,11 @@ public object DeepComponentInstanceNonBlankComponentRule : DeepRule {
                             "Trim the component text",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4577,7 +4891,7 @@ public object DeepComponentInstanceIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "ComponentInstance").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("ComponentInstance", ignoreCase = true) ->
+                id.equals("ComponentInstance", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4586,7 +4900,9 @@ public object DeepComponentInstanceIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4595,7 +4911,9 @@ public object DeepComponentInstanceIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4604,7 +4922,11 @@ public object DeepComponentInstanceIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4734,7 +5056,7 @@ public object DeepConditionalIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Conditional").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Conditional", ignoreCase = true) ->
+                id.equals("Conditional", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4743,7 +5065,9 @@ public object DeepConditionalIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4752,7 +5076,9 @@ public object DeepConditionalIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4761,7 +5087,11 @@ public object DeepConditionalIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -4891,7 +5221,7 @@ public object DeepRepeatIdNamingRule : DeepRule {
         DeepCheck.ofKind(document, "Repeat").flatMap { ctx ->
             val id = ctx.node.id.value
             when {
-                id.equals("Repeat", ignoreCase = true) ->
+                id.equals("Repeat", ignoreCase = true) -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4900,7 +5230,9 @@ public object DeepRepeatIdNamingRule : DeepRule {
                             "Rename the id to its role",
                         ),
                     )
-                id.any { it == ' ' } ->
+                }
+
+                id.any { it == ' ' } -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4909,7 +5241,9 @@ public object DeepRepeatIdNamingRule : DeepRule {
                             "Use kebab-case ids",
                         ),
                     )
-                id.length > 64 ->
+                }
+
+                id.length > 64 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4918,7 +5252,11 @@ public object DeepRepeatIdNamingRule : DeepRule {
                             "Shorten the id",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
 }
@@ -6159,7 +6497,7 @@ public object DeepDocumentNameRule : DeepRule {
 
     override fun check(document: MtDocument): List<DeepFinding> =
         when {
-            document.name.isBlank() ->
+            document.name.isBlank() -> {
                 listOf(
                     DeepCheck.documentFinding(
                         this,
@@ -6167,7 +6505,9 @@ public object DeepDocumentNameRule : DeepRule {
                         "Name the document",
                     ),
                 )
-            document.name.length < 3 ->
+            }
+
+            document.name.length < 3 -> {
                 listOf(
                     DeepCheck.documentFinding(
                         this,
@@ -6175,7 +6515,11 @@ public object DeepDocumentNameRule : DeepRule {
                         "Use a descriptive name",
                     ),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
 }
 

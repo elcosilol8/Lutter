@@ -524,10 +524,17 @@ internal fun rnEmitDialog(
         val closeAttrs = RnAttrs()
         val closeExpr =
             when {
-                closeAction != null && variable != null ->
+                closeAction != null && variable != null -> {
                     "() => { " + variable.setter + "(false); " + closeAction + "(); }"
-                variable != null -> "() => " + variable.setter + "(false)"
-                else -> closeAction ?: ""
+                }
+
+                variable != null -> {
+                    "() => " + variable.setter + "(false)"
+                }
+
+                else -> {
+                    closeAction ?: ""
+                }
             }
         closeAttrs.expr("onPress", closeExpr)
         closeAttrs.string("accessibilityRole", "button")

@@ -189,19 +189,53 @@ public object MtPreviewData {
         val field = path.substringAfterLast('.').lowercase()
         val base =
             when {
-                field.contains("name") -> "Alex Rivera"
-                field.contains("email") -> "alex@example.com"
-                field.contains("title") -> "Sample title"
-                field.contains("description") || field.contains("body") ->
+                field.contains("name") -> {
+                    "Alex Rivera"
+                }
+
+                field.contains("email") -> {
+                    "alex@example.com"
+                }
+
+                field.contains("title") -> {
+                    "Sample title"
+                }
+
+                field.contains("description") || field.contains("body") -> {
                     "Sample description text for preview"
-                field.contains("price") || field.contains("amount") -> "$42.00"
-                field.contains("count") || field.contains("total") -> "128"
-                field.contains("date") -> "2026-12-29"
-                field.contains("time") -> "14:30"
-                field.contains("url") || field.contains("image") -> "placeholder"
-                field.contains("status") -> "Active"
-                field.contains("city") -> "Buenos Aires"
-                else -> "Sample"
+                }
+
+                field.contains("price") || field.contains("amount") -> {
+                    "$42.00"
+                }
+
+                field.contains("count") || field.contains("total") -> {
+                    "128"
+                }
+
+                field.contains("date") -> {
+                    "2026-12-29"
+                }
+
+                field.contains("time") -> {
+                    "14:30"
+                }
+
+                field.contains("url") || field.contains("image") -> {
+                    "placeholder"
+                }
+
+                field.contains("status") -> {
+                    "Active"
+                }
+
+                field.contains("city") -> {
+                    "Buenos Aires"
+                }
+
+                else -> {
+                    "Sample"
+                }
             }
         return when (locale) {
             "de" -> base + " (Beispieltext)"

@@ -338,14 +338,17 @@ public class FlutterScope(
                 markUsesState()
                 DartExpr.runtime("state.$trimmed")
             }
+
             FlutterStateStrategy.VALUE_NOTIFIER -> {
                 markUsesState()
                 DartExpr.runtime("appState.$root.value$rest")
             }
+
             FlutterStateStrategy.STATEFUL -> {
                 markUsesState()
                 DartExpr.runtime(trimmed)
             }
+
             FlutterStateStrategy.NONE -> {
                 val field = context.statePlan.field(root)
                 context.report.lossAt(
@@ -387,14 +390,17 @@ public class FlutterScope(
                 markWritesState()
                 "context.read<AppState>().${DartNames.setterName(root)}($valueCode);"
             }
+
             FlutterStateStrategy.VALUE_NOTIFIER -> {
                 markWritesState()
                 "appState.$root.value = $valueCode;"
             }
+
             FlutterStateStrategy.STATEFUL -> {
                 markWritesState()
                 "setState(() { $root = $valueCode; });"
             }
+
             FlutterStateStrategy.NONE -> {
                 context.report.lossAt(
                     "binding '$path' cannot be written under the none strategy",
@@ -414,9 +420,15 @@ public class FlutterScope(
         node: MtNode? = null,
     ): DartExpr =
         when (value) {
-            is MtValue.Binding -> bindingExpression(value.path, node)
-            is MtValue.TokenRef -> context.tokenExpression(value.name, node)
-            else ->
+            is MtValue.Binding -> {
+                bindingExpression(value.path, node)
+            }
+
+            is MtValue.TokenRef -> {
+                context.tokenExpression(value.name, node)
+            }
+
+            else -> {
                 DartExpr(
                     DartLiteral.value(value) { reference ->
                         when (reference) {
@@ -427,6 +439,7 @@ public class FlutterScope(
                     },
                     isConst = DartLiteral.isConst(value),
                 )
+            }
         }
 
     /**
@@ -439,13 +452,24 @@ public class FlutterScope(
         node: MtNode? = null,
     ): DartExpr =
         when (value) {
-            null -> DartExpr.const("''")
-            is MtValue.Text -> DartExpr.const(DartLiteral.string(value.value))
-            is MtValue.Number ->
+            null -> {
+                DartExpr.const("''")
+            }
+
+            is MtValue.Text -> {
+                DartExpr.const(DartLiteral.string(value.value))
+            }
+
+            is MtValue.Number -> {
                 DartExpr.const(
                     DartLiteral.string(DartLiteral.number(value.value, forceDouble = false)),
                 )
-            is MtValue.Bool -> DartExpr.const(DartLiteral.string(value.value.toString()))
+            }
+
+            is MtValue.Bool -> {
+                DartExpr.const(DartLiteral.string(value.value.toString()))
+            }
+
             is MtValue.Binding -> {
                 val root = value.path.substringBefore('.')
                 val field = context.statePlan.field(root)
@@ -459,6 +483,7 @@ public class FlutterScope(
                     DartExpr.runtime("'\${${read.code}}'")
                 }
             }
+
             is MtValue.TokenRef -> {
                 val tokenValue = context.document.theme.tokens[value.name]
                 if (tokenValue is MtValue.Text) {
@@ -467,6 +492,9 @@ public class FlutterScope(
                     DartExpr.runtime("AppTokens.${DartNames.identifier(value.name)}.toString()")
                 }
             }
-            else -> DartExpr.const(DartLiteral.string(describeValue(value)))
+
+            else -> {
+                DartExpr.const(DartLiteral.string(describeValue(value)))
+            }
         }
 }

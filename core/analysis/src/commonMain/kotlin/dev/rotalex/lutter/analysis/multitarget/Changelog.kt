@@ -102,10 +102,12 @@ public fun parseConventionalCommit(
                 breaking = true
                 breakingNote = trimmed.removePrefix("BREAKING CHANGE:").trim()
             }
+
             trimmed.startsWith("BREAKING-CHANGE:") -> {
                 breaking = true
                 breakingNote = trimmed.removePrefix("BREAKING-CHANGE:").trim()
             }
+
             trimmed.contains(": ") && trimmed.substringBefore(": ").all { it.isLetterOrDigit() || it == '-' } -> {
                 footers[trimmed.substringBefore(": ")] = trimmed.substringAfter(": ")
             }

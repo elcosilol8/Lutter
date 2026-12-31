@@ -186,12 +186,19 @@ public object MtDocumentInventories {
                     propCounts[prop.name] = (propCounts[prop.name] ?: 0) + 1
                     collectValue(prop.value)
                     when (prop.name) {
-                        "onClick" -> (prop.value as? MtValue.Text)?.let { actions.add(it.value) }
-                        "component" -> (prop.value as? MtValue.Text)?.let { instances.add(it.value) }
-                        "text", "label" ->
+                        "onClick" -> {
+                            (prop.value as? MtValue.Text)?.let { actions.add(it.value) }
+                        }
+
+                        "component" -> {
+                            (prop.value as? MtValue.Text)?.let { instances.add(it.value) }
+                        }
+
+                        "text", "label" -> {
                             (prop.value as? MtValue.Text)?.let {
                                 if (it.value.isNotBlank()) texts.add(it.value)
                             }
+                        }
                     }
                 }
                 if (node.kind == MtNodeKinds.COMPONENT_INSTANCE) {

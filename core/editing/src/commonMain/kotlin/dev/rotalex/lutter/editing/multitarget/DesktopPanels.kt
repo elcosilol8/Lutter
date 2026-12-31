@@ -456,19 +456,30 @@ public object DockLayout {
         panelId: String,
     ): LayoutNode? =
         when (node) {
-            is LayoutNode.Leaf -> if (node.panelId == panelId) null else node
+            is LayoutNode.Leaf -> {
+                if (node.panelId == panelId) null else node
+            }
+
             is LayoutNode.Tabs -> {
                 val remaining = node.panelIds - panelId
                 when {
-                    remaining.isEmpty() -> null
-                    remaining.size == 1 -> LayoutNode.Leaf(remaining.first())
-                    else ->
+                    remaining.isEmpty() -> {
+                        null
+                    }
+
+                    remaining.size == 1 -> {
+                        LayoutNode.Leaf(remaining.first())
+                    }
+
+                    else -> {
                         LayoutNode.Tabs(
                             remaining,
                             node.activeIndex.coerceIn(0, remaining.size - 1),
                         )
+                    }
                 }
             }
+
             is LayoutNode.Split -> {
                 val first = remove(node.first, panelId)
                 val second = remove(node.second, panelId)
@@ -499,7 +510,7 @@ public object DockLayout {
 
         fun rebuild(current: LayoutNode): LayoutNode =
             when (current) {
-                is LayoutNode.Leaf ->
+                is LayoutNode.Leaf -> {
                     if (current.panelId == targetPanelId) {
                         val leaf = LayoutNode.Leaf(newPanelId)
                         if (newFirst) {
@@ -510,7 +521,9 @@ public object DockLayout {
                     } else {
                         current
                     }
-                is LayoutNode.Tabs ->
+                }
+
+                is LayoutNode.Tabs -> {
                     if (targetPanelId in current.panelIds) {
                         val leaf = LayoutNode.Leaf(newPanelId)
                         if (newFirst) {
@@ -521,11 +534,14 @@ public object DockLayout {
                     } else {
                         current
                     }
-                is LayoutNode.Split ->
+                }
+
+                is LayoutNode.Split -> {
                     current.copy(
                         first = rebuild(current.first),
                         second = rebuild(current.second),
                     )
+                }
             }
         return rebuild(node)
     }
@@ -540,13 +556,15 @@ public object DockLayout {
     ): LayoutNode {
         fun rebuild(current: LayoutNode): LayoutNode =
             when (current) {
-                is LayoutNode.Leaf ->
+                is LayoutNode.Leaf -> {
                     if (current.panelId == targetPanelId) {
                         LayoutNode.Tabs(listOf(current.panelId, panelId), activeIndex = 1)
                     } else {
                         current
                     }
-                is LayoutNode.Tabs ->
+                }
+
+                is LayoutNode.Tabs -> {
                     if (targetPanelId in current.panelIds && panelId !in current.panelIds) {
                         current.copy(
                             panelIds = current.panelIds + panelId,
@@ -555,11 +573,14 @@ public object DockLayout {
                     } else {
                         current
                     }
-                is LayoutNode.Split ->
+                }
+
+                is LayoutNode.Split -> {
                     current.copy(
                         first = rebuild(current.first),
                         second = rebuild(current.second),
                     )
+                }
             }
         return rebuild(node)
     }
@@ -572,16 +593,21 @@ public object DockLayout {
         panelId: String,
     ): LayoutNode =
         when (node) {
-            is LayoutNode.Leaf -> node
+            is LayoutNode.Leaf -> {
+                node
+            }
+
             is LayoutNode.Tabs -> {
                 val index = node.panelIds.indexOf(panelId)
                 if (index >= 0) node.copy(activeIndex = index) else node
             }
-            is LayoutNode.Split ->
+
+            is LayoutNode.Split -> {
                 node.copy(
                     first = activateTab(node.first, panelId),
                     second = activateTab(node.second, panelId),
                 )
+            }
         }
 
     /**
@@ -617,13 +643,17 @@ public object DockLayout {
 
         fun walk(current: LayoutNode) {
             when (current) {
-                is LayoutNode.Leaf -> Unit
+                is LayoutNode.Leaf -> {
+                    Unit
+                }
+
                 is LayoutNode.Tabs -> {
                     if (current.panelIds.isEmpty()) issues += "empty tab group"
                     if (current.activeIndex !in current.panelIds.indices && current.panelIds.isNotEmpty()) {
                         issues += "tab active index out of range"
                     }
                 }
+
                 is LayoutNode.Split -> {
                     if (current.fraction !in 0.05..0.95) {
                         issues += "split fraction " + current.fraction + " outside 0.05..0.95"
@@ -642,17 +672,23 @@ public object DockLayout {
      */
     public fun normalized(node: LayoutNode): LayoutNode =
         when (node) {
-            is LayoutNode.Leaf -> node
-            is LayoutNode.Tabs ->
+            is LayoutNode.Leaf -> {
+                node
+            }
+
+            is LayoutNode.Tabs -> {
                 node.copy(
                     activeIndex = node.activeIndex.coerceIn(0, max(0, node.panelIds.size - 1)),
                 )
-            is LayoutNode.Split ->
+            }
+
+            is LayoutNode.Split -> {
                 node.copy(
                     first = normalized(node.first),
                     second = normalized(node.second),
                     fraction = node.fraction.coerceIn(0.05, 0.95),
                 )
+            }
         }
 
     /**
@@ -724,8 +760,14 @@ public object LayoutCodec {
 
     private fun encodeNode(node: LayoutNode): String =
         when (node) {
-            is LayoutNode.Leaf -> node.panelId
-            is LayoutNode.Tabs -> "t(" + node.panelIds.joinToString(",") + "@" + node.activeIndex + ")"
+            is LayoutNode.Leaf -> {
+                node.panelId
+            }
+
+            is LayoutNode.Tabs -> {
+                "t(" + node.panelIds.joinToString(",") + "@" + node.activeIndex + ")"
+            }
+
             is LayoutNode.Split -> {
                 val letter = if (node.orientation == SplitOrientation.HORIZONTAL) "h" else "v"
                 letter + "(" + formatFraction(node.fraction) + "," +
@@ -1063,15 +1105,21 @@ public data class DesktopWorkspaceState(
             val panels = mutableMapOf<String, PanelState>()
             for (part in parts.drop(1)) {
                 when {
-                    part.startsWith("preset=") -> presetId = part.substring(7)
-                    part.startsWith("active=") ->
+                    part.startsWith("preset=") -> {
+                        presetId = part.substring(7)
+                    }
+
+                    part.startsWith("active=") -> {
                         active = part.substring(7).ifEmpty { null }
+                    }
+
                     part.startsWith("collapsed=") -> {
                         val flags = part.substring(10)
                         left = 'L' in flags
                         right = 'R' in flags
                         bottom = 'B' in flags
                     }
+
                     part.startsWith("panel=") -> {
                         val fields = part.substring(6).split(":")
                         if (fields.size >= 6) {
@@ -1164,17 +1212,29 @@ public object DockDragPreview {
         zone: DockDropZone,
     ): LayoutNode =
         when (zone) {
-            DockDropZone.NONE -> layout
-            DockDropZone.CENTER_TAB ->
+            DockDropZone.NONE -> {
+                layout
+            }
+
+            DockDropZone.CENTER_TAB -> {
                 DockLayout.movePanel(layout, panelId, targetPanelId, DockSide.CENTER)
-            DockDropZone.LEFT ->
+            }
+
+            DockDropZone.LEFT -> {
                 DockLayout.movePanel(layout, panelId, targetPanelId, DockSide.LEFT)
-            DockDropZone.RIGHT ->
+            }
+
+            DockDropZone.RIGHT -> {
                 DockLayout.movePanel(layout, panelId, targetPanelId, DockSide.RIGHT)
-            DockDropZone.TOP ->
+            }
+
+            DockDropZone.TOP -> {
                 DockLayout.movePanel(layout, panelId, targetPanelId, DockSide.TOP)
-            DockDropZone.BOTTOM ->
+            }
+
+            DockDropZone.BOTTOM -> {
                 DockLayout.movePanel(layout, panelId, targetPanelId, DockSide.BOTTOM)
+            }
         }
 }
 
@@ -1349,21 +1409,27 @@ public object WindowPlacementPolicy {
         side: DockSide,
     ): WindowPlacement =
         when (side) {
-            DockSide.LEFT ->
+            DockSide.LEFT -> {
                 WindowPlacement(
                     monitor.x,
                     monitor.y,
                     monitor.width / 2.0,
                     monitor.height,
                 )
-            DockSide.RIGHT ->
+            }
+
+            DockSide.RIGHT -> {
                 WindowPlacement(
                     monitor.x + monitor.width / 2.0,
                     monitor.y,
                     monitor.width / 2.0,
                     monitor.height,
                 )
-            else -> WindowPlacement(monitor.x, monitor.y, monitor.width, monitor.height, maximized = true)
+            }
+
+            else -> {
+                WindowPlacement(monitor.x, monitor.y, monitor.width, monitor.height, maximized = true)
+            }
         }
 }
 

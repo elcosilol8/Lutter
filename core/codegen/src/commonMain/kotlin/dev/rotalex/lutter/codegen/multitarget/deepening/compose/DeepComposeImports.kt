@@ -154,9 +154,18 @@ public fun deepSymbolUsedInCode(
     while (index < code.length) {
         val char = code[index]
         when {
-            escaped -> escaped = false
-            char == '\\' && inString -> escaped = true
-            char == '"' -> inString = !inString
+            escaped -> {
+                escaped = false
+            }
+
+            char == '\\' && inString -> {
+                escaped = true
+            }
+
+            char == '"' -> {
+                inString = !inString
+            }
+
             !inString && (char.isLetter() || char == '_') -> {
                 var end = index
                 while (end < code.length && (code[end].isLetterOrDigit() || code[end] == '_')) {

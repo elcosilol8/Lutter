@@ -25,49 +25,63 @@ public object SwState {
                 .firstNotNullOfOrNull { SwProps.bindingPath(node, it) }
         if (binding != null) return null
         return when (node.kind) {
-            "TextField" ->
+            "TextField" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "text"),
                     "String",
                     SwNames.stringLiteral(SwProps.text(node, "value")),
                 )
-            "Switch", "Checkbox" ->
+            }
+
+            "Switch", "Checkbox" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "isOn"),
                     "Bool",
                     SwProps.bool(node, "checked").toString(),
                 )
-            "Slider" ->
+            }
+
+            "Slider" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "value"),
                     "Double",
                     SwValues.number(SwProps.num(node, "value", SwProps.num(node, "min"))),
                 )
-            "Tabs" ->
+            }
+
+            "Tabs" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "selection"),
                     "Int",
                     SwProps.int(node, "selectedIndex").toString(),
                 )
-            "Dialog" ->
+            }
+
+            "Dialog" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "isPresented"),
                     "Bool",
                     SwProps.bool(node, "open").toString(),
                 )
-            "Chip" ->
+            }
+
+            "Chip" -> {
                 SwStateDecl(
                     "State",
                     SwNames.stateName(node, "isSelected"),
                     "Bool",
                     SwProps.bool(node, "selected").toString(),
                 )
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 

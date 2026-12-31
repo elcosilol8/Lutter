@@ -1449,12 +1449,30 @@ public object DrnTextFieldEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "text" -> "'default'"
-                    "email" -> "'email-address'"
-                    "number" -> "'numeric'"
-                    "phone" -> "'phone-pad'"
-                    "url" -> "'url'"
-                    "multiline" -> "'default'"
+                    "text" -> {
+                        "'default'"
+                    }
+
+                    "email" -> {
+                        "'email-address'"
+                    }
+
+                    "number" -> {
+                        "'numeric'"
+                    }
+
+                    "phone" -> {
+                        "'phone-pad'"
+                    }
+
+                    "url" -> {
+                        "'url'"
+                    }
+
+                    "multiline" -> {
+                        "'default'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -2201,9 +2219,18 @@ public object DrnFabEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "circle" -> "28"
-                    "rounded" -> "16"
-                    "square" -> "0"
+                    "circle" -> {
+                        "28"
+                    }
+
+                    "rounded" -> {
+                        "16"
+                    }
+
+                    "square" -> {
+                        "0"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(
@@ -2228,9 +2255,18 @@ public object DrnFabEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "bottomend" -> "'absolute'"
-                    "bottomcenter" -> "'absolute'"
-                    "miniend" -> "'absolute'"
+                    "bottomend" -> {
+                        "'absolute'"
+                    }
+
+                    "bottomcenter" -> {
+                        "'absolute'"
+                    }
+
+                    "miniend" -> {
+                        "'absolute'"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

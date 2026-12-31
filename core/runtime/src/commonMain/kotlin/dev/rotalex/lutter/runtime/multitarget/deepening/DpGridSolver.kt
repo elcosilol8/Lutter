@@ -306,12 +306,19 @@ public object DpGridSolver {
         for (item in ordered) {
             val area = item.area?.let { areaMap[it] }
             when {
-                area != null -> occupy(Cell(item, area[0], area[1], area[2], area[3]))
-                item.column != null && item.row != null ->
+                area != null -> {
+                    occupy(Cell(item, area[0], area[1], area[2], area[3]))
+                }
+
+                item.column != null && item.row != null -> {
                     occupy(
                         Cell(item, item.column, item.row, item.columnSpan, item.rowSpan),
                     )
-                else -> autoItems += item
+                }
+
+                else -> {
+                    autoItems += item
+                }
             }
         }
         val columnLimit =
@@ -483,8 +490,14 @@ public object DpGridSolver {
         available: Double,
     ): ResolvedTrack =
         when (track) {
-            is DpTrack.Fixed -> ResolvedTrack(track.size, track.size, 0.0)
-            is DpTrack.Fr -> ResolvedTrack(0.0, 0.0, maxOf(0.0, track.fraction))
+            is DpTrack.Fixed -> {
+                ResolvedTrack(track.size, track.size, 0.0)
+            }
+
+            is DpTrack.Fr -> {
+                ResolvedTrack(0.0, 0.0, maxOf(0.0, track.fraction))
+            }
+
             is DpTrack.Percent -> {
                 val base =
                     if (available == MT_UNBOUNDED) {
@@ -494,14 +507,25 @@ public object DpGridSolver {
                     }
                 ResolvedTrack(base, base, 0.0)
             }
-            DpTrack.MinContent -> ResolvedTrack(minContent, minContent, 0.0)
-            DpTrack.MaxContent -> ResolvedTrack(maxContent, minContent, 0.0)
+
+            DpTrack.MinContent -> {
+                ResolvedTrack(minContent, minContent, 0.0)
+            }
+
+            DpTrack.MaxContent -> {
+                ResolvedTrack(maxContent, minContent, 0.0)
+            }
+
             is DpTrack.FitContent -> {
                 val limit = track.limit ?: MT_UNBOUNDED
                 val base = minOf(maxContent, maxOf(minContent, minOf(limit, maxContent)))
                 ResolvedTrack(minOf(base, limit), minContent, 0.0)
             }
-            DpTrack.Auto -> ResolvedTrack(maxContent, minContent, 0.0)
+
+            DpTrack.Auto -> {
+                ResolvedTrack(maxContent, minContent, 0.0)
+            }
+
             is DpTrack.MinMax -> {
                 val minResolved = resolveTrack(track.min, minContent, maxContent, available)
                 val maxResolved = resolveTrack(track.max, minContent, maxContent, available)
@@ -586,17 +610,22 @@ public object DpGridSolver {
                     depth += 1
                     current.append(char)
                 }
+
                 char == ')' -> {
                     depth -= 1
                     current.append(char)
                 }
+
                 char.isWhitespace() && depth == 0 -> {
                     if (current.isNotEmpty()) {
                         tokens += current.toString()
                         current.clear()
                     }
                 }
-                else -> current.append(char)
+
+                else -> {
+                    current.append(char)
+                }
             }
         }
         if (current.isNotEmpty()) tokens += current.toString()
@@ -609,9 +638,18 @@ public object DpGridSolver {
     public fun parseTrack(raw: String): DpTrack {
         val text = raw.trim().lowercase()
         return when {
-            text == "auto" -> DpTrack.Auto
-            text == "min-content" -> DpTrack.MinContent
-            text == "max-content" -> DpTrack.MaxContent
+            text == "auto" -> {
+                DpTrack.Auto
+            }
+
+            text == "min-content" -> {
+                DpTrack.MinContent
+            }
+
+            text == "max-content" -> {
+                DpTrack.MaxContent
+            }
+
             text.startsWith("minmax(") && text.endsWith(")") -> {
                 val inner = text.substring(7, text.length - 1)
                 val parts = inner.split(",").map { it.trim() }
@@ -621,15 +659,31 @@ public object DpGridSolver {
                     DpTrack.Auto
                 }
             }
+
             text.startsWith("fit-content(") && text.endsWith(")") -> {
                 val inner = text.substring(12, text.length - 1)
                 DpTrack.FitContent(inner.toDoubleOrNull())
             }
-            text == "fit-content" -> DpTrack.FitContent()
-            text.endsWith("fr") -> DpTrack.Fr(text.dropLast(2).toDoubleOrNull() ?: 1.0)
-            text.endsWith("%") -> DpTrack.Percent((text.dropLast(1).toDoubleOrNull() ?: 0.0) / 100.0)
-            text.endsWith("dp") -> DpTrack.Fixed(text.dropLast(2).toDoubleOrNull() ?: 0.0)
-            else -> text.toDoubleOrNull()?.let { DpTrack.Fixed(it) } ?: DpTrack.Auto
+
+            text == "fit-content" -> {
+                DpTrack.FitContent()
+            }
+
+            text.endsWith("fr") -> {
+                DpTrack.Fr(text.dropLast(2).toDoubleOrNull() ?: 1.0)
+            }
+
+            text.endsWith("%") -> {
+                DpTrack.Percent((text.dropLast(1).toDoubleOrNull() ?: 0.0) / 100.0)
+            }
+
+            text.endsWith("dp") -> {
+                DpTrack.Fixed(text.dropLast(2).toDoubleOrNull() ?: 0.0)
+            }
+
+            else -> {
+                text.toDoubleOrNull()?.let { DpTrack.Fixed(it) } ?: DpTrack.Auto
+            }
         }
     }
 
@@ -638,17 +692,38 @@ public object DpGridSolver {
      */
     public fun renderTrack(track: DpTrack): String =
         when (track) {
-            is DpTrack.Fixed -> trimNumber(track.size)
-            is DpTrack.Fr -> trimNumber(track.fraction) + "fr"
-            is DpTrack.Percent -> trimNumber(track.fraction * 100.0) + "%"
-            DpTrack.MinContent -> "min-content"
-            DpTrack.MaxContent -> "max-content"
-            is DpTrack.FitContent ->
+            is DpTrack.Fixed -> {
+                trimNumber(track.size)
+            }
+
+            is DpTrack.Fr -> {
+                trimNumber(track.fraction) + "fr"
+            }
+
+            is DpTrack.Percent -> {
+                trimNumber(track.fraction * 100.0) + "%"
+            }
+
+            DpTrack.MinContent -> {
+                "min-content"
+            }
+
+            DpTrack.MaxContent -> {
+                "max-content"
+            }
+
+            is DpTrack.FitContent -> {
                 track.limit?.let { "fit-content(" + trimNumber(it) + ")" }
                     ?: "fit-content"
-            DpTrack.Auto -> "auto"
-            is DpTrack.MinMax ->
+            }
+
+            DpTrack.Auto -> {
+                "auto"
+            }
+
+            is DpTrack.MinMax -> {
                 "minmax(" + renderTrack(track.min) + ", " + renderTrack(track.max) + ")"
+            }
         }
 
     private fun trimNumber(value: Double): String =

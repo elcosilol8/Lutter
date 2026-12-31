@@ -628,6 +628,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.SINGLE_CHILD_CHAIN -> {
                 var chain = 0
                 var current: MtNode? = node
@@ -655,6 +656,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.OVERDRAW -> {
                 if (node.prop("background") == null &&
                     !entry.profile.paintsBackground
@@ -680,6 +682,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.UNVIRTUALIZED_LIST -> {
                 val sameKindChildren =
                     node.children
@@ -702,6 +705,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.UNKEYED_REPEAT -> {
                 if (node.textProp("key").isEmpty() && node.prop("key") == null) {
                     finding(rule, entry, "Repeat has no stable item key")
@@ -709,6 +713,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.GRID_COLUMNS -> {
                 val columns = numberProp(node, "columns") ?: return null
                 if (columns > rule.threshold) {
@@ -722,6 +727,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.IMAGE_OVERSIZED -> {
                 val width = numberProp(node, "width") ?: return null
                 val height = numberProp(node, "height") ?: return null
@@ -739,6 +745,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.IMAGE_NO_SIZE -> {
                 if (node.prop("width") == null || node.prop("height") == null) {
                     finding(rule, entry, "Image has no declared size")
@@ -746,6 +753,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.ELEVATION -> {
                 val elevation = numberProp(node, "elevation") ?: return null
                 if (elevation > rule.threshold) {
@@ -760,6 +768,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.SHADOW_BLUR -> {
                 val blur = numberProp(node, "shadowRadius") ?: return null
                 if (blur > rule.threshold) {
@@ -768,6 +777,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.OPACITY_LAYER -> {
                 val opacity = numberProp(node, "opacity") ?: return null
                 if (opacity < 1.0 && node.children.isNotEmpty()) {
@@ -781,6 +791,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.CLIP_CHILDREN -> {
                 if (node.boolProp("clip") &&
                     index.subtreeSize(entry) > rule.threshold.toInt()
@@ -795,6 +806,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.NESTED_SCROLL -> {
                 val ancestor =
                     index.ancestorsOf(entry).firstOrNull {
@@ -810,6 +822,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.SCROLL_CHILDREN -> {
                 if (index.subtreeSize(entry) > rule.threshold.toInt()) {
                     finding(
@@ -823,7 +836,11 @@ public object DeepPerformanceLint {
                     null
                 }
             }
-            DeepPerfCheck.SCREEN_BUDGET, DeepPerfCheck.SCREEN_COST -> null
+
+            DeepPerfCheck.SCREEN_BUDGET, DeepPerfCheck.SCREEN_COST -> {
+                null
+            }
+
             DeepPerfCheck.UNSTABLE_PROP -> {
                 val unstable =
                     node.props.firstOrNull { prop ->
@@ -841,6 +858,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.BINDING_FANOUT -> {
                 val roots =
                     DeepReferences
@@ -868,6 +886,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.LONG_TEXT -> {
                 val text = node.textProp("text")
                 if (text.length > rule.threshold.toInt()) {
@@ -881,6 +900,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.ANIMATED_LAYOUT -> {
                 val animated =
                     node.props.firstOrNull { prop ->
@@ -903,6 +923,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.CONDITIONAL_SIZE -> {
                 if (index.subtreeSize(entry) > rule.threshold.toInt()) {
                     finding(
@@ -915,6 +936,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.INSTANCE_FANOUT -> {
                 val name = node.textProp("component")
                 val count = context.instanceCounts[name] ?: 0
@@ -932,6 +954,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.SPACER_RUN, DeepPerfCheck.DIVIDER_RUN -> {
                 val parent = index.parentOf(entry) ?: return null
                 val siblings = parent.node.children
@@ -957,6 +980,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.BADGE_COUNT, DeepPerfCheck.PROGRESS_COUNT,
             DeepPerfCheck.DIALOG_COUNT, DeepPerfCheck.AVATAR_COUNT,
             -> {
@@ -980,6 +1004,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.TAB_PAGES -> {
                 if (node.children.size > rule.threshold.toInt() &&
                     !node.boolProp("lazyPages")
@@ -993,6 +1018,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.CHIP_ROW -> {
                 val chips = node.children.count { it.kind == "Chip" }
                 if (chips > rule.threshold.toInt() && !node.boolProp("scrollable")) {
@@ -1001,10 +1027,14 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.ICON_VARIETY, DeepPerfCheck.FONT_VARIETY,
             DeepPerfCheck.COLOR_VARIETY, DeepPerfCheck.RADIUS_VARIETY,
             DeepPerfCheck.PADDING_VARIETY,
-            -> null
+            -> {
+                null
+            }
+
             DeepPerfCheck.ABSOLUTE_SIBLINGS -> {
                 val absolute =
                     node.children.count {
@@ -1020,6 +1050,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.ZERO_SPACER -> {
                 val width = numberProp(node, "width")
                 val height = numberProp(node, "height")
@@ -1029,6 +1060,7 @@ public object DeepPerformanceLint {
                     null
                 }
             }
+
             DeepPerfCheck.FILL_CONFLICT -> {
                 val conflict =
                     (

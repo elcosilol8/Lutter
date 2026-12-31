@@ -12,8 +12,10 @@ class DeepCliProjectConfigTest {
     /** Key declarations and defaults are valid. */
     @Test
     fun declarationsValid() {
-        assertTrue(DeepCliProjectConfig.validateDeclarations().isEmpty(),
-            DeepCliProjectConfig.validateDeclarations().joinToString())
+        assertTrue(
+            DeepCliProjectConfig.validateDeclarations().isEmpty(),
+            DeepCliProjectConfig.validateDeclarations().joinToString(),
+        )
     }
 
     /** Configuration declares the expected number of keys. */

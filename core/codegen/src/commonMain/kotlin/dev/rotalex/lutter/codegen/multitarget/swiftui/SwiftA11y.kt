@@ -99,15 +99,18 @@ public object SwiftA11y {
             "Text" -> {
                 if (headingLevel(node) != null) out += "accessibilityAddTraits(.isHeader)"
             }
+
             "Button", "Chip", "Fab" -> {
                 if (SwiftValues.bool(node, "selected") || SwiftValues.bool(node, "checked")) {
                     out += "accessibilityAddTraits(.isSelected)"
                 }
             }
+
             "Switch", "Checkbox" -> {
                 val checked = SwiftValues.bool(node, "checked")
                 out += "accessibilityValue(" + SwiftNames.stringLiteral(if (checked) "On" else "Off") + ")"
             }
+
             "Slider" -> {
                 val value = SwiftValues.number(node, "value")
                 if (value != null) {
@@ -116,6 +119,7 @@ public object SwiftA11y {
                         SwiftNames.stringLiteral(SwiftValues.doubleLiteral(value) + unit) + ")"
                 }
             }
+
             "Progress" -> {
                 val min = SwiftValues.number(node, "min") ?: 0.0
                 val max = SwiftValues.number(node, "max") ?: 1.0
@@ -125,6 +129,7 @@ public object SwiftA11y {
                     out += "accessibilityValue(" + SwiftNames.stringLiteral("$percent percent") + ")"
                 }
             }
+
             "Badge" -> {
                 val count = SwiftValues.number(node, "value") ?: SwiftValues.number(node, "count")
                 if (count != null) {
@@ -132,7 +137,11 @@ public object SwiftA11y {
                         SwiftNames.stringLiteral(count.toInt().toString() + " notifications") + ")"
                 }
             }
-            "Image", "Avatar" -> out += "accessibilityAddTraits(.isImage)"
+
+            "Image", "Avatar" -> {
+                out += "accessibilityAddTraits(.isImage)"
+            }
+
             "ListItem" -> {
                 if (SwiftValues.string(node, "route").isNotEmpty()) {
                     out += "accessibilityAddTraits(.isLink)"

@@ -210,14 +210,21 @@ public object DpSemanticsBuilder {
         if (!root.importantForAccessibility) {
             val lifted = root.children.mapNotNull { build(it) }
             return when {
-                lifted.isEmpty() -> null
-                lifted.size == 1 -> lifted.first()
-                else ->
+                lifted.isEmpty() -> {
+                    null
+                }
+
+                lifted.size == 1 -> {
+                    lifted.first()
+                }
+
+                else -> {
                     root.copy(
                         role = DpSemanticsRole.Group,
                         importantForAccessibility = true,
                         children = lifted,
                     )
+                }
             }
         }
         if (root.mergeDescendants) {

@@ -12,8 +12,10 @@ class DeepCliArgValidatorTest {
     /** Field declarations are internally consistent. */
     @Test
     fun declarationsValid() {
-        assertTrue(DeepCliArgValidator.validateDeclarations().isEmpty(),
-            DeepCliArgValidator.validateDeclarations().joinToString())
+        assertTrue(
+            DeepCliArgValidator.validateDeclarations().isEmpty(),
+            DeepCliArgValidator.validateDeclarations().joinToString(),
+        )
     }
 
     /** Validator declares the expected fields. */
@@ -100,15 +102,22 @@ class DeepCliArgValidatorTest {
     fun canonicalization() {
         for (spec in DeepCliArgValidator.fields) {
             when (spec.kind) {
-                DeepCliArgFieldKind.BOOLEAN ->
+                DeepCliArgFieldKind.BOOLEAN -> {
                     assertEquals("true", DeepCliArgValidator.canonical(spec, "yes"))
-                DeepCliArgFieldKind.STRING_LIST ->
+                }
+
+                DeepCliArgFieldKind.STRING_LIST -> {
                     assertEquals("a, b", DeepCliArgValidator.canonical(spec, "a, b, a"))
+                }
+
                 DeepCliArgFieldKind.ENUM -> {
                     val choice = spec.choices.first()
                     assertEquals(choice, DeepCliArgValidator.canonical(spec, choice.uppercase()))
                 }
-                else -> Unit
+
+                else -> {
+                    Unit
+                }
             }
         }
     }
@@ -117,17 +126,19 @@ class DeepCliArgValidatorTest {
     @Test
     fun badValuesRejected() {
         for (spec in DeepCliArgValidator.fields) {
-            val bad = when (spec.kind) {
-                DeepCliArgFieldKind.INT, DeepCliArgFieldKind.DOUBLE -> "not-a-number"
-                DeepCliArgFieldKind.BOOLEAN -> "maybe"
-                DeepCliArgFieldKind.ENUM -> "not-a-choice-zzz"
-                DeepCliArgFieldKind.IDENTIFIER -> "Not Valid!"
-                DeepCliArgFieldKind.PATH -> "../escape"
-                else -> null
-            }
+            val bad =
+                when (spec.kind) {
+                    DeepCliArgFieldKind.INT, DeepCliArgFieldKind.DOUBLE -> "not-a-number"
+                    DeepCliArgFieldKind.BOOLEAN -> "maybe"
+                    DeepCliArgFieldKind.ENUM -> "not-a-choice-zzz"
+                    DeepCliArgFieldKind.IDENTIFIER -> "Not Valid!"
+                    DeepCliArgFieldKind.PATH -> "../escape"
+                    else -> null
+                }
             if (bad != null) {
                 assertTrue(
-                    DeepCliArgValidator.validateField(spec, bad)
+                    DeepCliArgValidator
+                        .validateField(spec, bad)
                         .any { it.severity == DeepCliArgSeverity.ERROR },
                 )
             }

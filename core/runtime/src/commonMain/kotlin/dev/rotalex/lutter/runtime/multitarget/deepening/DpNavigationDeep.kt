@@ -219,13 +219,19 @@ public class DpNavigator(
             var redirected = false
             for ((name, guard) in guards) {
                 when (val decision = guard.check(current, candidate)) {
-                    DpGuardDecision.Allow -> Unit
-                    is DpGuardDecision.Block -> return DpNavOutcome(
-                        success = false,
-                        block = DpNavBlock.GuardRejected,
-                        blockedBy = name,
-                        redirectChain = chain,
-                    )
+                    DpGuardDecision.Allow -> {
+                        Unit
+                    }
+
+                    is DpGuardDecision.Block -> {
+                        return DpNavOutcome(
+                            success = false,
+                            block = DpNavBlock.GuardRejected,
+                            blockedBy = name,
+                            redirectChain = chain,
+                        )
+                    }
+
                     is DpGuardDecision.Redirect -> {
                         chain += targetRoute
                         targetRoute = decision.route

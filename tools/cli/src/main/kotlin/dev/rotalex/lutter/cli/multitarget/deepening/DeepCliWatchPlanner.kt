@@ -68,11 +68,12 @@ public data class DeepCliRebuildPlan(
 ) {
     /** One line summary for watch output. */
     public fun summary(): String {
-        val scope = if (fullRebuild) {
-            "full rebuild"
-        } else {
-            "rebuild " + targets.joinToString(", ")
-        }
+        val scope =
+            if (fullRebuild) {
+                "full rebuild"
+            } else {
+                "rebuild " + targets.joinToString(", ")
+            }
         return scope + " (" + DeepCliText.pluralize(changes.size, "change") + ")"
     }
 }
@@ -147,8 +148,7 @@ public class DeepCliWatchPlanner(
     }
 
     /** Offers several changes in order; returns how many were accepted. */
-    public fun offerAll(changes: List<DeepCliFileChange>): Int =
-        changes.count { offer(it) }
+    public fun offerAll(changes: List<DeepCliFileChange>): Int = changes.count { offer(it) }
 
     private fun merge(
         existing: DeepCliFileChange?,
@@ -157,15 +157,26 @@ public class DeepCliWatchPlanner(
         if (existing == null) return next
         return when {
             existing.kind == DeepCliChangeKind.CREATED &&
-                next.kind == DeepCliChangeKind.DELETED -> null
-            existing.kind == DeepCliChangeKind.CREATED ->
+                next.kind == DeepCliChangeKind.DELETED -> {
+                null
+            }
+
+            existing.kind == DeepCliChangeKind.CREATED -> {
                 next.copy(kind = DeepCliChangeKind.CREATED)
+            }
+
             existing.kind == DeepCliChangeKind.DELETED &&
-                next.kind == DeepCliChangeKind.CREATED ->
+                next.kind == DeepCliChangeKind.CREATED -> {
                 next.copy(kind = DeepCliChangeKind.MODIFIED)
-            next.kind == DeepCliChangeKind.RENAMED ->
+            }
+
+            next.kind == DeepCliChangeKind.RENAMED -> {
                 next.copy(kind = DeepCliChangeKind.MODIFIED)
-            else -> next
+            }
+
+            else -> {
+                next
+            }
         }
     }
 
@@ -189,7 +200,10 @@ public class DeepCliWatchPlanner(
      * its debounce window. Changes matching no rule are reported as
      * ignored instead of triggering work.
      */
-    public fun drain(nowMs: Long, force: Boolean = false): DeepCliRebuildPlan? {
+    public fun drain(
+        nowMs: Long,
+        force: Boolean = false,
+    ): DeepCliRebuildPlan? {
         if (pending.isEmpty()) return null
         if (!force && !isDue(nowMs)) return null
         val changes = pending.values.sortedBy { it.path }
@@ -201,26 +215,29 @@ public class DeepCliWatchPlanner(
         var fullRebuild = false
         val orderedRules = rules.sortedByDescending { it.priority }
         for (change in changes) {
-            val matching = orderedRules.filter { rule ->
-                rule.patterns.any { DeepCliGlob.matches(it, change.path) }
-            }
+            val matching =
+                orderedRules.filter { rule ->
+                    rule.patterns.any { DeepCliGlob.matches(it, change.path) }
+                }
             if (matching.isEmpty()) {
                 ignored += change.path
                 continue
             }
             if (matching.any { it.fullRebuild }) fullRebuild = true
-            val affected = matching
-                .flatMap { rule -> rule.targets.ifEmpty { allTargets } }
-                .distinct()
+            val affected =
+                matching
+                    .flatMap { rule -> rule.targets.ifEmpty { allTargets } }
+                    .distinct()
             for (target in affected) {
                 reasons.getOrPut(target) { mutableListOf() } += change.path
             }
         }
-        val targets = if (fullRebuild) {
-            allTargets.sorted()
-        } else {
-            reasons.keys.sorted()
-        }
+        val targets =
+            if (fullRebuild) {
+                allTargets.sorted()
+            } else {
+                reasons.keys.sorted()
+            }
         if (fullRebuild) {
             for (target in targets) {
                 if (target !in reasons) reasons[target] = mutableListOf()
@@ -266,16 +283,16 @@ public class DeepCliWatchPlanner(
 
 /** Default watch rules for a multi-target project layout. */
 public object DeepCliWatchDefaults {
-
     /** Ignore patterns for generated output and tool state. */
-    public val ignorePatterns: List<String> = listOf(
-        "build/",
-        ".gradle/",
-        ".lutter/",
-        "*.tmp",
-        "*.log",
-        ".DS_Store",
-    )
+    public val ignorePatterns: List<String> =
+        listOf(
+            "build/",
+            ".gradle/",
+            ".lutter/",
+            "*.tmp",
+            "*.log",
+            ".DS_Store",
+        )
 
     /**
      * Rules for the conventional project layout.
@@ -286,45 +303,51 @@ public object DeepCliWatchDefaults {
      */
     public fun rules(allTargets: List<String>): List<DeepCliWatchRule> {
         val rules = mutableListOf<DeepCliWatchRule>()
-        rules += DeepCliWatchRule(
-            id = "config",
-            patterns = listOf("lutter.json", "lutter.toml", ".lutterrc"),
-            targets = emptyList(),
-            fullRebuild = true,
-            priority = 100,
-        )
-        rules += DeepCliWatchRule(
-            id = "documents",
-            patterns = listOf("documents/**/*.json", "screens/**/*.json", "*.lutter.json"),
-            targets = emptyList(),
-            priority = 80,
-        )
-        rules += DeepCliWatchRule(
-            id = "tokens",
-            patterns = listOf("tokens/**/*.json", "design/**/*.json"),
-            targets = emptyList(),
-            priority = 70,
-        )
-        rules += DeepCliWatchRule(
-            id = "components",
-            patterns = listOf("components/**/*.json"),
-            targets = emptyList(),
-            priority = 60,
-        )
-        for (target in allTargets) {
-            rules += DeepCliWatchRule(
-                id = "assets-" + target,
-                patterns = listOf("assets/" + target + "/**", "overrides/" + target + "/**"),
-                targets = listOf(target),
-                priority = 50,
+        rules +=
+            DeepCliWatchRule(
+                id = "config",
+                patterns = listOf("lutter.json", "lutter.toml", ".lutterrc"),
+                targets = emptyList(),
+                fullRebuild = true,
+                priority = 100,
             )
+        rules +=
+            DeepCliWatchRule(
+                id = "documents",
+                patterns = listOf("documents/**/*.json", "screens/**/*.json", "*.lutter.json"),
+                targets = emptyList(),
+                priority = 80,
+            )
+        rules +=
+            DeepCliWatchRule(
+                id = "tokens",
+                patterns = listOf("tokens/**/*.json", "design/**/*.json"),
+                targets = emptyList(),
+                priority = 70,
+            )
+        rules +=
+            DeepCliWatchRule(
+                id = "components",
+                patterns = listOf("components/**/*.json"),
+                targets = emptyList(),
+                priority = 60,
+            )
+        for (target in allTargets) {
+            rules +=
+                DeepCliWatchRule(
+                    id = "assets-" + target,
+                    patterns = listOf("assets/" + target + "/**", "overrides/" + target + "/**"),
+                    targets = listOf(target),
+                    priority = 50,
+                )
         }
-        rules += DeepCliWatchRule(
-            id = "shared-assets",
-            patterns = listOf("assets/shared/**"),
-            targets = emptyList(),
-            priority = 40,
-        )
+        rules +=
+            DeepCliWatchRule(
+                id = "shared-assets",
+                patterns = listOf("assets/shared/**"),
+                targets = emptyList(),
+                priority = 40,
+            )
         return rules
     }
 
@@ -333,11 +356,12 @@ public object DeepCliWatchDefaults {
         allTargets: List<String>,
         debounceMs: Long = 250L,
         maxWaitMs: Long = 2000L,
-    ): DeepCliWatchPlanner = DeepCliWatchPlanner(
-        rules = rules(allTargets),
-        allTargets = allTargets,
-        debounceMs = debounceMs,
-        maxWaitMs = maxWaitMs,
-        ignorePatterns = ignorePatterns,
-    )
+    ): DeepCliWatchPlanner =
+        DeepCliWatchPlanner(
+            rules = rules(allTargets),
+            allTargets = allTargets,
+            debounceMs = debounceMs,
+            maxWaitMs = maxWaitMs,
+            ignorePatterns = ignorePatterns,
+        )
 }

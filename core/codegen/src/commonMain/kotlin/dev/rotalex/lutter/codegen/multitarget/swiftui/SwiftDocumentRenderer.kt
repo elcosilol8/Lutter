@@ -45,10 +45,14 @@ public object SwiftDocumentRenderer {
             writer.block("var body: some View") {
                 val first = document.screens.firstOrNull()
                 when {
-                    first == null -> writer.line("Text(\"No screens\")")
+                    first == null -> {
+                        writer.line("Text(\"No screens\")")
+                    }
+
                     first.root.kind == "Tabs" -> {
                         writer.line(SwiftNames.screenViewName(first.name) + "()")
                     }
+
                     document.screens.size > 1 -> {
                         writer.block("TabView") {
                             for (screen in document.screens) {
@@ -62,7 +66,10 @@ public object SwiftDocumentRenderer {
                             }
                         }
                     }
-                    else -> writer.line(SwiftNames.screenViewName(first.name) + "()")
+
+                    else -> {
+                        writer.line(SwiftNames.screenViewName(first.name) + "()")
+                    }
                 }
                 writer.line(".environment(\\.mtTheme, colorScheme == .dark ? .dark : .light)")
                 writer.line(".tint(colorScheme == .dark ? ThemePalette.dark.primary : ThemePalette.light.primary)")
@@ -249,11 +256,17 @@ public object SwiftDocumentRenderer {
                     val type = SwiftValues.swiftType(param.type)
                     val defaultExpr = SwiftValues.defaultExpr(param.type, param.default)
                     when {
-                        SwiftNames.camel(param.name, "value") in boundParams ->
+                        SwiftNames.camel(param.name, "value") in boundParams -> {
                             writer.line("@Binding var $paramName: $type")
-                        defaultExpr != null && !param.required ->
+                        }
+
+                        defaultExpr != null && !param.required -> {
                             writer.line("var $paramName: $type = $defaultExpr")
-                        else -> writer.line("let $paramName: $type")
+                        }
+
+                        else -> {
+                            writer.line("let $paramName: $type")
+                        }
                     }
                 }
                 if (needsContent) {

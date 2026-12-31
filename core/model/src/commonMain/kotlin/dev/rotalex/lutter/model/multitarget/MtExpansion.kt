@@ -76,7 +76,9 @@ public object MtExpansion {
             val supplied = instance.prop(param.name)
             when {
                 supplied != null -> arguments[param.name] = supplied
+
                 param.default != null -> arguments[param.name] = param.default
+
                 param.required -> throw MtExpansionException(
                     "Missing required argument " + param.name +
                         " for component " + component.name,
@@ -115,19 +117,33 @@ public object MtExpansion {
                 val root = MtBindings.rootOf(value.path)
                 val argument = root?.let { arguments[it] }
                 when {
-                    argument == null -> value
-                    value.path == root -> argument
+                    argument == null -> {
+                        value
+                    }
+
+                    value.path == root -> {
+                        argument
+                    }
+
                     argument is MtValue.MapValue -> {
                         val rest = value.path.removePrefix(root + ".")
                         MtBindings.resolve(rest, argument.entries) ?: value
                     }
-                    else -> value
+
+                    else -> {
+                        value
+                    }
                 }
             }
-            is MtValue.ListValue ->
+
+            is MtValue.ListValue -> {
                 MtValue.ListValue(value.items.map { substituteValue(it, arguments) })
-            is MtValue.MapValue ->
+            }
+
+            is MtValue.MapValue -> {
                 MtValue.MapValue(value.entries.mapValues { substituteValue(it.value, arguments) })
+            }
+
             is MtValue.Text -> {
                 val placeholders = MtBindings.placeholders(value.value)
                 if (placeholders.isEmpty()) {
@@ -136,7 +152,10 @@ public object MtExpansion {
                     MtValue.Text(MtBindings.interpolate(value.value, arguments))
                 }
             }
-            else -> value
+
+            else -> {
+                value
+            }
         }
 
     private fun spliceSlots(

@@ -502,9 +502,18 @@ public object DrnBottomBarEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "always" -> "true"
-                    "selected" -> "true"
-                    "never" -> "false"
+                    "always" -> {
+                        "true"
+                    }
+
+                    "selected" -> {
+                        "true"
+                    }
+
+                    "never" -> {
+                        "false"
+                    }
+
                     else -> {
                         losses +=
                             DrnLoss(

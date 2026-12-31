@@ -236,6 +236,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "Grid" -> {
                 val columns = (node.prop("columns") as? MtValue.Number)?.value
                 if (columns != null && columns < 1.0) {
@@ -250,6 +251,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "ComponentInstance" -> {
                 if (node.textProp("component").isEmpty()) {
                     problems.add(
@@ -263,6 +265,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "Image" -> {
                 if (node.textProp("src").isEmpty() &&
                     node.prop("src") !is MtValue.Binding
@@ -278,6 +281,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "Text" -> {
                 if (node.prop("text") == null) {
                     problems.add(
@@ -291,6 +295,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "Repeat" -> {
                 if (node.prop("items") == null) {
                     problems.add(
@@ -304,6 +309,7 @@ public object EdValidation {
                     )
                 }
             }
+
             "Conditional" -> {
                 if (node.prop("condition") == null) {
                     problems.add(
@@ -388,13 +394,16 @@ public object EdValidation {
     ): List<EdProblem> {
         val result = EdOps.apply(tree, EdOps.capture(tree, op))
         return when (result) {
-            is EdOpResult.Rejected ->
+            is EdOpResult.Rejected -> {
                 listOf(
                     EdProblem(result.code, EdProblemSeverity.ERROR, result.message),
                 )
-            is EdOpResult.Applied ->
+            }
+
+            is EdOpResult.Applied -> {
                 validate(result.tree)
                     .filter { it.severity == EdProblemSeverity.ERROR }
+            }
         }
     }
 }
@@ -428,6 +437,7 @@ public object EdNaming {
                     builder.append(ch)
                     lastDash = false
                 }
+
                 !lastDash && builder.isNotEmpty() -> {
                     builder.append('-')
                     lastDash = true

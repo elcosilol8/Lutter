@@ -517,7 +517,10 @@ public object DeepCliArgValidator {
             error("pattern-mismatch", "Does not match pattern " + pattern)
         }
         when (spec.kind) {
-            DeepCliArgFieldKind.STRING -> Unit
+            DeepCliArgFieldKind.STRING -> {
+                Unit
+            }
+
             DeepCliArgFieldKind.INT -> {
                 val parsed = parseInt(value)
                 if (parsed == null) {
@@ -526,6 +529,7 @@ public object DeepCliArgValidator {
                     checkRange(spec, parsed.toDouble())?.let { error("out-of-range", it) }
                 }
             }
+
             DeepCliArgFieldKind.DOUBLE -> {
                 val parsed = value.toDoubleOrNull()
                 if (parsed == null) {
@@ -534,11 +538,13 @@ public object DeepCliArgValidator {
                     checkRange(spec, parsed)?.let { error("out-of-range", it) }
                 }
             }
+
             DeepCliArgFieldKind.BOOLEAN -> {
                 if (parseBoolean(value) == null) {
                     error("not-a-boolean", "Not a boolean: " + value)
                 }
             }
+
             DeepCliArgFieldKind.ENUM -> {
                 if (spec.choices.none { it.equals(value, ignoreCase = true) }) {
                     error(
@@ -547,6 +553,7 @@ public object DeepCliArgValidator {
                     )
                 }
             }
+
             DeepCliArgFieldKind.STRING_LIST -> {
                 val items = value.split(',').map { it.trim() }
                 if (items.any { it.isEmpty() }) {
@@ -562,11 +569,13 @@ public object DeepCliArgValidator {
                         )
                 }
             }
+
             DeepCliArgFieldKind.IDENTIFIER -> {
                 if (!Regex("^[a-z][a-z0-9_-]*$").matches(value)) {
                     error("bad-identifier", "Not a lowercase identifier: " + value)
                 }
             }
+
             DeepCliArgFieldKind.PATH -> {
                 val segments = value.split('/')
                 if (value.startsWith("/") || segments.any { it == ".." }) {
@@ -587,19 +596,34 @@ public object DeepCliArgValidator {
     ): String {
         val value = rawValue.trim()
         return when (spec.kind) {
-            DeepCliArgFieldKind.BOOLEAN -> (parseBoolean(value) ?: false).toString()
-            DeepCliArgFieldKind.ENUM ->
+            DeepCliArgFieldKind.BOOLEAN -> {
+                (parseBoolean(value) ?: false).toString()
+            }
+
+            DeepCliArgFieldKind.ENUM -> {
                 spec.choices.firstOrNull { it.equals(value, ignoreCase = true) } ?: value
-            DeepCliArgFieldKind.INT -> (parseInt(value) ?: 0).toString()
-            DeepCliArgFieldKind.STRING_LIST ->
+            }
+
+            DeepCliArgFieldKind.INT -> {
+                (parseInt(value) ?: 0).toString()
+            }
+
+            DeepCliArgFieldKind.STRING_LIST -> {
                 value
                     .split(',')
                     .map { it.trim() }
                     .filter { it.isNotEmpty() }
                     .distinct()
                     .joinToString(", ")
-            DeepCliArgFieldKind.PATH -> value.removePrefix("./").trimEnd('/')
-            else -> value
+            }
+
+            DeepCliArgFieldKind.PATH -> {
+                value.removePrefix("./").trimEnd('/')
+            }
+
+            else -> {
+                value
+            }
         }
     }
 

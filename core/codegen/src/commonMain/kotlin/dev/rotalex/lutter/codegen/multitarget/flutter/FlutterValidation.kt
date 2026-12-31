@@ -198,6 +198,7 @@ public object FlutterValidation {
                     )
                 }
             }
+
             "Tabs" -> {
                 val labels = node.textListProp("labels")
                 if (labels.isNotEmpty() && labels.size != node.children.size) {
@@ -209,6 +210,7 @@ public object FlutterValidation {
                     )
                 }
             }
+
             "Image" -> {
                 val src = node.textOrNull("src")
                 if (src != null && !src.startsWith("http") && !src.contains('/')) {
@@ -223,6 +225,7 @@ public object FlutterValidation {
                     }
                 }
             }
+
             "ComponentInstance" -> {
                 val reference = node.textOrNull("component") ?: node.textOrNull("componentId")
                 if (reference == null) {
@@ -233,6 +236,7 @@ public object FlutterValidation {
                     )
                 }
             }
+
             "Text" -> {
                 if (node.prop("text") == null && node.prop("label") == null) {
                     report.warning(
@@ -242,6 +246,7 @@ public object FlutterValidation {
                     )
                 }
             }
+
             "Button" -> {
                 if (node.prop("text") == null &&
                     node.prop("label") == null &&
@@ -254,7 +259,10 @@ public object FlutterValidation {
                     )
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         val opacity = node.numberPropOrNull("opacity")
         if (opacity != null && (opacity < 0.0 || opacity > 1.0)) {

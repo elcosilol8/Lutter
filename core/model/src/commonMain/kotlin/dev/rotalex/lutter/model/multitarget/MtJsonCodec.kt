@@ -18,19 +18,44 @@ public object MtJsonCodec {
      */
     public fun encodeValue(value: MtValue): MtJson =
         when (value) {
-            is MtValue.Text -> tagged("text", MtJson.Str(value.value))
-            is MtValue.Number -> tagged("number", MtJson.Num(value.value))
-            is MtValue.Bool -> tagged("bool", MtJson.Bool(value.value))
-            is MtValue.Color -> tagged("color", MtJson.Str(MtColors.toHex(value.argb)))
-            is MtValue.TokenRef -> tagged("token", MtJson.Str(value.name))
-            is MtValue.Binding -> tagged("binding", MtJson.Str(value.path))
-            is MtValue.ListValue -> tagged("list", MtJson.Arr(value.items.map { encodeValue(it) }))
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                tagged("text", MtJson.Str(value.value))
+            }
+
+            is MtValue.Number -> {
+                tagged("number", MtJson.Num(value.value))
+            }
+
+            is MtValue.Bool -> {
+                tagged("bool", MtJson.Bool(value.value))
+            }
+
+            is MtValue.Color -> {
+                tagged("color", MtJson.Str(MtColors.toHex(value.argb)))
+            }
+
+            is MtValue.TokenRef -> {
+                tagged("token", MtJson.Str(value.name))
+            }
+
+            is MtValue.Binding -> {
+                tagged("binding", MtJson.Str(value.path))
+            }
+
+            is MtValue.ListValue -> {
+                tagged("list", MtJson.Arr(value.items.map { encodeValue(it) }))
+            }
+
+            is MtValue.MapValue -> {
                 tagged(
                     "map",
                     MtJson.Obj(value.entries.mapValues { encodeValue(it.value) }),
                 )
-            MtValue.Null -> MtJson.Obj(mapOf("type" to MtJson.Str("null")))
+            }
+
+            MtValue.Null -> {
+                MtJson.Obj(mapOf("type" to MtJson.Str("null")))
+            }
         }
 
     private fun tagged(
@@ -46,14 +71,28 @@ public object MtJsonCodec {
         path: String = "value",
     ): MtValue =
         when (json) {
-            is MtJson.Str -> MtValue.Text(json.value)
-            is MtJson.Num -> MtValue.Number(json.value)
-            is MtJson.Bool -> MtValue.Bool(json.value)
-            MtJson.Null -> MtValue.Null
-            is MtJson.Arr ->
+            is MtJson.Str -> {
+                MtValue.Text(json.value)
+            }
+
+            is MtJson.Num -> {
+                MtValue.Number(json.value)
+            }
+
+            is MtJson.Bool -> {
+                MtValue.Bool(json.value)
+            }
+
+            MtJson.Null -> {
+                MtValue.Null
+            }
+
+            is MtJson.Arr -> {
                 MtValue.ListValue(
                     json.items.mapIndexed { index, item -> decodeValue(item, path + "[" + index + "]") },
                 )
+            }
+
             is MtJson.Obj -> {
                 val type = json.string("type")
                 if (type == null) {
@@ -65,17 +104,24 @@ public object MtJsonCodec {
                 } else {
                     val payload = json.entries["value"]
                     when (type) {
-                        "text" -> MtValue.Text(requireString(payload, path))
-                        "number" ->
+                        "text" -> {
+                            MtValue.Text(requireString(payload, path))
+                        }
+
+                        "number" -> {
                             MtValue.Number(
                                 (payload as? MtJson.Num)?.value
                                     ?: throw MtDecodeException("Expected number payload", path),
                             )
-                        "bool" ->
+                        }
+
+                        "bool" -> {
                             MtValue.Bool(
                                 (payload as? MtJson.Bool)?.value
                                     ?: throw MtDecodeException("Expected bool payload", path),
                             )
+                        }
+
                         "color" -> {
                             val text = requireString(payload, path)
                             val argb =
@@ -83,24 +129,40 @@ public object MtJsonCodec {
                                     ?: throw MtDecodeException("Bad color " + text, path)
                             MtValue.Color(argb)
                         }
-                        "token" -> MtValue.TokenRef(requireString(payload, path))
-                        "binding" -> MtValue.Binding(requireString(payload, path))
-                        "list" ->
+
+                        "token" -> {
+                            MtValue.TokenRef(requireString(payload, path))
+                        }
+
+                        "binding" -> {
+                            MtValue.Binding(requireString(payload, path))
+                        }
+
+                        "list" -> {
                             MtValue.ListValue(
                                 (
                                     (payload as? MtJson.Arr)?.items
                                         ?: throw MtDecodeException("Expected list payload", path)
                                 ).mapIndexed { index, item -> decodeValue(item, path + "[" + index + "]") },
                             )
-                        "map" ->
+                        }
+
+                        "map" -> {
                             MtValue.MapValue(
                                 (
                                     (payload as? MtJson.Obj)?.entries
                                         ?: throw MtDecodeException("Expected map payload", path)
                                 ).mapValues { (key, item) -> decodeValue(item, path + "." + key) },
                             )
-                        "null" -> MtValue.Null
-                        else -> throw MtDecodeException("Unknown value type " + type, path)
+                        }
+
+                        "null" -> {
+                            MtValue.Null
+                        }
+
+                        else -> {
+                            throw MtDecodeException("Unknown value type " + type, path)
+                        }
                     }
                 }
             }

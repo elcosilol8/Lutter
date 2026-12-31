@@ -215,18 +215,28 @@ public data class MtEditorState(
                 val value = line.substring(eq + 1)
                 state =
                     when (key) {
-                        "targets" ->
+                        "targets" -> {
                             state.copy(
                                 targets = MtTargetSelectorState.decode(value),
                             )
-                        "viewport" -> state.copy(viewport = MtViewport.decode(value))
-                        "snap" -> state.copy(snapEnabled = value == "1")
-                        "tool" ->
+                        }
+
+                        "viewport" -> {
+                            state.copy(viewport = MtViewport.decode(value))
+                        }
+
+                        "snap" -> {
+                            state.copy(snapEnabled = value == "1")
+                        }
+
+                        "tool" -> {
                             state.copy(
                                 tool =
                                     MtTool.entries.firstOrNull { it.name == value }
                                         ?: MtTool.SELECT,
                             )
+                        }
+
                         "grid" -> {
                             val parts = value.split(",")
                             val spacing = parts.getOrNull(0)?.toDoubleOrNull() ?: 8.0
@@ -238,7 +248,10 @@ public data class MtEditorState(
                                 grid = state.grid.copy(spacing = spacing, style = style),
                             )
                         }
-                        else -> state
+
+                        else -> {
+                            state
+                        }
                     }
             }
             return state

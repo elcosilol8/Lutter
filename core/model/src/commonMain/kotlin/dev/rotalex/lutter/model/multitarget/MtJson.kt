@@ -216,6 +216,7 @@ public object MtJsonWriter {
                 newline(builder, indent, level)
                 builder.append('}')
             }
+
             is MtJson.Arr -> {
                 if (json.items.isEmpty()) {
                     builder.append("[]")
@@ -230,10 +231,22 @@ public object MtJsonWriter {
                 newline(builder, indent, level)
                 builder.append(']')
             }
-            is MtJson.Str -> writeString(json.value, builder)
-            is MtJson.Num -> builder.append(formatNumber(json.value))
-            is MtJson.Bool -> builder.append(json.value.toString())
-            MtJson.Null -> builder.append("null")
+
+            is MtJson.Str -> {
+                writeString(json.value, builder)
+            }
+
+            is MtJson.Num -> {
+                builder.append(formatNumber(json.value))
+            }
+
+            is MtJson.Bool -> {
+                builder.append(json.value.toString())
+            }
+
+            MtJson.Null -> {
+                builder.append("null")
+            }
         }
     }
 
@@ -257,13 +270,34 @@ public object MtJsonWriter {
         builder.append('"')
         for (ch in value) {
             when (ch) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                '\b' -> builder.append("\\b")
-                '\u000C' -> builder.append("\\f")
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                '\b' -> {
+                    builder.append("\\b")
+                }
+
+                '\u000C' -> {
+                    builder.append("\\f")
+                }
+
                 else -> {
                     if (ch.code < 0x20) {
                         builder.append("\\u")
@@ -291,10 +325,17 @@ public object MtJsonWriter {
      */
     public fun formatNumber(value: Double): String =
         when {
-            value.isNaN() || value.isInfinite() -> "null"
-            value == kotlin.math.floor(value) && kotlin.math.abs(value) < 1e15 ->
+            value.isNaN() || value.isInfinite() -> {
+                "null"
+            }
+
+            value == kotlin.math.floor(value) && kotlin.math.abs(value) < 1e15 -> {
                 value.toLong().toString()
-            else -> MtNumbers.format(value)
+            }
+
+            else -> {
+                MtNumbers.format(value)
+            }
         }
 }
 
@@ -359,13 +400,17 @@ public class MtJsonParser(
         while (position < source.length) {
             val ch = source[position]
             when {
-                ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' -> position++
+                ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' -> {
+                    position++
+                }
+
                 options.allowComments &&
                     ch == '/' &&
                     position + 1 < source.length &&
                     source[position + 1] == '/' -> {
                     while (position < source.length && source[position] != '\n') position++
                 }
+
                 options.allowComments &&
                     ch == '/' &&
                     position + 1 < source.length &&
@@ -374,7 +419,10 @@ public class MtJsonParser(
                     if (end < 0) fail("Unterminated block comment")
                     position = end + 2
                 }
-                else -> return
+
+                else -> {
+                    return
+                }
             }
         }
     }
@@ -389,12 +437,30 @@ public class MtJsonParser(
         if (depth > options.maxDepth) fail("JSON nested too deeply")
         skipWhitespace()
         return when (val ch = peek() ?: fail("Unexpected end of input")) {
-            '{' -> parseObject(depth)
-            '[' -> parseArray(depth)
-            '"' -> MtJson.Str(parseString())
-            't' -> parseLiteral("true", MtJson.Bool(true))
-            'f' -> parseLiteral("false", MtJson.Bool(false))
-            'n' -> parseLiteral("null", MtJson.Null)
+            '{' -> {
+                parseObject(depth)
+            }
+
+            '[' -> {
+                parseArray(depth)
+            }
+
+            '"' -> {
+                MtJson.Str(parseString())
+            }
+
+            't' -> {
+                parseLiteral("true", MtJson.Bool(true))
+            }
+
+            'f' -> {
+                parseLiteral("false", MtJson.Bool(false))
+            }
+
+            'n' -> {
+                parseLiteral("null", MtJson.Null)
+            }
+
             else -> {
                 if (ch == '-' || ch.isDigit()) {
                     parseNumber()
@@ -441,11 +507,15 @@ public class MtJsonParser(
                         return MtJson.Obj(entries)
                     }
                 }
+
                 '}' -> {
                     position++
                     return MtJson.Obj(entries)
                 }
-                else -> fail("Expected ',' or '}' in object")
+
+                else -> {
+                    fail("Expected ',' or '}' in object")
+                }
             }
         }
     }
@@ -470,11 +540,15 @@ public class MtJsonParser(
                         return MtJson.Arr(items)
                     }
                 }
+
                 ']' -> {
                     position++
                     return MtJson.Arr(items)
                 }
-                else -> fail("Expected ',' or ']' in array")
+
+                else -> {
+                    fail("Expected ',' or ']' in array")
+                }
             }
         }
     }
@@ -489,6 +563,7 @@ public class MtJsonParser(
                     position++
                     return builder.toString()
                 }
+
                 '\\' -> {
                     position++
                     val escape = peek() ?: fail("Unterminated escape")
@@ -506,6 +581,7 @@ public class MtJsonParser(
                         else -> fail("Invalid escape \\" + escape)
                     }
                 }
+
                 else -> {
                     if (ch.code < 0x20) fail("Control character in string")
                     builder.append(ch)
@@ -556,11 +632,17 @@ public class MtJsonParser(
         val start = position
         if (peek() == '-') position++
         when {
-            peek() == '0' -> position++
+            peek() == '0' -> {
+                position++
+            }
+
             peek()?.isDigit() == true -> {
                 while (peek()?.isDigit() == true) position++
             }
-            else -> fail("Invalid number")
+
+            else -> {
+                fail("Invalid number")
+            }
         }
         if (peek() == '.') {
             position++
@@ -615,12 +697,15 @@ public object MtJsonQuery {
         for (segment in segments) {
             current =
                 when (segment) {
-                    is MtPathSegment.Field ->
+                    is MtPathSegment.Field -> {
                         (current as? MtJson.Obj)?.entries?.get(segment.name)
                             ?: return null
-                    is MtPathSegment.Index ->
+                    }
+
+                    is MtPathSegment.Index -> {
                         (current as? MtJson.Arr)?.items?.getOrNull(segment.index)
                             ?: return null
+                    }
                 }
         }
         return current
@@ -634,15 +719,21 @@ public object MtJsonQuery {
         prefix: String = "",
     ): List<Pair<String, MtJson>> =
         when (json) {
-            is MtJson.Obj ->
+            is MtJson.Obj -> {
                 json.entries.flatMap { (key, value) ->
                     leaves(value, if (prefix.isEmpty()) key else prefix + "." + key)
                 }
-            is MtJson.Arr ->
+            }
+
+            is MtJson.Arr -> {
                 json.items.flatMapIndexed { index, item ->
                     leaves(item, prefix + "[" + index + "]")
                 }
-            else -> listOf(prefix to json)
+            }
+
+            else -> {
+                listOf(prefix to json)
+            }
         }
 
     /**

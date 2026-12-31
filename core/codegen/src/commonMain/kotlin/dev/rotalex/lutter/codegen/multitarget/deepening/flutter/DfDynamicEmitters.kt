@@ -303,9 +303,18 @@ public object DfRepeatEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "AlwaysScrollableScrollPhysics()"
-                    "never" -> "NeverScrollableScrollPhysics()"
-                    "bouncing" -> "BouncingScrollPhysics()"
+                    "scrollable" -> {
+                        "AlwaysScrollableScrollPhysics()"
+                    }
+
+                    "never" -> {
+                        "NeverScrollableScrollPhysics()"
+                    }
+
+                    "bouncing" -> {
+                        "BouncingScrollPhysics()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

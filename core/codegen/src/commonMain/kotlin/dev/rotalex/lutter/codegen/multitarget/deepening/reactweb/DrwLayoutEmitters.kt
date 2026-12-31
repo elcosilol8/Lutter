@@ -119,11 +119,26 @@ public object DrwColumnEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "flex-start"
-                    "center" -> "center"
-                    "end" -> "flex-end"
-                    "stretch" -> "stretch"
-                    "baseline" -> "baseline"
+                    "start" -> {
+                        "flex-start"
+                    }
+
+                    "center" -> {
+                        "center"
+                    }
+
+                    "end" -> {
+                        "flex-end"
+                    }
+
+                    "stretch" -> {
+                        "stretch"
+                    }
+
+                    "baseline" -> {
+                        "baseline"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -148,8 +163,14 @@ public object DrwColumnEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "min" -> "fit-content"
-                    "max" -> "100%"
+                    "min" -> {
+                        "fit-content"
+                    }
+
+                    "max" -> {
+                        "100%"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -442,11 +463,26 @@ public object DrwRowEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "flex-start"
-                    "center" -> "center"
-                    "end" -> "flex-end"
-                    "stretch" -> "stretch"
-                    "baseline" -> "baseline"
+                    "start" -> {
+                        "flex-start"
+                    }
+
+                    "center" -> {
+                        "center"
+                    }
+
+                    "end" -> {
+                        "flex-end"
+                    }
+
+                    "stretch" -> {
+                        "stretch"
+                    }
+
+                    "baseline" -> {
+                        "baseline"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -819,9 +855,18 @@ public object DrwBoxEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "visible"
-                    "hardedge" -> "hidden"
-                    "antialias" -> "hidden"
+                    "none" -> {
+                        "visible"
+                    }
+
+                    "hardedge" -> {
+                        "hidden"
+                    }
+
+                    "antialias" -> {
+                        "hidden"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -846,9 +891,18 @@ public object DrwBoxEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "loose" -> "relative"
-                    "expand" -> "absolute"
-                    "passthrough" -> "static"
+                    "loose" -> {
+                        "relative"
+                    }
+
+                    "expand" -> {
+                        "absolute"
+                    }
+
+                    "passthrough" -> {
+                        "static"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

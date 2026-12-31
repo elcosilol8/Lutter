@@ -95,15 +95,21 @@ public object LazyColumnDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.itemKey.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.itemKey.isNotEmpty() -> {
                     "items(listOf(" + props.items.joinToString(", ") { deepStringLiteral(it) } +
                         "), key = { item -> " +
                         props.itemKey +
                         " }) { item -> Text(item) }"
-                else ->
+                }
+
+                else -> {
                     "items(listOf(" + props.items.joinToString(", ") { deepStringLiteral(it) } +
                         ")) { item -> Text(item) }"
+                }
             }
         val code = deepFormatCall("LazyColumn", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -282,15 +288,21 @@ public object LazyRowDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.itemKey.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.itemKey.isNotEmpty() -> {
                     "items(listOf(" + props.items.joinToString(", ") { deepStringLiteral(it) } +
                         "), key = { item -> " +
                         props.itemKey +
                         " }) { item -> Text(item) }"
-                else ->
+                }
+
+                else -> {
                     "items(listOf(" + props.items.joinToString(", ") { deepStringLiteral(it) } +
                         ")) { item -> Text(item) }"
+                }
             }
         val code = deepFormatCall("LazyRow", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -1703,7 +1715,7 @@ public object SwipeToDismissBoxDeepEmitter {
         }
         args +=
             "state = rememberSwipeToDismissBoxState(confirmValueChange = { value -> if (value != " +
-                "SwipeToDismissBoxValue.Settled) " +
+            "SwipeToDismissBoxValue.Settled) " +
             (
                 if (props.onDismiss.isEmpty()) {
                     "true"

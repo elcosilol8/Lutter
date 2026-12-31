@@ -356,20 +356,37 @@ public object MtCapabilityMatrices {
                 for (outcome in bundle.outcomes) {
                     cells[outcome.target] =
                         when {
-                            outcome is MtTargetOutcome.Failed -> MtCapability.TARGET_FAILED
-                            !demanded -> MtCapability.NOT_APPLICABLE
-                            else ->
+                            outcome is MtTargetOutcome.Failed -> {
+                                MtCapability.TARGET_FAILED
+                            }
+
+                            !demanded -> {
+                                MtCapability.NOT_APPLICABLE
+                            }
+
+                            else -> {
                                 when (coverage?.statusByTarget?.get(outcome.target)) {
-                                    MtCoverageStatus.EVIDENCED ->
+                                    MtCoverageStatus.EVIDENCED -> {
                                         if (mentionsKind(outcome.losses, kind)) {
                                             MtCapability.DEGRADED
                                         } else {
                                             MtCapability.SUPPORTED
                                         }
-                                    MtCoverageStatus.DECLARED_GAP -> MtCapability.DEGRADED
-                                    MtCoverageStatus.TARGET_FAILED -> MtCapability.TARGET_FAILED
-                                    else -> MtCapability.ABSENT
+                                    }
+
+                                    MtCoverageStatus.DECLARED_GAP -> {
+                                        MtCapability.DEGRADED
+                                    }
+
+                                    MtCoverageStatus.TARGET_FAILED -> {
+                                        MtCapability.TARGET_FAILED
+                                    }
+
+                                    else -> {
+                                        MtCapability.ABSENT
+                                    }
                                 }
+                            }
                         }
                 }
                 MtCapabilityRow(item = kind, category = "kind", capabilityByTarget = cells)
@@ -387,8 +404,14 @@ public object MtCapabilityMatrices {
                 for (outcome in bundle.outcomes) {
                     cells[outcome.target] =
                         when {
-                            outcome is MtTargetOutcome.Failed -> MtCapability.TARGET_FAILED
-                            !demanded -> MtCapability.NOT_APPLICABLE
+                            outcome is MtTargetOutcome.Failed -> {
+                                MtCapability.TARGET_FAILED
+                            }
+
+                            !demanded -> {
+                                MtCapability.NOT_APPLICABLE
+                            }
+
                             else -> {
                                 val text = outcome.files.joinToString("\n") { it.path + "\n" + it.content }
                                 val evidenced = markers.any { marker -> marker in text }

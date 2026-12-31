@@ -4746,30 +4746,37 @@ public object MtCatalog {
                         tokenScore = 100
                         reasons += "exact kind"
                     }
+
                     entry.kind.lowercase().startsWith(token) -> {
                         tokenScore = 60
                         reasons += "kind prefix"
                     }
+
                     entry.kind.lowercase().contains(token) -> {
                         tokenScore = 40
                         reasons += "kind"
                     }
+
                     entry.keywords.any { it == token } -> {
                         tokenScore = 35
                         reasons += "keyword"
                     }
+
                     entry.keywords.any { it.startsWith(token) } -> {
                         tokenScore = 25
                         reasons += "keyword prefix"
                     }
+
                     entry.category.name.lowercase() == token -> {
                         tokenScore = 20
                         reasons += "category"
                     }
+
                     entry.description.lowercase().contains(token) -> {
                         tokenScore = 10
                         reasons += "description"
                     }
+
                     entry.props.any { it.name.lowercase() == token } -> {
                         tokenScore = 15
                         reasons += "prop"
@@ -4898,7 +4905,7 @@ public object MtCatalog {
             }
         }
         when (entry.childPolicy) {
-            ChildPolicy.NONE ->
+            ChildPolicy.NONE -> {
                 if (node.children.isNotEmpty()) {
                     diagnostics +=
                         MtDiagnostic(
@@ -4908,7 +4915,9 @@ public object MtCatalog {
                             nodeId = node.id,
                         )
                 }
-            ChildPolicy.SINGLE ->
+            }
+
+            ChildPolicy.SINGLE -> {
                 if (node.children.size > 1) {
                     diagnostics +=
                         MtDiagnostic(
@@ -4918,12 +4927,16 @@ public object MtCatalog {
                             nodeId = node.id,
                         )
                 }
-            ChildPolicy.MULTIPLE, ChildPolicy.SLOTS -> Unit
+            }
+
+            ChildPolicy.MULTIPLE, ChildPolicy.SLOTS -> {
+                Unit
+            }
         }
         if (target != null) {
             val support = entry.support(target)
             when (support?.level) {
-                SupportLevel.UNSUPPORTED ->
+                SupportLevel.UNSUPPORTED -> {
                     diagnostics +=
                         MtDiagnostic(
                             code = "catalog.unsupported",
@@ -4933,7 +4946,9 @@ public object MtCatalog {
                                     "; fallback " + entry.fallbackKind,
                             nodeId = node.id,
                         )
-                SupportLevel.PARTIAL, SupportLevel.EMULATED ->
+                }
+
+                SupportLevel.PARTIAL, SupportLevel.EMULATED -> {
                     diagnostics +=
                         MtDiagnostic(
                             code = "catalog.loss",
@@ -4941,7 +4956,11 @@ public object MtCatalog {
                             message = node.kind + " on " + target.name + ": " + support.loss,
                             nodeId = node.id,
                         )
-                else -> Unit
+                }
+
+                else -> {
+                    Unit
+                }
             }
         }
         for (child in node.children) diagnostics += validateNode(child, target)
@@ -5229,21 +5248,49 @@ public object CatalogInspector {
      */
     public fun editorFor(def: CatalogPropDef): PropEditorKind =
         when (def.type) {
-            PropType.TEXT -> PropEditorKind.TEXT_FIELD
-            PropType.NUMBER, PropType.DIMENSION ->
+            PropType.TEXT -> {
+                PropEditorKind.TEXT_FIELD
+            }
+
+            PropType.NUMBER, PropType.DIMENSION -> {
                 if (def.minValue != null && def.maxValue != null) {
                     PropEditorKind.SLIDER
                 } else {
                     PropEditorKind.NUMBER_FIELD
                 }
-            PropType.BOOLEAN -> PropEditorKind.TOGGLE
-            PropType.COLOR -> PropEditorKind.COLOR_PICKER
-            PropType.TOKEN -> PropEditorKind.TOKEN_PICKER
-            PropType.ACTION -> PropEditorKind.ACTION_PICKER
-            PropType.ENUM -> PropEditorKind.DROPDOWN
-            PropType.BINDING -> PropEditorKind.BINDING_PICKER
-            PropType.LIST -> PropEditorKind.LIST_EDITOR
-            PropType.MAP -> PropEditorKind.MAP_EDITOR
+            }
+
+            PropType.BOOLEAN -> {
+                PropEditorKind.TOGGLE
+            }
+
+            PropType.COLOR -> {
+                PropEditorKind.COLOR_PICKER
+            }
+
+            PropType.TOKEN -> {
+                PropEditorKind.TOKEN_PICKER
+            }
+
+            PropType.ACTION -> {
+                PropEditorKind.ACTION_PICKER
+            }
+
+            PropType.ENUM -> {
+                PropEditorKind.DROPDOWN
+            }
+
+            PropType.BINDING -> {
+                PropEditorKind.BINDING_PICKER
+            }
+
+            PropType.LIST -> {
+                PropEditorKind.LIST_EDITOR
+            }
+
+            PropType.MAP -> {
+                PropEditorKind.MAP_EDITOR
+            }
         }
 
     /**
@@ -5254,15 +5301,19 @@ public object CatalogInspector {
             "text", "label", "placeholder", "subtitle", "src", "icon",
             "contentDescription", "component", "value",
             -> "Content"
+
             "color", "background", "fontSize", "fontWeight", "cornerRadius",
             "elevation", "alignment",
             -> "Appearance"
+
             "padding", "margin", "gap", "width", "height", "fillMaxWidth",
             "fillMaxHeight", "arrangement", "weight", "size", "columns",
             -> "Layout"
+
             "onClick", "route", "enabled", "checked", "visible", "selectedIndex",
             "min", "max", "keyboardType", "obscureText", "maxLines",
             -> "Behavior"
+
             else -> "General"
         }
 
@@ -5300,10 +5351,17 @@ public object CatalogInspector {
                     isDefault = current == null || current == def.defaultValue,
                     problem =
                         when {
-                            def.required && current == null -> "required"
-                            current != null && !def.accepts(current) ->
+                            def.required && current == null -> {
+                                "required"
+                            }
+
+                            current != null && !def.accepts(current) -> {
                                 "expects " + def.expectation()
-                            else -> null
+                            }
+
+                            else -> {
+                                null
+                            }
                         },
                 )
             }.sortedWith(
@@ -5322,21 +5380,49 @@ public object CatalogInspector {
      */
     public fun formatValue(value: MtValue?): String =
         when (value) {
-            null -> ""
-            is MtValue.Text -> value.value
-            is MtValue.Number -> formatNumber(value.value)
-            is MtValue.Bool -> if (value.value) "true" else "false"
-            is MtValue.Color ->
+            null -> {
+                ""
+            }
+
+            is MtValue.Text -> {
+                value.value
+            }
+
+            is MtValue.Number -> {
+                formatNumber(value.value)
+            }
+
+            is MtValue.Bool -> {
+                if (value.value) "true" else "false"
+            }
+
+            is MtValue.Color -> {
                 "#" +
                     value.argb
                         .toString(16)
                         .uppercase()
                         .padStart(8, '0')
-            is MtValue.TokenRef -> "token:" + value.name
-            is MtValue.Binding -> "{" + value.path + "}"
-            is MtValue.ListValue -> "[" + value.items.size + " items]"
-            is MtValue.MapValue -> "{" + value.entries.size + " entries}"
-            MtValue.Null -> "null"
+            }
+
+            is MtValue.TokenRef -> {
+                "token:" + value.name
+            }
+
+            is MtValue.Binding -> {
+                "{" + value.path + "}"
+            }
+
+            is MtValue.ListValue -> {
+                "[" + value.items.size + " items]"
+            }
+
+            is MtValue.MapValue -> {
+                "{" + value.entries.size + " entries}"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     /**
@@ -5348,19 +5434,37 @@ public object CatalogInspector {
     ): MtValue? {
         val trimmed = text.trim()
         return when (def.type) {
-            PropType.TEXT, PropType.ACTION, PropType.ENUM -> MtValue.Text(trimmed)
-            PropType.NUMBER, PropType.DIMENSION ->
+            PropType.TEXT, PropType.ACTION, PropType.ENUM -> {
+                MtValue.Text(trimmed)
+            }
+
+            PropType.NUMBER, PropType.DIMENSION -> {
                 trimmed.toDoubleOrNull()?.let { MtValue.Number(it) }
-            PropType.BOOLEAN ->
+            }
+
+            PropType.BOOLEAN -> {
                 when (trimmed.lowercase()) {
                     "true" -> MtValue.Bool(true)
                     "false" -> MtValue.Bool(false)
                     else -> null
                 }
-            PropType.COLOR -> parseColor(trimmed)
-            PropType.TOKEN -> MtValue.TokenRef(trimmed.removePrefix("token:"))
-            PropType.BINDING -> MtValue.Binding(trimmed.trim('{', '}'))
-            PropType.LIST, PropType.MAP -> null
+            }
+
+            PropType.COLOR -> {
+                parseColor(trimmed)
+            }
+
+            PropType.TOKEN -> {
+                MtValue.TokenRef(trimmed.removePrefix("token:"))
+            }
+
+            PropType.BINDING -> {
+                MtValue.Binding(trimmed.trim('{', '}'))
+            }
+
+            PropType.LIST, PropType.MAP -> {
+                null
+            }
         }
     }
 

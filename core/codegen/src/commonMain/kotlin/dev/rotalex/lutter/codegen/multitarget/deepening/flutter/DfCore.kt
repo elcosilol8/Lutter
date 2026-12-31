@@ -290,11 +290,21 @@ public object DfState {
      */
     public fun decision(node: MtNode): String =
         when {
-            isStatefulKind(node.kind) -> "stateful: " + node.kind + " owns interactive state"
-            hasBinding(node) && hasStatefulDescendant(node) ->
+            isStatefulKind(node.kind) -> {
+                "stateful: " + node.kind + " owns interactive state"
+            }
+
+            hasBinding(node) && hasStatefulDescendant(node) -> {
                 "stateful: bindings feed interactive descendants"
-            hasBinding(node) -> "stateless with props: bindings arrive from the parent"
-            else -> "stateless: no bindings and no interactive descendants"
+            }
+
+            hasBinding(node) -> {
+                "stateless with props: bindings arrive from the parent"
+            }
+
+            else -> {
+                "stateless: no bindings and no interactive descendants"
+            }
         }
 
     /**

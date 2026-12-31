@@ -105,14 +105,26 @@ public object HtmlLayout {
         val alignment = HtmlValues.string(node, "alignment")
         if (alignment.isNotEmpty()) {
             when (node.kind) {
-                in verticalKinds -> HtmlValues.alignItemsCss(alignment)?.let { put("align-items", it) }
-                in horizontalKinds -> HtmlValues.alignItemsCss(alignment)?.let { put("align-items", it) }
+                in verticalKinds -> {
+                    HtmlValues.alignItemsCss(alignment)?.let { put("align-items", it) }
+                }
+
+                in horizontalKinds -> {
+                    HtmlValues.alignItemsCss(alignment)?.let { put("align-items", it) }
+                }
+
                 "Box", "Grid" -> {
                     HtmlValues.alignItemsCss(alignment)?.let { put("align-items", it) }
                     HtmlValues.justifyCss(alignment)?.let { put("justify-items", it) }
                 }
-                "Text" -> HtmlValues.textAlignCss(alignment)?.let { put("text-align", it) }
-                else -> HtmlValues.alignItemsCss(alignment)?.let { put("align-self", it) }
+
+                "Text" -> {
+                    HtmlValues.textAlignCss(alignment)?.let { put("text-align", it) }
+                }
+
+                else -> {
+                    HtmlValues.alignItemsCss(alignment)?.let { put("align-self", it) }
+                }
             }
         }
         val arrangement = HtmlValues.string(node, "arrangement")

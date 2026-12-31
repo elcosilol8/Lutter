@@ -23,10 +23,10 @@ public data class ComposeBackendOptions(
     val startScreenName: String? = null,
 ) {
     /**
- * Options controlling the additive Compose Multiplatform backend.
- *
- * Returns a copy with normalized package and path separators.
- */
+     * Options controlling the additive Compose Multiplatform backend.
+     *
+     * Returns a copy with normalized package and path separators.
+     */
     public fun normalized(): ComposeBackendOptions =
         copy(
             packageName = packageName.trim().trim('.').ifBlank { "dev.rotalex.lutter.generated" },

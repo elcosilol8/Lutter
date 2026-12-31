@@ -130,15 +130,37 @@ public object FlutterStateAnalysis {
                 val distinct = types.distinct().filter { it != FlutterStateType.DYNAMIC }
                 val chosen =
                     when {
-                        distinct.isEmpty() -> FlutterStateType.DYNAMIC
-                        distinct.size == 1 -> distinct.single()
-                        FlutterStateType.BOOL in distinct -> FlutterStateType.BOOL
-                        FlutterStateType.INT in distinct && FlutterStateType.DOUBLE in distinct ->
+                        distinct.isEmpty() -> {
+                            FlutterStateType.DYNAMIC
+                        }
+
+                        distinct.size == 1 -> {
+                            distinct.single()
+                        }
+
+                        FlutterStateType.BOOL in distinct -> {
+                            FlutterStateType.BOOL
+                        }
+
+                        FlutterStateType.INT in distinct && FlutterStateType.DOUBLE in distinct -> {
                             FlutterStateType.DOUBLE
-                        FlutterStateType.INT in distinct -> FlutterStateType.INT
-                        FlutterStateType.DOUBLE in distinct -> FlutterStateType.DOUBLE
-                        FlutterStateType.LIST in distinct -> FlutterStateType.LIST
-                        else -> FlutterStateType.STRING
+                        }
+
+                        FlutterStateType.INT in distinct -> {
+                            FlutterStateType.INT
+                        }
+
+                        FlutterStateType.DOUBLE in distinct -> {
+                            FlutterStateType.DOUBLE
+                        }
+
+                        FlutterStateType.LIST in distinct -> {
+                            FlutterStateType.LIST
+                        }
+
+                        else -> {
+                            FlutterStateType.STRING
+                        }
                     }
                 if (distinct.size > 1 &&
                     !(
@@ -307,6 +329,7 @@ public object FlutterStateGenerator {
                         }
                         line()
                     }
+
                     FlutterStateType.INT, FlutterStateType.DOUBLE -> {
                         val stepType = field.type.dartType
                         val stepDefault = if (field.type == FlutterStateType.INT) "1" else "1.0"
@@ -321,6 +344,7 @@ public object FlutterStateGenerator {
                         }
                         line()
                     }
+
                     FlutterStateType.STRING -> {
                         doc("Clears `${field.name}` back to an empty string.")
                         braced("void clear${DartNames.className(field.name)}()") {
@@ -328,7 +352,10 @@ public object FlutterStateGenerator {
                         }
                         line()
                     }
-                    else -> Unit
+
+                    else -> {
+                        Unit
+                    }
                 }
             }
             doc("Restores every field to its generated initial value.")
@@ -401,10 +428,17 @@ public data class FlutterLocalField(
      */
     public fun declaration(): String =
         when {
-            isController ->
+            isController -> {
                 "final TextEditingController $name = TextEditingController(text: $initialLiteral);"
-            isFinal -> "final $dartType $name = $initialLiteral;"
-            else -> "$dartType $name = $initialLiteral;"
+            }
+
+            isFinal -> {
+                "final $dartType $name = $initialLiteral;"
+            }
+
+            else -> {
+                "$dartType $name = $initialLiteral;"
+            }
         }
 }
 
@@ -440,6 +474,7 @@ public object FlutterLocalStateAnalysis {
                             nodeId = node.id.value,
                         )
                 }
+
                 "Tabs", "BottomBar" -> {
                     if (!node.hasBinding("value")) {
                         val name =
@@ -450,6 +485,7 @@ public object FlutterLocalStateAnalysis {
                         fields += FlutterLocalField(name, "int", initial.toString(), nodeId = node.id.value)
                     }
                 }
+
                 "Switch", "Checkbox" -> {
                     if (!node.hasBinding("checked")) {
                         val base = node.textOrNull("label") ?: node.id.value
@@ -464,6 +500,7 @@ public object FlutterLocalStateAnalysis {
                             )
                     }
                 }
+
                 "Slider" -> {
                     if (!node.hasBinding("value")) {
                         val base = node.textOrNull("label") ?: node.id.value

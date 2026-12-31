@@ -28,17 +28,29 @@ public object SwiftNodeRenderer {
         ctx.depth++
         try {
             when (node.kind) {
-                "Column", "Row", "Box", "Card", "Scroll", "Spacer", "Divider" ->
+                "Column", "Row", "Box", "Card", "Scroll", "Spacer", "Divider" -> {
                     SwiftContainerRenderer.render(node, ctx, writer)
-                "Text", "Image", "Icon", "Avatar", "Badge", "Progress" ->
+                }
+
+                "Text", "Image", "Icon", "Avatar", "Badge", "Progress" -> {
                     SwiftMediaRenderer.render(node, ctx, writer)
-                "Button", "TextField", "Switch", "Checkbox", "Slider", "Chip", "Fab" ->
+                }
+
+                "Button", "TextField", "Switch", "Checkbox", "Slider", "Chip", "Fab" -> {
                     SwiftFormRenderer.render(node, ctx, writer)
-                "List", "ListItem", "Grid", "Conditional", "Repeat", "ComponentInstance" ->
+                }
+
+                "List", "ListItem", "Grid", "Conditional", "Repeat", "ComponentInstance" -> {
                     SwiftCollectionRenderer.render(node, ctx, writer)
-                "TopBar", "BottomBar", "Tabs", "Dialog", "Scaffold" ->
+                }
+
+                "TopBar", "BottomBar", "Tabs", "Dialog", "Scaffold" -> {
                     SwiftNavigationRenderer.render(node, ctx, writer)
-                else -> renderUnknown(node, ctx, writer)
+                }
+
+                else -> {
+                    renderUnknown(node, ctx, writer)
+                }
             }
         } finally {
             ctx.depth--

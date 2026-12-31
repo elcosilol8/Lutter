@@ -256,12 +256,18 @@ public object DpDisplayListOptimizer {
             when (op) {
                 is DpDrawOp.PushClip, DpDrawOp.PopClip,
                 is DpDrawOp.PushTransform, DpDrawOp.PopTransform,
-                -> result += op
+                -> {
+                    result += op
+                }
+
                 is DpDrawOp.Layer -> {
                     val inner = cull(op.ops, viewport)
                     if (inner.isNotEmpty()) result += op.copy(ops = inner)
                 }
-                else -> if (op.bounds.overlaps(viewport)) result += op
+
+                else -> {
+                    if (op.bounds.overlaps(viewport)) result += op
+                }
             }
         }
         return result
@@ -304,9 +310,11 @@ public object DpDisplayListOptimizer {
         ops.sumOf { op ->
             when (op) {
                 is DpDrawOp.Layer -> paintedArea(op.ops)
+
                 is DpDrawOp.PushClip, DpDrawOp.PopClip,
                 is DpDrawOp.PushTransform, DpDrawOp.PopTransform,
                 -> 0.0
+
                 else -> op.bounds.area
             }
         }
@@ -433,7 +441,8 @@ public object DpIntl {
                     else -> "other"
                 }
             }
-            "ar" ->
+
+            "ar" -> {
                 when {
                     n == 0.0 -> "zero"
                     n == 1.0 -> "one"
@@ -442,8 +451,15 @@ public object DpIntl {
                     (n % 100).toInt() in 11..99 -> "many"
                     else -> "other"
                 }
-            "ja", "zh", "ko", "vi", "th" -> "other"
-            else -> if (n == 1.0) "one" else "other"
+            }
+
+            "ja", "zh", "ko", "vi", "th" -> {
+                "other"
+            }
+
+            else -> {
+                if (n == 1.0) "one" else "other"
+            }
         }
     }
 
@@ -497,12 +513,22 @@ public object DpIntl {
         conjunction: String = "and",
     ): String =
         when (items.size) {
-            0 -> ""
-            1 -> items[0]
-            2 -> items[0] + " " + conjunction + " " + items[1]
-            else ->
+            0 -> {
+                ""
+            }
+
+            1 -> {
+                items[0]
+            }
+
+            2 -> {
+                items[0] + " " + conjunction + " " + items[1]
+            }
+
+            else -> {
                 items.dropLast(1).joinToString(", ") +
                     ", " + conjunction + " " + items.last()
+            }
         }
 
     /**

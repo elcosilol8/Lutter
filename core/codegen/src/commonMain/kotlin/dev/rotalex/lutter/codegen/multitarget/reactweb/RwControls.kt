@@ -82,9 +82,18 @@ internal fun rwEmitImage(
     val attrs = RwJsx.baseAttrs(node, ctx)
     val src = RwValue.firstProp(node, "src", "source", "uri", "url")
     when (src) {
-        is MtValue.Text -> attrs.string("src", src.value)
-        is MtValue.Binding -> attrs.expr("src", RwValue.bindingExpr(src.path, ctx.params))
-        is MtValue.TokenRef -> attrs.string("src", RwValue.tokenCss(src.name))
+        is MtValue.Text -> {
+            attrs.string("src", src.value)
+        }
+
+        is MtValue.Binding -> {
+            attrs.expr("src", RwValue.bindingExpr(src.path, ctx.params))
+        }
+
+        is MtValue.TokenRef -> {
+            attrs.string("src", RwValue.tokenCss(src.name))
+        }
+
         else -> {
             ctx.diagnostic(
                 "RW_IMAGE_SRC",
@@ -513,12 +522,16 @@ internal fun rwEmitChip(
     attrs.string("type", "button")
     val press = ctx.state.pressExpr(node)
     when {
-        press != null -> attrs.expr("onClick", press)
-        variable != null ->
+        press != null -> {
+            attrs.expr("onClick", press)
+        }
+
+        variable != null -> {
             attrs.expr(
                 "onClick",
                 "() => " + variable.setter + "(!" + variable.name + ")",
             )
+        }
     }
     if (variable != null) attrs.expr("aria-pressed", variable.name)
     if (!RwValue.nodeBool(node, "enabled", true)) attrs.bool("disabled", true)
@@ -600,11 +613,15 @@ internal fun rwEmitProgress(
         val progressValue = value
         val normalized =
             when (progressValue) {
-                is MtValue.Number ->
+                is MtValue.Number -> {
                     RwFormat.number(
                         ((progressValue.value - min) / (max - min)).coerceIn(0.0, 1.0),
                     )
-                else -> RwValue.expr(progressValue, ctx.params)
+                }
+
+                else -> {
+                    RwValue.expr(progressValue, ctx.params)
+                }
             }
         attrs.expr("value", normalized)
         attrs.expr("max", "1")
@@ -626,13 +643,20 @@ internal fun rwEmitAvatar(
     if (src != null) {
         val imageAttrs = RwAttrs()
         when (src) {
-            is MtValue.Text -> imageAttrs.string("src", src.value)
-            is MtValue.Binding ->
+            is MtValue.Text -> {
+                imageAttrs.string("src", src.value)
+            }
+
+            is MtValue.Binding -> {
                 imageAttrs.expr(
                     "src",
                     RwValue.bindingExpr(src.path, ctx.params),
                 )
-            else -> imageAttrs.expr("src", RwValue.expr(src, ctx.params))
+            }
+
+            else -> {
+                imageAttrs.expr("src", RwValue.expr(src, ctx.params))
+            }
         }
         imageAttrs.string("alt", RwAccessibility.altFor(node))
         imageAttrs.expr(
@@ -683,7 +707,10 @@ internal fun rwEmitBadge(
                 val count = value.value.toInt()
                 if (count > max) max.toString() + "+" else count.toString()
             }
-            else -> RwValue.jsxText(value, ctx.params)
+
+            else -> {
+                RwValue.jsxText(value, ctx.params)
+            }
         }
     return RwJsx.textElement("span", attrs, content, level)
 }

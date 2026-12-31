@@ -212,20 +212,24 @@ public object MtLayoutHints {
                 .map { estimate(it) }
         val content: Size =
             when (node.kind) {
-                MtNodeKinds.COLUMN, MtNodeKinds.LIST, MtNodeKinds.SCROLL ->
+                MtNodeKinds.COLUMN, MtNodeKinds.LIST, MtNodeKinds.SCROLL -> {
                     Size(
                         width = (childSizes.maxOfOrNull { it.width } ?: 0.0),
                         height =
                             childSizes.sumOf { it.height } +
                                 gap * maxOf(0, childSizes.size - 1),
                     )
-                MtNodeKinds.ROW, MtNodeKinds.BOTTOM_BAR, MtNodeKinds.TABS ->
+                }
+
+                MtNodeKinds.ROW, MtNodeKinds.BOTTOM_BAR, MtNodeKinds.TABS -> {
                     Size(
                         width =
                             childSizes.sumOf { it.width } +
                                 gap * maxOf(0, childSizes.size - 1),
                         height = (childSizes.maxOfOrNull { it.height } ?: 0.0),
                     )
+                }
+
                 MtNodeKinds.GRID -> {
                     val columns = node.numberProp("columns", 2.0).toInt().coerceAtLeast(1)
                     val rows = (childSizes.size + columns - 1) / columns
@@ -236,11 +240,13 @@ public object MtLayoutHints {
                         height = cellHeight * rows + gap * maxOf(0, rows - 1),
                     )
                 }
+
                 MtNodeKinds.TEXT -> {
                     val fontSize = node.numberProp(MtProps.FONT_SIZE, 16.0)
                     val text = node.textProp(MtProps.TEXT)
                     Size(width = text.length * fontSize * 0.55, height = fontSize * 1.4)
                 }
+
                 MtNodeKinds.BUTTON, MtNodeKinds.CHIP -> {
                     val label = node.textProp(MtProps.LABEL)
                     Size(
@@ -248,11 +254,13 @@ public object MtLayoutHints {
                         height = spec?.defaultHeight ?: 48.0,
                     )
                 }
-                else ->
+
+                else -> {
                     Size(
                         width = maxOf(spec?.defaultWidth ?: 0.0, childSizes.maxOfOrNull { it.width } ?: 0.0),
                         height = maxOf(spec?.defaultHeight ?: 0.0, childSizes.maxOfOrNull { it.height } ?: 0.0),
                     )
+                }
             }
         return Size(
             width = explicitWidth ?: (content.width + padding * 2),

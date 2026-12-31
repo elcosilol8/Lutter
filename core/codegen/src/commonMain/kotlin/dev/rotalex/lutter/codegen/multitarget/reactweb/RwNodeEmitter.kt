@@ -106,14 +106,21 @@ internal object RwJsx {
         val visible = node.prop("visible") ?: return rendered
         val condition =
             when (visible) {
-                is MtValue.Binding -> RwValue.bindingExpr(visible.path, ctx.params)
-                is MtValue.Text ->
+                is MtValue.Binding -> {
+                    RwValue.bindingExpr(visible.path, ctx.params)
+                }
+
+                is MtValue.Text -> {
                     if (visible.value == "true" || visible.value == "false") {
                         return rendered
                     } else {
                         RwValue.conditionExpr(visible, ctx.params)
                     }
-                else -> return rendered
+                }
+
+                else -> {
+                    return rendered
+                }
             }
         val inner = RwFormat.reindent(rendered, level + 1)
         return pad(level) + "{" + condition + " ? (\n" + inner + "\n" +

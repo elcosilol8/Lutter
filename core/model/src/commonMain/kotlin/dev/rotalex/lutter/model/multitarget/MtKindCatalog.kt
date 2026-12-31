@@ -601,9 +601,11 @@ public object MtKindCatalog {
         val parent = spec(parentKind) ?: return false
         if (!parent.isContainer) return false
         return when (parentKind) {
-            MtNodeKinds.BOTTOM_BAR, MtNodeKinds.TABS ->
+            MtNodeKinds.BOTTOM_BAR, MtNodeKinds.TABS -> {
                 childKind in listOf(MtNodeKinds.BUTTON, MtNodeKinds.CHIP, MtNodeKinds.ICON, MtNodeKinds.TEXT)
-            MtNodeKinds.LIST ->
+            }
+
+            MtNodeKinds.LIST -> {
                 childKind in
                     listOf(
                         MtNodeKinds.LIST_ITEM,
@@ -612,9 +614,15 @@ public object MtKindCatalog {
                         MtNodeKinds.CONDITIONAL,
                         MtNodeKinds.REPEAT,
                     )
-            MtNodeKinds.SCAFFOLD ->
+            }
+
+            MtNodeKinds.SCAFFOLD -> {
                 childKind !in listOf(MtNodeKinds.SCAFFOLD, MtNodeKinds.DIALOG)
-            else -> true
+            }
+
+            else -> {
+                true
+            }
         }
     }
 
@@ -623,10 +631,20 @@ public object MtKindCatalog {
      */
     public fun suggestedParents(childKind: String): List<String> =
         when (childKind) {
-            MtNodeKinds.LIST_ITEM -> listOf(MtNodeKinds.LIST, MtNodeKinds.COLUMN)
-            MtNodeKinds.TOP_BAR, MtNodeKinds.BOTTOM_BAR, MtNodeKinds.FAB ->
+            MtNodeKinds.LIST_ITEM -> {
+                listOf(MtNodeKinds.LIST, MtNodeKinds.COLUMN)
+            }
+
+            MtNodeKinds.TOP_BAR, MtNodeKinds.BOTTOM_BAR, MtNodeKinds.FAB -> {
                 listOf(MtNodeKinds.SCAFFOLD, MtNodeKinds.COLUMN)
-            MtNodeKinds.DIALOG -> listOf(MtNodeKinds.BOX, MtNodeKinds.SCAFFOLD)
-            else -> listOf(MtNodeKinds.COLUMN, MtNodeKinds.ROW, MtNodeKinds.BOX, MtNodeKinds.CARD)
+            }
+
+            MtNodeKinds.DIALOG -> {
+                listOf(MtNodeKinds.BOX, MtNodeKinds.SCAFFOLD)
+            }
+
+            else -> {
+                listOf(MtNodeKinds.COLUMN, MtNodeKinds.ROW, MtNodeKinds.BOX, MtNodeKinds.CARD)
+            }
         }
 }

@@ -38,14 +38,33 @@ public object HcEscape {
         val out = StringBuilder()
         for ((index, ch) in raw.withIndex()) {
             when {
-                ch.code == 0 -> out.append('\uFFFD')
-                ch.code in 1..31 || ch.code == 127 -> out.append('\\').append(ch.code.toString(16)).append(' ')
-                index == 0 && ch.isDigit() -> out.append('\\').append(ch.code.toString(16)).append(' ')
-                index == 1 && ch.isDigit() && raw[0] == '-' ->
+                ch.code == 0 -> {
+                    out.append('\uFFFD')
+                }
+
+                ch.code in 1..31 || ch.code == 127 -> {
                     out.append('\\').append(ch.code.toString(16)).append(' ')
-                index == 0 && ch == '-' && raw.length == 1 -> out.append("\\-")
-                ch.code >= 128 || ch.isLetterOrDigit() || ch == '-' || ch == '_' -> out.append(ch)
-                else -> out.append('\\').append(ch)
+                }
+
+                index == 0 && ch.isDigit() -> {
+                    out.append('\\').append(ch.code.toString(16)).append(' ')
+                }
+
+                index == 1 && ch.isDigit() && raw[0] == '-' -> {
+                    out.append('\\').append(ch.code.toString(16)).append(' ')
+                }
+
+                index == 0 && ch == '-' && raw.length == 1 -> {
+                    out.append("\\-")
+                }
+
+                ch.code >= 128 || ch.isLetterOrDigit() || ch == '-' || ch == '_' -> {
+                    out.append(ch)
+                }
+
+                else -> {
+                    out.append('\\').append(ch)
+                }
             }
         }
         return out.toString()

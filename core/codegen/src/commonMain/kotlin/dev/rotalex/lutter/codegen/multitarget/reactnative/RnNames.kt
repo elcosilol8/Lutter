@@ -109,6 +109,7 @@ internal object RnNames {
                     current.append(ch)
                     previousWasLower = ch.isLowerCase() || ch.isDigit()
                 }
+
                 else -> {
                     if (current.isNotEmpty()) parts += current.toString()
                     current.clear()

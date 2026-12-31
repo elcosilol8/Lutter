@@ -290,6 +290,7 @@ public object EdLayerDragDrop {
                 val target = EdTree.find(tree, targetId) ?: return null
                 EdOp.MoveNode(draggedId, targetId, target.children.size)
             }
+
             DropPosition.BEFORE, DropPosition.AFTER -> {
                 val parent = EdTree.parentOf(tree, targetId) ?: return null
                 val targetIndex = parent.children.indexOfFirst { it.id == targetId }

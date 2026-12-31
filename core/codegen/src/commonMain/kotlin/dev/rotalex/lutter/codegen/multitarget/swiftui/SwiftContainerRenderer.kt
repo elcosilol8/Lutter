@@ -160,6 +160,7 @@ public object SwiftContainerRenderer {
                 }
                 writer.line(".buttonStyle(.plain)")
             }
+
             action.isNotEmpty() -> {
                 writer.block("Button") {
                     writer.line(action)
@@ -169,7 +170,10 @@ public object SwiftContainerRenderer {
                 }
                 writer.line(".buttonStyle(.plain)")
             }
-            else -> renderBody()
+
+            else -> {
+                renderBody()
+            }
         }
     }
 
@@ -231,6 +235,7 @@ public object SwiftContainerRenderer {
                 (height ?: size)?.let { frameArgs += "height: $it" }
                 writer.line(".frame(" + frameArgs.joinToString(", ") + ")")
             }
+
             else -> {
                 val minLength = SwiftValues.lengthExpr(node.prop("minLength"))
                 if (minLength != null) {

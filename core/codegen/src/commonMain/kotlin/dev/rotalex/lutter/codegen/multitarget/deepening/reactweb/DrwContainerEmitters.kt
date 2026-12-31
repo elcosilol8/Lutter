@@ -199,9 +199,18 @@ public object DrwCardEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "visible"
-                    "antialias" -> "hidden"
-                    "hardedge" -> "hidden"
+                    "none" -> {
+                        "visible"
+                    }
+
+                    "antialias" -> {
+                        "hidden"
+                    }
+
+                    "hardedge" -> {
+                        "hidden"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -444,10 +453,22 @@ public object DrwListEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "auto"
-                    "never" -> "hidden"
-                    "bouncing" -> "auto"
-                    "clamping" -> "auto"
+                    "scrollable" -> {
+                        "auto"
+                    }
+
+                    "never" -> {
+                        "hidden"
+                    }
+
+                    "bouncing" -> {
+                        "auto"
+                    }
+
+                    "clamping" -> {
+                        "auto"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -793,9 +814,18 @@ public object DrwListItemEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "rectangle" -> "0"
-                    "rounded" -> "12px"
-                    "stadium" -> "999px"
+                    "rectangle" -> {
+                        "0"
+                    }
+
+                    "rounded" -> {
+                        "12px"
+                    }
+
+                    "stadium" -> {
+                        "999px"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1111,9 +1141,18 @@ public object DrwDialogEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "none"
-                    "slide" -> "transform 200ms"
-                    "fade" -> "opacity 200ms"
+                    "none" -> {
+                        "none"
+                    }
+
+                    "slide" -> {
+                        "transform 200ms"
+                    }
+
+                    "fade" -> {
+                        "opacity 200ms"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1545,10 +1584,22 @@ public object DrwScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "auto"
-                    "never" -> "hidden"
-                    "bouncing" -> "auto"
-                    "clamping" -> "auto"
+                    "scrollable" -> {
+                        "auto"
+                    }
+
+                    "never" -> {
+                        "hidden"
+                    }
+
+                    "bouncing" -> {
+                        "auto"
+                    }
+
+                    "clamping" -> {
+                        "auto"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1592,9 +1643,18 @@ public object DrwScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "visible"
-                    "hardedge" -> "hidden"
-                    "antialias" -> "hidden"
+                    "none" -> {
+                        "visible"
+                    }
+
+                    "hardedge" -> {
+                        "hidden"
+                    }
+
+                    "antialias" -> {
+                        "hidden"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1897,9 +1957,18 @@ public object DrwGridEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "auto"
-                    "never" -> "hidden"
-                    "bouncing" -> "auto"
+                    "scrollable" -> {
+                        "auto"
+                    }
+
+                    "never" -> {
+                        "hidden"
+                    }
+
+                    "bouncing" -> {
+                        "auto"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

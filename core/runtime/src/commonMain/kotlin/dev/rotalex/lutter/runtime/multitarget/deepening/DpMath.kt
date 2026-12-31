@@ -591,31 +591,103 @@ public enum class DpCurve {
         val x = DpMath.clamp01(t)
         if (x == 0.0 || x == 1.0) return x
         return when (this) {
-            QuadIn -> x * x
-            QuadOut -> 1.0 - (1.0 - x) * (1.0 - x)
-            CubicIn -> x * x * x
-            CubicOut -> 1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x)
-            QuartIn -> x * x * x * x
-            SineIn -> 1.0 - kotlin.math.cos(x * kotlin.math.PI / 2.0)
-            SineOut -> kotlin.math.sin(x * kotlin.math.PI / 2.0)
-            SineInOut -> -(kotlin.math.cos(kotlin.math.PI * x) - 1.0) / 2.0
-            ExpoIn -> if (x == 0.0) 0.0 else (2.0).pow(10.0 * x - 10.0)
-            ExpoOut -> if (x == 1.0) 1.0 else 1.0 - (2.0).pow(-10.0 * x)
-            CircIn -> 1.0 - kotlin.math.sqrt(1.0 - x * x)
-            CircOut -> kotlin.math.sqrt(1.0 - (x - 1.0) * (x - 1.0))
-            BackIn -> 2.70158 * x * x * x - 1.70158 * x * x
-            BackOut -> 1.0 + 2.70158 * (x - 1.0) * (x - 1.0) * (x - 1.0) + 1.70158 * (x - 1.0) * (x - 1.0)
-            Sqrt -> kotlin.math.sqrt(x)
-            SquareRootInverted -> 1.0 - kotlin.math.sqrt(1.0 - x)
-            Log -> kotlin.math.ln(1.0 + x * 9.0) / kotlin.math.ln(10.0)
-            Smooth -> x * x * (3.0 - 2.0 * x)
-            Smoother -> x * x * x * (x * (x * 6.0 - 15.0) + 10.0)
-            Decelerate -> 1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x)
-            AccelerateDecelerate -> (kotlin.math.cos((x + 1.0) * kotlin.math.PI) / 2.0) + 0.5
-            Anticipate -> x * x * (3.0 * x - 2.0)
-            Overshoot -> (x - 1.0) * (x - 1.0) * (3.0 * (x - 1.0) + 2.0) + 1.0
-            BounceOut -> DpCurves.bounceOut(x)
-            ElasticOut ->
+            QuadIn -> {
+                x * x
+            }
+
+            QuadOut -> {
+                1.0 - (1.0 - x) * (1.0 - x)
+            }
+
+            CubicIn -> {
+                x * x * x
+            }
+
+            CubicOut -> {
+                1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x)
+            }
+
+            QuartIn -> {
+                x * x * x * x
+            }
+
+            SineIn -> {
+                1.0 - kotlin.math.cos(x * kotlin.math.PI / 2.0)
+            }
+
+            SineOut -> {
+                kotlin.math.sin(x * kotlin.math.PI / 2.0)
+            }
+
+            SineInOut -> {
+                -(kotlin.math.cos(kotlin.math.PI * x) - 1.0) / 2.0
+            }
+
+            ExpoIn -> {
+                if (x == 0.0) 0.0 else (2.0).pow(10.0 * x - 10.0)
+            }
+
+            ExpoOut -> {
+                if (x == 1.0) 1.0 else 1.0 - (2.0).pow(-10.0 * x)
+            }
+
+            CircIn -> {
+                1.0 - kotlin.math.sqrt(1.0 - x * x)
+            }
+
+            CircOut -> {
+                kotlin.math.sqrt(1.0 - (x - 1.0) * (x - 1.0))
+            }
+
+            BackIn -> {
+                2.70158 * x * x * x - 1.70158 * x * x
+            }
+
+            BackOut -> {
+                1.0 + 2.70158 * (x - 1.0) * (x - 1.0) * (x - 1.0) + 1.70158 * (x - 1.0) * (x - 1.0)
+            }
+
+            Sqrt -> {
+                kotlin.math.sqrt(x)
+            }
+
+            SquareRootInverted -> {
+                1.0 - kotlin.math.sqrt(1.0 - x)
+            }
+
+            Log -> {
+                kotlin.math.ln(1.0 + x * 9.0) / kotlin.math.ln(10.0)
+            }
+
+            Smooth -> {
+                x * x * (3.0 - 2.0 * x)
+            }
+
+            Smoother -> {
+                x * x * x * (x * (x * 6.0 - 15.0) + 10.0)
+            }
+
+            Decelerate -> {
+                1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x)
+            }
+
+            AccelerateDecelerate -> {
+                (kotlin.math.cos((x + 1.0) * kotlin.math.PI) / 2.0) + 0.5
+            }
+
+            Anticipate -> {
+                x * x * (3.0 * x - 2.0)
+            }
+
+            Overshoot -> {
+                (x - 1.0) * (x - 1.0) * (3.0 * (x - 1.0) + 2.0) + 1.0
+            }
+
+            BounceOut -> {
+                DpCurves.bounceOut(x)
+            }
+
+            ElasticOut -> {
                 if (x == 0.0 || x == 1.0) {
                     x
                 } else {
@@ -623,7 +695,9 @@ public enum class DpCurve {
                         kotlin.math
                             .sin((x * 10.0 - 0.75) * (2.0 * kotlin.math.PI / 3.0)) + 1.0
                 }
-            ElasticIn ->
+            }
+
+            ElasticIn -> {
                 if (x == 0.0 || x == 1.0) {
                     x
                 } else {
@@ -631,10 +705,21 @@ public enum class DpCurve {
                         kotlin.math
                             .sin((x * 10.0 - 10.75) * (2.0 * kotlin.math.PI / 3.0))
                 }
-            QuintIn -> x * x * x * x * x
-            QuintOut -> 1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x)
-            QuadInOut -> if (x < 0.5) 2.0 * x * x else 1.0 - (-2.0 * x + 2.0) * (-2.0 * x + 2.0) / 2.0
-            CubicInOut ->
+            }
+
+            QuintIn -> {
+                x * x * x * x * x
+            }
+
+            QuintOut -> {
+                1.0 - (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x) * (1.0 - x)
+            }
+
+            QuadInOut -> {
+                if (x < 0.5) 2.0 * x * x else 1.0 - (-2.0 * x + 2.0) * (-2.0 * x + 2.0) / 2.0
+            }
+
+            CubicInOut -> {
                 if (x < 0.5) {
                     4.0 * x * x * x
                 } else {
@@ -643,7 +728,9 @@ public enum class DpCurve {
                             2.0
                     ) * (-2.0 * x + 2.0) / 2.0
                 }
-            QuartInOut ->
+            }
+
+            QuartInOut -> {
                 if (x < 0.5) {
                     8.0 * x * x * x * x
                 } else {
@@ -652,16 +739,30 @@ public enum class DpCurve {
                             2.0
                     ) * (-2.0 * x + 2.0) * (-2.0 * x + 2.0) / 2.0
                 }
-            ExpoInOut ->
+            }
+
+            ExpoInOut -> {
                 when {
-                    x == 0.0 -> 0.0
-                    x == 1.0 -> 1.0
-                    x < 0.5 ->
+                    x == 0.0 -> {
+                        0.0
+                    }
+
+                    x == 1.0 -> {
+                        1.0
+                    }
+
+                    x < 0.5 -> {
                         (2.0)
                             .pow(20.0 * x - 10.0) / 2.0
-                    ; else -> (2.0 - (2.0).pow(-20.0 * x + 10.0)) / 2.0
+                    }
+
+                    else -> {
+                        (2.0 - (2.0).pow(-20.0 * x + 10.0)) / 2.0
+                    }
                 }
-            CircInOut ->
+            }
+
+            CircInOut -> {
                 if (x < 0.5) {
                     (1.0 - kotlin.math.sqrt(1.0 - 4.0 * x * x)) / 2.0
                 } else {
@@ -670,19 +771,43 @@ public enum class DpCurve {
                             .sqrt(1.0 - (-2.0 * x + 2.0) * (-2.0 * x + 2.0)) + 1.0
                     ) / 2.0
                 }
-            BackInOut ->
+            }
+
+            BackInOut -> {
                 if (x < 0.5) {
                     ((2.0 * x) * (2.0 * x) * (3.5949095 * 2.0 * x - 2.5949095)) / 2.0
                 } else {
                     (((2.0 * x - 2.0) * (2.0 * x - 2.0) * (3.5949095 * (2.0 * x - 2.0) + 2.5949095)) + 2.0) / 2.0
                 }
-            FastOutSlowIn -> DpCurves.cubicBezier(0.4, 0.0, 0.2, 1.0, x)
-            LinearOutSlowIn -> DpCurves.cubicBezier(0.0, 0.0, 0.2, 1.0, x)
-            FastOutLinearIn -> DpCurves.cubicBezier(0.4, 0.0, 1.0, 1.0, x)
-            Emphasized -> DpCurves.cubicBezier(0.2, 0.0, 0.0, 1.0, x)
-            Standard -> DpCurves.cubicBezier(0.2, 0.0, 0.0, 1.0, x)
-            Decelerated -> DpCurves.cubicBezier(0.0, 0.0, 0.2, 1.0, x)
-            Accelerated -> DpCurves.cubicBezier(0.3, 0.0, 1.0, 1.0, x)
+            }
+
+            FastOutSlowIn -> {
+                DpCurves.cubicBezier(0.4, 0.0, 0.2, 1.0, x)
+            }
+
+            LinearOutSlowIn -> {
+                DpCurves.cubicBezier(0.0, 0.0, 0.2, 1.0, x)
+            }
+
+            FastOutLinearIn -> {
+                DpCurves.cubicBezier(0.4, 0.0, 1.0, 1.0, x)
+            }
+
+            Emphasized -> {
+                DpCurves.cubicBezier(0.2, 0.0, 0.0, 1.0, x)
+            }
+
+            Standard -> {
+                DpCurves.cubicBezier(0.2, 0.0, 0.0, 1.0, x)
+            }
+
+            Decelerated -> {
+                DpCurves.cubicBezier(0.0, 0.0, 0.2, 1.0, x)
+            }
+
+            Accelerated -> {
+                DpCurves.cubicBezier(0.3, 0.0, 1.0, 1.0, x)
+            }
         }
     }
 

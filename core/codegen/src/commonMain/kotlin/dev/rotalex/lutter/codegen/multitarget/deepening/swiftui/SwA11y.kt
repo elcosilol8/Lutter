@@ -110,12 +110,22 @@ public object SwA11y {
     /** True when the visible content does not already label the control. */
     public fun needsExplicitLabel(node: MtNode): Boolean =
         when (node.kind) {
-            "Icon", "Image", "Avatar", "Fab" -> true
-            "Button", "Chip" ->
+            "Icon", "Image", "Avatar", "Fab" -> {
+                true
+            }
+
+            "Button", "Chip" -> {
                 SwProps.text(node, "text").isBlank() &&
                     SwProps.text(node, "label").isBlank()
-            "Switch", "Checkbox", "Slider", "TextField" -> SwProps.text(node, "label").isBlank()
-            else -> SwProps.text(node, "contentDescription").isNotBlank()
+            }
+
+            "Switch", "Checkbox", "Slider", "TextField" -> {
+                SwProps.text(node, "label").isBlank()
+            }
+
+            else -> {
+                SwProps.text(node, "contentDescription").isNotBlank()
+            }
         }
 
     /** Audit findings for one node, empty when the node is clean. */

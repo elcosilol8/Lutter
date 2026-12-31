@@ -507,20 +507,42 @@ public object MtJsonText {
         builder.append('"')
         for (ch in value) {
             when (ch) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                '\b' -> builder.append("\\b")
-                '\u000C' -> builder.append("\\f")
-                else ->
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                '\b' -> {
+                    builder.append("\\b")
+                }
+
+                '\u000C' -> {
+                    builder.append("\\f")
+                }
+
+                else -> {
                     if (ch.code < 0x20) {
                         builder.append("\\u")
                         builder.append(ch.code.toString(16).padStart(4, '0'))
                     } else {
                         builder.append(ch)
                     }
+                }
             }
         }
         builder.append('"')

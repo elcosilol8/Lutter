@@ -132,13 +132,21 @@ internal fun imageSourceExpr(src: String): String {
     return when {
         trimmed.startsWith("http://") ||
             trimmed.startsWith("https://") ||
-            trimmed.startsWith("data:") ->
+            trimmed.startsWith("data:") -> {
             "{ uri: " + RnFormat.stringLiteral(trimmed) + " }"
-        trimmed.startsWith("./") || trimmed.startsWith("../") ->
+        }
+
+        trimmed.startsWith("./") || trimmed.startsWith("../") -> {
             "require(" + RnFormat.stringLiteral(trimmed) + ")"
-        trimmed.contains("/") ->
+        }
+
+        trimmed.contains("/") -> {
             "require(" + RnFormat.stringLiteral("./" + trimmed) + ")"
-        else -> "{ uri: " + RnFormat.stringLiteral(trimmed) + " }"
+        }
+
+        else -> {
+            "{ uri: " + RnFormat.stringLiteral(trimmed) + " }"
+        }
     }
 }
 
@@ -547,12 +555,16 @@ internal fun rnEmitChip(
     }
     val press = ctx.state.pressExpr(node)
     when {
-        press != null -> attrs.expr("onPress", press)
-        variable != null ->
+        press != null -> {
+            attrs.expr("onPress", press)
+        }
+
+        variable != null -> {
             attrs.expr(
                 "onPress",
                 "() => " + variable.setter + "(!" + variable.name + ")",
             )
+        }
     }
     if (!RnValue.nodeBool(node, "enabled", true)) attrs.bool("disabled", true)
     RnAccessibility.apply(attrs, node, ctx.params, checkedExpr = variable?.name)
@@ -791,7 +803,10 @@ internal fun rnEmitBadge(
                 val count = value.value.toInt()
                 if (count > max) max.toString() + "+" else count.toString()
             }
-            else -> RnValue.jsxText(value, ctx.params)
+
+            else -> {
+                RnValue.jsxText(value, ctx.params)
+            }
         }
     val labelAttrs = RnAttrs()
     labelAttrs.exprIf("style", ctx.labelStyleExpr(node))

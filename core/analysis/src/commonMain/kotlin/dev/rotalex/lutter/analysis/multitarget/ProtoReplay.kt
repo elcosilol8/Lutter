@@ -110,8 +110,14 @@ public fun parseEvents(text: String): List<ProtoEvent> {
         if (trimmed.isEmpty()) continue
         val parts = trimmed.split(' ')
         when (parts[0]) {
-            "activate" -> parts.getOrNull(1)?.let { events += ProtoEvent.ActivateNode(urlDecode(it)) }
-            "edge" -> parts.getOrNull(1)?.let { events += ProtoEvent.FireEdge(urlDecode(it)) }
+            "activate" -> {
+                parts.getOrNull(1)?.let { events += ProtoEvent.ActivateNode(urlDecode(it)) }
+            }
+
+            "edge" -> {
+                parts.getOrNull(1)?.let { events += ProtoEvent.FireEdge(urlDecode(it)) }
+            }
+
             "goto" -> {
                 val screen = parts.getOrNull(1)?.let { urlDecode(it) }
                 val mode =
@@ -119,15 +125,28 @@ public fun parseEvents(text: String): List<ProtoEvent> {
                         ?: ProtoNavMode.PUSH
                 if (screen != null) events += ProtoEvent.GoTo(screen, mode)
             }
-            "route" -> parts.getOrNull(1)?.let { events += ProtoEvent.OpenRoute(urlDecode(it)) }
-            "back" -> events += ProtoEvent.Back
+
+            "route" -> {
+                parts.getOrNull(1)?.let { events += ProtoEvent.OpenRoute(urlDecode(it)) }
+            }
+
+            "back" -> {
+                events += ProtoEvent.Back
+            }
+
             "set" -> {
                 val name = parts.getOrNull(1)?.let { urlDecode(it) }
                 val value = parts.getOrNull(2)?.let { decodeProtoValue(it) }
                 if (name != null && value != null) events += ProtoEvent.SetVariable(name, value)
             }
-            "time" -> parts.getOrNull(1)?.toLongOrNull()?.let { events += ProtoEvent.AdvanceTime(it) }
-            "restart" -> events += ProtoEvent.Restart
+
+            "time" -> {
+                parts.getOrNull(1)?.toLongOrNull()?.let { events += ProtoEvent.AdvanceTime(it) }
+            }
+
+            "restart" -> {
+                events += ProtoEvent.Restart
+            }
         }
     }
     return events

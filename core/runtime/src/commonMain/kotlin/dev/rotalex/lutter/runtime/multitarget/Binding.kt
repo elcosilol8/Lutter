@@ -374,8 +374,14 @@ public object MtExpander {
             val passed = node.prop(param.name)
             val defaultValue = param.default
             when {
-                passed != null -> paramLocals[param.name] = resolveValue(passed, context, locals)
-                defaultValue != null -> paramLocals[param.name] = defaultValue
+                passed != null -> {
+                    paramLocals[param.name] = resolveValue(passed, context, locals)
+                }
+
+                defaultValue != null -> {
+                    paramLocals[param.name] = defaultValue
+                }
+
                 param.required -> {
                     context.diagnostics += "Missing required param " + param.name +
                         " for component " + name
@@ -521,11 +527,17 @@ public object MtExpander {
                 context.readPaths += value.path
                 context.env(locals).resolve(value.path)
             }
-            is MtValue.ListValue -> MtValue.ListValue(value.items.map { resolveValue(it, context, locals) })
-            is MtValue.MapValue ->
+
+            is MtValue.ListValue -> {
+                MtValue.ListValue(value.items.map { resolveValue(it, context, locals) })
+            }
+
+            is MtValue.MapValue -> {
                 MtValue.MapValue(
                     value.entries.mapValues { resolveValue(it.value, context, locals) },
                 )
+            }
+
             is MtValue.Text -> {
                 if (value.value.startsWith("=")) {
                     val expr = MtExpressionParser.parseOrNull(value.value.substring(1).trim())
@@ -540,7 +552,10 @@ public object MtExpander {
                     value
                 }
             }
-            else -> value
+
+            else -> {
+                value
+            }
         }
 }
 

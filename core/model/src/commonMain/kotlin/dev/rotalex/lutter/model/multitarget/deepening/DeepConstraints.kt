@@ -147,17 +147,29 @@ public class DeepConstraintSolver {
                 val lowerBound = constraint.op == DeepCompareOp.GTE || constraint.op == DeepCompareOp.GT
                 val narrowed =
                     when {
-                        coefficient > 0 && upperBound ->
+                        coefficient > 0 && upperBound -> {
                             current.intersect(DeepInterval(Double.NEGATIVE_INFINITY, limit))
-                        coefficient > 0 && lowerBound ->
+                        }
+
+                        coefficient > 0 && lowerBound -> {
                             current.intersect(DeepInterval(limit, Double.POSITIVE_INFINITY))
-                        coefficient < 0 && upperBound ->
+                        }
+
+                        coefficient < 0 && upperBound -> {
                             current.intersect(DeepInterval(limit, Double.POSITIVE_INFINITY))
-                        coefficient < 0 && lowerBound ->
+                        }
+
+                        coefficient < 0 && lowerBound -> {
                             current.intersect(DeepInterval(Double.NEGATIVE_INFINITY, limit))
-                        constraint.op == DeepCompareOp.EQ ->
+                        }
+
+                        constraint.op == DeepCompareOp.EQ -> {
                             current.intersect(DeepInterval(limit, limit))
-                        else -> current
+                        }
+
+                        else -> {
+                            current
+                        }
                     }
                 if (narrowed != current) {
                     domains[variable] = narrowed
@@ -464,6 +476,7 @@ public object DeepLayoutConstraints {
                         free.remove(index)
                         clampedAny = true
                     }
+
                     share > maxs[index] -> {
                         result[index] = maxs[index]
                         remaining -= maxs[index]

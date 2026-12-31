@@ -176,9 +176,18 @@ public object DfCardEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "Clip.none"
-                    "antialias" -> "Clip.antiAlias"
-                    "hardedge" -> "Clip.hardEdge"
+                    "none" -> {
+                        "Clip.none"
+                    }
+
+                    "antialias" -> {
+                        "Clip.antiAlias"
+                    }
+
+                    "hardedge" -> {
+                        "Clip.hardEdge"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -430,10 +439,22 @@ public object DfListEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "AlwaysScrollableScrollPhysics()"
-                    "never" -> "NeverScrollableScrollPhysics()"
-                    "bouncing" -> "BouncingScrollPhysics()"
-                    "clamping" -> "ClampingScrollPhysics()"
+                    "scrollable" -> {
+                        "AlwaysScrollableScrollPhysics()"
+                    }
+
+                    "never" -> {
+                        "NeverScrollableScrollPhysics()"
+                    }
+
+                    "bouncing" -> {
+                        "BouncingScrollPhysics()"
+                    }
+
+                    "clamping" -> {
+                        "ClampingScrollPhysics()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -490,8 +511,14 @@ public object DfListEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "manual" -> "ScrollViewKeyboardDismissBehavior.manual"
-                    "ondrag" -> "ScrollViewKeyboardDismissBehavior.onDrag"
+                    "manual" -> {
+                        "ScrollViewKeyboardDismissBehavior.manual"
+                    }
+
+                    "ondrag" -> {
+                        "ScrollViewKeyboardDismissBehavior.onDrag"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -787,9 +814,18 @@ public object DfListItemEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "rectangle" -> "RoundedRectangleBorder()"
-                    "rounded" -> "RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))"
-                    "stadium" -> "StadiumBorder()"
+                    "rectangle" -> {
+                        "RoundedRectangleBorder()"
+                    }
+
+                    "rounded" -> {
+                        "RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))"
+                    }
+
+                    "stadium" -> {
+                        "StadiumBorder()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -1579,10 +1615,22 @@ public object DfScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "AlwaysScrollableScrollPhysics()"
-                    "never" -> "NeverScrollableScrollPhysics()"
-                    "bouncing" -> "BouncingScrollPhysics()"
-                    "clamping" -> "ClampingScrollPhysics()"
+                    "scrollable" -> {
+                        "AlwaysScrollableScrollPhysics()"
+                    }
+
+                    "never" -> {
+                        "NeverScrollableScrollPhysics()"
+                    }
+
+                    "bouncing" -> {
+                        "BouncingScrollPhysics()"
+                    }
+
+                    "clamping" -> {
+                        "ClampingScrollPhysics()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -1622,8 +1670,14 @@ public object DfScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "manual" -> "ScrollViewKeyboardDismissBehavior.manual"
-                    "ondrag" -> "ScrollViewKeyboardDismissBehavior.onDrag"
+                    "manual" -> {
+                        "ScrollViewKeyboardDismissBehavior.manual"
+                    }
+
+                    "ondrag" -> {
+                        "ScrollViewKeyboardDismissBehavior.onDrag"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -1648,9 +1702,18 @@ public object DfScrollEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "Clip.none"
-                    "hardedge" -> "Clip.hardEdge"
-                    "antialias" -> "Clip.antiAlias"
+                    "none" -> {
+                        "Clip.none"
+                    }
+
+                    "hardedge" -> {
+                        "Clip.hardEdge"
+                    }
+
+                    "antialias" -> {
+                        "Clip.antiAlias"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -1952,9 +2015,18 @@ public object DfGridEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "scrollable" -> "AlwaysScrollableScrollPhysics()"
-                    "never" -> "NeverScrollableScrollPhysics()"
-                    "bouncing" -> "BouncingScrollPhysics()"
+                    "scrollable" -> {
+                        "AlwaysScrollableScrollPhysics()"
+                    }
+
+                    "never" -> {
+                        "NeverScrollableScrollPhysics()"
+                    }
+
+                    "bouncing" -> {
+                        "BouncingScrollPhysics()"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

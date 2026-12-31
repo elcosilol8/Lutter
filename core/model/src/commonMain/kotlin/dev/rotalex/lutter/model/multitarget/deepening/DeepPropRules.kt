@@ -18,7 +18,7 @@ public object DeepColumnPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Column").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -27,7 +27,9 @@ public object DeepColumnPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -36,7 +38,9 @@ public object DeepColumnPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -45,7 +49,11 @@ public object DeepColumnPaddingRangeRule : DeepRule {
                             "Lower padding to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -65,7 +73,7 @@ public object DeepColumnGapRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Column").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "gap") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -74,7 +82,9 @@ public object DeepColumnGapRangeRule : DeepRule {
                             "Use a finite gap",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -83,7 +93,9 @@ public object DeepColumnGapRangeRule : DeepRule {
                             "Raise gap to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -92,7 +104,11 @@ public object DeepColumnGapRangeRule : DeepRule {
                             "Lower gap to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -112,7 +128,7 @@ public object DeepColumnMarginRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Column").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "margin") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -121,7 +137,9 @@ public object DeepColumnMarginRangeRule : DeepRule {
                             "Use a finite margin",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -130,7 +148,9 @@ public object DeepColumnMarginRangeRule : DeepRule {
                             "Raise margin to at least 0",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -139,7 +159,11 @@ public object DeepColumnMarginRangeRule : DeepRule {
                             "Lower margin to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -281,7 +305,7 @@ public object DeepRowPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Row").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -290,7 +314,9 @@ public object DeepRowPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -299,7 +325,9 @@ public object DeepRowPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -308,7 +336,11 @@ public object DeepRowPaddingRangeRule : DeepRule {
                             "Lower padding to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -328,7 +360,7 @@ public object DeepRowGapRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Row").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "gap") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -337,7 +369,9 @@ public object DeepRowGapRangeRule : DeepRule {
                             "Use a finite gap",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -346,7 +380,9 @@ public object DeepRowGapRangeRule : DeepRule {
                             "Raise gap to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -355,7 +391,11 @@ public object DeepRowGapRangeRule : DeepRule {
                             "Lower gap to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -375,7 +415,7 @@ public object DeepRowMarginRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Row").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "margin") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -384,7 +424,9 @@ public object DeepRowMarginRangeRule : DeepRule {
                             "Use a finite margin",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -393,7 +435,9 @@ public object DeepRowMarginRangeRule : DeepRule {
                             "Raise margin to at least 0",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -402,7 +446,11 @@ public object DeepRowMarginRangeRule : DeepRule {
                             "Lower margin to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -542,7 +590,7 @@ public object DeepBoxPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Box").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -551,7 +599,9 @@ public object DeepBoxPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -560,7 +610,9 @@ public object DeepBoxPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -569,7 +621,11 @@ public object DeepBoxPaddingRangeRule : DeepRule {
                             "Lower padding to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -589,7 +645,7 @@ public object DeepBoxCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Box").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -598,7 +654,9 @@ public object DeepBoxCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -607,7 +665,9 @@ public object DeepBoxCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -616,7 +676,11 @@ public object DeepBoxCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -636,7 +700,7 @@ public object DeepBoxElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Box").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -645,7 +709,9 @@ public object DeepBoxElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -654,7 +720,9 @@ public object DeepBoxElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 24.0 ->
+                }
+
+                value > 24.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -663,7 +731,11 @@ public object DeepBoxElevationRangeRule : DeepRule {
                             "Lower elevation to at most 24",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -725,7 +797,7 @@ public object DeepTextFontSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "fontSize") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -734,7 +806,9 @@ public object DeepTextFontSizeRangeRule : DeepRule {
                             "Use a finite fontSize",
                         ),
                     )
-                value < 8.0 ->
+                }
+
+                value < 8.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -743,7 +817,9 @@ public object DeepTextFontSizeRangeRule : DeepRule {
                             "Raise fontSize to at least 8",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -752,7 +828,11 @@ public object DeepTextFontSizeRangeRule : DeepRule {
                             "Lower fontSize to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -772,7 +852,7 @@ public object DeepTextLineHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "lineHeight") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -781,7 +861,9 @@ public object DeepTextLineHeightRangeRule : DeepRule {
                             "Use a finite lineHeight",
                         ),
                     )
-                value < 10.0 ->
+                }
+
+                value < 10.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -790,7 +872,9 @@ public object DeepTextLineHeightRangeRule : DeepRule {
                             "Raise lineHeight to at least 10",
                         ),
                     )
-                value > 140.0 ->
+                }
+
+                value > 140.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -799,7 +883,11 @@ public object DeepTextLineHeightRangeRule : DeepRule {
                             "Lower lineHeight to at most 140",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -819,7 +907,7 @@ public object DeepTextLetterSpacingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "letterSpacing") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -828,7 +916,9 @@ public object DeepTextLetterSpacingRangeRule : DeepRule {
                             "Use a finite letterSpacing",
                         ),
                     )
-                value < -2.0 ->
+                }
+
+                value < -2.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -837,7 +927,9 @@ public object DeepTextLetterSpacingRangeRule : DeepRule {
                             "Raise letterSpacing to at least -2",
                         ),
                     )
-                value > 8.0 ->
+                }
+
+                value > 8.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -846,7 +938,11 @@ public object DeepTextLetterSpacingRangeRule : DeepRule {
                             "Lower letterSpacing to at most 8",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -866,7 +962,7 @@ public object DeepTextMaxLinesRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Text").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "maxLines") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -875,7 +971,9 @@ public object DeepTextMaxLinesRangeRule : DeepRule {
                             "Use a finite maxLines",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -884,7 +982,9 @@ public object DeepTextMaxLinesRangeRule : DeepRule {
                             "Raise maxLines to at least 1",
                         ),
                     )
-                value > 50.0 ->
+                }
+
+                value > 50.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -893,7 +993,11 @@ public object DeepTextMaxLinesRangeRule : DeepRule {
                             "Lower maxLines to at most 50",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1095,7 +1199,7 @@ public object DeepButtonHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1104,7 +1208,9 @@ public object DeepButtonHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 32.0 ->
+                }
+
+                value < 32.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1113,7 +1219,9 @@ public object DeepButtonHeightRangeRule : DeepRule {
                             "Raise height to at least 32",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1122,7 +1230,11 @@ public object DeepButtonHeightRangeRule : DeepRule {
                             "Lower height to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1142,7 +1254,7 @@ public object DeepButtonCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1151,7 +1263,9 @@ public object DeepButtonCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1160,7 +1274,9 @@ public object DeepButtonCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1169,7 +1285,11 @@ public object DeepButtonCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1189,7 +1309,7 @@ public object DeepButtonElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1198,7 +1318,9 @@ public object DeepButtonElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1207,7 +1329,9 @@ public object DeepButtonElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 16.0 ->
+                }
+
+                value > 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1216,7 +1340,11 @@ public object DeepButtonElevationRangeRule : DeepRule {
                             "Lower elevation to at most 16",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1236,7 +1364,7 @@ public object DeepButtonFontSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Button").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "fontSize") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1245,7 +1373,9 @@ public object DeepButtonFontSizeRangeRule : DeepRule {
                             "Use a finite fontSize",
                         ),
                     )
-                value < 10.0 ->
+                }
+
+                value < 10.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1254,7 +1384,9 @@ public object DeepButtonFontSizeRangeRule : DeepRule {
                             "Raise fontSize to at least 10",
                         ),
                     )
-                value > 32.0 ->
+                }
+
+                value > 32.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1263,7 +1395,11 @@ public object DeepButtonFontSizeRangeRule : DeepRule {
                             "Lower fontSize to at most 32",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1374,7 +1510,7 @@ public object DeepImageWidthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Image").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "width") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1383,7 +1519,9 @@ public object DeepImageWidthRangeRule : DeepRule {
                             "Use a finite width",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1392,7 +1530,9 @@ public object DeepImageWidthRangeRule : DeepRule {
                             "Raise width to at least 1",
                         ),
                     )
-                value > 4096.0 ->
+                }
+
+                value > 4096.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1401,7 +1541,11 @@ public object DeepImageWidthRangeRule : DeepRule {
                             "Lower width to at most 4096",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1421,7 +1565,7 @@ public object DeepImageHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Image").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1430,7 +1574,9 @@ public object DeepImageHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1439,7 +1585,9 @@ public object DeepImageHeightRangeRule : DeepRule {
                             "Raise height to at least 1",
                         ),
                     )
-                value > 4096.0 ->
+                }
+
+                value > 4096.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1448,7 +1596,11 @@ public object DeepImageHeightRangeRule : DeepRule {
                             "Lower height to at most 4096",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1468,7 +1620,7 @@ public object DeepImageCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Image").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1477,7 +1629,9 @@ public object DeepImageCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1486,7 +1640,9 @@ public object DeepImageCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 128.0 ->
+                }
+
+                value > 128.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1495,7 +1651,11 @@ public object DeepImageCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 128",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1575,7 +1735,7 @@ public object DeepIconSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Icon").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "size") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1584,7 +1744,9 @@ public object DeepIconSizeRangeRule : DeepRule {
                             "Use a finite size",
                         ),
                     )
-                value < 12.0 ->
+                }
+
+                value < 12.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1593,7 +1755,9 @@ public object DeepIconSizeRangeRule : DeepRule {
                             "Raise size to at least 12",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1602,7 +1766,11 @@ public object DeepIconSizeRangeRule : DeepRule {
                             "Lower size to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1680,7 +1848,7 @@ public object DeepTextFieldMaxLengthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "TextField").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "maxLength") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1689,7 +1857,9 @@ public object DeepTextFieldMaxLengthRangeRule : DeepRule {
                             "Use a finite maxLength",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1698,7 +1868,9 @@ public object DeepTextFieldMaxLengthRangeRule : DeepRule {
                             "Raise maxLength to at least 1",
                         ),
                     )
-                value > 10000.0 ->
+                }
+
+                value > 10000.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1707,7 +1879,11 @@ public object DeepTextFieldMaxLengthRangeRule : DeepRule {
                             "Lower maxLength to at most 10000",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1727,7 +1903,7 @@ public object DeepTextFieldFontSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "TextField").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "fontSize") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1736,7 +1912,9 @@ public object DeepTextFieldFontSizeRangeRule : DeepRule {
                             "Use a finite fontSize",
                         ),
                     )
-                value < 10.0 ->
+                }
+
+                value < 10.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1745,7 +1923,9 @@ public object DeepTextFieldFontSizeRangeRule : DeepRule {
                             "Raise fontSize to at least 10",
                         ),
                     )
-                value > 32.0 ->
+                }
+
+                value > 32.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1754,7 +1934,11 @@ public object DeepTextFieldFontSizeRangeRule : DeepRule {
                             "Lower fontSize to at most 32",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1774,7 +1958,7 @@ public object DeepTextFieldCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "TextField").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1783,7 +1967,9 @@ public object DeepTextFieldCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1792,7 +1978,9 @@ public object DeepTextFieldCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 32.0 ->
+                }
+
+                value > 32.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1801,7 +1989,11 @@ public object DeepTextFieldCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 32",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -1976,7 +2168,7 @@ public object DeepSwitchWidthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Switch").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "width") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1985,7 +2177,9 @@ public object DeepSwitchWidthRangeRule : DeepRule {
                             "Use a finite width",
                         ),
                     )
-                value < 36.0 ->
+                }
+
+                value < 36.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -1994,7 +2188,9 @@ public object DeepSwitchWidthRangeRule : DeepRule {
                             "Raise width to at least 36",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2003,7 +2199,11 @@ public object DeepSwitchWidthRangeRule : DeepRule {
                             "Lower width to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2023,7 +2223,7 @@ public object DeepSwitchHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Switch").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2032,7 +2232,9 @@ public object DeepSwitchHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 20.0 ->
+                }
+
+                value < 20.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2041,7 +2243,9 @@ public object DeepSwitchHeightRangeRule : DeepRule {
                             "Raise height to at least 20",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2050,7 +2254,11 @@ public object DeepSwitchHeightRangeRule : DeepRule {
                             "Lower height to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2132,7 +2340,7 @@ public object DeepCheckboxSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Checkbox").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "size") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2141,7 +2349,9 @@ public object DeepCheckboxSizeRangeRule : DeepRule {
                             "Use a finite size",
                         ),
                     )
-                value < 16.0 ->
+                }
+
+                value < 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2150,7 +2360,9 @@ public object DeepCheckboxSizeRangeRule : DeepRule {
                             "Raise size to at least 16",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2159,7 +2371,11 @@ public object DeepCheckboxSizeRangeRule : DeepRule {
                             "Lower size to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2210,7 +2426,7 @@ public object DeepSliderValueRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Slider").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "value") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2219,7 +2435,9 @@ public object DeepSliderValueRangeRule : DeepRule {
                             "Use a finite value",
                         ),
                     )
-                value < -100000.0 ->
+                }
+
+                value < -100000.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2228,7 +2446,9 @@ public object DeepSliderValueRangeRule : DeepRule {
                             "Raise value to at least -100000",
                         ),
                     )
-                value > 100000.0 ->
+                }
+
+                value > 100000.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2237,7 +2457,11 @@ public object DeepSliderValueRangeRule : DeepRule {
                             "Lower value to at most 100000",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2257,7 +2481,7 @@ public object DeepSliderStepsRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Slider").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "steps") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2266,7 +2490,9 @@ public object DeepSliderStepsRangeRule : DeepRule {
                             "Use a finite steps",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2275,7 +2501,9 @@ public object DeepSliderStepsRangeRule : DeepRule {
                             "Raise steps to at least 0",
                         ),
                     )
-                value > 1000.0 ->
+                }
+
+                value > 1000.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2284,7 +2512,11 @@ public object DeepSliderStepsRangeRule : DeepRule {
                             "Lower steps to at most 1000",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2391,7 +2623,7 @@ public object DeepCardPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Card").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2400,7 +2632,9 @@ public object DeepCardPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2409,7 +2643,9 @@ public object DeepCardPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2418,7 +2654,11 @@ public object DeepCardPaddingRangeRule : DeepRule {
                             "Lower padding to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2438,7 +2678,7 @@ public object DeepCardCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Card").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2447,7 +2687,9 @@ public object DeepCardCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2456,7 +2698,9 @@ public object DeepCardCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2465,7 +2709,11 @@ public object DeepCardCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2485,7 +2733,7 @@ public object DeepCardElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Card").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2494,7 +2742,9 @@ public object DeepCardElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2503,7 +2753,9 @@ public object DeepCardElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 24.0 ->
+                }
+
+                value > 24.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2512,7 +2764,11 @@ public object DeepCardElevationRangeRule : DeepRule {
                             "Lower elevation to at most 24",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2532,7 +2788,7 @@ public object DeepListGapRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "List").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "gap") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2541,7 +2797,9 @@ public object DeepListGapRangeRule : DeepRule {
                             "Use a finite gap",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2550,7 +2808,9 @@ public object DeepListGapRangeRule : DeepRule {
                             "Raise gap to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2559,7 +2819,11 @@ public object DeepListGapRangeRule : DeepRule {
                             "Lower gap to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2579,7 +2843,7 @@ public object DeepListPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "List").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2588,7 +2852,9 @@ public object DeepListPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2597,7 +2863,9 @@ public object DeepListPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2606,7 +2874,11 @@ public object DeepListPaddingRangeRule : DeepRule {
                             "Lower padding to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2657,7 +2929,7 @@ public object DeepListItemHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "ListItem").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2666,7 +2938,9 @@ public object DeepListItemHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 40.0 ->
+                }
+
+                value < 40.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2675,7 +2949,9 @@ public object DeepListItemHeightRangeRule : DeepRule {
                             "Raise height to at least 40",
                         ),
                     )
-                value > 160.0 ->
+                }
+
+                value > 160.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2684,7 +2960,11 @@ public object DeepListItemHeightRangeRule : DeepRule {
                             "Lower height to at most 160",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2704,7 +2984,7 @@ public object DeepListItemPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "ListItem").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2713,7 +2993,9 @@ public object DeepListItemPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2722,7 +3004,9 @@ public object DeepListItemPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2731,7 +3015,11 @@ public object DeepListItemPaddingRangeRule : DeepRule {
                             "Lower padding to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2751,7 +3039,7 @@ public object DeepTopBarHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "TopBar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2760,7 +3048,9 @@ public object DeepTopBarHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 40.0 ->
+                }
+
+                value < 40.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2769,7 +3059,9 @@ public object DeepTopBarHeightRangeRule : DeepRule {
                             "Raise height to at least 40",
                         ),
                     )
-                value > 112.0 ->
+                }
+
+                value > 112.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2778,7 +3070,11 @@ public object DeepTopBarHeightRangeRule : DeepRule {
                             "Lower height to at most 112",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2798,7 +3094,7 @@ public object DeepTopBarElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "TopBar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2807,7 +3103,9 @@ public object DeepTopBarElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2816,7 +3114,9 @@ public object DeepTopBarElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 16.0 ->
+                }
+
+                value > 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2825,7 +3125,11 @@ public object DeepTopBarElevationRangeRule : DeepRule {
                             "Lower elevation to at most 16",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2845,7 +3149,7 @@ public object DeepBottomBarHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "BottomBar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2854,7 +3158,9 @@ public object DeepBottomBarHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 48.0 ->
+                }
+
+                value < 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2863,7 +3169,9 @@ public object DeepBottomBarHeightRangeRule : DeepRule {
                             "Raise height to at least 48",
                         ),
                     )
-                value > 112.0 ->
+                }
+
+                value > 112.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2872,7 +3180,11 @@ public object DeepBottomBarHeightRangeRule : DeepRule {
                             "Lower height to at most 112",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2892,7 +3204,7 @@ public object DeepBottomBarElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "BottomBar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2901,7 +3213,9 @@ public object DeepBottomBarElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2910,7 +3224,9 @@ public object DeepBottomBarElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 16.0 ->
+                }
+
+                value > 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2919,7 +3235,11 @@ public object DeepBottomBarElevationRangeRule : DeepRule {
                             "Lower elevation to at most 16",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -2939,7 +3259,7 @@ public object DeepTabsHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Tabs").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2948,7 +3268,9 @@ public object DeepTabsHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 40.0 ->
+                }
+
+                value < 40.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2957,7 +3279,9 @@ public object DeepTabsHeightRangeRule : DeepRule {
                             "Raise height to at least 40",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -2966,7 +3290,11 @@ public object DeepTabsHeightRangeRule : DeepRule {
                             "Lower height to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3017,7 +3345,7 @@ public object DeepChipHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Chip").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3026,7 +3354,9 @@ public object DeepChipHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 24.0 ->
+                }
+
+                value < 24.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3035,7 +3365,9 @@ public object DeepChipHeightRangeRule : DeepRule {
                             "Raise height to at least 24",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3044,7 +3376,11 @@ public object DeepChipHeightRangeRule : DeepRule {
                             "Lower height to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3064,7 +3400,7 @@ public object DeepChipCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Chip").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3073,7 +3409,9 @@ public object DeepChipCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3082,7 +3420,9 @@ public object DeepChipCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 32.0 ->
+                }
+
+                value > 32.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3091,7 +3431,11 @@ public object DeepChipCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 32",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3173,7 +3517,7 @@ public object DeepFabSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Fab").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "size") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3182,7 +3526,9 @@ public object DeepFabSizeRangeRule : DeepRule {
                             "Use a finite size",
                         ),
                     )
-                value < 40.0 ->
+                }
+
+                value < 40.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3191,7 +3537,9 @@ public object DeepFabSizeRangeRule : DeepRule {
                             "Raise size to at least 40",
                         ),
                     )
-                value > 96.0 ->
+                }
+
+                value > 96.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3200,7 +3548,11 @@ public object DeepFabSizeRangeRule : DeepRule {
                             "Lower size to at most 96",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3220,7 +3572,7 @@ public object DeepFabElevationRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Fab").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "elevation") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3229,7 +3581,9 @@ public object DeepFabElevationRangeRule : DeepRule {
                             "Use a finite elevation",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3238,7 +3592,9 @@ public object DeepFabElevationRangeRule : DeepRule {
                             "Raise elevation to at least 0",
                         ),
                     )
-                value > 16.0 ->
+                }
+
+                value > 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3247,7 +3603,11 @@ public object DeepFabElevationRangeRule : DeepRule {
                             "Lower elevation to at most 16",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3298,7 +3658,7 @@ public object DeepDialogCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Dialog").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3307,7 +3667,9 @@ public object DeepDialogCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3316,7 +3678,9 @@ public object DeepDialogCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3325,7 +3689,11 @@ public object DeepDialogCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3345,7 +3713,7 @@ public object DeepDialogPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Dialog").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3354,7 +3722,9 @@ public object DeepDialogPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3363,7 +3733,9 @@ public object DeepDialogPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3372,7 +3744,11 @@ public object DeepDialogPaddingRangeRule : DeepRule {
                             "Lower padding to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3392,7 +3768,7 @@ public object DeepDialogMaxWidthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Dialog").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "maxWidth") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3401,7 +3777,9 @@ public object DeepDialogMaxWidthRangeRule : DeepRule {
                             "Use a finite maxWidth",
                         ),
                     )
-                value < 240.0 ->
+                }
+
+                value < 240.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3410,7 +3788,9 @@ public object DeepDialogMaxWidthRangeRule : DeepRule {
                             "Raise maxWidth to at least 240",
                         ),
                     )
-                value > 720.0 ->
+                }
+
+                value > 720.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3419,7 +3799,11 @@ public object DeepDialogMaxWidthRangeRule : DeepRule {
                             "Lower maxWidth to at most 720",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3439,7 +3823,7 @@ public object DeepSpacerWidthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Spacer").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "width") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3448,7 +3832,9 @@ public object DeepSpacerWidthRangeRule : DeepRule {
                             "Use a finite width",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3457,7 +3843,9 @@ public object DeepSpacerWidthRangeRule : DeepRule {
                             "Raise width to at least 0",
                         ),
                     )
-                value > 512.0 ->
+                }
+
+                value > 512.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3466,7 +3854,11 @@ public object DeepSpacerWidthRangeRule : DeepRule {
                             "Lower width to at most 512",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3486,7 +3878,7 @@ public object DeepSpacerHeightRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Spacer").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "height") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3495,7 +3887,9 @@ public object DeepSpacerHeightRangeRule : DeepRule {
                             "Use a finite height",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3504,7 +3898,9 @@ public object DeepSpacerHeightRangeRule : DeepRule {
                             "Raise height to at least 0",
                         ),
                     )
-                value > 512.0 ->
+                }
+
+                value > 512.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3513,7 +3909,11 @@ public object DeepSpacerHeightRangeRule : DeepRule {
                             "Lower height to at most 512",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3533,7 +3933,7 @@ public object DeepDividerThicknessRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Divider").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "thickness") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3542,7 +3942,9 @@ public object DeepDividerThicknessRangeRule : DeepRule {
                             "Use a finite thickness",
                         ),
                     )
-                value < 0.5 ->
+                }
+
+                value < 0.5 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3551,7 +3953,9 @@ public object DeepDividerThicknessRangeRule : DeepRule {
                             "Raise thickness to at least 0.5",
                         ),
                     )
-                value > 8.0 ->
+                }
+
+                value > 8.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3560,7 +3964,11 @@ public object DeepDividerThicknessRangeRule : DeepRule {
                             "Lower thickness to at most 8",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3580,7 +3988,7 @@ public object DeepDividerIndentRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Divider").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "indent") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3589,7 +3997,9 @@ public object DeepDividerIndentRangeRule : DeepRule {
                             "Use a finite indent",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3598,7 +4008,9 @@ public object DeepDividerIndentRangeRule : DeepRule {
                             "Raise indent to at least 0",
                         ),
                     )
-                value > 128.0 ->
+                }
+
+                value > 128.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3607,7 +4019,11 @@ public object DeepDividerIndentRangeRule : DeepRule {
                             "Lower indent to at most 128",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3658,7 +4074,7 @@ public object DeepProgressValueRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Progress").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "value") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3667,7 +4083,9 @@ public object DeepProgressValueRangeRule : DeepRule {
                             "Use a finite value",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3676,7 +4094,9 @@ public object DeepProgressValueRangeRule : DeepRule {
                             "Raise value to at least 0",
                         ),
                     )
-                value > 1.0 ->
+                }
+
+                value > 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3685,7 +4105,11 @@ public object DeepProgressValueRangeRule : DeepRule {
                             "Lower value to at most 1",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3705,7 +4129,7 @@ public object DeepProgressStrokeWidthRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Progress").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "strokeWidth") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3714,7 +4138,9 @@ public object DeepProgressStrokeWidthRangeRule : DeepRule {
                             "Use a finite strokeWidth",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3723,7 +4149,9 @@ public object DeepProgressStrokeWidthRangeRule : DeepRule {
                             "Raise strokeWidth to at least 1",
                         ),
                     )
-                value > 24.0 ->
+                }
+
+                value > 24.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3732,7 +4160,11 @@ public object DeepProgressStrokeWidthRangeRule : DeepRule {
                             "Lower strokeWidth to at most 24",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3752,7 +4184,7 @@ public object DeepProgressSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Progress").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "size") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3761,7 +4193,9 @@ public object DeepProgressSizeRangeRule : DeepRule {
                             "Use a finite size",
                         ),
                     )
-                value < 16.0 ->
+                }
+
+                value < 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3770,7 +4204,9 @@ public object DeepProgressSizeRangeRule : DeepRule {
                             "Raise size to at least 16",
                         ),
                     )
-                value > 256.0 ->
+                }
+
+                value > 256.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3779,7 +4215,11 @@ public object DeepProgressSizeRangeRule : DeepRule {
                             "Lower size to at most 256",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3830,7 +4270,7 @@ public object DeepAvatarSizeRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Avatar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "size") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3839,7 +4279,9 @@ public object DeepAvatarSizeRangeRule : DeepRule {
                             "Use a finite size",
                         ),
                     )
-                value < 16.0 ->
+                }
+
+                value < 16.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3848,7 +4290,9 @@ public object DeepAvatarSizeRangeRule : DeepRule {
                             "Raise size to at least 16",
                         ),
                     )
-                value > 256.0 ->
+                }
+
+                value > 256.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3857,7 +4301,11 @@ public object DeepAvatarSizeRangeRule : DeepRule {
                             "Lower size to at most 256",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3877,7 +4325,7 @@ public object DeepAvatarCornerRadiusRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Avatar").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "cornerRadius") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3886,7 +4334,9 @@ public object DeepAvatarCornerRadiusRangeRule : DeepRule {
                             "Use a finite cornerRadius",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3895,7 +4345,9 @@ public object DeepAvatarCornerRadiusRangeRule : DeepRule {
                             "Raise cornerRadius to at least 0",
                         ),
                     )
-                value > 128.0 ->
+                }
+
+                value > 128.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3904,7 +4356,11 @@ public object DeepAvatarCornerRadiusRangeRule : DeepRule {
                             "Lower cornerRadius to at most 128",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3924,7 +4380,7 @@ public object DeepBadgeMaxCountRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Badge").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "maxCount") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3933,7 +4389,9 @@ public object DeepBadgeMaxCountRangeRule : DeepRule {
                             "Use a finite maxCount",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3942,7 +4400,9 @@ public object DeepBadgeMaxCountRangeRule : DeepRule {
                             "Raise maxCount to at least 1",
                         ),
                     )
-                value > 9999.0 ->
+                }
+
+                value > 9999.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3951,7 +4411,11 @@ public object DeepBadgeMaxCountRangeRule : DeepRule {
                             "Lower maxCount to at most 9999",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -3971,7 +4435,7 @@ public object DeepScrollPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Scroll").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3980,7 +4444,9 @@ public object DeepScrollPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3989,7 +4455,9 @@ public object DeepScrollPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -3998,7 +4466,11 @@ public object DeepScrollPaddingRangeRule : DeepRule {
                             "Lower padding to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -4049,7 +4521,7 @@ public object DeepGridColumnsRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Grid").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "columns") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4058,7 +4530,9 @@ public object DeepGridColumnsRangeRule : DeepRule {
                             "Use a finite columns",
                         ),
                     )
-                value < 1.0 ->
+                }
+
+                value < 1.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4067,7 +4541,9 @@ public object DeepGridColumnsRangeRule : DeepRule {
                             "Raise columns to at least 1",
                         ),
                     )
-                value > 12.0 ->
+                }
+
+                value > 12.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4076,7 +4552,11 @@ public object DeepGridColumnsRangeRule : DeepRule {
                             "Lower columns to at most 12",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -4096,7 +4576,7 @@ public object DeepGridGapRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Grid").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "gap") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4105,7 +4585,9 @@ public object DeepGridGapRangeRule : DeepRule {
                             "Use a finite gap",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4114,7 +4596,9 @@ public object DeepGridGapRangeRule : DeepRule {
                             "Raise gap to at least 0",
                         ),
                     )
-                value > 48.0 ->
+                }
+
+                value > 48.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4123,7 +4607,11 @@ public object DeepGridGapRangeRule : DeepRule {
                             "Lower gap to at most 48",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }
@@ -4143,7 +4631,7 @@ public object DeepGridPaddingRangeRule : DeepRule {
         return DeepCheck.ofKind(document, "Grid").flatMap { ctx ->
             val value = DeepCheck.number(ctx.node, "padding") ?: return@flatMap emptyList()
             when {
-                value.isNaN() || value.isInfinite() ->
+                value.isNaN() || value.isInfinite() -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4152,7 +4640,9 @@ public object DeepGridPaddingRangeRule : DeepRule {
                             "Use a finite padding",
                         ),
                     )
-                value < 0.0 ->
+                }
+
+                value < 0.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4161,7 +4651,9 @@ public object DeepGridPaddingRangeRule : DeepRule {
                             "Raise padding to at least 0",
                         ),
                     )
-                value > 64.0 ->
+                }
+
+                value > 64.0 -> {
                     listOf(
                         DeepCheck.finding(
                             this,
@@ -4170,7 +4662,11 @@ public object DeepGridPaddingRangeRule : DeepRule {
                             "Lower padding to at most 64",
                         ),
                     )
-                else -> emptyList()
+                }
+
+                else -> {
+                    emptyList()
+                }
             }
         }
     }

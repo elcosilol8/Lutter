@@ -46,10 +46,12 @@ public object FlutterControls {
         val binding = node.bindingPath(boundProp)
         val statements = mutableListOf<String>()
         when {
-            binding != null ->
+            binding != null -> {
                 scope
                     .bindingAssignment(binding, "value", node)
                     ?.let { statements += it }
+            }
+
             else -> {
                 val local = FlutterLocalStateAnalysis.fieldFor(scope.localFields, node)
                 if (local != null) {
@@ -198,12 +200,19 @@ public object FlutterControls {
         val local = FlutterLocalStateAnalysis.fieldFor(scope.localFields, node)
         val value =
             when {
-                binding != null -> scope.bindingExpression(binding, node)
-                local != null -> DartExpr.runtime(local.name)
-                else ->
+                binding != null -> {
+                    scope.bindingExpression(binding, node)
+                }
+
+                local != null -> {
+                    DartExpr.runtime(local.name)
+                }
+
+                else -> {
                     DartExpr.const(
                         DartLiteral.number((node.numberPropOrNull("value") ?: min).coerceIn(min, max)),
                     )
+                }
             }
         val enabled = node.boolPropOrNull("enabled") != false
         val handler =
@@ -212,11 +221,15 @@ public object FlutterControls {
             } else {
                 val statements = mutableListOf<String>()
                 when {
-                    binding != null ->
+                    binding != null -> {
                         scope
                             .bindingAssignment(binding, "value", node)
                             ?.let { statements += it }
-                    local != null -> statements += "setState(() { ${local.name} = value; });"
+                    }
+
+                    local != null -> {
+                        statements += "setState(() { ${local.name} = value; });"
+                    }
                 }
                 node.textOrNull("onChanged")?.let {
                     statements += FlutterActions.statements(it, scope, node)
@@ -455,18 +468,24 @@ public object FlutterControls {
             )
         }
         when (selectedValue) {
-            is MtValue.Bool ->
+            is MtValue.Bool -> {
                 call.named(
                     "selected",
                     DartLiteral.bool(selectedValue.value),
                     isConst = true,
                 )
-            is MtValue.Binding ->
+            }
+
+            is MtValue.Binding -> {
                 call.named(
                     "selected",
                     scope.bindingExpression(selectedValue.path, node),
                 )
-            else -> Unit
+            }
+
+            else -> {
+                Unit
+            }
         }
         if (widget == "ChoiceChip" || widget == "InputChip") {
             val statements = mutableListOf<String>()

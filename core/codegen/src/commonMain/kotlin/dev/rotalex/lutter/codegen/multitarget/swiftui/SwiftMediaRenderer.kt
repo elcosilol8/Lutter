@@ -113,6 +113,7 @@ public object SwiftMediaRenderer {
                 }
                 ctx.loss(SwiftLosses.IMAGE_ASYNC)
             }
+
             resolved.isEmpty() -> {
                 writer.block("ZStack") {
                     writer.line("RoundedRectangle(cornerRadius: Theme.radiusMedium)")
@@ -127,6 +128,7 @@ public object SwiftMediaRenderer {
                     node.id,
                 )
             }
+
             isRemote(resolved) -> {
                 writer.block("AsyncImage(url: URL(string: " + SwiftNames.stringLiteral(resolved) + "))") {
                     writer.line("phase in")
@@ -143,6 +145,7 @@ public object SwiftMediaRenderer {
                 }
                 ctx.loss(SwiftLosses.IMAGE_ASYNC)
             }
+
             else -> {
                 writer.line("Image(" + SwiftNames.stringLiteral(resolved) + ")")
                 writer.line(".resizable()")
@@ -220,11 +223,13 @@ public object SwiftMediaRenderer {
                 }
                 ctx.loss(SwiftLosses.IMAGE_ASYNC)
             }
+
             src.isNotEmpty() -> {
                 writer.line("Image(" + SwiftNames.stringLiteral(src) + ")")
                 writer.line(".resizable()")
                 writer.line(".aspectRatio(contentMode: .fill)")
             }
+
             else -> {
                 writer.block("ZStack") {
                     writer.line("Circle()")
@@ -299,7 +304,11 @@ public object SwiftMediaRenderer {
                     writer.line("Text(" + SwiftNames.stringLiteral(label) + ")")
                 }
             }
-            value == null -> writer.line("ProgressView()")
+
+            value == null -> {
+                writer.line("ProgressView()")
+            }
+
             else -> {
                 val clamped = value.coerceIn(min, maxOf(min, max))
                 val total = max - min

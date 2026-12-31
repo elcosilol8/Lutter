@@ -255,15 +255,18 @@ public data class MtAction(
                         quoted = !quoted
                         i++
                     }
+
                     c == ':' && !quoted -> {
                         parts += current.toString().trim()
                         current.clear()
                         i++
                     }
+
                     c == '\\' && i + 1 < text.length -> {
                         current.append(text[i + 1])
                         i += 2
                     }
+
                     else -> {
                         current.append(c)
                         i++
@@ -367,44 +370,65 @@ public class MtActionExecutor {
         val state = context.state
         val navigator = context.navigator
         return when (action.verb) {
-            "navigate" ->
+            "navigate" -> {
                 navigator
                     ?.navigate(
                         action.arg(0),
                         parseKeyValues(action.args.drop(1), context),
                     )?.success ?: false
-            "push" ->
+            }
+
+            "push" -> {
                 navigator
                     ?.navigate(
                         action.arg(0),
                         parseKeyValues(action.args.drop(1), context),
                     )?.success ?: false
-            "replace" ->
+            }
+
+            "replace" -> {
                 navigator
                     ?.navigate(
                         action.arg(0),
                         parseKeyValues(action.args.drop(1), context),
                         MtNavOptions(replace = true),
                     )?.success ?: false
-            "back" ->
+            }
+
+            "back" -> {
                 navigator
                     ?.back(
                         if (action.args.isEmpty()) MtValue.Null else context.evaluateArg(action.arg(0)),
                     )?.success ?: false
-            "pop" -> navigator?.back()?.success ?: false
-            "popToRoot" ->
+            }
+
+            "pop" -> {
+                navigator?.back()?.success ?: false
+            }
+
+            "popToRoot" -> {
                 run {
                     navigator?.popToRoot()
                     navigator != null
                 }
-            "popUpTo" ->
+            }
+
+            "popUpTo" -> {
                 run {
                     navigator?.popUpTo(action.arg(0), action.arg(1) == "inclusive")
                     navigator != null
                 }
-            "tab" -> navigator?.selectTab(action.arg(0))?.success ?: false
-            "deepLink" -> navigator?.handleDeepLink(action.args.joinToString(":"))?.success ?: false
-            "set" ->
+            }
+
+            "tab" -> {
+                navigator?.selectTab(action.arg(0))?.success ?: false
+            }
+
+            "deepLink" -> {
+                navigator?.handleDeepLink(action.args.joinToString(":"))?.success ?: false
+            }
+
+            "set" -> {
                 run {
                     state.set(
                         action.arg(0),
@@ -413,17 +437,23 @@ public class MtActionExecutor {
                     )
                     ; true
                 }
-            "toggle" ->
+            }
+
+            "toggle" -> {
                 run {
                     state.toggle(action.arg(0), "action")
                     true
                 }
-            "increment" ->
+            }
+
+            "increment" -> {
                 run {
                     state.increment(action.arg(0), action.arg(1).toDoubleOrNull() ?: 1.0, "action")
                     true
                 }
-            "decrement" ->
+            }
+
+            "decrement" -> {
                 run {
                     state.increment(
                         action.arg(0),
@@ -432,7 +462,9 @@ public class MtActionExecutor {
                     )
                     ; true
                 }
-            "append" ->
+            }
+
+            "append" -> {
                 run {
                     state.append(
                         action.arg(0),
@@ -441,7 +473,9 @@ public class MtActionExecutor {
                     )
                     ; true
                 }
-            "prepend" ->
+            }
+
+            "prepend" -> {
                 run {
                     state.insert(
                         action.arg(0),
@@ -451,17 +485,23 @@ public class MtActionExecutor {
                     )
                     ; true
                 }
-            "removeAt" ->
+            }
+
+            "removeAt" -> {
                 run {
                     state.removeAt(action.arg(0), action.arg(1).toIntOrNull() ?: -1, "action")
                     true
                 }
-            "remove" ->
+            }
+
+            "remove" -> {
                 run {
                     state.remove(action.arg(0), "action")
                     true
                 }
-            "clear" ->
+            }
+
+            "clear" -> {
                 run {
                     val current = state.get(action.arg(0))
                     val empty =
@@ -475,12 +515,16 @@ public class MtActionExecutor {
                     state.set(action.arg(0), empty, "action")
                     true
                 }
-            "merge" ->
+            }
+
+            "merge" -> {
                 run {
                     state.merge(action.arg(0), parseKeyValues(action.args.drop(1), context), "action")
                     true
                 }
-            "toast" ->
+            }
+
+            "toast" -> {
                 run {
                     context.effects +=
                         MtEffect.Toast(
@@ -491,27 +535,37 @@ public class MtActionExecutor {
                         )
                     ; true
                 }
-            "dialog" ->
+            }
+
+            "dialog" -> {
                 run {
                     context.effects += MtEffect.ShowDialog(action.arg(0))
                     true
                 }
-            "hideDialog" ->
+            }
+
+            "hideDialog" -> {
                 run {
                     context.effects += MtEffect.HideDialog
                     true
                 }
-            "openUrl" ->
+            }
+
+            "openUrl" -> {
                 run {
                     context.effects += MtEffect.OpenUrl(action.args.joinToString(":"))
                     true
                 }
-            "haptic" ->
+            }
+
+            "haptic" -> {
                 run {
                     context.effects += MtEffect.Haptic(action.arg(0).ifEmpty { "light" })
                     true
                 }
-            "copy" ->
+            }
+
+            "copy" -> {
                 run {
                     context.effects +=
                         MtEffect.CopyText(
@@ -522,7 +576,9 @@ public class MtActionExecutor {
                         )
                     ; true
                 }
-            "announce" ->
+            }
+
+            "announce" -> {
                 run {
                     context.effects +=
                         MtEffect.Announce(
@@ -534,19 +590,25 @@ public class MtActionExecutor {
                         )
                     ; true
                 }
-            "submit" ->
+            }
+
+            "submit" -> {
                 run {
                     val path = action.arg(0).ifEmpty { "form" }
                     state.set(path + ".submitted", MtValue.Bool(true), "action")
                     state.increment(path + ".submitCount", 1.0, "action")
                     true
                 }
-            "reset" ->
+            }
+
+            "reset" -> {
                 run {
                     state.set(action.arg(0).ifEmpty { "form" }, MtValue.MapValue(emptyMap()), "action")
                     true
                 }
-            "select" ->
+            }
+
+            "select" -> {
                 run {
                     state.set(
                         action.arg(0),
@@ -555,17 +617,26 @@ public class MtActionExecutor {
                     )
                     ; true
                 }
-            "open" ->
+            }
+
+            "open" -> {
                 run {
                     state.set(action.arg(0), MtValue.Bool(true), "action")
                     true
                 }
-            "close" ->
+            }
+
+            "close" -> {
                 run {
                     state.set(action.arg(0), MtValue.Bool(false), "action")
                     true
                 }
-            "noop" -> true
+            }
+
+            "noop" -> {
+                true
+            }
+
             else -> {
                 context.effects +=
                     MtEffect.Custom(
@@ -795,6 +866,7 @@ public class MtGestureRecognizer(
                     longPressFired = false
                 }
             }
+
             MtPointerPhase.Move -> {
                 activePointers[event.pointerId] = event.position
                 if (activePointers.size == 2 && pinchStartDistance > 0.0) {
@@ -826,6 +898,7 @@ public class MtGestureRecognizer(
                     }
                 }
             }
+
             MtPointerPhase.Up -> {
                 activePointers.remove(event.pointerId)
                 val start = downPosition
@@ -846,7 +919,11 @@ public class MtGestureRecognizer(
                                     )
                             }
                         }
-                        longPressFired -> Unit
+
+                        longPressFired -> {
+                            Unit
+                        }
+
                         distance <= touchSlop -> {
                             val isDouble =
                                 lastTapTimeMs >= 0 &&
@@ -866,12 +943,16 @@ public class MtGestureRecognizer(
                     dragging = false
                 }
             }
+
             MtPointerPhase.Cancel -> {
                 activePointers.remove(event.pointerId)
                 downPosition = null
                 dragging = false
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         return out
     }

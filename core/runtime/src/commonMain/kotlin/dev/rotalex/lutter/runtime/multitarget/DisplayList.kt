@@ -170,40 +170,73 @@ public data class MtDisplayList(
             "[" + n(rect.left) + "," + n(rect.top) + " " + n(rect.width) + "x" + n(rect.height) + "]"
         return commands.joinToString("\n") { command ->
             when (command) {
-                is MtPaintCommand.FillRect ->
+                is MtPaintCommand.FillRect -> {
                     "FillRect " + r(command.rect) + " " + command.color.toHex() +
                         " r=" + n(command.cornerRadius)
-                is MtPaintCommand.StrokeRect ->
+                }
+
+                is MtPaintCommand.StrokeRect -> {
                     "StrokeRect " + r(command.rect) + " " + command.color.toHex() +
                         " w=" + n(command.strokeWidth)
-                is MtPaintCommand.FillCircle ->
+                }
+
+                is MtPaintCommand.FillCircle -> {
                     "FillCircle " + n(command.center.x) + "," + n(command.center.y) +
                         " r=" + n(command.radius) + " " + command.color.toHex()
-                is MtPaintCommand.StrokeCircle ->
+                }
+
+                is MtPaintCommand.StrokeCircle -> {
                     "StrokeCircle " + n(command.center.x) + "," + n(command.center.y) +
                         " r=" + n(command.radius) + " " + command.color.toHex()
-                is MtPaintCommand.Line ->
+                }
+
+                is MtPaintCommand.Line -> {
                     "Line " + n(command.from.x) + "," + n(command.from.y) + "->" +
                         n(command.to.x) + "," + n(command.to.y) + " " + command.color.toHex()
-                is MtPaintCommand.DrawText ->
+                }
+
+                is MtPaintCommand.DrawText -> {
                     "Text \"" + command.text + "\" " + n(command.origin.x) + "," +
                         n(command.origin.y) + " " + n(command.style.fontSize) + "sp " +
                         command.color.toHex()
-                is MtPaintCommand.DrawImage ->
+                }
+
+                is MtPaintCommand.DrawImage -> {
                     "Image " + command.src + " " + r(command.rect)
-                is MtPaintCommand.DrawIcon ->
+                }
+
+                is MtPaintCommand.DrawIcon -> {
                     "Icon " + command.name + " " + r(command.rect) + " " + command.color.toHex()
-                is MtPaintCommand.Shadow ->
+                }
+
+                is MtPaintCommand.Shadow -> {
                     "Shadow " + r(command.rect) + " e=" + n(command.elevation)
-                is MtPaintCommand.PushClip -> "PushClip " + r(command.rect)
-                MtPaintCommand.PopClip -> "PopClip"
-                is MtPaintCommand.PushOpacity -> "PushOpacity " + n(command.opacity)
-                MtPaintCommand.PopOpacity -> "PopOpacity"
-                is MtPaintCommand.Arc ->
+                }
+
+                is MtPaintCommand.PushClip -> {
+                    "PushClip " + r(command.rect)
+                }
+
+                MtPaintCommand.PopClip -> {
+                    "PopClip"
+                }
+
+                is MtPaintCommand.PushOpacity -> {
+                    "PushOpacity " + n(command.opacity)
+                }
+
+                MtPaintCommand.PopOpacity -> {
+                    "PopOpacity"
+                }
+
+                is MtPaintCommand.Arc -> {
                     "Arc " + r(command.rect) + " " + n(command.startDegrees) +
                         "+" + n(command.sweepDegrees) + " " + command.color.toHex()
-                is MtPaintCommand.Polyline ->
+                }
+
+                is MtPaintCommand.Polyline -> {
                     "Polyline " + command.points.size + "pts " + command.color.toHex()
+                }
             }
         }
     }
@@ -317,9 +350,15 @@ public class MtPainter(
         }
         stateLayer(placed, out)
         when (node.kind) {
-            "Text" -> paintText(placed, out, foregroundOf(node, "color.onSurface"))
-            "Button", "Chip", "Fab" -> paintButtonContent(placed, out)
-            "Image" ->
+            "Text" -> {
+                paintText(placed, out, foregroundOf(node, "color.onSurface"))
+            }
+
+            "Button", "Chip", "Fab" -> {
+                paintButtonContent(placed, out)
+            }
+
+            "Image" -> {
                 out +=
                     MtPaintCommand.DrawImage(
                         src = node.text("src"),
@@ -327,24 +366,60 @@ public class MtPainter(
                         contentScale = MtContentScale.parse(node.text("contentScale"), MtContentScale.Crop),
                         cornerRadius = cornerRadiusOf(node),
                     )
-            "Icon" ->
+            }
+
+            "Icon" -> {
                 out +=
                     MtPaintCommand.DrawIcon(
                         name = node.text("icon").ifEmpty { node.text("src") },
                         rect = rect,
                         color = foregroundOf(node, "color.onSurface"),
                     )
-            "Avatar" -> paintAvatar(placed, out)
-            "Divider" -> paintDivider(placed, out)
-            "Switch" -> paintSwitch(placed, out)
-            "Checkbox" -> paintCheckbox(placed, out)
-            "Slider" -> paintSlider(placed, out)
-            "Progress" -> paintProgress(placed, out)
-            "TextField" -> paintTextField(placed, out)
-            "Badge" -> paintBadge(placed, out)
-            "TopBar" -> paintBarText(placed, out)
-            "ListItem" -> paintListItem(placed, out)
-            else -> Unit
+            }
+
+            "Avatar" -> {
+                paintAvatar(placed, out)
+            }
+
+            "Divider" -> {
+                paintDivider(placed, out)
+            }
+
+            "Switch" -> {
+                paintSwitch(placed, out)
+            }
+
+            "Checkbox" -> {
+                paintCheckbox(placed, out)
+            }
+
+            "Slider" -> {
+                paintSlider(placed, out)
+            }
+
+            "Progress" -> {
+                paintProgress(placed, out)
+            }
+
+            "TextField" -> {
+                paintTextField(placed, out)
+            }
+
+            "Badge" -> {
+                paintBadge(placed, out)
+            }
+
+            "TopBar" -> {
+                paintBarText(placed, out)
+            }
+
+            "ListItem" -> {
+                paintListItem(placed, out)
+            }
+
+            else -> {
+                Unit
+            }
         }
         val borderWidth = node.number("borderWidth", 0.0)
         if (borderWidth > 0.0) {
@@ -374,28 +449,61 @@ public class MtPainter(
 
     private fun defaultBackground(node: MtResolvedNode): MtColor? =
         when (node.kind) {
-            "Scaffold" -> theme.tokenColor("color.background", MtColor.White)
-            "Card" -> theme.tokenColor("color.surface", MtColor.White)
-            "Dialog" -> theme.tokenColor("color.surface", MtColor.White)
-            "TopBar" -> theme.tokenColor("color.surface", MtColor.White)
-            "BottomBar" -> theme.tokenColor("color.surfaceVariant", MtColor.White)
-            "Button" ->
+            "Scaffold" -> {
+                theme.tokenColor("color.background", MtColor.White)
+            }
+
+            "Card" -> {
+                theme.tokenColor("color.surface", MtColor.White)
+            }
+
+            "Dialog" -> {
+                theme.tokenColor("color.surface", MtColor.White)
+            }
+
+            "TopBar" -> {
+                theme.tokenColor("color.surface", MtColor.White)
+            }
+
+            "BottomBar" -> {
+                theme.tokenColor("color.surfaceVariant", MtColor.White)
+            }
+
+            "Button" -> {
                 when (node.text("variant")) {
                     "outlined", "text" -> null
                     "tonal" -> theme.tokenColor("color.secondaryContainer", MtColor.White)
                     else -> theme.tokenColor("color.primary", MtColor.Black)
                 }
-            "Chip" ->
+            }
+
+            "Chip" -> {
                 if (node.bool("selected")) {
                     theme.tokenColor("color.secondaryContainer", MtColor.White)
                 } else {
                     null
                 }
-            "Fab" -> theme.tokenColor("color.primaryContainer", MtColor.White)
-            "TextField" -> theme.tokenColor("color.surfaceVariant", MtColor.White)
-            "Badge" -> theme.tokenColor("color.error", MtColor.Black)
-            "Avatar" -> theme.tokenColor("color.primaryContainer", MtColor.White)
-            else -> null
+            }
+
+            "Fab" -> {
+                theme.tokenColor("color.primaryContainer", MtColor.White)
+            }
+
+            "TextField" -> {
+                theme.tokenColor("color.surfaceVariant", MtColor.White)
+            }
+
+            "Badge" -> {
+                theme.tokenColor("color.error", MtColor.Black)
+            }
+
+            "Avatar" -> {
+                theme.tokenColor("color.primaryContainer", MtColor.White)
+            }
+
+            else -> {
+                null
+            }
         }
 
     private fun stateLayer(
@@ -539,14 +647,29 @@ public class MtPainter(
         val rect = placed.rect
         val contentColor =
             when {
-                node.hasProp("color") -> foregroundOf(node, "color.onPrimary")
-                node.kind == "Fab" -> theme.tokenColor("color.onPrimaryContainer", MtColor.Black)
-                node.text("variant") == "outlined" || node.text("variant") == "text" ->
+                node.hasProp("color") -> {
+                    foregroundOf(node, "color.onPrimary")
+                }
+
+                node.kind == "Fab" -> {
+                    theme.tokenColor("color.onPrimaryContainer", MtColor.Black)
+                }
+
+                node.text("variant") == "outlined" || node.text("variant") == "text" -> {
                     theme.tokenColor("color.primary", MtColor.Black)
-                node.text("variant") == "tonal" ->
+                }
+
+                node.text("variant") == "tonal" -> {
                     theme.tokenColor("color.onSecondaryContainer", MtColor.Black)
-                node.kind == "Chip" -> theme.tokenColor("color.onSurface", MtColor.Black)
-                else -> theme.tokenColor("color.onPrimary", MtColor.White)
+                }
+
+                node.kind == "Chip" -> {
+                    theme.tokenColor("color.onSurface", MtColor.Black)
+                }
+
+                else -> {
+                    theme.tokenColor("color.onPrimary", MtColor.White)
+                }
             }
         if (node.text("variant") == "outlined" || node.kind == "Chip") {
             out +=

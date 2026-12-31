@@ -165,10 +165,12 @@ public fun decodeMtUriComponent(text: String): String {
                     i++
                 }
             }
+
             text[i] == '+' -> {
                 bytes += ' '.code.toByte()
                 i++
             }
+
             else -> {
                 for (byte in text[i].toString().encodeToByteArray()) bytes += byte
                 i++

@@ -186,54 +186,141 @@ internal object RnLosses {
     /** Declared loss text for a node kind. */
     fun lossForKind(kind: String): String? =
         when (kind) {
-            "Column" ->
+            "Column" -> {
                 "Column spacing uses flexbox gap, available from React Native 0.71; older versions " +
                     "need margins."
-            "Row" -> "Row wrapping uses flexWrap; baseline alignment is approximated by flexbox alignItems."
-            "Box" -> "Box overlay order follows document order; there is no explicit z-order beyond zIndex props."
-            "Text" -> "Text has no rich spans; mixed inline styles need nested Text elements authored manually."
-            "Button" -> "Button ripple and elevation states are approximated with Pressable opacity feedback."
-            "Image" ->
+            }
+
+            "Row" -> {
+                "Row wrapping uses flexWrap; baseline alignment is approximated by flexbox alignItems."
+            }
+
+            "Box" -> {
+                "Box overlay order follows document order; there is no explicit z-order beyond zIndex props."
+            }
+
+            "Text" -> {
+                "Text has no rich spans; mixed inline styles need nested Text elements authored manually."
+            }
+
+            "Button" -> {
+                "Button ripple and elevation states are approximated with Pressable opacity feedback."
+            }
+
+            "Image" -> {
                 "Image caching, placeholders and progressive loading are not generated; add a " +
                     "dedicated image library if needed."
-            "Icon" ->
+            }
+
+            "Icon" -> {
                 "Icons require react-native-vector-icons and native font linking; names are mapped to " +
                     "the Material set."
-            "TextField" -> "TextField floating labels, helper text animation and input masking are not generated."
-            "Switch" -> "Switch colors follow platform rendering; thumb and track sizing cannot be customized on iOS."
-            "Checkbox" -> "Checkbox is a custom Pressable box; indeterminate state is not rendered."
-            "Slider" -> "Slider requires @react-native-community/slider, an extra native dependency."
-            "Card" -> "Card elevation shadow differs between iOS shadow props and Android elevation."
-            "List" -> "List virtualization only applies to data-driven lists; static rows render eagerly."
-            "ListItem" -> "ListItem swipe actions and dividers between rows are not generated."
-            "TopBar" -> "TopBar is an in-screen view; the native stack header is hidden when a TopBar exists."
-            "BottomBar" ->
+            }
+
+            "TextField" -> {
+                "TextField floating labels, helper text animation and input masking are not generated."
+            }
+
+            "Switch" -> {
+                "Switch colors follow platform rendering; thumb and track sizing cannot be customized on iOS."
+            }
+
+            "Checkbox" -> {
+                "Checkbox is a custom Pressable box; indeterminate state is not rendered."
+            }
+
+            "Slider" -> {
+                "Slider requires @react-native-community/slider, an extra native dependency."
+            }
+
+            "Card" -> {
+                "Card elevation shadow differs between iOS shadow props and Android elevation."
+            }
+
+            "List" -> {
+                "List virtualization only applies to data-driven lists; static rows render eagerly."
+            }
+
+            "ListItem" -> {
+                "ListItem swipe actions and dividers between rows are not generated."
+            }
+
+            "TopBar" -> {
+                "TopBar is an in-screen view; the native stack header is hidden when a TopBar exists."
+            }
+
+            "BottomBar" -> {
                 "BottomBar is an in-screen control, not a React Navigation tab navigator; state " +
                     "resets per screen."
-            "Tabs" ->
+            }
+
+            "Tabs" -> {
                 "Tabs are in-screen state, not a material top tab navigator; swipe between panels is " +
                     "not generated."
-            "Chip" -> "Chip delete affordance and avatar slot are not generated."
-            "Fab" -> "Fab is absolutely positioned in its parent and does not float above navigation chrome."
-            "Dialog" -> "Dialog uses the core Modal; backdrop press-to-dismiss and focus trapping are not generated."
-            "Spacer" -> "Spacer is a fixed View; flexible spacing uses flex only when fill is set."
-            "Divider" -> "Divider insets need a wrapping View; margin applies on all sides."
-            "Progress" -> "Progress animation between values is not generated; the bar jumps to the new width."
-            "Avatar" -> "Avatar image fallback on load error is not generated; initials show only without a source."
-            "Badge" -> "Badge does not anchor to another element automatically; position it inside a relative parent."
-            "Scaffold" ->
+            }
+
+            "Chip" -> {
+                "Chip delete affordance and avatar slot are not generated."
+            }
+
+            "Fab" -> {
+                "Fab is absolutely positioned in its parent and does not float above navigation chrome."
+            }
+
+            "Dialog" -> {
+                "Dialog uses the core Modal; backdrop press-to-dismiss and focus trapping are not generated."
+            }
+
+            "Spacer" -> {
+                "Spacer is a fixed View; flexible spacing uses flex only when fill is set."
+            }
+
+            "Divider" -> {
+                "Divider insets need a wrapping View; margin applies on all sides."
+            }
+
+            "Progress" -> {
+                "Progress animation between values is not generated; the bar jumps to the new width."
+            }
+
+            "Avatar" -> {
+                "Avatar image fallback on load error is not generated; initials show only without a source."
+            }
+
+            "Badge" -> {
+                "Badge does not anchor to another element automatically; position it inside a relative parent."
+            }
+
+            "Scaffold" -> {
                 "Scaffold safe-area handling uses SafeAreaView, which only insets on iOS; Android " +
                     "needs manual padding."
-            "Scroll" -> "Scroll pull-to-refresh, scrollbars styling and paging are not generated."
-            "Grid" -> "Grid is approximated with flexWrap and percentage cells; masonry and spanning are not supported."
-            "ComponentInstance" ->
+            }
+
+            "Scroll" -> {
+                "Scroll pull-to-refresh, scrollbars styling and paging are not generated."
+            }
+
+            "Grid" -> {
+                "Grid is approximated with flexWrap and percentage cells; masonry and spanning are not supported."
+            }
+
+            "ComponentInstance" -> {
                 "ComponentInstance prop types are checked only when the component exists " +
                     "in the document."
-            "Conditional" -> "Conditional branches mount and unmount; exit animations are not generated."
-            "Repeat" ->
+            }
+
+            "Conditional" -> {
+                "Conditional branches mount and unmount; exit animations are not generated."
+            }
+
+            "Repeat" -> {
                 "Repeat renders eagerly with Array.map; large collections should use a data-driven " +
                     "List instead."
-            else -> "Kind '$kind' has no React Native mapping and renders as a labelled View."
+            }
+
+            else -> {
+                "Kind '$kind' has no React Native mapping and renders as a labelled View."
+            }
         }
 
     /** Prop names that satisfy a kind's required content. */
@@ -260,17 +347,23 @@ internal object RnLosses {
         val losses = mutableListOf<String>()
         for (prop in node.props) {
             when (prop.name) {
-                "elevation" ->
+                "elevation" -> {
                     losses += "Elevation on ${node.id.value} maps to " +
                         "Android elevation plus iOS shadow props, which render differently."
-                "cornerRadius" ->
+                }
+
+                "cornerRadius" -> {
                     if (node.kind == "Text") {
                         losses += "cornerRadius on Text ${node.id.value} needs " +
                             "overflow hidden on a wrapping View in React Native."
                     }
-                "fontFamily" ->
+                }
+
+                "fontFamily" -> {
                     losses += "fontFamily on ${node.id.value} must be " +
                         "bundled and linked natively; it is not loaded by generated code."
+                }
+
                 "arrangement" -> {
                     val value = RnValue.textOrNull(prop.value)?.lowercase().orEmpty()
                     if (value.contains("space")) {
@@ -278,11 +371,13 @@ internal object RnLosses {
                             "free space only when the container has a fixed main-axis size."
                     }
                 }
-                "visible" ->
+
+                "visible" -> {
                     if (prop.value is MtValue.Binding) {
                         losses += "Bound visibility on ${node.id.value} unmounts the " +
                             "subtree instead of hiding it, losing local state."
                     }
+                }
             }
             if (prop.name !in knownProps) {
                 losses += "Prop '${prop.name}' on ${node.kind} ${node.id.value} " +

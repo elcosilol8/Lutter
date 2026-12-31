@@ -58,6 +58,7 @@ public object MtSvgExporter {
                     out.append("\" fill-opacity=\"").append(opacity(command.color))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.StrokeRect -> {
                     out.append("<rect x=\"").append(n(command.rect.left))
                     out.append("\" y=\"").append(n(command.rect.top))
@@ -70,6 +71,7 @@ public object MtSvgExporter {
                     out.append("\" stroke-width=\"").append(n(command.strokeWidth))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.FillCircle -> {
                     out.append("<circle cx=\"").append(n(command.center.x))
                     out.append("\" cy=\"").append(n(command.center.y))
@@ -77,6 +79,7 @@ public object MtSvgExporter {
                     out.append("\" fill=\"").append(cssColor(command.color))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.StrokeCircle -> {
                     out.append("<circle cx=\"").append(n(command.center.x))
                     out.append("\" cy=\"").append(n(command.center.y))
@@ -85,6 +88,7 @@ public object MtSvgExporter {
                     out.append("\" stroke-width=\"").append(n(command.strokeWidth))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.Line -> {
                     out.append("<line x1=\"").append(n(command.from.x))
                     out.append("\" y1=\"").append(n(command.from.y))
@@ -94,6 +98,7 @@ public object MtSvgExporter {
                     out.append("\" stroke-width=\"").append(n(command.strokeWidth))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.DrawText -> {
                     out.append("<text x=\"").append(n(command.origin.x))
                     out.append("\" y=\"").append(n(command.origin.y))
@@ -103,6 +108,7 @@ public object MtSvgExporter {
                     out.append("\" fill=\"").append(cssColor(command.color))
                     out.append("\">").append(escapeXml(command.text)).append("</text>\n")
                 }
+
                 is MtPaintCommand.DrawImage -> {
                     out.append("<image href=\"").append(escapeXml(command.src))
                     out.append("\" x=\"").append(n(command.rect.left))
@@ -119,6 +125,7 @@ public object MtSvgExporter {
                     )
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.DrawIcon -> {
                     out.append("<g data-icon=\"").append(escapeXml(command.name))
                     out.append("\"><rect x=\"").append(n(command.rect.left))
@@ -128,6 +135,7 @@ public object MtSvgExporter {
                     out.append("\" fill=\"").append(cssColor(command.color))
                     out.append("\" fill-opacity=\"0.25\"/></g>\n")
                 }
+
                 is MtPaintCommand.Shadow -> {
                     out.append("<rect x=\"").append(n(command.rect.left))
                     out.append("\" y=\"").append(n(command.rect.top + command.elevation / 2.0))
@@ -139,6 +147,7 @@ public object MtSvgExporter {
                     out.append(formatMtNumberFixed(0.08 + command.elevation * 0.015, 3))
                     out.append("\"/>\n")
                 }
+
                 is MtPaintCommand.PushClip -> {
                     clipCounter++
                     val id = "clip" + clipCounter
@@ -151,27 +160,32 @@ public object MtSvgExporter {
                     out.append("\"/></clipPath>\n")
                     out.append("<g clip-path=\"url(#").append(id).append(")\">\n")
                 }
+
                 MtPaintCommand.PopClip -> {
                     if (clipStack.isNotEmpty()) {
                         clipStack.removeAt(clipStack.size - 1)
                         out.append("</g>\n")
                     }
                 }
+
                 is MtPaintCommand.PushOpacity -> {
                     opacityDepth++
                     out.append("<g opacity=\"")
                     out.append(formatMtNumberFixed(command.opacity, 3))
                     out.append("\">\n")
                 }
+
                 MtPaintCommand.PopOpacity -> {
                     if (opacityDepth > 0) {
                         opacityDepth--
                         out.append("</g>\n")
                     }
                 }
+
                 is MtPaintCommand.Arc -> {
                     out.append(arcPath(command))
                 }
+
                 is MtPaintCommand.Polyline -> {
                     out.append("<polyline points=\"")
                     out.append(

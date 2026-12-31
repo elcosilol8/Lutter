@@ -103,18 +103,34 @@ public data class KeyChord(
             val modifiers = mutableSetOf<KeyModifier>()
             for (part in parts.dropLast(1)) {
                 when (part.lowercase()) {
-                    "ctrl", "control" -> modifiers += KeyModifier.CONTROL
-                    "alt", "option" -> modifiers += KeyModifier.ALT
-                    "shift" -> modifiers += KeyModifier.SHIFT
-                    "cmd", "command", "meta", "super", "win" -> modifiers += KeyModifier.META
-                    "mod" ->
+                    "ctrl", "control" -> {
+                        modifiers += KeyModifier.CONTROL
+                    }
+
+                    "alt", "option" -> {
+                        modifiers += KeyModifier.ALT
+                    }
+
+                    "shift" -> {
+                        modifiers += KeyModifier.SHIFT
+                    }
+
+                    "cmd", "command", "meta", "super", "win" -> {
+                        modifiers += KeyModifier.META
+                    }
+
+                    "mod" -> {
                         modifiers +=
                             if (platform == ShortcutPlatform.MACOS) {
                                 KeyModifier.META
                             } else {
                                 KeyModifier.CONTROL
                             }
-                    else -> return null
+                    }
+
+                    else -> {
+                        return null
+                    }
                 }
             }
             val key = normalizeKey(parts.last())
@@ -254,19 +270,25 @@ public object ContextExpression {
         while (index < expression.length) {
             val ch = expression[index]
             when {
-                ch.isWhitespace() -> index++
+                ch.isWhitespace() -> {
+                    index++
+                }
+
                 expression.startsWith("&&", index) -> {
                     tokens += "&&"
                     index += 2
                 }
+
                 expression.startsWith("||", index) -> {
                     tokens += "||"
                     index += 2
                 }
+
                 ch == '!' || ch == '(' || ch == ')' -> {
                     tokens += ch.toString()
                     index++
                 }
+
                 ch.isLetterOrDigit() || ch == '_' -> {
                     val start = index
                     while (index < expression.length &&
@@ -276,7 +298,10 @@ public object ContextExpression {
                     }
                     tokens += expression.substring(start, index)
                 }
-                else -> index++
+
+                else -> {
+                    index++
+                }
             }
         }
         return tokens
@@ -318,6 +343,7 @@ public object ContextExpression {
                     val inner = parseUnary() ?: return null
                     !inner
                 }
+
                 "(" -> {
                     index++
                     val inner = parseOr() ?: return null
@@ -325,6 +351,7 @@ public object ContextExpression {
                     index++
                     inner
                 }
+
                 else -> {
                     val name = tokens[index]
                     if (name == "&&" || name == "||" || name == ")") return null
@@ -601,33 +628,49 @@ public object ReservedShortcuts {
     ): Boolean {
         val key = chord.normalizedKey
         return when (platform) {
-            ShortcutPlatform.MACOS ->
+            ShortcutPlatform.MACOS -> {
                 when {
                     KeyModifier.META in chord.modifiers && key in setOf("Q", "H", "M", "Tab", "Space") -> true
+
                     KeyModifier.META in chord.modifiers &&
                         KeyModifier.ALT in chord.modifiers &&
                         key == "Escape" -> true
+
                     else -> false
                 }
-            ShortcutPlatform.WINDOWS ->
+            }
+
+            ShortcutPlatform.WINDOWS -> {
                 when {
                     KeyModifier.META in chord.modifiers && key in setOf("L", "D", "E", "Tab") -> true
+
                     KeyModifier.CONTROL in chord.modifiers &&
                         KeyModifier.ALT in chord.modifiers &&
                         key == "Delete" -> true
+
                     KeyModifier.ALT in chord.modifiers && key == "Tab" -> true
+
                     KeyModifier.ALT in chord.modifiers && key == "F4" -> true
+
                     else -> false
                 }
-            ShortcutPlatform.LINUX ->
+            }
+
+            ShortcutPlatform.LINUX -> {
                 when {
                     KeyModifier.ALT in chord.modifiers && key == "Tab" -> true
+
                     KeyModifier.CONTROL in chord.modifiers &&
                         KeyModifier.ALT in chord.modifiers &&
                         key in setOf("Delete", "Backspace") -> true
+
                     else -> false
                 }
-            ShortcutPlatform.ANDROID -> false
+            }
+
+            ShortcutPlatform.ANDROID -> {
+                false
+            }
         }
     }
 
@@ -639,10 +682,17 @@ public object ReservedShortcuts {
         platform: ShortcutPlatform,
     ): String? =
         when {
-            isReserved(chord, platform) -> "reserved by the operating system"
-            chord.modifiers.isEmpty() && chord.normalizedKey.length == 1 ->
+            isReserved(chord, platform) -> {
+                "reserved by the operating system"
+            }
+
+            chord.modifiers.isEmpty() && chord.normalizedKey.length == 1 -> {
                 "single key bindings only work outside text editing"
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
 }
 

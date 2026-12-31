@@ -69,6 +69,7 @@ public object HtmlResources {
                             HtmlValues.argbToCss(parsed)
                     }
                 }
+
                 "dimension" -> {
                     val number =
                         resource.value
@@ -201,17 +202,26 @@ public object HtmlResources {
     /** Value of a resource as an IR value for substitution contexts. */
     public fun asValue(resource: MtResource): MtValue =
         when (resource.kind) {
-            "color" ->
+            "color" -> {
                 HtmlValues
                     .parseHexColor(resource.value)
                     ?.let { MtValue.Color(it) } ?: MtValue.Text(resource.value)
-            "bool" -> MtValue.Bool(resource.value.equals("true", ignoreCase = true))
-            "integer", "dimension" ->
+            }
+
+            "bool" -> {
+                MtValue.Bool(resource.value.equals("true", ignoreCase = true))
+            }
+
+            "integer", "dimension" -> {
                 resource.value
                     .trim()
                     .removeSuffix("dp")
                     .toDoubleOrNull()
                     ?.let { MtValue.Number(it) } ?: MtValue.Text(resource.value)
-            else -> MtValue.Text(resource.value)
+            }
+
+            else -> {
+                MtValue.Text(resource.value)
+            }
         }
 }

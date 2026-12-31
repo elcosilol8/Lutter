@@ -33,15 +33,25 @@ internal fun MtNode.numberPropOrNull(name: String): Double? =
  */
 internal fun MtNode.boolPropOrNull(name: String): Boolean? =
     when (val value = prop(name)) {
-        is MtValue.Bool -> value.value
-        is MtValue.Text ->
+        is MtValue.Bool -> {
+            value.value
+        }
+
+        is MtValue.Text -> {
             when (value.value.trim().lowercase()) {
                 "true" -> true
                 "false" -> false
                 else -> null
             }
-        is MtValue.Number -> value.value != 0.0
-        else -> null
+        }
+
+        is MtValue.Number -> {
+            value.value != 0.0
+        }
+
+        else -> {
+            null
+        }
     }
 
 /**
@@ -68,14 +78,24 @@ internal fun MtNode.bindingPath(name: String): String? = (prop(name) as? MtValue
  */
 internal fun MtNode.listProp(name: String): List<MtValue> =
     when (val value = prop(name)) {
-        is MtValue.ListValue -> value.items
-        is MtValue.Text ->
+        is MtValue.ListValue -> {
+            value.items
+        }
+
+        is MtValue.Text -> {
             value.value
                 .split(',')
                 .map { MtValue.Text(it.trim()) }
                 .filter { it.value.isNotEmpty() }
-        null -> emptyList()
-        else -> listOf(value)
+        }
+
+        null -> {
+            emptyList()
+        }
+
+        else -> {
+            listOf(value)
+        }
     }
 
 /**
@@ -137,15 +157,24 @@ public data class FlutterInsets(
      */
     public fun toDart(): String =
         when {
-            isZero -> "EdgeInsets.zero"
-            isUniform -> "EdgeInsets.all(${DartLiteral.number(left)})"
-            isSymmetric ->
+            isZero -> {
+                "EdgeInsets.zero"
+            }
+
+            isUniform -> {
+                "EdgeInsets.all(${DartLiteral.number(left)})"
+            }
+
+            isSymmetric -> {
                 "EdgeInsets.symmetric(horizontal: ${DartLiteral.number(left)}, " +
                     "vertical: ${DartLiteral.number(top)})"
-            else ->
+            }
+
+            else -> {
                 "EdgeInsets.only(left: ${DartLiteral.number(left)}, " +
                     "top: ${DartLiteral.number(top)}, right: ${DartLiteral.number(right)}, " +
                     "bottom: ${DartLiteral.number(bottom)})"
+            }
         }
 
     public companion object {
@@ -158,23 +187,37 @@ public data class FlutterInsets(
          */
         public fun parse(value: MtValue?): FlutterInsets? =
             when (value) {
-                is MtValue.Number -> FlutterInsets(value.value, value.value, value.value, value.value)
-                is MtValue.Text ->
+                is MtValue.Number -> {
+                    FlutterInsets(value.value, value.value, value.value, value.value)
+                }
+
+                is MtValue.Text -> {
                     value.value.trim().toDoubleOrNull()?.let {
                         FlutterInsets(it, it, it, it)
                     }
+                }
+
                 is MtValue.ListValue -> {
                     val numbers = value.items.map { (it as? MtValue.Number)?.value }
                     when {
-                        numbers.size == 1 && numbers[0] != null ->
+                        numbers.size == 1 && numbers[0] != null -> {
                             FlutterInsets(numbers[0]!!, numbers[0]!!, numbers[0]!!, numbers[0]!!)
-                        numbers.size == 2 && numbers.all { it != null } ->
+                        }
+
+                        numbers.size == 2 && numbers.all { it != null } -> {
                             FlutterInsets(numbers[0]!!, numbers[1]!!, numbers[0]!!, numbers[1]!!)
-                        numbers.size == 4 && numbers.all { it != null } ->
+                        }
+
+                        numbers.size == 4 && numbers.all { it != null } -> {
                             FlutterInsets(numbers[0]!!, numbers[1]!!, numbers[2]!!, numbers[3]!!)
-                        else -> null
+                        }
+
+                        else -> {
+                            null
+                        }
                     }
                 }
+
                 is MtValue.MapValue -> {
                     fun entry(key: String): Double? = (value.entries[key] as? MtValue.Number)?.value
                     val all = entry("all")
@@ -190,7 +233,10 @@ public data class FlutterInsets(
                         FlutterInsets(left ?: 0.0, top ?: 0.0, right ?: 0.0, bottom ?: 0.0)
                     }
                 }
-                else -> null
+
+                else -> {
+                    null
+                }
             }
     }
 }
@@ -224,14 +270,21 @@ public data class FlutterRadius(
      */
     public fun toDart(): String =
         when {
-            isZero -> "BorderRadius.zero"
-            isUniform -> "BorderRadius.circular(${DartLiteral.number(topLeft)})"
-            else ->
+            isZero -> {
+                "BorderRadius.zero"
+            }
+
+            isUniform -> {
+                "BorderRadius.circular(${DartLiteral.number(topLeft)})"
+            }
+
+            else -> {
                 "BorderRadius.only(" +
                     "topLeft: Radius.circular(${DartLiteral.number(topLeft)}), " +
                     "topRight: Radius.circular(${DartLiteral.number(topRight)}), " +
                     "bottomRight: Radius.circular(${DartLiteral.number(bottomRight)}), " +
                     "bottomLeft: Radius.circular(${DartLiteral.number(bottomLeft)}))"
+            }
         }
 
     public companion object {
@@ -240,11 +293,16 @@ public data class FlutterRadius(
          */
         public fun parse(value: MtValue?): FlutterRadius? =
             when (value) {
-                is MtValue.Number -> FlutterRadius(value.value, value.value, value.value, value.value)
-                is MtValue.Text ->
+                is MtValue.Number -> {
+                    FlutterRadius(value.value, value.value, value.value, value.value)
+                }
+
+                is MtValue.Text -> {
                     value.value.trim().toDoubleOrNull()?.let {
                         FlutterRadius(it, it, it, it)
                     }
+                }
+
                 is MtValue.ListValue -> {
                     val numbers = value.items.map { (it as? MtValue.Number)?.value }
                     if (numbers.size == 4 && numbers.all { it != null }) {
@@ -253,6 +311,7 @@ public data class FlutterRadius(
                         null
                     }
                 }
+
                 is MtValue.MapValue -> {
                     fun entry(vararg keys: String): Double? =
                         keys.firstNotNullOfOrNull { (value.entries[it] as? MtValue.Number)?.value }
@@ -267,7 +326,10 @@ public data class FlutterRadius(
                         FlutterRadius(tl ?: 0.0, tr ?: 0.0, br ?: 0.0, bl ?: 0.0)
                     }
                 }
-                else -> null
+
+                else -> {
+                    null
+                }
             }
     }
 }

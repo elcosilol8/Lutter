@@ -613,7 +613,10 @@ public object DeepStatsExtractor {
                     bindingRoots.add(DeepReferences.bindingRoot(path))
                 }
                 when (prop.value) {
-                    is MtValue.Color -> add("hardcodedColors")
+                    is MtValue.Color -> {
+                        add("hardcodedColors")
+                    }
+
                     is MtValue.Text -> {
                         if (prop.name == "text" ||
                             prop.name == "label" ||
@@ -624,6 +627,7 @@ public object DeepStatsExtractor {
                             raise("maxTextLength", (prop.value as MtValue.Text).value.length.toDouble())
                         }
                     }
+
                     is MtValue.Number -> {
                         val semantics = DeepPropSemantics.profile(prop.name)
                         if (semantics.unit == "dp" || semantics.unit == "sp") {
@@ -633,7 +637,10 @@ public object DeepStatsExtractor {
                             add("shadowNodes")
                         }
                     }
-                    else -> Unit
+
+                    else -> {
+                        Unit
+                    }
                 }
             }
             node.children.forEach { walk(it, depth + 1) }

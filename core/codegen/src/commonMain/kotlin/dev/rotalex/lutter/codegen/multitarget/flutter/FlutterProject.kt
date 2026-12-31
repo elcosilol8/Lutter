@@ -244,12 +244,14 @@ public object FlutterProject {
                 writer.line("import 'navigation/app_router.dart';")
                 writer.line("import 'navigation/app_routes.dart';")
             }
+
             FlutterNavigationStrategy.ROUTES_TABLE -> {
                 for (screen in context.document.screens) {
                     val path = context.screenPath(screen).removePrefix("lib/")
                     writer.line("import '$path';")
                 }
             }
+
             FlutterNavigationStrategy.NONE -> {
                 FlutterNavigation.entryScreen(context)?.let { screen ->
                     val path = context.screenPath(screen).removePrefix("lib/")
@@ -288,6 +290,7 @@ public object FlutterProject {
                         line("  initialRoute: AppRoutes.$constant,")
                         line("  onGenerateRoute: AppRouter.onGenerateRoute,")
                     }
+
                     FlutterNavigationStrategy.ROUTES_TABLE -> {
                         val initial = FlutterNavigation.initialRoute(context)
                         line("  initialRoute: ${DartLiteral.string(initial)},")
@@ -297,6 +300,7 @@ public object FlutterProject {
                         }
                         line("  },")
                     }
+
                     FlutterNavigationStrategy.NONE -> {
                         val entry = FlutterNavigation.entryScreen(context)
                         if (entry != null) {

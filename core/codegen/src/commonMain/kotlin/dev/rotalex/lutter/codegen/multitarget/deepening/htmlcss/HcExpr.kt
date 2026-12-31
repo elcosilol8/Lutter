@@ -9,13 +9,26 @@ public object HcExpr {
     /** JavaScript expression text for an IR expression tree. */
     public fun toJs(expr: MtExpr): String =
         when (expr) {
-            is MtExpr.Literal -> literal(expr.value)
-            is MtExpr.Reference -> reference(expr.path)
-            is MtExpr.Unary -> "(" + unaryOperator(expr.operator) + toJs(expr.operand) + ")"
-            is MtExpr.Binary ->
+            is MtExpr.Literal -> {
+                literal(expr.value)
+            }
+
+            is MtExpr.Reference -> {
+                reference(expr.path)
+            }
+
+            is MtExpr.Unary -> {
+                "(" + unaryOperator(expr.operator) + toJs(expr.operand) + ")"
+            }
+
+            is MtExpr.Binary -> {
                 "(" + toJs(expr.left) + " " + binaryOperator(expr.operator) +
                     " " + toJs(expr.right) + ")"
-            is MtExpr.Call -> call(expr.function, expr.arguments)
+            }
+
+            is MtExpr.Call -> {
+                call(expr.function, expr.arguments)
+            }
         }
 
     /** Parses and transpiles expression source, null when unparsable. */
@@ -27,19 +40,44 @@ public object HcExpr {
     /** JavaScript literal for an IR value. */
     public fun literal(value: MtValue): String =
         when (value) {
-            is MtValue.Text -> "'" + HcEscape.jsString(value.value) + "'"
-            is MtValue.Number -> HcValues.number(value.value)
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.Color -> "'" + HcValues.color(value.argb) + "'"
-            is MtValue.TokenRef -> "tokens['" + HcEscape.jsString(value.name) + "']"
-            is MtValue.Binding -> reference(value.path)
-            is MtValue.ListValue -> "[" + value.items.joinToString(", ") { literal(it) } + "]"
-            is MtValue.MapValue ->
+            is MtValue.Text -> {
+                "'" + HcEscape.jsString(value.value) + "'"
+            }
+
+            is MtValue.Number -> {
+                HcValues.number(value.value)
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.Color -> {
+                "'" + HcValues.color(value.argb) + "'"
+            }
+
+            is MtValue.TokenRef -> {
+                "tokens['" + HcEscape.jsString(value.name) + "']"
+            }
+
+            is MtValue.Binding -> {
+                reference(value.path)
+            }
+
+            is MtValue.ListValue -> {
+                "[" + value.items.joinToString(", ") { literal(it) } + "]"
+            }
+
+            is MtValue.MapValue -> {
                 "{" +
                     value.entries.entries.joinToString(", ") { (key, entry) ->
                         "'" + HcEscape.jsString(key) + "': " + literal(entry)
                     } + "}"
-            MtValue.Null -> "null"
+            }
+
+            MtValue.Null -> {
+                "null"
+            }
         }
 
     /** State access expression for a dotted binding path. */

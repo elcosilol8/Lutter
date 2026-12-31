@@ -140,11 +140,18 @@ public object SwKindTextField {
         val multiline = SwProps.bool(node, "multiline")
         val expression =
             when {
-                secure -> "SecureField(" + SwNames.stringLiteral(placeholder) + ", text: " + binding + ")"
-                multiline ->
+                secure -> {
+                    "SecureField(" + SwNames.stringLiteral(placeholder) + ", text: " + binding + ")"
+                }
+
+                multiline -> {
                     "TextField(" + SwNames.stringLiteral(placeholder) + ", text: " +
                         binding + ", axis: .vertical)"
-                else -> "TextField(" + SwNames.stringLiteral(placeholder) + ", text: " + binding + ")"
+                }
+
+                else -> {
+                    "TextField(" + SwNames.stringLiteral(placeholder) + ", text: " + binding + ")"
+                }
             }
         val field = SwRender.leaf(expression, ctx, indent, modifiers(node, ctx))
         val errorLines = SwListForm.fieldLines(node, ctx.indent(indent))

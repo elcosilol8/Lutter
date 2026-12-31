@@ -91,16 +91,34 @@ internal fun composeDefaultForType(
     ctx: ComposeEmitContext,
 ): String =
     when (composeCatalogKey(type)) {
-        "string", "text" -> "\"\""
-        "int", "integer", "long" -> "0"
-        "double", "float", "number" -> "0.0"
-        "boolean", "bool" -> "false"
+        "string", "text" -> {
+            "\"\""
+        }
+
+        "int", "integer", "long" -> {
+            "0"
+        }
+
+        "double", "float", "number" -> {
+            "0.0"
+        }
+
+        "boolean", "bool" -> {
+            "false"
+        }
+
         "color" -> {
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             "Color.Unspecified"
         }
-        "list", "collection" -> "emptyList()"
-        else -> "\"\""
+
+        "list", "collection" -> {
+            "emptyList()"
+        }
+
+        else -> {
+            "\"\""
+        }
     }
 
 /** Kotlin type for a component parameter declaration. */
@@ -109,27 +127,56 @@ internal fun composeParameterType(
     ctx: ComposeEmitContext,
 ): String =
     when (composeCatalogKey(param.type)) {
-        "string", "text" -> "String"
-        "int", "integer" -> "Int"
-        "long" -> "Long"
-        "double", "number" -> "Double"
-        "float" -> "Float"
-        "boolean", "bool" -> "Boolean"
+        "string", "text" -> {
+            "String"
+        }
+
+        "int", "integer" -> {
+            "Int"
+        }
+
+        "long" -> {
+            "Long"
+        }
+
+        "double", "number" -> {
+            "Double"
+        }
+
+        "float" -> {
+            "Float"
+        }
+
+        "boolean", "bool" -> {
+            "Boolean"
+        }
+
         "color" -> {
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             "Color"
         }
+
         "dp", "dimension" -> {
             ctx.imports.add("androidx.compose.ui.unit.Dp")
             "Dp"
         }
+
         "sp", "fontsize" -> {
             ctx.imports.add("androidx.compose.ui.unit.TextUnit")
             "TextUnit"
         }
-        "list", "collection" -> "List<String>"
-        "action", "callback", "function" -> "() -> Unit"
-        else -> param.type.ifBlank { "String" }
+
+        "list", "collection" -> {
+            "List<String>"
+        }
+
+        "action", "callback", "function" -> {
+            "() -> Unit"
+        }
+
+        else -> {
+            param.type.ifBlank { "String" }
+        }
     }
 
 /** Emits conditional children with an optional else branch. */

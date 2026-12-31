@@ -214,7 +214,10 @@ public object DartNames {
                     if (hump) flush()
                     current.append(ch)
                 }
-                else -> flush()
+
+                else -> {
+                    flush()
+                }
             }
         }
         flush()
@@ -298,12 +301,19 @@ public object DartNames {
             source.split('/').mapNotNull { segment ->
                 val trimmed = segment.trim()
                 when {
-                    trimmed.isEmpty() -> null
-                    trimmed.startsWith(":") -> ":" + identifier(trimmed.drop(1), "id")
-                    else ->
+                    trimmed.isEmpty() -> {
+                        null
+                    }
+
+                    trimmed.startsWith(":") -> {
+                        ":" + identifier(trimmed.drop(1), "id")
+                    }
+
+                    else -> {
                         words(trimmed)
                             .joinToString("-") { it.lowercase() }
                             .ifEmpty { null }
+                    }
                 }
             }
         if (segments.isEmpty()) return "/"

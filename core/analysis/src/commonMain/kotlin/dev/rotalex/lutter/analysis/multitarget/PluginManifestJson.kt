@@ -124,21 +124,33 @@ public class JsonParser(
 
     private fun parseValue(): JsonValue =
         when (val current = peek() ?: fail("unexpected end")) {
-            '{' -> parseObject()
-            '[' -> parseArray()
-            '"' -> JsonValue.Str(parseString())
+            '{' -> {
+                parseObject()
+            }
+
+            '[' -> {
+                parseArray()
+            }
+
+            '"' -> {
+                JsonValue.Str(parseString())
+            }
+
             't' -> {
                 expectWord("true")
                 JsonValue.Bool(true)
             }
+
             'f' -> {
                 expectWord("false")
                 JsonValue.Bool(false)
             }
+
             'n' -> {
                 expectWord("null")
                 JsonValue.Null
             }
+
             else -> {
                 if (current == '-' || current.isDigit()) parseNumber() else fail("unexpected character " + current)
             }
@@ -162,12 +174,18 @@ public class JsonParser(
             expect(':')
             entries[key] = parseValue()
             when (peek()) {
-                ',' -> position++
+                ',' -> {
+                    position++
+                }
+
                 '}' -> {
                     position++
                     return JsonValue.Obj(entries)
                 }
-                else -> fail("expected comma or closing brace")
+
+                else -> {
+                    fail("expected comma or closing brace")
+                }
             }
         }
     }
@@ -182,12 +200,18 @@ public class JsonParser(
         while (true) {
             items += parseValue()
             when (peek()) {
-                ',' -> position++
+                ',' -> {
+                    position++
+                }
+
                 ']' -> {
                     position++
                     return JsonValue.Arr(items)
                 }
-                else -> fail("expected comma or closing bracket")
+
+                else -> {
+                    fail("expected comma or closing bracket")
+                }
             }
         }
     }
@@ -199,20 +223,47 @@ public class JsonParser(
             val current = source[position]
             position++
             when (current) {
-                '"' -> return builder.toString()
+                '"' -> {
+                    return builder.toString()
+                }
+
                 '\\' -> {
                     if (position >= source.length) fail("unterminated escape")
                     val escaped = source[position]
                     position++
                     when (escaped) {
-                        '"' -> builder.append('"')
-                        '\\' -> builder.append('\\')
-                        '/' -> builder.append('/')
-                        'b' -> builder.append('\b')
-                        'f' -> builder.append('\u000C')
-                        'n' -> builder.append('\n')
-                        'r' -> builder.append('\r')
-                        't' -> builder.append('\t')
+                        '"' -> {
+                            builder.append('"')
+                        }
+
+                        '\\' -> {
+                            builder.append('\\')
+                        }
+
+                        '/' -> {
+                            builder.append('/')
+                        }
+
+                        'b' -> {
+                            builder.append('\b')
+                        }
+
+                        'f' -> {
+                            builder.append('\u000C')
+                        }
+
+                        'n' -> {
+                            builder.append('\n')
+                        }
+
+                        'r' -> {
+                            builder.append('\r')
+                        }
+
+                        't' -> {
+                            builder.append('\t')
+                        }
+
                         'u' -> {
                             if (position + 4 > source.length) fail("truncated unicode escape")
                             val hex = source.substring(position, position + 4)
@@ -220,10 +271,16 @@ public class JsonParser(
                             builder.append(code.toChar())
                             position += 4
                         }
-                        else -> fail("invalid escape")
+
+                        else -> {
+                            fail("invalid escape")
+                        }
                     }
                 }
-                else -> builder.append(current)
+
+                else -> {
+                    builder.append(current)
+                }
             }
         }
         fail("unterminated string")
@@ -256,12 +313,30 @@ public fun jsonEscape(text: String): String {
     val builder = StringBuilder()
     for (current in text) {
         when (current) {
-            '"' -> builder.append("\\\"")
-            '\\' -> builder.append("\\\\")
-            '\n' -> builder.append("\\n")
-            '\r' -> builder.append("\\r")
-            '\t' -> builder.append("\\t")
-            '\b' -> builder.append("\\b")
+            '"' -> {
+                builder.append("\\\"")
+            }
+
+            '\\' -> {
+                builder.append("\\\\")
+            }
+
+            '\n' -> {
+                builder.append("\\n")
+            }
+
+            '\r' -> {
+                builder.append("\\r")
+            }
+
+            '\t' -> {
+                builder.append("\\t")
+            }
+
+            '\b' -> {
+                builder.append("\\b")
+            }
+
             else -> {
                 if (current.code < 0x20) {
                     builder.append("\\u").append(current.code.toString(16).padStart(4, '0'))
@@ -297,6 +372,7 @@ public fun JsonValue.toJson(
                 }
             }
         }
+
         is JsonValue.Arr -> {
             if (items.isEmpty()) {
                 "[]"
@@ -308,10 +384,22 @@ public fun JsonValue.toJson(
                 items.joinToString(",", "[", "]") { it.toJson() }
             }
         }
-        is JsonValue.Str -> "\"" + jsonEscape(value) + "\""
-        is JsonValue.Num -> MtCanonical.canonicalNumber(value)
-        is JsonValue.Bool -> value.toString()
-        JsonValue.Null -> "null"
+
+        is JsonValue.Str -> {
+            "\"" + jsonEscape(value) + "\""
+        }
+
+        is JsonValue.Num -> {
+            MtCanonical.canonicalNumber(value)
+        }
+
+        is JsonValue.Bool -> {
+            value.toString()
+        }
+
+        JsonValue.Null -> {
+            "null"
+        }
     }
 
 /**

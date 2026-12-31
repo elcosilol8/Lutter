@@ -75,8 +75,16 @@ class DeepMcpRoutingScorerTest {
         assertEquals(3, DeepMcpRoutingScorer.top(3).size)
         assertTrue(DeepMcpRoutingScorer.top(0).isEmpty())
         assertTrue(DeepMcpRoutingScorer.rank(minScore = 101.0).isEmpty())
-        assertEquals(DeepMcpRoutingScorer.rank().first().candidate.id,
-            DeepMcpRoutingScorer.top(1).single().candidate.id)
+        assertEquals(
+            DeepMcpRoutingScorer
+                .rank()
+                .first()
+                .candidate.id,
+            DeepMcpRoutingScorer
+                .top(1)
+                .single()
+                .candidate.id,
+        )
     }
 
     /** Explanation names the candidate and weakest area. */
@@ -94,12 +102,18 @@ class DeepMcpRoutingScorerTest {
         val frontier = DeepMcpRoutingScorer.paretoFrontier()
         assertTrue(frontier.isNotEmpty())
         for (member in frontier) {
-            assertTrue(DeepMcpRoutingScorer.candidates.none { other ->
-                other.id != member.id && DeepMcpRoutingScorer.dominates(other, member)
-            })
+            assertTrue(
+                DeepMcpRoutingScorer.candidates.none { other ->
+                    other.id != member.id && DeepMcpRoutingScorer.dominates(other, member)
+                },
+            )
         }
-        assertFalse(DeepMcpRoutingScorer.dominates(DeepMcpRoutingScorer.candidates.first(),
-            DeepMcpRoutingScorer.candidates.first()))
+        assertFalse(
+            DeepMcpRoutingScorer.dominates(
+                DeepMcpRoutingScorer.candidates.first(),
+                DeepMcpRoutingScorer.candidates.first(),
+            ),
+        )
     }
 
     /** Comparison covers every criterion plus the score. */

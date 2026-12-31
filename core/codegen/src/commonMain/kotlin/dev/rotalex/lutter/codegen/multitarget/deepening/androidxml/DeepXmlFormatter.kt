@@ -91,10 +91,12 @@ internal class DeepXmlParser(
                     selfClosing = true
                     break
                 }
+
                 source[index] == '>' -> {
                     index += 1
                     break
                 }
+
                 else -> {
                     val name = readName()
                     if (name.isEmpty()) {
@@ -121,17 +123,23 @@ internal class DeepXmlParser(
                     skipUntil(">")
                     return DeepXmlElement(tag, attrs, children, text.toString().trim())
                 }
-                source.startsWith("<!--", index) -> skipUntil("-->")
+
+                source.startsWith("<!--", index) -> {
+                    skipUntil("-->")
+                }
+
                 source.startsWith("<![CDATA[", index) -> {
                     val end = source.indexOf("]]>", index)
                     val contentEnd = if (end < 0) source.length else end
                     text.append(source.substring(index + 9, contentEnd))
                     index = if (end < 0) source.length else end + 3
                 }
+
                 source[index] == '<' -> {
                     val child = parseElement()
                     if (child != null) children += child
                 }
+
                 else -> {
                     val next = source.indexOf('<', index)
                     val end = if (next < 0) source.length else next
@@ -189,11 +197,21 @@ public fun deepXmlRender(
         }
     val body =
         when {
-            childrenCode.isNotEmpty() && element.text.isNotEmpty() ->
+            childrenCode.isNotEmpty() && element.text.isNotEmpty() -> {
                 deepXmlEscapeText(element.text) + "\n" + childrenCode
-            childrenCode.isNotEmpty() -> childrenCode
-            element.text.isNotEmpty() -> deepXmlEscapeText(element.text)
-            else -> ""
+            }
+
+            childrenCode.isNotEmpty() -> {
+                childrenCode
+            }
+
+            element.text.isNotEmpty() -> {
+                deepXmlEscapeText(element.text)
+            }
+
+            else -> {
+                ""
+            }
         }
     if (body.isNotEmpty() && element.children.isEmpty() && '\n' !in body) {
         val attrs = deepXmlSortAttrs(element.attrs)

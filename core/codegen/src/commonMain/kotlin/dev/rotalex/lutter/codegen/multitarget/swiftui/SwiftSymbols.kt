@@ -172,8 +172,14 @@ public object SwiftSymbols {
                     if (index > 0 && out.isNotEmpty() && out.last() != '-') out.append('-')
                     out.append(ch.lowercaseChar())
                 }
-                ch == '_' || ch == ' ' -> out.append('-')
-                else -> out.append(ch.lowercaseChar())
+
+                ch == '_' || ch == ' ' -> {
+                    out.append('-')
+                }
+
+                else -> {
+                    out.append(ch.lowercaseChar())
+                }
             }
         }
         return out.toString()

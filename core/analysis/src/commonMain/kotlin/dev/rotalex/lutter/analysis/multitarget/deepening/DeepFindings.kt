@@ -623,11 +623,26 @@ public fun escapeJson(raw: String): String {
     val builder = StringBuilder(raw.length)
     for (ch in raw) {
         when (ch) {
-            '"' -> builder.append("\\\"")
-            '\\' -> builder.append("\\\\")
-            '\n' -> builder.append("\\n")
-            '\r' -> builder.append("\\r")
-            '\t' -> builder.append("\\t")
+            '"' -> {
+                builder.append("\\\"")
+            }
+
+            '\\' -> {
+                builder.append("\\\\")
+            }
+
+            '\n' -> {
+                builder.append("\\n")
+            }
+
+            '\r' -> {
+                builder.append("\\r")
+            }
+
+            '\t' -> {
+                builder.append("\\t")
+            }
+
             else -> {
                 if (ch.code < 0x20) {
                     builder.append("\\u")

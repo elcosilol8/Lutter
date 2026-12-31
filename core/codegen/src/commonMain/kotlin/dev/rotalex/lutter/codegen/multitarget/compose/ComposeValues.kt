@@ -16,21 +16,44 @@ internal fun composeValueExpr(
     ctx: ComposeEmitContext,
 ): String =
     when (value) {
-        is MtValue.Text -> composeKotlinStringLiteral(value.value)
-        is MtValue.Number -> composeFormatNumber(value.value)
-        is MtValue.Bool -> value.value.toString()
+        is MtValue.Text -> {
+            composeKotlinStringLiteral(value.value)
+        }
+
+        is MtValue.Number -> {
+            composeFormatNumber(value.value)
+        }
+
+        is MtValue.Bool -> {
+            value.value.toString()
+        }
+
         is MtValue.Color -> {
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             composeColorLiteral(value.argb)
         }
-        is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-        is MtValue.Binding -> composeBindingExpr(value.path, ctx)
-        is MtValue.ListValue -> value.items.joinToString(", ", "listOf(", ")") { composeValueExpr(it, ctx) }
-        is MtValue.MapValue ->
+
+        is MtValue.TokenRef -> {
+            composeTokenExpr(value.name, ctx)
+        }
+
+        is MtValue.Binding -> {
+            composeBindingExpr(value.path, ctx)
+        }
+
+        is MtValue.ListValue -> {
+            value.items.joinToString(", ", "listOf(", ")") { composeValueExpr(it, ctx) }
+        }
+
+        is MtValue.MapValue -> {
             value.entries.entries.joinToString(", ", "mapOf(", ")") { entry ->
                 composeKotlinStringLiteral(entry.key) + " to " + composeValueExpr(entry.value, ctx)
             }
-        MtValue.Null -> "null"
+        }
+
+        MtValue.Null -> {
+            "null"
+        }
     }
 
 /**
@@ -108,9 +131,18 @@ internal fun composeTextExpr(
                     composeKotlinStringLiteral(value.value)
                 }
             }
-            is MtValue.Number -> composeKotlinStringLiteral(composeFormatNumber(value.value))
-            is MtValue.Bool -> composeKotlinStringLiteral(value.value.toString())
-            else -> composeValueExpr(value, ctx) + ".toString()"
+
+            is MtValue.Number -> {
+                composeKotlinStringLiteral(composeFormatNumber(value.value))
+            }
+
+            is MtValue.Bool -> {
+                composeKotlinStringLiteral(value.value.toString())
+            }
+
+            else -> {
+                composeValueExpr(value, ctx) + ".toString()"
+            }
         }
     }
     return composeKotlinStringLiteral(default)
@@ -150,6 +182,7 @@ internal fun composeColorValueExpr(
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             composeColorLiteral(value.argb)
         }
+
         is MtValue.Text -> {
             val parsed = composeParseHexColor(value.value)
             if (parsed != null) {
@@ -159,8 +192,15 @@ internal fun composeColorValueExpr(
                 composeTokenExpr(value.value, ctx)
             }
         }
-        is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-        is MtValue.Binding -> composeBindingExpr(value.path, ctx)
+
+        is MtValue.TokenRef -> {
+            composeTokenExpr(value.name, ctx)
+        }
+
+        is MtValue.Binding -> {
+            composeBindingExpr(value.path, ctx)
+        }
+
         else -> {
             ctx.imports.add("androidx.compose.ui.graphics.Color")
             "Color.Unspecified"
@@ -190,6 +230,7 @@ internal fun composeDpValueExpr(
             ctx.imports.add("androidx.compose.ui.unit.dp")
             composeFormatNumber(value.value) + ".dp"
         }
+
         is MtValue.Text -> {
             val numeric =
                 value.value
@@ -203,8 +244,15 @@ internal fun composeDpValueExpr(
                 composeTokenExpr(value.value, ctx)
             }
         }
-        is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-        is MtValue.Binding -> composeBindingExpr(value.path, ctx)
+
+        is MtValue.TokenRef -> {
+            composeTokenExpr(value.name, ctx)
+        }
+
+        is MtValue.Binding -> {
+            composeBindingExpr(value.path, ctx)
+        }
+
         else -> {
             ctx.imports.add("androidx.compose.ui.unit.dp")
             "0.dp"
@@ -224,6 +272,7 @@ internal fun composeSpExpr(
                 ctx.imports.add("androidx.compose.ui.unit.sp")
                 composeFormatNumber(value.value) + ".sp"
             }
+
             is MtValue.Text -> {
                 val numeric =
                     value.value
@@ -237,9 +286,18 @@ internal fun composeSpExpr(
                     composeTokenExpr(value.value, ctx)
                 }
             }
-            is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-            is MtValue.Binding -> composeBindingExpr(value.path, ctx)
-            else -> composeValueExpr(value, ctx)
+
+            is MtValue.TokenRef -> {
+                composeTokenExpr(value.name, ctx)
+            }
+
+            is MtValue.Binding -> {
+                composeBindingExpr(value.path, ctx)
+            }
+
+            else -> {
+                composeValueExpr(value, ctx)
+            }
         }
     }
     return null
@@ -295,7 +353,7 @@ internal fun composeFontWeightExpr(
     val value = node.prop("fontWeight") ?: return null
     ctx.imports.add("androidx.compose.ui.text.font.FontWeight")
     return when (value) {
-        is MtValue.Number ->
+        is MtValue.Number -> {
             when {
                 value.value <= 150 -> "FontWeight.Thin"
                 value.value <= 250 -> "FontWeight.ExtraLight"
@@ -307,10 +365,23 @@ internal fun composeFontWeightExpr(
                 value.value <= 850 -> "FontWeight.ExtraBold"
                 else -> "FontWeight.Black"
             }
-        is MtValue.Text -> composeFontWeights[composeCatalogKey(value.value)] ?: "FontWeight.Normal"
-        is MtValue.Binding -> composeBindingExpr(value.path, ctx)
-        is MtValue.TokenRef -> composeTokenExpr(value.name, ctx)
-        else -> "FontWeight.Normal"
+        }
+
+        is MtValue.Text -> {
+            composeFontWeights[composeCatalogKey(value.value)] ?: "FontWeight.Normal"
+        }
+
+        is MtValue.Binding -> {
+            composeBindingExpr(value.path, ctx)
+        }
+
+        is MtValue.TokenRef -> {
+            composeTokenExpr(value.name, ctx)
+        }
+
+        else -> {
+            "FontWeight.Normal"
+        }
     }
 }
 

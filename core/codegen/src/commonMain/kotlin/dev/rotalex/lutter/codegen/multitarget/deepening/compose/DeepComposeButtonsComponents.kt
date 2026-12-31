@@ -128,14 +128,24 @@ public object ButtonDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.icon.isNotEmpty() && props.text.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.icon.isNotEmpty() && props.text.isNotEmpty() -> {
                     "Icon(" + deepIconExpression(props.icon) +
                         ", contentDescription = null)\nSpacer(Modifier.width(8.dp))\nText(" +
                         deepResolveTextExpression(props.text) +
                         ")"
-                props.icon.isNotEmpty() -> "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
-                else -> "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
+
+                props.icon.isNotEmpty() -> {
+                    "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
+                }
+
+                else -> {
+                    "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
             }
         val code = deepFormatCall("Button", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -340,14 +350,24 @@ public object OutlinedButtonDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.icon.isNotEmpty() && props.text.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.icon.isNotEmpty() && props.text.isNotEmpty() -> {
                     "Icon(" + deepIconExpression(props.icon) +
                         ", contentDescription = null)\nSpacer(Modifier.width(8.dp))\nText(" +
                         deepResolveTextExpression(props.text) +
                         ")"
-                props.icon.isNotEmpty() -> "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
-                else -> "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
+
+                props.icon.isNotEmpty() -> {
+                    "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
+                }
+
+                else -> {
+                    "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
             }
         val code = deepFormatCall("OutlinedButton", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -520,14 +540,24 @@ public object TextButtonDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.icon.isNotEmpty() && props.text.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.icon.isNotEmpty() && props.text.isNotEmpty() -> {
                     "Icon(" + deepIconExpression(props.icon) +
                         ", contentDescription = null)\nSpacer(Modifier.width(8.dp))\nText(" +
                         deepResolveTextExpression(props.text) +
                         ")"
-                props.icon.isNotEmpty() -> "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
-                else -> "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
+
+                props.icon.isNotEmpty() -> {
+                    "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
+                }
+
+                else -> {
+                    "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
             }
         val code = deepFormatCall("TextButton", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -699,14 +729,24 @@ public object ElevatedButtonDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.icon.isNotEmpty() && props.text.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.icon.isNotEmpty() && props.text.isNotEmpty() -> {
                     "Icon(" + deepIconExpression(props.icon) +
                         ", contentDescription = null)\nSpacer(Modifier.width(8.dp))\nText(" +
                         deepResolveTextExpression(props.text) +
                         ")"
-                props.icon.isNotEmpty() -> "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
-                else -> "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
+
+                props.icon.isNotEmpty() -> {
+                    "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
+                }
+
+                else -> {
+                    "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
             }
         val code = deepFormatCall("ElevatedButton", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool
@@ -890,14 +930,24 @@ public object FilledTonalButtonDeepEmitter {
         if (modifier.isNotEmpty()) args += "modifier = $modifier"
         val trailing =
             when {
-                props.content.isNotEmpty() -> props.content
-                props.icon.isNotEmpty() && props.text.isNotEmpty() ->
+                props.content.isNotEmpty() -> {
+                    props.content
+                }
+
+                props.icon.isNotEmpty() && props.text.isNotEmpty() -> {
                     "Icon(" + deepIconExpression(props.icon) +
                         ", contentDescription = null)\nSpacer(Modifier.width(8.dp))\nText(" +
                         deepResolveTextExpression(props.text) +
                         ")"
-                props.icon.isNotEmpty() -> "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
-                else -> "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
+
+                props.icon.isNotEmpty() -> {
+                    "Icon(" + deepIconExpression(props.icon) + ", contentDescription = null)"
+                }
+
+                else -> {
+                    "Text(" + deepResolveTextExpression(props.text) + ")"
+                }
             }
         val code = deepFormatCall("FilledTonalButton", args, trailing, options)
         val pool = requiredImports(props) + deepComposeImportPool

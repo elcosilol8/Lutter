@@ -67,10 +67,22 @@ public sealed interface DeepPredicate {
         override fun test(ctx: DeepNodeContext): Boolean {
             val actual = ctx.node.prop(name)
             return when (op) {
-                DeepCompareOp.EXISTS -> actual != null
-                DeepCompareOp.ABSENT -> actual == null
-                DeepCompareOp.EQ -> actual == value
-                DeepCompareOp.NEQ -> actual != value
+                DeepCompareOp.EXISTS -> {
+                    actual != null
+                }
+
+                DeepCompareOp.ABSENT -> {
+                    actual == null
+                }
+
+                DeepCompareOp.EQ -> {
+                    actual == value
+                }
+
+                DeepCompareOp.NEQ -> {
+                    actual != value
+                }
+
                 DeepCompareOp.LT, DeepCompareOp.LTE, DeepCompareOp.GT, DeepCompareOp.GTE -> {
                     val a = (actual as? MtValue.Number)?.value ?: return false
                     val b = (value as? MtValue.Number)?.value ?: return false
@@ -81,6 +93,7 @@ public sealed interface DeepPredicate {
                         else -> a >= b
                     }
                 }
+
                 DeepCompareOp.CONTAINS, DeepCompareOp.STARTS_WITH, DeepCompareOp.ENDS_WITH, DeepCompareOp.MATCHES -> {
                     val a = (actual as? MtValue.Text)?.value ?: return false
                     val b = (value as? MtValue.Text)?.value ?: return false
@@ -288,12 +301,16 @@ public object DeepQueryEngine {
                     index++
                     continue
                 }
+
                 '+' -> {
                     combinator = DeepCombinator.SIBLING
                     index++
                     continue
                 }
-                ',' -> throw DeepQueryParseException("Comma unions are not supported", index)
+
+                ',' -> {
+                    throw DeepQueryParseException("Comma unions are not supported", index)
+                }
             }
             val start = index
             val predicates = mutableListOf<DeepPredicate>()
@@ -378,16 +395,28 @@ public object DeepQueryEngine {
         offset: Int,
     ): DeepPredicate =
         when {
-            name == "leaf" -> DeepPredicate.IsLeaf
-            name == "root" -> DeepPredicate.IsRoot
-            name == "empty" -> DeepPredicate.ChildCountCompare(DeepCompareOp.EQ, 0)
+            name == "leaf" -> {
+                DeepPredicate.IsLeaf
+            }
+
+            name == "root" -> {
+                DeepPredicate.IsRoot
+            }
+
+            name == "empty" -> {
+                DeepPredicate.ChildCountCompare(DeepCompareOp.EQ, 0)
+            }
+
             name.startsWith("depth-") -> {
                 val number =
                     name.removePrefix("depth-").toIntOrNull()
                         ?: throw DeepQueryParseException("Bad depth pseudo class", offset)
                 DeepPredicate.DepthCompare(DeepCompareOp.EQ, number)
             }
-            else -> throw DeepQueryParseException("Unknown pseudo class :" + name, offset)
+
+            else -> {
+                throw DeepQueryParseException("Unknown pseudo class :" + name, offset)
+            }
         }
 
     private fun parseLiteral(raw: String): MtValue =
@@ -436,6 +465,7 @@ public object DeepQueryEngine {
                             },
                         )
                     }
+
                     DeepCombinator.DESCENDANT -> {
                         next.addAll(
                             all.filter {
@@ -444,6 +474,7 @@ public object DeepQueryEngine {
                             },
                         )
                     }
+
                     DeepCombinator.SIBLING -> {
                         val siblings = ctx.parent?.children ?: emptyList()
                         val following = siblings.drop(ctx.indexInParent + 1).firstOrNull()
@@ -453,6 +484,7 @@ public object DeepQueryEngine {
                                 ?.let { next.add(it) }
                         }
                     }
+
                     DeepCombinator.SELF -> {
                         if (step.predicate.test(ctx)) next.add(ctx)
                     }

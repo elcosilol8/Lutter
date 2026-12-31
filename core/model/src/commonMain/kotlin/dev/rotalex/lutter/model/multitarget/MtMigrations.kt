@@ -184,44 +184,59 @@ public object MtMigrations {
 
     private fun migrateLegacyValue(json: MtJson): MtJson =
         when (json) {
-            is MtJson.Str ->
+            is MtJson.Str -> {
                 when {
-                    MtColors.parseHex(json.value) != null ->
+                    MtColors.parseHex(json.value) != null -> {
                         MtJsonBuilder.obj(
                             "type" to MtJson.Str("color"),
                             "value" to MtJson.Str(MtColors.toHex(MtColors.parseHex(json.value)!!)),
                         )
-                    json.value.startsWith("{") && json.value.endsWith("}") ->
+                    }
+
+                    json.value.startsWith("{") && json.value.endsWith("}") -> {
                         MtJsonBuilder.obj(
                             "type" to MtJson.Str("token"),
                             "value" to MtJson.Str(json.value.substring(1, json.value.length - 1)),
                         )
-                    json.value.startsWith("$" + "{") && json.value.endsWith("}") ->
+                    }
+
+                    json.value.startsWith("$" + "{") && json.value.endsWith("}") -> {
                         MtJsonBuilder.obj(
                             "type" to MtJson.Str("binding"),
                             "value" to MtJson.Str(json.value.substring(2, json.value.length - 1)),
                         )
-                    else ->
+                    }
+
+                    else -> {
                         MtJsonBuilder.obj(
                             "type" to MtJson.Str("text"),
                             "value" to MtJson.Str(json.value),
                         )
+                    }
                 }
-            is MtJson.Num ->
+            }
+
+            is MtJson.Num -> {
                 MtJsonBuilder.obj(
                     "type" to MtJson.Str("number"),
                     "value" to json,
                 )
-            is MtJson.Bool ->
+            }
+
+            is MtJson.Bool -> {
                 MtJsonBuilder.obj(
                     "type" to MtJson.Str("bool"),
                     "value" to json,
                 )
-            is MtJson.Arr ->
+            }
+
+            is MtJson.Arr -> {
                 MtJsonBuilder.obj(
                     "type" to MtJson.Str("list"),
                     "value" to MtJson.Arr(json.items.map { migrateLegacyValue(it) }),
                 )
+            }
+
             is MtJson.Obj -> {
                 if (json.string("type") != null) {
                     json
@@ -232,7 +247,10 @@ public object MtMigrations {
                     )
                 }
             }
-            MtJson.Null -> MtJson.Obj(mapOf("type" to MtJson.Str("null")))
+
+            MtJson.Null -> {
+                MtJson.Obj(mapOf("type" to MtJson.Str("null")))
+            }
         }
 
     /**
@@ -330,9 +348,18 @@ public object MtMigrations {
                         value
                     }
                 }
-                is MtValue.ListValue -> MtValue.ListValue(value.items.map { fixValue(it) })
-                is MtValue.MapValue -> MtValue.MapValue(value.entries.mapValues { fixValue(it.value) })
-                else -> value
+
+                is MtValue.ListValue -> {
+                    MtValue.ListValue(value.items.map { fixValue(it) })
+                }
+
+                is MtValue.MapValue -> {
+                    MtValue.MapValue(value.entries.mapValues { fixValue(it.value) })
+                }
+
+                else -> {
+                    value
+                }
             }
 
         fun fixNode(node: MtNode): MtNode {

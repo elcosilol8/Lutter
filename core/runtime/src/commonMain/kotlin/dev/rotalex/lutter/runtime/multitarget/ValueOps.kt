@@ -62,15 +62,25 @@ public fun MtValue.asDouble(default: Double = 0.0): Double =
  */
 public fun MtValue.asBool(default: Boolean = false): Boolean =
     when (this) {
-        is MtValue.Bool -> value
-        is MtValue.Text ->
+        is MtValue.Bool -> {
+            value
+        }
+
+        is MtValue.Text -> {
             when (value.trim().lowercase()) {
                 "true", "yes", "1", "on" -> true
                 "false", "no", "0", "off", "" -> false
                 else -> default
             }
-        MtValue.Null -> default
-        else -> isTruthy()
+        }
+
+        MtValue.Null -> {
+            default
+        }
+
+        else -> {
+            isTruthy()
+        }
     }
 
 /**
@@ -256,18 +266,33 @@ public fun parseMtLiteral(raw: String): MtValue {
         return MtValue.Text(text.substring(1, text.length - 1))
     }
     return when (text.lowercase()) {
-        "true" -> MtValue.Bool(true)
-        "false" -> MtValue.Bool(false)
-        "null", "none" -> MtValue.Null
+        "true" -> {
+            MtValue.Bool(true)
+        }
+
+        "false" -> {
+            MtValue.Bool(false)
+        }
+
+        "null", "none" -> {
+            MtValue.Null
+        }
+
         else -> {
             val number = text.toDoubleOrNull()
             when {
-                number != null -> MtValue.Number(number)
+                number != null -> {
+                    MtValue.Number(number)
+                }
+
                 text.startsWith("#") && text.length in 4..9 -> {
                     val hex = text.substring(1).toLongOrNull(16)
                     if (hex == null) MtValue.Text(text) else MtValue.Color(normalizeArgb(hex, text.length - 1))
                 }
-                else -> MtValue.Text(text)
+
+                else -> {
+                    MtValue.Text(text)
+                }
             }
         }
     }
@@ -331,8 +356,14 @@ public fun normalizeArgb(
             val b = hex and 0xF
             0xFF000000L or (r * 17 shl 16) or (g * 17 shl 8) or (b * 17)
         }
-        6 -> 0xFF000000L or (hex and 0xFFFFFFL)
-        else -> hex and 0xFFFFFFFFL
+
+        6 -> {
+            0xFF000000L or (hex and 0xFFFFFFL)
+        }
+
+        else -> {
+            hex and 0xFFFFFFFFL
+        }
     }
 
 /**
@@ -365,7 +396,10 @@ public fun parseMtPath(path: String): List<MtPathSegment> {
     while (i < text.length) {
         val c = text[i]
         when {
-            c == '.' -> i++
+            c == '.' -> {
+                i++
+            }
+
             c == '[' -> {
                 val close = text.indexOf(']', i)
                 if (close < 0) {
@@ -381,19 +415,24 @@ public fun parseMtPath(path: String): List<MtPathSegment> {
                     i = close + 1
                 }
             }
+
             c.isLetter() || c == '_' || c == '$' -> {
                 var j = i
                 while (j < text.length && (text[j].isLetterOrDigit() || text[j] == '_' || text[j] == '$')) j++
                 segments += MtPathSegment.Key(text.substring(i, j))
                 i = j
             }
+
             c.isDigit() -> {
                 var j = i
                 while (j < text.length && text[j].isDigit()) j++
                 segments += MtPathSegment.Index(text.substring(i, j).toInt())
                 i = j
             }
-            else -> i++
+
+            else -> {
+                i++
+            }
         }
     }
     return segments
@@ -410,7 +449,10 @@ public fun renderMtPath(segments: List<MtPathSegment>): String {
                 if (out.isNotEmpty()) out.append('.')
                 out.append(segment.name)
             }
-            is MtPathSegment.Index -> out.append('[').append(segment.index).append(']')
+
+            is MtPathSegment.Index -> {
+                out.append('[').append(segment.index).append(']')
+            }
         }
     }
     return out.toString()
@@ -426,10 +468,13 @@ public fun MtValue.readPath(path: String): MtValue {
     for (segment in parseMtPath(path)) {
         current =
             when (segment) {
-                is MtPathSegment.Key ->
+                is MtPathSegment.Key -> {
                     when (val node = current) {
-                        is MtValue.MapValue -> node.entries[segment.name] ?: MtValue.Null
-                        is MtValue.ListValue ->
+                        is MtValue.MapValue -> {
+                            node.entries[segment.name] ?: MtValue.Null
+                        }
+
+                        is MtValue.ListValue -> {
                             when (segment.name) {
                                 "length", "size", "count" -> MtValue.Number(node.items.size.toDouble())
                                 "first" -> node.items.firstOrNull() ?: MtValue.Null
@@ -437,23 +482,39 @@ public fun MtValue.readPath(path: String): MtValue {
                                 "isEmpty" -> MtValue.Bool(node.items.isEmpty())
                                 else -> MtValue.Null
                             }
-                        is MtValue.Text ->
+                        }
+
+                        is MtValue.Text -> {
                             when (segment.name) {
                                 "length", "size" -> MtValue.Number(node.value.length.toDouble())
                                 "isEmpty" -> MtValue.Bool(node.value.isEmpty())
                                 else -> MtValue.Null
                             }
-                        else -> MtValue.Null
+                        }
+
+                        else -> {
+                            MtValue.Null
+                        }
                     }
-                is MtPathSegment.Index ->
+                }
+
+                is MtPathSegment.Index -> {
                     when (val node = current) {
-                        is MtValue.ListValue -> node.items.getOrNull(segment.index) ?: MtValue.Null
-                        is MtValue.Text ->
+                        is MtValue.ListValue -> {
+                            node.items.getOrNull(segment.index) ?: MtValue.Null
+                        }
+
+                        is MtValue.Text -> {
                             node.value
                                 .getOrNull(segment.index)
                                 ?.let { MtValue.Text(it.toString()) } ?: MtValue.Null
-                        else -> MtValue.Null
+                        }
+
+                        else -> {
+                            MtValue.Null
+                        }
                     }
+                }
             }
         if (current == MtValue.Null) return MtValue.Null
     }
@@ -490,6 +551,7 @@ private fun MtValue.writeSegments(
             entries[segment.name] = child.writeSegments(segments, depth + 1, value)
             MtValue.MapValue(entries)
         }
+
         is MtPathSegment.Index -> {
             val items = (this as? MtValue.ListValue)?.items?.toMutableList() ?: mutableListOf()
             while (items.size <= segment.index) items += MtValue.Null
@@ -528,6 +590,7 @@ private fun MtValue.removeSegments(
             }
             MtValue.MapValue(entries)
         }
+
         is MtPathSegment.Index -> {
             val items = (this as? MtValue.ListValue)?.items?.toMutableList() ?: return this
             if (segment.index !in items.indices) return this
@@ -558,15 +621,21 @@ public fun MtValue.deepCopy(): MtValue =
  */
 public fun MtValue.leafPaths(prefix: String = ""): List<String> =
     when (this) {
-        is MtValue.MapValue ->
+        is MtValue.MapValue -> {
             entries.flatMap { (key, value) ->
                 value.leafPaths(if (prefix.isEmpty()) key else prefix + "." + key)
             }
-        is MtValue.ListValue ->
+        }
+
+        is MtValue.ListValue -> {
             items.flatMapIndexed { index, value ->
                 value.leafPaths(prefix + "[" + index + "]")
             }
-        else -> listOf(prefix)
+        }
+
+        else -> {
+            listOf(prefix)
+        }
     }
 
 /**

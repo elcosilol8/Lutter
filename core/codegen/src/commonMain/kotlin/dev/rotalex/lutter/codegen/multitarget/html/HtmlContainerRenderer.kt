@@ -102,13 +102,20 @@ public object HtmlContainerRenderer {
                     attrs["href"] = ctx.hrefForRoute(route)
                     "a"
                 }
+
                 action.isNotEmpty() -> {
                     attrs["type"] = "button"
                     if (!HtmlValues.bool(node, "enabled", true)) attrs["disabled"] = null
                     "button"
                 }
-                HtmlValues.string(node, "label").isNotEmpty() -> "article"
-                else -> "section"
+
+                HtmlValues.string(node, "label").isNotEmpty() -> {
+                    "article"
+                }
+
+                else -> {
+                    "section"
+                }
             }
         val label = HtmlValues.string(node, "label")
         if (label.isNotEmpty() && tag in setOf("article", "section")) attrs["aria-label"] = label

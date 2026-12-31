@@ -197,9 +197,18 @@ public object DrwButtonEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "button" -> "'button'"
-                    "submit" -> "'submit'"
-                    "reset" -> "'reset'"
+                    "button" -> {
+                        "'button'"
+                    }
+
+                    "submit" -> {
+                        "'submit'"
+                    }
+
+                    "reset" -> {
+                        "'reset'"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1340,12 +1349,30 @@ public object DrwTextFieldEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "text" -> "'text'"
-                    "email" -> "'email'"
-                    "number" -> "'numeric'"
-                    "phone" -> "'tel'"
-                    "url" -> "'url'"
-                    "multiline" -> "'text'"
+                    "text" -> {
+                        "'text'"
+                    }
+
+                    "email" -> {
+                        "'email'"
+                    }
+
+                    "number" -> {
+                        "'numeric'"
+                    }
+
+                    "phone" -> {
+                        "'tel'"
+                    }
+
+                    "url" -> {
+                        "'url'"
+                    }
+
+                    "multiline" -> {
+                        "'text'"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -2012,9 +2039,18 @@ public object DrwFabEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "circle" -> "50%"
-                    "rounded" -> "16px"
-                    "square" -> "0"
+                    "circle" -> {
+                        "50%"
+                    }
+
+                    "rounded" -> {
+                        "16px"
+                    }
+
+                    "square" -> {
+                        "0"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -2039,9 +2075,18 @@ public object DrwFabEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "bottomend" -> "fixed"
-                    "bottomcenter" -> "fixed"
-                    "miniend" -> "fixed"
+                    "bottomend" -> {
+                        "fixed"
+                    }
+
+                    "bottomcenter" -> {
+                        "fixed"
+                    }
+
+                    "miniend" -> {
+                        "fixed"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

@@ -203,15 +203,22 @@ public class MtRuntime(
             val expanded = MtExpander.expand(screen.root, context, locals)
             resolved =
                 when (expanded.size) {
-                    0 -> MtResolvedNode(screen.root.id, "Column", sourceId = screen.root.id)
-                    1 -> expanded[0]
-                    else ->
+                    0 -> {
+                        MtResolvedNode(screen.root.id, "Column", sourceId = screen.root.id)
+                    }
+
+                    1 -> {
+                        expanded[0]
+                    }
+
+                    else -> {
                         MtResolvedNode(
                             screen.root.id,
                             "Column",
                             children = expanded,
                             sourceId = screen.root.id,
                         )
+                    }
                 }
             readPaths = context.readPaths.toSet()
             frameDiagnostics += context.diagnostics
@@ -377,12 +384,17 @@ public class MtRuntime(
                     performAction(it, node, mapOf("value" to MtValue.Bool(next)))
                 }
             }
+
             "Chip" -> {
                 if (binding.isNotEmpty()) {
                     state.set(binding, MtValue.Bool(!node.bool("selected")), "control")
                 }
             }
-            "Tabs", "BottomBar" -> Unit
+
+            "Tabs", "BottomBar" -> {
+                Unit
+            }
+
             "ListItem" -> {
                 if (binding.isNotEmpty()) {
                     state.set(binding, MtValue.Text(node.text("text")), "control")
@@ -406,10 +418,12 @@ public class MtRuntime(
                 dirty = true
                 activeFling = null
             }
+
             MtPointerPhase.Up, MtPointerPhase.Cancel -> {
                 interaction = interaction.copy(pressedId = null)
                 dirty = true
             }
+
             MtPointerPhase.Hover, MtPointerPhase.Enter -> {
                 val target =
                     MtEventDispatcher()
@@ -419,7 +433,10 @@ public class MtRuntime(
                     dirty = true
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         for (gesture in recognized) {
             when (gesture) {

@@ -113,7 +113,10 @@ public object HtmlTheme {
     ): HtmlTokenKind {
         val lower = name.lowercase()
         return when {
-            value is MtValue.Color -> HtmlTokenKind.COLOR
+            value is MtValue.Color -> {
+                HtmlTokenKind.COLOR
+            }
+
             lower.contains("color") ||
                 lower.contains("background") ||
                 lower.contains("surface") ||
@@ -121,21 +124,43 @@ public object HtmlTheme {
                 lower.contains("secondary") ||
                 lower.contains("tertiary") ||
                 lower.contains("error") ||
-                lower.contains("outline") -> HtmlTokenKind.COLOR
-            lower.contains("radius") || lower.contains("corner") -> HtmlTokenKind.RADIUS
-            lower.contains("font-family") || lower.contains("fontfamily") || lower.endsWith("family") ->
+                lower.contains("outline") -> {
+                HtmlTokenKind.COLOR
+            }
+
+            lower.contains("radius") || lower.contains("corner") -> {
+                HtmlTokenKind.RADIUS
+            }
+
+            lower.contains("font-family") || lower.contains("fontfamily") || lower.endsWith("family") -> {
                 HtmlTokenKind.FONT_FAMILY
-            lower.contains("weight") -> HtmlTokenKind.FONT_WEIGHT
-            lower.contains("shadow") || lower.contains("elevation") -> HtmlTokenKind.SHADOW
+            }
+
+            lower.contains("weight") -> {
+                HtmlTokenKind.FONT_WEIGHT
+            }
+
+            lower.contains("shadow") || lower.contains("elevation") -> {
+                HtmlTokenKind.SHADOW
+            }
+
             lower.contains("spacing") ||
                 lower.contains("size") ||
                 lower.contains("height") ||
                 lower.contains("width") ||
                 lower.contains("padding") ||
                 lower.contains("margin") ||
-                lower.contains("gap") -> HtmlTokenKind.LENGTH
-            value is MtValue.Number -> HtmlTokenKind.NUMBER
-            else -> HtmlTokenKind.TEXT
+                lower.contains("gap") -> {
+                HtmlTokenKind.LENGTH
+            }
+
+            value is MtValue.Number -> {
+                HtmlTokenKind.NUMBER
+            }
+
+            else -> {
+                HtmlTokenKind.TEXT
+            }
         }
     }
 
@@ -145,25 +170,42 @@ public object HtmlTheme {
         value: MtValue,
     ): String? =
         when (classify(name, value)) {
-            HtmlTokenKind.COLOR -> HtmlValues.colorCss(value)
-            HtmlTokenKind.LENGTH, HtmlTokenKind.RADIUS ->
+            HtmlTokenKind.COLOR -> {
+                HtmlValues.colorCss(value)
+            }
+
+            HtmlTokenKind.LENGTH, HtmlTokenKind.RADIUS -> {
                 HtmlValues.lengthCss(value)
                     ?: (value as? MtValue.Number)?.let { HtmlValues.px(it.value) }
-            HtmlTokenKind.FONT_WEIGHT ->
+            }
+
+            HtmlTokenKind.FONT_WEIGHT -> {
                 when (value) {
                     is MtValue.Number -> HtmlValues.formatNumber(value.value)
                     is MtValue.Text -> value.value.filter { it.isDigit() }.ifEmpty { null }
                     else -> null
                 }
-            HtmlTokenKind.SHADOW ->
+            }
+
+            HtmlTokenKind.SHADOW -> {
                 when (value) {
                     is MtValue.Number -> HtmlValues.elevationShadow(value.value)
                     is MtValue.Text -> sanitiseShadow(value.value)
                     else -> null
                 }
-            HtmlTokenKind.FONT_FAMILY -> (value as? MtValue.Text)?.value?.let { sanitiseFontFamily(it) }
-            HtmlTokenKind.NUMBER -> (value as? MtValue.Number)?.let { HtmlValues.formatNumber(it.value) }
-            HtmlTokenKind.TEXT -> (value as? MtValue.Text)?.value?.let { HtmlEscaping.cssString(it) }
+            }
+
+            HtmlTokenKind.FONT_FAMILY -> {
+                (value as? MtValue.Text)?.value?.let { sanitiseFontFamily(it) }
+            }
+
+            HtmlTokenKind.NUMBER -> {
+                (value as? MtValue.Number)?.let { HtmlValues.formatNumber(it.value) }
+            }
+
+            HtmlTokenKind.TEXT -> {
+                (value as? MtValue.Text)?.value?.let { HtmlEscaping.cssString(it) }
+            }
         }
 
     /** Rejects shadow text containing constructs that could break out of the declaration. */

@@ -118,9 +118,14 @@ public object RdActionPolicy {
                     primaryKept = true
                     action
                 }
-                action.role == RdActionRole.PRIMARY ->
+
+                action.role == RdActionRole.PRIMARY -> {
                     action.copy(role = RdActionRole.OVERFLOW)
-                else -> action
+                }
+
+                else -> {
+                    action
+                }
             }
         }
     }

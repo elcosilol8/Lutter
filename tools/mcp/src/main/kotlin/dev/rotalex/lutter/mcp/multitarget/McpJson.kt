@@ -12,19 +12,30 @@ package dev.rotalex.lutter.mcp.multitarget
  */
 public sealed interface McpJson {
     /** JSON object preserving insertion order of its entries. */
-    public data class Obj(val entries: Map<String, McpJson>) : McpJson
+    public data class Obj(
+        val entries: Map<String, McpJson>,
+    ) : McpJson
 
     /** JSON array. */
-    public data class Arr(val items: List<McpJson>) : McpJson
+    public data class Arr(
+        val items: List<McpJson>,
+    ) : McpJson
 
     /** JSON string. */
-    public data class Str(val value: String) : McpJson
+    public data class Str(
+        val value: String,
+    ) : McpJson
 
     /** JSON number with its original raw spelling. */
-    public data class Num(val value: Double, val raw: String) : McpJson
+    public data class Num(
+        val value: Double,
+        val raw: String,
+    ) : McpJson
 
     /** JSON boolean. */
-    public data class Bool(val value: Boolean) : McpJson
+    public data class Bool(
+        val value: Boolean,
+    ) : McpJson
 
     /** JSON null. */
     public data object Null : McpJson
@@ -51,11 +62,12 @@ public fun Long.toMcpJson(): McpJson = McpJson.Num(toDouble(), toString())
 /** Converts a double to JSON, rejecting non-finite values. */
 public fun Double.toMcpJson(): McpJson {
     require(isFinite()) { "JSON cannot represent non-finite number $this" }
-    val raw = if (this == toLong().toDouble() && kotlin.math.abs(this) < 1e15) {
-        toLong().toString()
-    } else {
-        toString()
-    }
+    val raw =
+        if (this == toLong().toDouble() && kotlin.math.abs(this) < 1e15) {
+            toLong().toString()
+        } else {
+            toString()
+        }
     return McpJson.Num(this, raw)
 }
 
@@ -96,14 +108,15 @@ public fun McpJson.asArrayOrEmpty(): List<McpJson> = (this as? McpJson.Arr)?.ite
 public fun McpJson.asObjectOrEmpty(): Map<String, McpJson> = (this as? McpJson.Obj)?.entries ?: emptyMap()
 
 /** Human readable JSON type name used in error messages. */
-public fun McpJson.typeName(): String = when (this) {
-    is McpJson.Obj -> "object"
-    is McpJson.Arr -> "array"
-    is McpJson.Str -> "string"
-    is McpJson.Num -> "number"
-    is McpJson.Bool -> "boolean"
-    McpJson.Null -> "null"
-}
+public fun McpJson.typeName(): String =
+    when (this) {
+        is McpJson.Obj -> "object"
+        is McpJson.Arr -> "array"
+        is McpJson.Str -> "string"
+        is McpJson.Num -> "number"
+        is McpJson.Bool -> "boolean"
+        McpJson.Null -> "null"
+    }
 
 /** Parse failure carrying the 1-based line and column of the offending character. */
 public class McpJsonException(
@@ -136,13 +149,16 @@ public object McpJsonParser {
     }
 
     /** Parses [text] or returns null instead of throwing. */
-    public fun parseOrNull(text: String): McpJson? = try {
-        parse(text)
-    } catch (error: McpJsonException) {
-        null
-    }
+    public fun parseOrNull(text: String): McpJson? =
+        try {
+            parse(text)
+        } catch (error: McpJsonException) {
+            null
+        }
 
-    private class Cursor(private val text: String) {
+    private class Cursor(
+        private val text: String,
+    ) {
         private var pos: Int = 0
 
         fun atEnd(): Boolean = pos >= text.length
@@ -188,7 +204,10 @@ public object McpJsonParser {
             }
         }
 
-        private fun readLiteral(word: String, value: McpJson): McpJson {
+        private fun readLiteral(
+            word: String,
+            value: McpJson,
+        ): McpJson {
             if (!text.startsWith(word, pos)) fail("Invalid literal, expected '$word'")
             pos += word.length
             return value
@@ -213,12 +232,18 @@ public object McpJsonParser {
                 entries[key] = readValue(depth + 1)
                 skipWhitespace()
                 when (peek()) {
-                    ',' -> pos++
+                    ',' -> {
+                        pos++
+                    }
+
                     '}' -> {
                         pos++
                         return McpJson.Obj(entries)
                     }
-                    else -> fail("Expected ',' or '}' in object")
+
+                    else -> {
+                        fail("Expected ',' or '}' in object")
+                    }
                 }
             }
         }
@@ -236,12 +261,18 @@ public object McpJsonParser {
                 items += readValue(depth + 1)
                 skipWhitespace()
                 when (peek()) {
-                    ',' -> pos++
+                    ',' -> {
+                        pos++
+                    }
+
                     ']' -> {
                         pos++
                         return McpJson.Arr(items)
                     }
-                    else -> fail("Expected ',' or ']' in array")
+
+                    else -> {
+                        fail("Expected ',' or ']' in array")
+                    }
                 }
             }
         }
@@ -340,13 +371,23 @@ public object McpJsonParser {
 /** Deterministic JSON writer with optional pretty printing and sorted keys. */
 public object McpJsonWriter {
     /** Writes [value]; [pretty] indents with two spaces, [sortKeys] sorts object keys. */
-    public fun write(value: McpJson, pretty: Boolean = false, sortKeys: Boolean = false): String {
+    public fun write(
+        value: McpJson,
+        pretty: Boolean = false,
+        sortKeys: Boolean = false,
+    ): String {
         val out = StringBuilder()
         writeValue(out, value, pretty, sortKeys, 0)
         return out.toString()
     }
 
-    private fun writeValue(out: StringBuilder, value: McpJson, pretty: Boolean, sortKeys: Boolean, depth: Int) {
+    private fun writeValue(
+        out: StringBuilder,
+        value: McpJson,
+        pretty: Boolean,
+        sortKeys: Boolean,
+        depth: Int,
+    ) {
         when (value) {
             is McpJson.Obj -> writeObject(out, value, pretty, sortKeys, depth)
             is McpJson.Arr -> writeArray(out, value, pretty, sortKeys, depth)
@@ -357,7 +398,13 @@ public object McpJsonWriter {
         }
     }
 
-    private fun writeObject(out: StringBuilder, value: McpJson.Obj, pretty: Boolean, sortKeys: Boolean, depth: Int) {
+    private fun writeObject(
+        out: StringBuilder,
+        value: McpJson.Obj,
+        pretty: Boolean,
+        sortKeys: Boolean,
+        depth: Int,
+    ) {
         if (value.entries.isEmpty()) {
             out.append("{}")
             return
@@ -382,7 +429,13 @@ public object McpJsonWriter {
         out.append('}')
     }
 
-    private fun writeArray(out: StringBuilder, value: McpJson.Arr, pretty: Boolean, sortKeys: Boolean, depth: Int) {
+    private fun writeArray(
+        out: StringBuilder,
+        value: McpJson.Arr,
+        pretty: Boolean,
+        sortKeys: Boolean,
+        depth: Int,
+    ) {
         if (value.items.isEmpty()) {
             out.append("[]")
             return
@@ -403,22 +456,49 @@ public object McpJsonWriter {
         out.append(']')
     }
 
-    private fun indent(out: StringBuilder, depth: Int) {
+    private fun indent(
+        out: StringBuilder,
+        depth: Int,
+    ) {
         repeat(depth * 2) { out.append(' ') }
     }
 
     /** Writes [value] as a quoted, escaped JSON string into [out]. */
-    public fun writeString(out: StringBuilder, value: String) {
+    public fun writeString(
+        out: StringBuilder,
+        value: String,
+    ) {
         out.append('"')
         for (char in value) {
             when (char) {
-                '"' -> out.append("\\\"")
-                '\\' -> out.append("\\\\")
-                '\b' -> out.append("\\b")
-                '\u000C' -> out.append("\\f")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
+                '"' -> {
+                    out.append("\\\"")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '\b' -> {
+                    out.append("\\b")
+                }
+
+                '\u000C' -> {
+                    out.append("\\f")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
                 else -> {
                     if (char < ' ') {
                         out.append("\\u")
@@ -441,22 +521,41 @@ public object McpJsonWriter {
 }
 
 /** Deep structural equality helper that treats numbers by value. */
-public fun McpJson.deepEquals(other: McpJson): Boolean = when {
-    this is McpJson.Obj && other is McpJson.Obj ->
-        entries.keys == other.entries.keys &&
-            entries.all { (key, value) -> value.deepEquals(other.entries.getValue(key)) }
-    this is McpJson.Arr && other is McpJson.Arr ->
-        items.size == other.items.size &&
-            items.zip(other.items).all { (left, right) -> left.deepEquals(right) }
-    this is McpJson.Num && other is McpJson.Num -> value == other.value
-    else -> this == other
-}
+public fun McpJson.deepEquals(other: McpJson): Boolean =
+    when {
+        this is McpJson.Obj && other is McpJson.Obj -> {
+            entries.keys == other.entries.keys &&
+                entries.all { (key, value) -> value.deepEquals(other.entries.getValue(key)) }
+        }
+
+        this is McpJson.Arr && other is McpJson.Arr -> {
+            items.size == other.items.size &&
+                items.zip(other.items).all { (left, right) -> left.deepEquals(right) }
+        }
+
+        this is McpJson.Num && other is McpJson.Num -> {
+            value == other.value
+        }
+
+        else -> {
+            this == other
+        }
+    }
 
 /** Returns a copy with object keys sorted recursively, for stable comparisons. */
-public fun McpJson.canonical(): McpJson = when (this) {
-    is McpJson.Obj -> McpJson.Obj(
-        entries.entries.sortedBy { it.key }.associate { (key, value) -> key to value.canonical() },
-    )
-    is McpJson.Arr -> McpJson.Arr(items.map { it.canonical() })
-    else -> this
-}
+public fun McpJson.canonical(): McpJson =
+    when (this) {
+        is McpJson.Obj -> {
+            McpJson.Obj(
+                entries.entries.sortedBy { it.key }.associate { (key, value) -> key to value.canonical() },
+            )
+        }
+
+        is McpJson.Arr -> {
+            McpJson.Arr(items.map { it.canonical() })
+        }
+
+        else -> {
+            this
+        }
+    }

@@ -101,10 +101,17 @@ public object MtHandles {
         val minForEdges = HANDLE_SCREEN_SIZE * 4
         return MtHandle.entries.filter { handle ->
             when {
-                handle.isCorner -> true
-                handle == MtHandle.NORTH || handle == MtHandle.SOUTH ->
+                handle.isCorner -> {
+                    true
+                }
+
+                handle == MtHandle.NORTH || handle == MtHandle.SOUTH -> {
                     screenWidth >= minForEdges
-                else -> screenHeight >= minForEdges
+                }
+
+                else -> {
+                    screenHeight >= minForEdges
+                }
             }
         }
     }

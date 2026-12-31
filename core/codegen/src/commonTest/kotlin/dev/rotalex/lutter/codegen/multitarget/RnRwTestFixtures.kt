@@ -191,7 +191,7 @@ internal object RnRwTestFixtures {
     /** One node of every kind with representative props. */
     fun everyKindNode(kind: String): MtNode =
         when (kind) {
-            "Column" ->
+            "Column" -> {
                 node(
                     "n-column",
                     "Column",
@@ -199,7 +199,9 @@ internal object RnRwTestFixtures {
                     num("gap", 12.0),
                     children = listOf(node("n-column-text", "Text", text("text", "Column body"))),
                 )
-            "Row" ->
+            }
+
+            "Row" -> {
                 node(
                     "n-row",
                     "Row",
@@ -207,7 +209,9 @@ internal object RnRwTestFixtures {
                     num("gap", 8.0),
                     children = listOf(node("n-row-text", "Text", text("text", "Row body"))),
                 )
-            "Box" ->
+            }
+
+            "Box" -> {
                 node(
                     "n-box",
                     "Box",
@@ -215,7 +219,9 @@ internal object RnRwTestFixtures {
                     num("height", 80.0),
                     children = listOf(node("n-box-text", "Text", text("text", "Box body"))),
                 )
-            "Text" ->
+            }
+
+            "Text" -> {
                 node(
                     "n-text",
                     "Text",
@@ -223,7 +229,9 @@ internal object RnRwTestFixtures {
                     num("fontSize", 18.0),
                     text("fontWeight", "semibold"),
                 )
-            "Button" ->
+            }
+
+            "Button" -> {
                 node(
                     "n-button",
                     "Button",
@@ -231,15 +239,22 @@ internal object RnRwTestFixtures {
                     text("onClick", "save"),
                     text("icon", "check"),
                 )
-            "Image" ->
+            }
+
+            "Image" -> {
                 node(
                     "n-image",
                     "Image",
                     text("src", "https://example.com/cat.png"),
                     text("contentDescription", "A cat"),
                 )
-            "Icon" -> node("n-icon", "Icon", text("icon", "favorite"), num("size", 28.0))
-            "TextField" ->
+            }
+
+            "Icon" -> {
+                node("n-icon", "Icon", text("icon", "favorite"), num("size", 28.0))
+            }
+
+            "TextField" -> {
                 node(
                     "n-field",
                     "TextField",
@@ -248,21 +263,27 @@ internal object RnRwTestFixtures {
                     text("keyboardType", "email"),
                     binding("value", "props.email"),
                 )
-            "Switch" ->
+            }
+
+            "Switch" -> {
                 node(
                     "n-switch",
                     "Switch",
                     text("label", "Notifications"),
                     bool("checked", true),
                 )
-            "Checkbox" ->
+            }
+
+            "Checkbox" -> {
                 node(
                     "n-checkbox",
                     "Checkbox",
                     text("label", "Accept terms"),
                     bool("checked", false),
                 )
-            "Slider" ->
+            }
+
+            "Slider" -> {
                 node(
                     "n-slider",
                     "Slider",
@@ -272,14 +293,18 @@ internal object RnRwTestFixtures {
                     num("value", 4.0),
                     num("step", 1.0),
                 )
-            "Card" ->
+            }
+
+            "Card" -> {
                 node(
                     "n-card",
                     "Card",
                     text("title", "Card title"),
                     children = listOf(node("n-card-text", "Text", text("text", "Card body"))),
                 )
-            "List" ->
+            }
+
+            "List" -> {
                 node(
                     "n-list",
                     "List",
@@ -289,7 +314,9 @@ internal object RnRwTestFixtures {
                             node("n-list-item-2", "ListItem", text("title", "Second")),
                         ),
                 )
-            "ListItem" ->
+            }
+
+            "ListItem" -> {
                 node(
                     "n-item",
                     "ListItem",
@@ -298,8 +325,13 @@ internal object RnRwTestFixtures {
                     text("icon", "mail"),
                     text("onClick", "openInbox"),
                 )
-            "TopBar" -> node("n-topbar", "TopBar", text("title", "Dashboard"))
-            "BottomBar" ->
+            }
+
+            "TopBar" -> {
+                node("n-topbar", "TopBar", text("title", "Dashboard"))
+            }
+
+            "BottomBar" -> {
                 node(
                     "n-bottombar",
                     "BottomBar",
@@ -309,7 +341,9 @@ internal object RnRwTestFixtures {
                             node("n-tab-search", "Text", text("text", "Search")),
                         ),
                 )
-            "Tabs" ->
+            }
+
+            "Tabs" -> {
                 node(
                     "n-tabs",
                     "Tabs",
@@ -333,14 +367,18 @@ internal object RnRwTestFixtures {
                             ),
                         ),
                 )
-            "Chip" ->
+            }
+
+            "Chip" -> {
                 node(
                     "n-chip",
                     "Chip",
                     text("label", "Filter"),
                     bool("selected", true),
                 )
-            "Fab" ->
+            }
+
+            "Fab" -> {
                 node(
                     "n-fab",
                     "Fab",
@@ -348,7 +386,9 @@ internal object RnRwTestFixtures {
                     text("contentDescription", "Create item"),
                     text("onClick", "create"),
                 )
-            "Dialog" ->
+            }
+
+            "Dialog" -> {
                 node(
                     "n-dialog",
                     "Dialog",
@@ -359,18 +399,34 @@ internal object RnRwTestFixtures {
                             node("n-dialog-text", "Text", text("text", "This cannot be undone.")),
                         ),
                 )
-            "Spacer" -> node("n-spacer", "Spacer", num("size", 24.0))
-            "Divider" -> node("n-divider", "Divider", num("thickness", 2.0))
-            "Progress" ->
+            }
+
+            "Spacer" -> {
+                node("n-spacer", "Spacer", num("size", 24.0))
+            }
+
+            "Divider" -> {
+                node("n-divider", "Divider", num("thickness", 2.0))
+            }
+
+            "Progress" -> {
                 node(
                     "n-progress",
                     "Progress",
                     num("value", 0.6),
                     text("contentDescription", "Upload progress"),
                 )
-            "Avatar" -> node("n-avatar", "Avatar", text("label", "Ada Lovelace"))
-            "Badge" -> node("n-badge", "Badge", text("text", "9"))
-            "Scaffold" ->
+            }
+
+            "Avatar" -> {
+                node("n-avatar", "Avatar", text("label", "Ada Lovelace"))
+            }
+
+            "Badge" -> {
+                node("n-badge", "Badge", text("text", "9"))
+            }
+
+            "Scaffold" -> {
                 node(
                     "n-scaffold",
                     "Scaffold",
@@ -392,14 +448,18 @@ internal object RnRwTestFixtures {
                             ),
                         ),
                 )
-            "Scroll" ->
+            }
+
+            "Scroll" -> {
                 node(
                     "n-scroll",
                     "Scroll",
                     num("gap", 10.0),
                     children = listOf(node("n-scroll-text", "Text", text("text", "Scrollable"))),
                 )
-            "Grid" ->
+            }
+
+            "Grid" -> {
                 node(
                     "n-grid",
                     "Grid",
@@ -412,7 +472,9 @@ internal object RnRwTestFixtures {
                             node("n-grid-3", "Text", text("text", "Three")),
                         ),
                 )
-            "ComponentInstance" ->
+            }
+
+            "ComponentInstance" -> {
                 node(
                     "n-instance",
                     "ComponentInstance",
@@ -420,7 +482,9 @@ internal object RnRwTestFixtures {
                     text("title", "Ada"),
                     num("count", 3.0),
                 )
-            "Conditional" ->
+            }
+
+            "Conditional" -> {
                 node(
                     "n-conditional",
                     "Conditional",
@@ -431,7 +495,9 @@ internal object RnRwTestFixtures {
                             node("n-cond-else", "Text", text("text", "No banner"), slot = "else"),
                         ),
                 )
-            "Repeat" ->
+            }
+
+            "Repeat" -> {
                 node(
                     "n-repeat",
                     "Repeat",
@@ -442,7 +508,11 @@ internal object RnRwTestFixtures {
                             node("n-repeat-text", "Text", binding("text", "item.title")),
                         ),
                 )
-            else -> node("n-unknown", kind)
+            }
+
+            else -> {
+                node("n-unknown", kind)
+            }
         }
 
     /** Document containing every kind under one column. */

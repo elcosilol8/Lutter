@@ -28,16 +28,32 @@ public fun ease(
 ): Double {
     val x = t.coerceIn(0.0, 1.0)
     return when (easing) {
-        ProtoEasing.LINEAR -> x
-        ProtoEasing.EASE_IN -> x * x * x
-        ProtoEasing.EASE_OUT -> 1.0 - (1.0 - x).pow(3)
-        ProtoEasing.EASE_IN_OUT -> if (x < 0.5) 4.0 * x * x * x else 1.0 - (-2.0 * x + 2.0).pow(3) / 2.0
+        ProtoEasing.LINEAR -> {
+            x
+        }
+
+        ProtoEasing.EASE_IN -> {
+            x * x * x
+        }
+
+        ProtoEasing.EASE_OUT -> {
+            1.0 - (1.0 - x).pow(3)
+        }
+
+        ProtoEasing.EASE_IN_OUT -> {
+            if (x < 0.5) 4.0 * x * x * x else 1.0 - (-2.0 * x + 2.0).pow(3) / 2.0
+        }
+
         ProtoEasing.EASE_OUT_BACK -> {
             val c1 = 1.70158
             val c3 = c1 + 1.0
             1.0 + c3 * (x - 1.0).pow(3) + c1 * (x - 1.0).pow(2)
         }
-        ProtoEasing.EASE_OUT_BOUNCE -> easeOutBounce(x)
+
+        ProtoEasing.EASE_OUT_BOUNCE -> {
+            easeOutBounce(x)
+        }
+
         ProtoEasing.EASE_OUT_ELASTIC -> {
             if (x == 0.0 || x == 1.0) {
                 x
@@ -45,7 +61,10 @@ public fun ease(
                 2.0.pow(-10.0 * x) * sin((x * 10.0 - 0.75) * (2.0 * PI / 3.0)) + 1.0
             }
         }
-        ProtoEasing.SPRING -> 1.0 - cos(x * PI * 2.5) * (1.0 - x) * (1.0 - x)
+
+        ProtoEasing.SPRING -> {
+            1.0 - cos(x * PI * 2.5) * (1.0 - x) * (1.0 - x)
+        }
     }
 }
 
@@ -53,15 +72,20 @@ private fun easeOutBounce(x: Double): Double {
     val n1 = 7.5625
     val d1 = 2.75
     return when {
-        x < 1.0 / d1 -> n1 * x * x
+        x < 1.0 / d1 -> {
+            n1 * x * x
+        }
+
         x < 2.0 / d1 -> {
             val y = x - 1.5 / d1
             n1 * y * y + 0.75
         }
+
         x < 2.5 / d1 -> {
             val y = x - 2.25 / d1
             n1 * y * y + 0.9375
         }
+
         else -> {
             val y = x - 2.625 / d1
             n1 * y * y + 0.984375
@@ -219,8 +243,11 @@ public fun frameFor(
 ): ProtoTransitionFrame {
     val remaining = 1.0 - eased
     return when (kind) {
-        ProtoTransitionKind.NONE -> settledFrame(progress)
-        ProtoTransitionKind.FADE ->
+        ProtoTransitionKind.NONE -> {
+            settledFrame(progress)
+        }
+
+        ProtoTransitionKind.FADE -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -235,7 +262,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.CROSS_FADE_THROUGH ->
+        }
+
+        ProtoTransitionKind.CROSS_FADE_THROUGH -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -250,7 +279,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.SLIDE_LEFT ->
+        }
+
+        ProtoTransitionKind.SLIDE_LEFT -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -265,7 +296,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.SLIDE_RIGHT ->
+        }
+
+        ProtoTransitionKind.SLIDE_RIGHT -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -280,7 +313,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.SLIDE_UP, ProtoTransitionKind.MODAL_SHEET ->
+        }
+
+        ProtoTransitionKind.SLIDE_UP, ProtoTransitionKind.MODAL_SHEET -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -295,7 +330,9 @@ public fun frameFor(
                 0.0,
                 0.4 * eased,
             )
-        ProtoTransitionKind.SLIDE_DOWN ->
+        }
+
+        ProtoTransitionKind.SLIDE_DOWN -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -310,7 +347,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.SCALE, ProtoTransitionKind.DIALOG ->
+        }
+
+        ProtoTransitionKind.SCALE, ProtoTransitionKind.DIALOG -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -325,7 +364,9 @@ public fun frameFor(
                 0.0,
                 0.45 * eased,
             )
-        ProtoTransitionKind.SHARED_ELEMENT ->
+        }
+
+        ProtoTransitionKind.SHARED_ELEMENT -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -340,7 +381,9 @@ public fun frameFor(
                 0.0,
                 0.0,
             )
-        ProtoTransitionKind.FLIP ->
+        }
+
+        ProtoTransitionKind.FLIP -> {
             ProtoTransitionFrame(
                 progress,
                 eased,
@@ -355,6 +398,7 @@ public fun frameFor(
                 180.0 * remaining,
                 0.0,
             )
+        }
     }
 }
 

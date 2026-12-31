@@ -230,12 +230,18 @@ public object CliJsonParser {
                 entries[key] = readValue(depth + 1)
                 skipWhitespace()
                 when (peek()) {
-                    ',' -> pos++
+                    ',' -> {
+                        pos++
+                    }
+
                     '}' -> {
                         pos++
                         return CliJson.Obj(entries)
                     }
-                    else -> fail("Expected ',' or '}' in object")
+
+                    else -> {
+                        fail("Expected ',' or '}' in object")
+                    }
                 }
             }
         }
@@ -253,12 +259,18 @@ public object CliJsonParser {
                 items += readValue(depth + 1)
                 skipWhitespace()
                 when (peek()) {
-                    ',' -> pos++
+                    ',' -> {
+                        pos++
+                    }
+
                     ']' -> {
                         pos++
                         return CliJson.Arr(items)
                     }
-                    else -> fail("Expected ',' or ']' in array")
+
+                    else -> {
+                        fail("Expected ',' or ']' in array")
+                    }
                 }
             }
         }
@@ -457,13 +469,34 @@ public object CliJsonWriter {
         out.append('"')
         for (char in value) {
             when (char) {
-                '"' -> out.append("\\\"")
-                '\\' -> out.append("\\\\")
-                '\b' -> out.append("\\b")
-                '\u000C' -> out.append("\\f")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
+                '"' -> {
+                    out.append("\\\"")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '\b' -> {
+                    out.append("\\b")
+                }
+
+                '\u000C' -> {
+                    out.append("\\f")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
                 else -> {
                     if (char < ' ') {
                         out.append("\\u")
@@ -488,23 +521,39 @@ public object CliJsonWriter {
 /** Deep structural equality helper that treats numbers by value. */
 public fun CliJson.deepEquals(other: CliJson): Boolean =
     when {
-        this is CliJson.Obj && other is CliJson.Obj ->
+        this is CliJson.Obj && other is CliJson.Obj -> {
             entries.keys == other.entries.keys &&
                 entries.all { (key, value) -> value.deepEquals(other.entries.getValue(key)) }
-        this is CliJson.Arr && other is CliJson.Arr ->
+        }
+
+        this is CliJson.Arr && other is CliJson.Arr -> {
             items.size == other.items.size &&
                 items.zip(other.items).all { (left, right) -> left.deepEquals(right) }
-        this is CliJson.Num && other is CliJson.Num -> value == other.value
-        else -> this == other
+        }
+
+        this is CliJson.Num && other is CliJson.Num -> {
+            value == other.value
+        }
+
+        else -> {
+            this == other
+        }
     }
 
 /** Returns a copy with object keys sorted recursively, for stable comparisons. */
 public fun CliJson.canonical(): CliJson =
     when (this) {
-        is CliJson.Obj ->
+        is CliJson.Obj -> {
             CliJson.Obj(
                 entries.entries.sortedBy { it.key }.associate { (key, value) -> key to value.canonical() },
             )
-        is CliJson.Arr -> CliJson.Arr(items.map { it.canonical() })
-        else -> this
+        }
+
+        is CliJson.Arr -> {
+            CliJson.Arr(items.map { it.canonical() })
+        }
+
+        else -> {
+            this
+        }
     }

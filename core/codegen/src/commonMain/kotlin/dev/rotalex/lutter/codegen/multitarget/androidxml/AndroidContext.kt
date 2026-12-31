@@ -61,8 +61,14 @@ internal class AndroidResourceCollector(
                 is MtValue.Color -> {
                     if (!androidIsDarkToken(name)) colors.putIfAbsent(resource, value.argb)
                 }
-                is MtValue.Number -> dimens.putIfAbsent(resource, value.value)
-                else -> Unit
+
+                is MtValue.Number -> {
+                    dimens.putIfAbsent(resource, value.value)
+                }
+
+                else -> {
+                    Unit
+                }
             }
         }
         for (resource in document.resources) {
@@ -72,8 +78,14 @@ internal class AndroidResourceCollector(
                     strings.putIfAbsent(name, resource.value)
                     stringNamesByValue.putIfAbsent(resource.value, name)
                 }
-                "image", "drawable" -> drawables.add(androidResourceName(resource.name, "image"))
-                "icon" -> icons.add(androidIconDrawableName(resource.name))
+
+                "image", "drawable" -> {
+                    drawables.add(androidResourceName(resource.name, "image"))
+                }
+
+                "icon" -> {
+                    icons.add(androidIconDrawableName(resource.name))
+                }
             }
         }
     }
@@ -212,27 +224,41 @@ internal class AndroidEmitContext(
 /** Returns a numeric property value, accepting numeric text as well. */
 internal fun MtNode.androidNumberProp(name: String): Double? =
     when (val value = prop(name)) {
-        is MtValue.Number -> value.value
-        is MtValue.Text ->
+        is MtValue.Number -> {
+            value.value
+        }
+
+        is MtValue.Text -> {
             value.value
                 .removeSuffix("dp")
                 .removeSuffix("sp")
                 .trim()
                 .toDoubleOrNull()
-        else -> null
+        }
+
+        else -> {
+            null
+        }
     }
 
 /** Returns a boolean property value, accepting boolean text as well. */
 internal fun MtNode.androidBoolProp(name: String): Boolean? =
     when (val value = prop(name)) {
-        is MtValue.Bool -> value.value
-        is MtValue.Text ->
+        is MtValue.Bool -> {
+            value.value
+        }
+
+        is MtValue.Text -> {
             when (value.value.lowercase()) {
                 "true", "yes", "1" -> true
                 "false", "no", "0" -> false
                 else -> null
             }
-        else -> null
+        }
+
+        else -> {
+            null
+        }
     }
 
 /** Returns the first present text property among the given names. */

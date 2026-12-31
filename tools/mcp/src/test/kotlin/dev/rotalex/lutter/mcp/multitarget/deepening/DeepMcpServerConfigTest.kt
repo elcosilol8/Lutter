@@ -12,8 +12,10 @@ class DeepMcpServerConfigTest {
     /** Key declarations and defaults are valid. */
     @Test
     fun declarationsValid() {
-        assertTrue(DeepMcpServerConfig.validateDeclarations().isEmpty(),
-            DeepMcpServerConfig.validateDeclarations().joinToString())
+        assertTrue(
+            DeepMcpServerConfig.validateDeclarations().isEmpty(),
+            DeepMcpServerConfig.validateDeclarations().joinToString(),
+        )
     }
 
     /** Configuration declares the expected number of keys. */

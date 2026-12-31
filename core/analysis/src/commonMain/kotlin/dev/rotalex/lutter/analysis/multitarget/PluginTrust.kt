@@ -198,6 +198,7 @@ public fun verifyPackage(
                     )
                 false
             }
+
             secret == null -> {
                 diagnostics +=
                     PluginDiagnostic(
@@ -208,7 +209,8 @@ public fun verifyPackage(
                     )
                 false
             }
-            else ->
+
+            else -> {
                 verifySignature(secret, pkg.signedPayload(), pkg.signature).also { valid ->
                     if (!valid) {
                         diagnostics +=
@@ -220,6 +222,7 @@ public fun verifyPackage(
                             )
                     }
                 }
+            }
         }
     val publisher = trustStore.publisher(pkg.manifest.publisher)
     if (publisher != null && publisher.keyId != pkg.signerKeyId) {

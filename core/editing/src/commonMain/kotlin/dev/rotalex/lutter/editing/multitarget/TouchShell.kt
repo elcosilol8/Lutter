@@ -455,22 +455,37 @@ public object GripLayout {
                 left += delta.x
                 top += delta.y
             }
-            GripKind.RESIZE_N -> top += delta.y
+
+            GripKind.RESIZE_N -> {
+                top += delta.y
+            }
+
             GripKind.RESIZE_NE -> {
                 right += delta.x
                 top += delta.y
             }
-            GripKind.RESIZE_E -> right += delta.x
+
+            GripKind.RESIZE_E -> {
+                right += delta.x
+            }
+
             GripKind.RESIZE_SE -> {
                 right += delta.x
                 bottom += delta.y
             }
-            GripKind.RESIZE_S -> bottom += delta.y
+
+            GripKind.RESIZE_S -> {
+                bottom += delta.y
+            }
+
             GripKind.RESIZE_SW -> {
                 left += delta.x
                 bottom += delta.y
             }
-            GripKind.RESIZE_W -> left += delta.x
+
+            GripKind.RESIZE_W -> {
+                left += delta.x
+            }
         }
         if (lockAspect && selection.height > 0f && kind in cornerKinds) {
             val aspect = selection.width / selection.height
@@ -534,23 +549,41 @@ public object GripLayout {
                 left = snapValue(left, step)
                 top = snapValue(top, step)
             }
-            GripKind.RESIZE_N -> top = snapValue(top, step)
+
+            GripKind.RESIZE_N -> {
+                top = snapValue(top, step)
+            }
+
             GripKind.RESIZE_NE -> {
                 right = snapValue(right, step)
                 top = snapValue(top, step)
             }
-            GripKind.RESIZE_E -> right = snapValue(right, step)
+
+            GripKind.RESIZE_E -> {
+                right = snapValue(right, step)
+            }
+
             GripKind.RESIZE_SE -> {
                 right = snapValue(right, step)
                 bottom = snapValue(bottom, step)
             }
-            GripKind.RESIZE_S -> bottom = snapValue(bottom, step)
+
+            GripKind.RESIZE_S -> {
+                bottom = snapValue(bottom, step)
+            }
+
             GripKind.RESIZE_SW -> {
                 left = snapValue(left, step)
                 bottom = snapValue(bottom, step)
             }
-            GripKind.RESIZE_W -> left = snapValue(left, step)
-            else -> Unit
+
+            GripKind.RESIZE_W -> {
+                left = snapValue(left, step)
+            }
+
+            else -> {
+                Unit
+            }
         }
         return TouchRect(left, top, right, bottom)
     }

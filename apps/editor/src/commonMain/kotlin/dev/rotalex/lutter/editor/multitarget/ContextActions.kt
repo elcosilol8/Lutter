@@ -636,36 +636,66 @@ public object MtContextActions {
             return "Selection is locked"
         }
         return when (action.requirement) {
-            MtActionRequirement.NONE, MtActionRequirement.CANVAS -> ""
-            MtActionRequirement.SINGLE ->
+            MtActionRequirement.NONE, MtActionRequirement.CANVAS -> {
+                ""
+            }
+
+            MtActionRequirement.SINGLE -> {
                 if (context.isSingle) "" else "Select exactly one node"
-            MtActionRequirement.MULTI ->
+            }
+
+            MtActionRequirement.MULTI -> {
                 if (context.isMulti) "" else "Select at least two nodes"
-            MtActionRequirement.ANY ->
+            }
+
+            MtActionRequirement.ANY -> {
                 if (context.hasSelection) "" else "Select a node first"
-            MtActionRequirement.CONTAINER ->
+            }
+
+            MtActionRequirement.CONTAINER -> {
                 when {
                     !context.isSingle -> "Select exactly one node"
                     !context.primaryIsContainer -> "Selected node is not a container"
                     else -> ""
                 }
-            MtActionRequirement.TEXT ->
+            }
+
+            MtActionRequirement.TEXT -> {
                 when {
-                    !context.isSingle -> "Select exactly one node"
+                    !context.isSingle -> {
+                        "Select exactly one node"
+                    }
+
                     !context.primaryHasText &&
-                        context.primaryKind !in MtActionContext.TEXT_KINDS ->
+                        context.primaryKind !in MtActionContext.TEXT_KINDS -> {
                         "Selected node has no text"
-                    else -> ""
+                    }
+
+                    else -> {
+                        ""
+                    }
                 }
-            MtActionRequirement.COMPONENT ->
+            }
+
+            MtActionRequirement.COMPONENT -> {
                 when {
-                    !context.isSingle -> "Select exactly one node"
-                    context.primaryKind != "ComponentInstance" ->
+                    !context.isSingle -> {
+                        "Select exactly one node"
+                    }
+
+                    context.primaryKind != "ComponentInstance" -> {
                         "Selected node is not a component instance"
-                    else -> ""
+                    }
+
+                    else -> {
+                        ""
+                    }
                 }
-            MtActionRequirement.TARGET ->
+            }
+
+            MtActionRequirement.TARGET -> {
                 if (context.enabledTargets.isNotEmpty()) "" else "Enable a target first"
+            }
         }
     }
 
@@ -715,12 +745,25 @@ public object MtContextActions {
         context: MtActionContext,
     ): Boolean =
         when (action.requirement) {
-            MtActionRequirement.MULTI -> context.isMulti
-            MtActionRequirement.TEXT ->
+            MtActionRequirement.MULTI -> {
+                context.isMulti
+            }
+
+            MtActionRequirement.TEXT -> {
                 context.primaryKind in MtActionContext.TEXT_KINDS || context.primaryHasText
-            MtActionRequirement.COMPONENT -> context.primaryKind == "ComponentInstance"
-            MtActionRequirement.CONTAINER -> context.primaryIsContainer
-            else -> true
+            }
+
+            MtActionRequirement.COMPONENT -> {
+                context.primaryKind == "ComponentInstance"
+            }
+
+            MtActionRequirement.CONTAINER -> {
+                context.primaryIsContainer
+            }
+
+            else -> {
+                true
+            }
         }
 
     /** Context menu for a right-click on empty canvas. */
@@ -760,7 +803,7 @@ public object MtContextActions {
     ): List<MtResolvedAction> {
         val ids =
             when {
-                context.isMulti ->
+                context.isMulti -> {
                     listOf(
                         "group",
                         "align-left",
@@ -769,7 +812,9 @@ public object MtContextActions {
                         "duplicate",
                         "delete",
                     )
-                context.isSingle && context.primaryIsContainer ->
+                }
+
+                context.isSingle && context.primaryIsContainer -> {
                     listOf(
                         "auto-layout",
                         "wrap-card",
@@ -778,7 +823,9 @@ public object MtContextActions {
                         "toggle-lock",
                         "delete",
                     )
-                context.isSingle && context.primaryKind in MtActionContext.TEXT_KINDS ->
+                }
+
+                context.isSingle && context.primaryKind in MtActionContext.TEXT_KINDS -> {
                     listOf(
                         "edit-text",
                         "extract-string",
@@ -787,7 +834,9 @@ public object MtContextActions {
                         "toggle-lock",
                         "delete",
                     )
-                context.isSingle ->
+                }
+
+                context.isSingle -> {
                     listOf(
                         "duplicate",
                         "wrap-column",
@@ -796,7 +845,11 @@ public object MtContextActions {
                         "toggle-lock",
                         "delete",
                     )
-                else -> listOf("paste", "select-all", "zoom-fit", "toggle-grid")
+                }
+
+                else -> {
+                    listOf("paste", "select-all", "zoom-fit", "toggle-grid")
+                }
             }
         return ids
             .mapNotNull { MtActionCatalog.byId(it) }

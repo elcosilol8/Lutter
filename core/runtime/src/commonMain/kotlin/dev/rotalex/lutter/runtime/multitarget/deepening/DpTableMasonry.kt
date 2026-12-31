@@ -134,6 +134,7 @@ public object DpTableSolver {
                     widths[i] -= (maxs[i] - mins[i]) * ratio
                 }
             }
+
             stretch && totalMax < available && totalMax > 0.0 -> {
                 val extra = available - totalMax
                 for (i in widths.indices) {

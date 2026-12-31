@@ -262,13 +262,23 @@ public class MtA11yBuilder(
                 val fraction = if (max > min) (value - min) / (max - min) else 0.0
                 formatMtNumber(kotlin.math.round(fraction * 100.0)) + "%"
             }
-            "TextField" -> node.text("value")
-            "Badge" -> node.text("text")
+
+            "TextField" -> {
+                node.text("value")
+            }
+
+            "Badge" -> {
+                node.text("text")
+            }
+
             "Tabs", "BottomBar" -> {
                 val selected = node.number("selectedIndex", 0.0).toInt()
                 "tab " + (selected + 1) + " of " + node.visibleChildren().size
             }
-            else -> ""
+
+            else -> {
+                ""
+            }
         }
 
     /**
@@ -288,7 +298,11 @@ public class MtA11yBuilder(
                 actions += MtA11yAction.Increment
                 actions += MtA11yAction.Decrement
             }
-            "TextField" -> actions += MtA11yAction.SetText
+
+            "TextField" -> {
+                actions += MtA11yAction.SetText
+            }
+
             "Scroll", "List", "Grid" -> {
                 if (placed.canScrollDown || placed.canScrollRight) {
                     actions += MtA11yAction.ScrollForward
@@ -297,7 +311,10 @@ public class MtA11yBuilder(
                     actions += MtA11yAction.ScrollBackward
                 }
             }
-            "Dialog" -> actions += MtA11yAction.Dismiss
+
+            "Dialog" -> {
+                actions += MtA11yAction.Dismiss
+            }
         }
         if (node.hasProp("expanded")) {
             actions += if (node.bool("expanded")) MtA11yAction.Collapse else MtA11yAction.Expand

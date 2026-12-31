@@ -212,20 +212,31 @@ public object MtFingerprints {
                         index++
                         0x10000 + ((first.code - 0xD800) shl 10) + (text[index].code - 0xDC00)
                     }
-                    first.isSurrogate() -> 0xFFFD
-                    else -> first.code
+
+                    first.isSurrogate() -> {
+                        0xFFFD
+                    }
+
+                    else -> {
+                        first.code
+                    }
                 }
             when {
-                codePoint < 0x80 -> out.add(codePoint.toByte())
+                codePoint < 0x80 -> {
+                    out.add(codePoint.toByte())
+                }
+
                 codePoint < 0x800 -> {
                     out.add((0xC0 or (codePoint shr 6)).toByte())
                     out.add((0x80 or (codePoint and 0x3F)).toByte())
                 }
+
                 codePoint < 0x10000 -> {
                     out.add((0xE0 or (codePoint shr 12)).toByte())
                     out.add((0x80 or ((codePoint shr 6) and 0x3F)).toByte())
                     out.add((0x80 or (codePoint and 0x3F)).toByte())
                 }
+
                 else -> {
                     out.add((0xF0 or (codePoint shr 18)).toByte())
                     out.add((0x80 or ((codePoint shr 12) and 0x3F)).toByte())
@@ -281,6 +292,7 @@ public object MtBundleFingerprints {
                         field(builder, "loss", loss)
                     }
                 }
+
                 is MtTargetOutcome.Failed -> {
                     field(builder, "status", "failed")
                     field(builder, "error", outcome.errorType + "|" + outcome.errorMessage)

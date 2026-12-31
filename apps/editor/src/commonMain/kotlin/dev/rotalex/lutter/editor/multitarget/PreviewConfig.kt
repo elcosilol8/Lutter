@@ -73,16 +73,29 @@ public data class MtPreviewConfig(
         if (!showSafeAreas) return MtInsets.ZERO
         val deviceClass = device?.deviceClass ?: MtDeviceClass.PHONE
         return when (deviceClass) {
-            MtDeviceClass.PHONE, MtDeviceClass.FOLDABLE ->
+            MtDeviceClass.PHONE, MtDeviceClass.FOLDABLE -> {
                 if (orientation == MtOrientation.PORTRAIT) {
                     MtInsets(top = 24.0, bottom = 16.0)
                 } else {
                     MtInsets(left = 24.0, right = 24.0, bottom = 12.0)
                 }
-            MtDeviceClass.TABLET -> MtInsets(top = 20.0, bottom = 12.0)
-            MtDeviceClass.WATCH -> MtInsets.all(8.0)
-            MtDeviceClass.TV -> MtInsets.all(24.0)
-            MtDeviceClass.DESKTOP, MtDeviceClass.WEB -> MtInsets.ZERO
+            }
+
+            MtDeviceClass.TABLET -> {
+                MtInsets(top = 20.0, bottom = 12.0)
+            }
+
+            MtDeviceClass.WATCH -> {
+                MtInsets.all(8.0)
+            }
+
+            MtDeviceClass.TV -> {
+                MtInsets.all(24.0)
+            }
+
+            MtDeviceClass.DESKTOP, MtDeviceClass.WEB -> {
+                MtInsets.ZERO
+            }
         }
     }
 

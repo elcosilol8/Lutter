@@ -38,11 +38,21 @@ public object EdAlignDistribute {
         canvas: EdRect?,
     ): EdRect? =
         when (reference) {
-            EdAlignReference.SELECTION_BOUNDS ->
+            EdAlignReference.SELECTION_BOUNDS -> {
                 EdRect.boundingBox(rects.values.toList())
-            EdAlignReference.CANVAS -> canvas ?: EdRect.boundingBox(rects.values.toList())
-            EdAlignReference.FIRST -> rects.values.firstOrNull()
-            EdAlignReference.LARGEST -> rects.values.maxByOrNull { it.area }
+            }
+
+            EdAlignReference.CANVAS -> {
+                canvas ?: EdRect.boundingBox(rects.values.toList())
+            }
+
+            EdAlignReference.FIRST -> {
+                rects.values.firstOrNull()
+            }
+
+            EdAlignReference.LARGEST -> {
+                rects.values.maxByOrNull { it.area }
+            }
         }
 
     /**
@@ -57,14 +67,29 @@ public object EdAlignDistribute {
         val frame = referenceRect(rects, reference, canvas) ?: return rects
         return rects.mapValues { (_, rect) ->
             when (align) {
-                EdAlign.LEFT -> rect.translated(frame.left - rect.left, 0.0)
-                EdAlign.CENTER_HORIZONTAL ->
+                EdAlign.LEFT -> {
+                    rect.translated(frame.left - rect.left, 0.0)
+                }
+
+                EdAlign.CENTER_HORIZONTAL -> {
                     rect.translated(frame.centerX - rect.centerX, 0.0)
-                EdAlign.RIGHT -> rect.translated(frame.right - rect.right, 0.0)
-                EdAlign.TOP -> rect.translated(0.0, frame.top - rect.top)
-                EdAlign.CENTER_VERTICAL ->
+                }
+
+                EdAlign.RIGHT -> {
+                    rect.translated(frame.right - rect.right, 0.0)
+                }
+
+                EdAlign.TOP -> {
+                    rect.translated(0.0, frame.top - rect.top)
+                }
+
+                EdAlign.CENTER_VERTICAL -> {
                     rect.translated(0.0, frame.centerY - rect.centerY)
-                EdAlign.BOTTOM -> rect.translated(0.0, frame.bottom - rect.bottom)
+                }
+
+                EdAlign.BOTTOM -> {
+                    rect.translated(0.0, frame.bottom - rect.bottom)
+                }
             }
         }
     }

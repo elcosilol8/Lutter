@@ -124,6 +124,7 @@ public class DpDragRecognizer(
                 tracker.add(sample)
                 if (isTerminal) state = DpGestureState.Possible
             }
+
             DpPointerPhase.Move -> {
                 val down = downSample ?: return
                 tracker.add(sample)
@@ -170,6 +171,7 @@ public class DpDragRecognizer(
                     }
                 lastPosition = sample.position
             }
+
             DpPointerPhase.Up -> {
                 tracker.add(sample)
                 velocity = tracker.velocity()
@@ -180,6 +182,7 @@ public class DpDragRecognizer(
                     transition(DpGestureState.Failed)
                 }
             }
+
             DpPointerPhase.Cancel -> {
                 downSample = null
                 transition(DpGestureState.Cancelled)
@@ -244,6 +247,7 @@ public class DpSwipeRecognizer(
                 if (drag.state == DpGestureState.Began) transition(DpGestureState.Began)
                 if (drag.state == DpGestureState.Changed) transition(DpGestureState.Changed)
             }
+
             DpPointerPhase.Up -> {
                 velocity = drag.velocity
                 val translation = drag.translation
@@ -263,8 +267,14 @@ public class DpSwipeRecognizer(
                     transition(DpGestureState.Failed)
                 }
             }
-            DpPointerPhase.Cancel -> transition(DpGestureState.Cancelled)
-            DpPointerPhase.Down -> Unit
+
+            DpPointerPhase.Cancel -> {
+                transition(DpGestureState.Cancelled)
+            }
+
+            DpPointerPhase.Down -> {
+                Unit
+            }
         }
     }
 
@@ -355,6 +365,7 @@ public class DpPinchRecognizer(
                     transition(DpGestureState.Failed)
                 }
             }
+
             DpPointerPhase.Move -> {
                 if (sample.pointerId !in pointers) return
                 pointers[sample.pointerId] = sample.position
@@ -382,6 +393,7 @@ public class DpPinchRecognizer(
                 lastSpan = span
                 lastAngle = angle
             }
+
             DpPointerPhase.Up -> {
                 pointers.remove(sample.pointerId)
                 if (pointers.size < 2 &&
@@ -392,6 +404,7 @@ public class DpPinchRecognizer(
                     transition(DpGestureState.Failed)
                 }
             }
+
             DpPointerPhase.Cancel -> {
                 pointers.clear()
                 transition(DpGestureState.Cancelled)

@@ -465,9 +465,18 @@ public object DfBottomBarEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "always" -> "NavigationDestinationLabelBehavior.alwaysShow"
-                    "selected" -> "NavigationDestinationLabelBehavior.onlyShowSelected"
-                    "never" -> "NavigationDestinationLabelBehavior.alwaysHide"
+                    "always" -> {
+                        "NavigationDestinationLabelBehavior.alwaysShow"
+                    }
+
+                    "selected" -> {
+                        "NavigationDestinationLabelBehavior.onlyShowSelected"
+                    }
+
+                    "never" -> {
+                        "NavigationDestinationLabelBehavior.alwaysHide"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

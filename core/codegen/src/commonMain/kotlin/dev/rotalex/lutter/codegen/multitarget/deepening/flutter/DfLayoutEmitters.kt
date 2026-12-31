@@ -104,11 +104,26 @@ public object DfColumnEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "CrossAxisAlignment.start"
-                    "center" -> "CrossAxisAlignment.center"
-                    "end" -> "CrossAxisAlignment.end"
-                    "stretch" -> "CrossAxisAlignment.stretch"
-                    "baseline" -> "CrossAxisAlignment.baseline"
+                    "start" -> {
+                        "CrossAxisAlignment.start"
+                    }
+
+                    "center" -> {
+                        "CrossAxisAlignment.center"
+                    }
+
+                    "end" -> {
+                        "CrossAxisAlignment.end"
+                    }
+
+                    "stretch" -> {
+                        "CrossAxisAlignment.stretch"
+                    }
+
+                    "baseline" -> {
+                        "CrossAxisAlignment.baseline"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -133,8 +148,14 @@ public object DfColumnEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "min" -> "MainAxisSize.min"
-                    "max" -> "MainAxisSize.max"
+                    "min" -> {
+                        "MainAxisSize.min"
+                    }
+
+                    "max" -> {
+                        "MainAxisSize.max"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -443,11 +464,26 @@ public object DfRowEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "CrossAxisAlignment.start"
-                    "center" -> "CrossAxisAlignment.center"
-                    "end" -> "CrossAxisAlignment.end"
-                    "stretch" -> "CrossAxisAlignment.stretch"
-                    "baseline" -> "CrossAxisAlignment.baseline"
+                    "start" -> {
+                        "CrossAxisAlignment.start"
+                    }
+
+                    "center" -> {
+                        "CrossAxisAlignment.center"
+                    }
+
+                    "end" -> {
+                        "CrossAxisAlignment.end"
+                    }
+
+                    "stretch" -> {
+                        "CrossAxisAlignment.stretch"
+                    }
+
+                    "baseline" -> {
+                        "CrossAxisAlignment.baseline"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -829,9 +865,18 @@ public object DfBoxEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "Clip.none"
-                    "hardedge" -> "Clip.hardEdge"
-                    "antialias" -> "Clip.antiAlias"
+                    "none" -> {
+                        "Clip.none"
+                    }
+
+                    "hardedge" -> {
+                        "Clip.hardEdge"
+                    }
+
+                    "antialias" -> {
+                        "Clip.antiAlias"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(
@@ -856,9 +901,18 @@ public object DfBoxEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "loose" -> "StackFit.loose"
-                    "expand" -> "StackFit.expand"
-                    "passthrough" -> "StackFit.passthrough"
+                    "loose" -> {
+                        "StackFit.loose"
+                    }
+
+                    "expand" -> {
+                        "StackFit.expand"
+                    }
+
+                    "passthrough" -> {
+                        "StackFit.passthrough"
+                    }
+
                     else -> {
                         losses +=
                             DfLoss(

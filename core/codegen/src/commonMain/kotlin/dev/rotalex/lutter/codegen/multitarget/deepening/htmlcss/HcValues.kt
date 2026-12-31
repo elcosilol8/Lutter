@@ -92,21 +92,49 @@ public object HcValues {
     /** Font weight keyword or numeric weight for a text value. */
     public fun fontWeight(raw: String): String =
         when (raw.trim().lowercase()) {
-            "thin" -> "100"
-            "extralight", "extraLight" -> "200"
-            "light" -> "300"
-            "normal", "regular", "" -> "400"
-            "medium" -> "500"
-            "semibold", "semiBold" -> "600"
-            "bold" -> "700"
-            "extrabold", "extraBold" -> "800"
-            "black" -> "900"
-            else ->
+            "thin" -> {
+                "100"
+            }
+
+            "extralight", "extraLight" -> {
+                "200"
+            }
+
+            "light" -> {
+                "300"
+            }
+
+            "normal", "regular", "" -> {
+                "400"
+            }
+
+            "medium" -> {
+                "500"
+            }
+
+            "semibold", "semiBold" -> {
+                "600"
+            }
+
+            "bold" -> {
+                "700"
+            }
+
+            "extrabold", "extraBold" -> {
+                "800"
+            }
+
+            "black" -> {
+                "900"
+            }
+
+            else -> {
                 raw
                     .trim()
                     .toIntOrNull()
                     ?.coerceIn(100, 900)
                     ?.toString() ?: "400"
+            }
         }
 
     /** Box shadow declaration for an elevation in density-independent pixels. */

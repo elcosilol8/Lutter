@@ -236,11 +236,21 @@ public object MtAssetVariants {
     /** Density buckets per target family. */
     public fun densitiesFor(target: MtTarget): List<Double> =
         when (target) {
-            MtTarget.ANDROID_XML, MtTarget.COMPOSE_MP, MtTarget.REACT_NATIVE ->
+            MtTarget.ANDROID_XML, MtTarget.COMPOSE_MP, MtTarget.REACT_NATIVE -> {
                 listOf(1.0, 1.5, 2.0, 3.0, 4.0)
-            MtTarget.SWIFTUI -> listOf(1.0, 2.0, 3.0)
-            MtTarget.FLUTTER -> listOf(1.0, 2.0, 3.0)
-            MtTarget.REACT_WEB, MtTarget.HTML_CSS -> listOf(1.0, 2.0)
+            }
+
+            MtTarget.SWIFTUI -> {
+                listOf(1.0, 2.0, 3.0)
+            }
+
+            MtTarget.FLUTTER -> {
+                listOf(1.0, 2.0, 3.0)
+            }
+
+            MtTarget.REACT_WEB, MtTarget.HTML_CSS -> {
+                listOf(1.0, 2.0)
+            }
         }
 
     /** Folder or suffix name for a density variant on a target. */
@@ -263,24 +273,30 @@ public object MtAssetVariants {
                     }
                 "drawable-" + bucket + "/" + stem + "." + extension
             }
-            MtTarget.FLUTTER ->
+
+            MtTarget.FLUTTER -> {
                 if (density == 1.0) {
                     baseName
                 } else {
                     mtFormatNumber(density) + "x/" + baseName
                 }
-            MtTarget.SWIFTUI, MtTarget.REACT_NATIVE ->
+            }
+
+            MtTarget.SWIFTUI, MtTarget.REACT_NATIVE -> {
                 if (density == 1.0) {
                     baseName
                 } else {
                     stem + "@" + mtFormatNumber(density) + "x." + extension
                 }
-            MtTarget.REACT_WEB, MtTarget.HTML_CSS ->
+            }
+
+            MtTarget.REACT_WEB, MtTarget.HTML_CSS -> {
                 if (density == 1.0) {
                     baseName
                 } else {
                     stem + "@" + mtFormatNumber(density) + "x." + extension
                 }
+            }
         }
     }
 

@@ -785,7 +785,7 @@ public object MtDoctor {
     ): MtDoctorCheck {
         val problems = config.problems()
         return when {
-            !fs.exists(configPath) ->
+            !fs.exists(configPath) -> {
                 MtDoctorCheck(
                     id = "config",
                     title = "Project configuration",
@@ -793,7 +793,9 @@ public object MtDoctor {
                     detail = "no ${MtProjectConfig.FILE_NAME} found, using defaults",
                     hint = "Run 'project init' to create one",
                 )
-            problems.isNotEmpty() ->
+            }
+
+            problems.isNotEmpty() -> {
                 MtDoctorCheck(
                     id = "config",
                     title = "Project configuration",
@@ -801,13 +803,16 @@ public object MtDoctor {
                     detail = problems.joinToString("; "),
                     hint = "Fix $configPath",
                 )
-            else ->
+            }
+
+            else -> {
                 MtDoctorCheck(
                     id = "config",
                     title = "Project configuration",
                     status = MtDoctorStatus.PASS,
                     detail = "$configPath (${config.name})",
                 )
+            }
         }
     }
 
@@ -913,7 +918,7 @@ public object MtDoctor {
                 MtValidationOptions(strict = config.strict),
             )
         return when {
-            report.errors > 0 ->
+            report.errors > 0 -> {
                 MtDoctorCheck(
                     id = "validation",
                     title = "Document validation",
@@ -921,7 +926,9 @@ public object MtDoctor {
                     detail = "${report.errors} error(s), ${report.warnings} warning(s)",
                     hint = "Run 'validate' for diagnostics",
                 )
-            report.warnings > 0 ->
+            }
+
+            report.warnings > 0 -> {
                 MtDoctorCheck(
                     id = "validation",
                     title = "Document validation",
@@ -929,13 +936,16 @@ public object MtDoctor {
                     detail = "${report.warnings} warning(s)",
                     hint = "Run 'validate' for diagnostics",
                 )
-            else ->
+            }
+
+            else -> {
                 MtDoctorCheck(
                     id = "validation",
                     title = "Document validation",
                     status = MtDoctorStatus.PASS,
                     detail = "no errors or warnings",
                 )
+            }
         }
     }
 
@@ -1137,8 +1147,11 @@ public object MtSchemas {
                     "props" to
                         cliJsonObj(
                             "type" to "object".toCliJson(),
-                            "description" to ("Prop values: scalars, or tagged color, token, binding, list and map " +
-                                "objects").toCliJson(),
+                            "description" to
+                                (
+                                    "Prop values: scalars, or tagged color, token, binding, list and map " +
+                                        "objects"
+                                ).toCliJson(),
                         ),
                     "children" to
                         cliJsonObj(
@@ -1291,14 +1304,18 @@ public object MtDocumentDiff {
         for ((name, value) in left.theme.tokens) {
             val other = right.theme.tokens[name]
             when {
-                other == null -> entries += MtDiffEntry("removed", "theme.tokens.$name", "token")
-                other != value ->
+                other == null -> {
+                    entries += MtDiffEntry("removed", "theme.tokens.$name", "token")
+                }
+
+                other != value -> {
                     entries +=
                         MtDiffEntry(
                             "changed",
                             "theme.tokens.$name",
                             "${describeValue(value)} -> ${describeValue(other)}",
                         )
+                }
             }
         }
         for (name in right.theme.tokens.keys) {
@@ -1348,20 +1365,23 @@ public object MtDocumentDiff {
         for (resource in left.resources) {
             val other = rightById[resource.id.value]
             when {
-                other == null ->
+                other == null -> {
                     entries +=
                         MtDiffEntry(
                             "removed",
                             "resources.${resource.id.value}",
                             "resource '${resource.name}'",
                         )
-                other != resource ->
+                }
+
+                other != resource -> {
                     entries +=
                         MtDiffEntry(
                             "changed",
                             "resources.${resource.id.value}",
                             "'${resource.value}' -> '${other.value}'",
                         )
+                }
             }
         }
         for (resource in right.resources) {
@@ -1394,20 +1414,23 @@ public object MtDocumentDiff {
         for (prop in left.props) {
             val other = rightProps[prop.name]
             when {
-                other == null ->
+                other == null -> {
                     entries +=
                         MtDiffEntry(
                             "removed",
                             "$path.props.${prop.name}",
                             describeValue(prop.value),
                         )
-                other.value != prop.value ->
+                }
+
+                other.value != prop.value -> {
                     entries +=
                         MtDiffEntry(
                             "changed",
                             "$path.props.${prop.name}",
                             "${describeValue(prop.value)} -> ${describeValue(other.value)}",
                         )
+                }
             }
         }
         for (prop in right.props) {

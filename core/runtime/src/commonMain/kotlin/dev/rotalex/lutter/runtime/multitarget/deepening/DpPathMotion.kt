@@ -285,10 +285,13 @@ public object DpPolygon {
             for (current in polygon) {
                 val currentInside = isInside(current)
                 when {
-                    currentInside && !previousInside ->
+                    currentInside && !previousInside -> {
                         output += intersect(previous, current)
-                    !currentInside && previousInside ->
+                    }
+
+                    !currentInside && previousInside -> {
                         output += intersect(previous, current)
+                    }
                 }
                 if (currentInside) output += current
                 previous = current

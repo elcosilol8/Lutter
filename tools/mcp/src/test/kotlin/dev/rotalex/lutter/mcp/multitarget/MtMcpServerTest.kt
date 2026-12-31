@@ -15,10 +15,11 @@ class McpProtocolTest {
     @Test
     fun initialize() {
         val server = testServer(initialize = false)
-        val envelope = server.call(
-            "initialize",
-            """{"protocolVersion":"2024-11-05","clientInfo":{"name":"agent","version":"2"}}""",
-        )
+        val envelope =
+            server.call(
+                "initialize",
+                """{"protocolVersion":"2024-11-05","clientInfo":{"name":"agent","version":"2"}}""",
+            )
         val result = envelope.field("result")!!
         assertEquals("2024-11-05", result.field("protocolVersion")?.asStringOrNull())
         assertNotNull(result.field("capabilities")?.field("tools"))
@@ -34,10 +35,11 @@ class McpProtocolTest {
     @Test
     fun initializeFallback() {
         val server = testServer(initialize = false)
-        val envelope = server.call(
-            "initialize",
-            """{"protocolVersion":"1999-01-01"}""",
-        )
+        val envelope =
+            server.call(
+                "initialize",
+                """{"protocolVersion":"1999-01-01"}""",
+            )
         assertEquals(
             "2025-03-26",
             envelope.field("result")?.field("protocolVersion")?.asStringOrNull(),
@@ -77,9 +79,10 @@ class McpProtocolTest {
     @Test
     fun invalidRequest() {
         val server = testServer()
-        val envelope = McpJsonParser.parse(
-            server.handle("""{"id":1,"method":"ping"}""")!!,
-        )
+        val envelope =
+            McpJsonParser.parse(
+                server.handle("""{"id":1,"method":"ping"}""")!!,
+            )
         assertEquals(
             McpErrorKind.INVALID_REQUEST.rpcCode,
             envelope.field("error")?.field("code")?.asIntOrNull(),
@@ -94,8 +97,12 @@ class McpProtocolTest {
         val error = envelope.field("error")!!
         assertEquals(McpErrorKind.METHOD_NOT_FOUND.rpcCode, error.field("code")?.asIntOrNull())
         assertTrue(
-            error.field("data")?.field("detail")?.field("knownMethods")
-                ?.asArrayOrEmpty()?.isNotEmpty() == true,
+            error
+                .field("data")
+                ?.field("detail")
+                ?.field("knownMethods")
+                ?.asArrayOrEmpty()
+                ?.isNotEmpty() == true,
         )
     }
 
@@ -120,13 +127,14 @@ class McpProtocolTest {
     @Test
     fun batch() {
         val server = testServer()
-        val response = server.handle(
-            """[
+        val response =
+            server.handle(
+                """[
               {"jsonrpc":"2.0","id":1,"method":"ping"},
               {"jsonrpc":"2.0","method":"notifications/initialized"},
               {"jsonrpc":"2.0","id":2,"method":"tools/list"}
             ]""",
-        )
+            )
         val parsed = McpJsonParser.parse(response!!)
         assertEquals(2, parsed.asArrayOrEmpty().size)
     }
@@ -165,9 +173,10 @@ class McpToolsTest {
         val result = server.call("tools/list").field("result")!!
         val tools = result.field("tools")?.asArrayOrEmpty() ?: emptyList()
         assertEquals(McpToolCatalog.all.size, tools.size)
-        val generate = tools.first {
-            it.field("name")?.asStringOrNull() == "generate_code"
-        }
+        val generate =
+            tools.first {
+                it.field("name")?.asStringOrNull() == "generate_code"
+            }
         val schema = generate.field("inputSchema")!!
         assertNotNull(schema.field("properties")?.field("target"))
         assertEquals(
@@ -191,10 +200,11 @@ class McpToolsTest {
     @Test
     fun validate() {
         val server = testServer()
-        val result = server.callTool(
-            "validate_document",
-            """{"document":"shop","target":"html-css"}""",
-        )
+        val result =
+            server.callTool(
+                "validate_document",
+                """{"document":"shop","target":"html-css"}""",
+            )
         assertEquals(true, result.field("valid")?.asBoolOrNull())
         assertEquals(0, result.field("summary")?.field("errors")?.asIntOrNull())
     }
@@ -203,22 +213,28 @@ class McpToolsTest {
     @Test
     fun generate() {
         val server = testServer()
-        val result = server.callTool(
-            "generate_code",
-            """{"document":"shop","target":"flutter"}""",
-        )
+        val result =
+            server.callTool(
+                "generate_code",
+                """{"document":"shop","target":"flutter"}""",
+            )
         val files = result.field("files")?.asArrayOrEmpty() ?: emptyList()
         assertEquals(1, files.size)
         assertEquals("home.out", files[0].field("path")?.asStringOrNull())
         assertTrue(files[0].field("content")?.asStringOrNull()!!.contains("flutter"))
         assertEquals(16, files[0].field("checksum")?.asStringOrNull()?.length)
         assertEquals(1, result.field("losses")?.asArrayOrEmpty()?.size)
-        val withoutContent = server.callTool(
-            "generate_code",
-            """{"document":"shop","target":"flutter","includeContent":false}""",
-        )
+        val withoutContent =
+            server.callTool(
+                "generate_code",
+                """{"document":"shop","target":"flutter","includeContent":false}""",
+            )
         assertNull(
-            withoutContent.field("files")?.asArrayOrEmpty()?.get(0)?.field("content"),
+            withoutContent
+                .field("files")
+                ?.asArrayOrEmpty()
+                ?.get(0)
+                ?.field("content"),
         )
     }
 
@@ -232,10 +248,11 @@ class McpToolsTest {
                 """{"document":"shop","target":"swiftui"}""",
             ),
         )
-        val result = server.callTool(
-            "generate_code",
-            """{"document":"shop","target":"swiftui"}""",
-        )
+        val result =
+            server.callTool(
+                "generate_code",
+                """{"document":"shop","target":"swiftui"}""",
+            )
         assertEquals(
             "backend-unavailable",
             result.field("error")?.field("kind")?.asStringOrNull(),
@@ -279,23 +296,30 @@ class McpToolsTest {
         val screens = server.callTool("list_screens", """{"document":"shop"}""")
         assertEquals(
             "/home",
-            screens.field("screens")?.asArrayOrEmpty()?.get(0)
-                ?.field("route")?.asStringOrNull(),
+            screens
+                .field("screens")
+                ?.asArrayOrEmpty()
+                ?.get(0)
+                ?.field("route")
+                ?.asStringOrNull(),
         )
-        val byKind = server.callTool(
-            "search_nodes",
-            """{"document":"shop","kind":"Button"}""",
-        )
+        val byKind =
+            server.callTool(
+                "search_nodes",
+                """{"document":"shop","kind":"Button"}""",
+            )
         assertEquals(1, byKind.field("total")?.asIntOrNull())
-        val byText = server.callTool(
-            "search_nodes",
-            """{"document":"shop","text":"welc"}""",
-        )
+        val byText =
+            server.callTool(
+                "search_nodes",
+                """{"document":"shop","text":"welc"}""",
+            )
         assertEquals(1, byText.field("total")?.asIntOrNull())
-        val byProp = server.callTool(
-            "search_nodes",
-            """{"document":"shop","prop":"padding"}""",
-        )
+        val byProp =
+            server.callTool(
+                "search_nodes",
+                """{"document":"shop","prop":"padding"}""",
+            )
         assertEquals(1, byProp.field("total")?.asIntOrNull())
         assertTrue(server.toolIsError("search_nodes", """{"document":"shop"}"""))
     }
@@ -305,14 +329,18 @@ class McpToolsTest {
     fun kindsAndDiagnostics() {
         val server = testServer()
         val kinds = server.callTool("list_kinds", """{"category":"input"}""")
-        val names = kinds.field("kinds")?.asArrayOrEmpty()
-            ?.mapNotNull { it.field("kind")?.asStringOrNull() } ?: emptyList()
+        val names =
+            kinds
+                .field("kinds")
+                ?.asArrayOrEmpty()
+                ?.mapNotNull { it.field("kind")?.asStringOrNull() } ?: emptyList()
         assertTrue("Slider" in names)
         assertFalse("Column" in names)
-        val explained = server.callTool(
-            "explain_diagnostic",
-            """{"code":"MT1003"}""",
-        )
+        val explained =
+            server.callTool(
+                "explain_diagnostic",
+                """{"code":"MT1003"}""",
+            )
         assertEquals("error", explained.field("severity")?.asStringOrNull())
         assertTrue(server.toolIsError("explain_diagnostic", """{"code":"MT9999"}"""))
     }
@@ -321,34 +349,38 @@ class McpToolsTest {
     @Test
     fun toolErrors() {
         val server = testServer()
-        val unknown = server.call(
-            "tools/call",
-            """{"name":"delete_everything","arguments":{}}""",
-        )
+        val unknown =
+            server.call(
+                "tools/call",
+                """{"name":"delete_everything","arguments":{}}""",
+            )
         assertEquals(
             McpErrorKind.TOOL_NOT_FOUND.rpcCode,
             unknown.field("error")?.field("code")?.asIntOrNull(),
         )
-        val missing = server.call(
-            "tools/call",
-            """{"name":"read_document","arguments":{}}""",
-        )
+        val missing =
+            server.call(
+                "tools/call",
+                """{"name":"read_document","arguments":{}}""",
+            )
         assertEquals(
             McpErrorKind.INVALID_PARAMS.rpcCode,
             missing.field("error")?.field("code")?.asIntOrNull(),
         )
-        val wrongType = server.call(
-            "tools/call",
-            """{"name":"read_document","arguments":{"document":42}}""",
-        )
+        val wrongType =
+            server.call(
+                "tools/call",
+                """{"name":"read_document","arguments":{"document":42}}""",
+            )
         assertEquals(
             McpErrorKind.INVALID_PARAMS.rpcCode,
             wrongType.field("error")?.field("code")?.asIntOrNull(),
         )
-        val unknownArg = server.call(
-            "tools/call",
-            """{"name":"read_document","arguments":{"document":"shop","banana":1}}""",
-        )
+        val unknownArg =
+            server.call(
+                "tools/call",
+                """{"name":"read_document","arguments":{"document":"shop","banana":1}}""",
+            )
         assertEquals(
             McpErrorKind.INVALID_PARAMS.rpcCode,
             unknownArg.field("error")?.field("code")?.asIntOrNull(),
@@ -372,16 +404,22 @@ class McpAllowlistTest {
     /** Tool allowlist hides and blocks non-listed tools. */
     @Test
     fun toolAllowlist() {
-        val server = testServer(
-            allowlist = McpAllowlist(allowedTools = setOf("list_documents")),
-        )
-        val tools = server.call("tools/list").field("result")
-            ?.field("tools")?.asArrayOrEmpty() ?: emptyList()
+        val server =
+            testServer(
+                allowlist = McpAllowlist(allowedTools = setOf("list_documents")),
+            )
+        val tools =
+            server
+                .call("tools/list")
+                .field("result")
+                ?.field("tools")
+                ?.asArrayOrEmpty() ?: emptyList()
         assertEquals(1, tools.size)
-        val blocked = server.call(
-            "tools/call",
-            """{"name":"generate_code","arguments":{"document":"shop","target":"flutter"}}""",
-        )
+        val blocked =
+            server.call(
+                "tools/call",
+                """{"name":"generate_code","arguments":{"document":"shop","target":"flutter"}}""",
+            )
         assertEquals(
             McpErrorKind.TOOL_NOT_FOUND.rpcCode,
             blocked.field("error")?.field("code")?.asIntOrNull(),
@@ -391,11 +429,13 @@ class McpAllowlistTest {
     /** Method allowlist blocks non-listed methods. */
     @Test
     fun methodAllowlist() {
-        val server = testServer(
-            allowlist = McpAllowlist(
-                allowedMethods = setOf("initialize", "ping", "tools/list"),
-            ),
-        )
+        val server =
+            testServer(
+                allowlist =
+                    McpAllowlist(
+                        allowedMethods = setOf("initialize", "ping", "tools/list"),
+                    ),
+            )
         val blocked = server.call("resources/list")
         assertEquals(
             McpErrorKind.METHOD_NOT_FOUND.rpcCode,
@@ -412,10 +452,11 @@ class McpAllowlistTest {
         assertFalse(allowlist.allowsPath("../secret.json"))
         assertFalse(allowlist.allowsPath("other/app.json"))
         val server = testServer(allowlist = allowlist)
-        val result = server.callTool(
-            "read_document",
-            """{"document":"../secret"}""",
-        )
+        val result =
+            server.callTool(
+                "read_document",
+                """{"document":"../secret"}""",
+            )
         assertEquals(
             "path-not-allowed",
             result.field("error")?.field("kind")?.asStringOrNull(),
@@ -426,9 +467,10 @@ class McpAllowlistTest {
     @Test
     fun requestLimit() {
         val server = testServer(allowlist = McpAllowlist(maxRequestChars = 10))
-        val envelope = McpJsonParser.parse(
-            server.handle("""{"jsonrpc":"2.0","id":1,"method":"ping"}""")!!,
-        )
+        val envelope =
+            McpJsonParser.parse(
+                server.handle("""{"jsonrpc":"2.0","id":1,"method":"ping"}""")!!,
+            )
         assertEquals(
             McpErrorKind.LIMIT_EXCEEDED.rpcCode,
             envelope.field("error")?.field("code")?.asIntOrNull(),
@@ -443,10 +485,11 @@ class McpAllowlistTest {
         assertEquals(1, first.field("documents")?.asArrayOrEmpty()?.size)
         val cursor = first.field("nextCursor")?.asStringOrNull()
         assertNotNull(cursor)
-        val second = server.callTool(
-            "list_documents",
-            """{"cursor":"$cursor"}""",
-        )
+        val second =
+            server.callTool(
+                "list_documents",
+                """{"cursor":"$cursor"}""",
+            )
         assertEquals(1, second.field("documents")?.asArrayOrEmpty()?.size)
         assertNull(second.field("nextCursor"))
         assertFailsWith<McpException> { McpCursor.decode("banana") }
@@ -460,18 +503,26 @@ class McpAllowlistTest {
         val resources = listed.field("resources")?.asArrayOrEmpty() ?: emptyList()
         assertEquals(2, resources.size)
         val uri = resources[0].field("uri")?.asStringOrNull()!!
-        val read = server.call(
-            "resources/read",
-            """{"uri":"$uri"}""",
-        ).field("result")!!
-        val text = read.field("contents")?.asArrayOrEmpty()?.get(0)
-            ?.field("text")?.asStringOrNull()
+        val read =
+            server
+                .call(
+                    "resources/read",
+                    """{"uri":"$uri"}""",
+                ).field("result")!!
+        val text =
+            read
+                .field("contents")
+                ?.asArrayOrEmpty()
+                ?.get(0)
+                ?.field("text")
+                ?.asStringOrNull()
         assertNotNull(text)
         assertTrue(text.contains("\"screens\""))
-        val missing = server.call(
-            "resources/read",
-            """{"uri":"lutter://documents/nope"}""",
-        )
+        val missing =
+            server.call(
+                "resources/read",
+                """{"uri":"lutter://documents/nope"}""",
+            )
         assertEquals(
             McpErrorKind.RESOURCE_NOT_FOUND.rpcCode,
             missing.field("error")?.field("code")?.asIntOrNull(),
@@ -489,18 +540,27 @@ class McpAllowlistTest {
         val server = testServer()
         val listed = server.call("prompts/list").field("result")!!
         assertEquals(3, listed.field("prompts")?.asArrayOrEmpty()?.size)
-        val got = server.call(
-            "prompts/get",
-            """{"name":"validate_and_generate","arguments":{"document":"shop","target":"flutter"}}""",
-        ).field("result")!!
-        val text = got.field("messages")?.asArrayOrEmpty()?.get(0)
-            ?.field("content")?.field("text")?.asStringOrNull()
+        val got =
+            server
+                .call(
+                    "prompts/get",
+                    """{"name":"validate_and_generate","arguments":{"document":"shop","target":"flutter"}}""",
+                ).field("result")!!
+        val text =
+            got
+                .field("messages")
+                ?.asArrayOrEmpty()
+                ?.get(0)
+                ?.field("content")
+                ?.field("text")
+                ?.asStringOrNull()
         assertTrue(text!!.contains("shop"))
         assertTrue(text.contains("flutter"))
-        val missing = server.call(
-            "prompts/get",
-            """{"name":"validate_and_generate","arguments":{}}""",
-        )
+        val missing =
+            server.call(
+                "prompts/get",
+                """{"name":"validate_and_generate","arguments":{}}""",
+            )
         assertEquals(
             McpErrorKind.INVALID_PARAMS.rpcCode,
             missing.field("error")?.field("code")?.asIntOrNull(),
@@ -511,20 +571,22 @@ class McpAllowlistTest {
     @Test
     fun stdioTransport() {
         val server = testServer(initialize = false)
-        val input = ArrayDeque(
-            listOf(
-                """{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}""",
-                "",
-                """{"jsonrpc":"2.0","method":"notifications/initialized"}""",
-                """{"jsonrpc":"2.0","id":2,"method":"ping"}""",
-            ),
-        )
+        val input =
+            ArrayDeque(
+                listOf(
+                    """{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}""",
+                    "",
+                    """{"jsonrpc":"2.0","method":"notifications/initialized"}""",
+                    """{"jsonrpc":"2.0","id":2,"method":"ping"}""",
+                ),
+            )
         val output = mutableListOf<String>()
-        val transport = McpStdioTransport(
-            server = server,
-            readLine = { input.removeFirstOrNull() },
-            writeLine = { output += it },
-        )
+        val transport =
+            McpStdioTransport(
+                server = server,
+                readLine = { input.removeFirstOrNull() },
+                writeLine = { output += it },
+            )
         assertEquals(3, transport.serve())
         assertEquals(2, output.size)
     }
@@ -532,8 +594,9 @@ class McpAllowlistTest {
     /** Framed transport reassembles split chunks. */
     @Test
     fun framedTransport() {
-        val framed = McpFramedTransport.frame("""{"jsonrpc":"2.0"}""") +
-            McpFramedTransport.frame("""{"jsonrpc":"2.0","id":1}""")
+        val framed =
+            McpFramedTransport.frame("""{"jsonrpc":"2.0"}""") +
+                McpFramedTransport.frame("""{"jsonrpc":"2.0","id":1}""")
         val transport = McpFramedTransport()
         val first = transport.feed(framed.substring(0, 10))
         assertTrue(first.isEmpty())
@@ -545,24 +608,32 @@ class McpAllowlistTest {
     /** Validator flags defect-injected documents. */
     @Test
     fun validatorDefects() {
-        val broken = sampleDocument().copy(
-            screens = listOf(
-                sampleDocument().screens[0].copy(
-                    root = sampleDocument().screens[0].root.copy(
-                        children = listOf(
-                            dev.rotalex.lutter.model.multitarget.MtNode(
-                                id = dev.rotalex.lutter.model.multitarget.MtId("x"),
-                                kind = "Banana",
-                            ),
-                            dev.rotalex.lutter.model.multitarget.MtNode(
-                                id = dev.rotalex.lutter.model.multitarget.MtId("x"),
-                                kind = "Button",
-                            ),
+        val broken =
+            sampleDocument().copy(
+                screens =
+                    listOf(
+                        sampleDocument().screens[0].copy(
+                            root =
+                                sampleDocument().screens[0].root.copy(
+                                    children =
+                                        listOf(
+                                            dev.rotalex.lutter.model.multitarget.MtNode(
+                                                id =
+                                                    dev.rotalex.lutter.model.multitarget
+                                                        .MtId("x"),
+                                                kind = "Banana",
+                                            ),
+                                            dev.rotalex.lutter.model.multitarget.MtNode(
+                                                id =
+                                                    dev.rotalex.lutter.model.multitarget
+                                                        .MtId("x"),
+                                                kind = "Button",
+                                            ),
+                                        ),
+                                ),
                         ),
                     ),
-                ),
-            ),
-        )
+            )
         val report = McpValidator.validate(broken)
         val codes = report.diagnostics.map { it.code }
         assertTrue("MT1001" in codes)

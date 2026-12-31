@@ -92,13 +92,34 @@ internal object RwAccessibility {
                 .replace(" ", "")
                 .replace("_", "")
         return when (variant) {
-            "h1", "displaylarge", "display" -> "h1"
-            "h2", "headlinelarge", "headline" -> "h2"
-            "h3", "headlinemedium", "titlelarge" -> "h3"
-            "h4", "titlemedium" -> "h4"
-            "h5", "titlesmall" -> "h5"
-            "h6" -> "h6"
-            "caption", "label", "bodysmall" -> "span"
+            "h1", "displaylarge", "display" -> {
+                "h1"
+            }
+
+            "h2", "headlinelarge", "headline" -> {
+                "h2"
+            }
+
+            "h3", "headlinemedium", "titlelarge" -> {
+                "h3"
+            }
+
+            "h4", "titlemedium" -> {
+                "h4"
+            }
+
+            "h5", "titlesmall" -> {
+                "h5"
+            }
+
+            "h6" -> {
+                "h6"
+            }
+
+            "caption", "label", "bodysmall" -> {
+                "span"
+            }
+
             else -> {
                 val size = RwValue.numberOrNull(node.prop("fontSize"))
                 when {

@@ -101,28 +101,41 @@ internal object RwCss {
         value: MtValue?,
     ): List<RwCssDecl> =
         when (value) {
-            is MtValue.Number -> listOf(RwCssDecl(property, RwFormat.px(value.value)))
+            is MtValue.Number -> {
+                listOf(RwCssDecl(property, RwFormat.px(value.value)))
+            }
+
             is MtValue.ListValue -> {
                 val numbers = value.items.mapNotNull { RwValue.numberOrNull(it) }
                 when (numbers.size) {
-                    1 -> listOf(RwCssDecl(property, RwFormat.px(numbers[0])))
-                    2 ->
+                    1 -> {
+                        listOf(RwCssDecl(property, RwFormat.px(numbers[0])))
+                    }
+
+                    2 -> {
                         listOf(
                             RwCssDecl(
                                 property,
                                 RwFormat.px(numbers[0]) + " " + RwFormat.px(numbers[1]),
                             ),
                         )
-                    4 ->
+                    }
+
+                    4 -> {
                         listOf(
                             RwCssDecl(
                                 property,
                                 numbers.joinToString(" ") { RwFormat.px(it) },
                             ),
                         )
-                    else -> emptyList()
+                    }
+
+                    else -> {
+                        emptyList()
+                    }
                 }
             }
+
             is MtValue.MapValue -> {
                 val sides = listOf("top", "right", "bottom", "left")
                 val decls = mutableListOf<RwCssDecl>()
@@ -149,20 +162,27 @@ internal object RwCss {
                 }
                 decls
             }
-            is MtValue.TokenRef ->
+
+            is MtValue.TokenRef -> {
                 listOf(
                     RwCssDecl(property, RwValue.tokenCss(value.name)),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
 
     /** Border radius declarations. */
     fun radiusDecls(value: MtValue?): List<RwCssDecl> {
         return when (value) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 listOf(
                     RwCssDecl("border-radius", RwFormat.px(value.value)),
                 )
+            }
+
             is MtValue.ListValue -> {
                 val numbers = value.items.mapNotNull { RwValue.numberOrNull(it) }
                 if (numbers.isEmpty()) {
@@ -176,6 +196,7 @@ internal object RwCss {
                     )
                 }
             }
+
             is MtValue.MapValue -> {
                 val corners =
                     mapOf(
@@ -190,11 +211,16 @@ internal object RwCss {
                     RwValue.dimensionCss(corner)?.let { RwCssDecl(entry.value, it) }
                 }
             }
-            is MtValue.TokenRef ->
+
+            is MtValue.TokenRef -> {
                 listOf(
                     RwCssDecl("border-radius", RwValue.tokenCss(value.name)),
                 )
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
     }
 
@@ -213,10 +239,12 @@ internal object RwCss {
     /** Font weight CSS value. */
     fun fontWeightCss(value: MtValue?): String? =
         when (value) {
-            is MtValue.Number ->
+            is MtValue.Number -> {
                 RwFormat.number(
                     if (value.value < 10.0) value.value * 100.0 else value.value,
                 )
+            }
+
             is MtValue.Text -> {
                 val lower =
                     value.value
@@ -229,8 +257,14 @@ internal object RwCss {
                     .toIntOrNull()
                     ?.toString()
             }
-            is MtValue.TokenRef -> RwValue.tokenCss(value.name)
-            else -> null
+
+            is MtValue.TokenRef -> {
+                RwValue.tokenCss(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Layout declarations. */
@@ -250,10 +284,12 @@ internal object RwCss {
                         "repeat($columns, minmax(0, 1fr))",
                     )
             }
+
             in flexKinds -> {
                 decls += RwCssDecl("display", "flex")
                 decls += RwCssDecl("flex-direction", flexDirection(node))
             }
+
             "Scroll" -> {
                 val horizontal = RwValue.nodeBool(node, "horizontal", false)
                 decls += RwCssDecl("display", "flex")
@@ -473,6 +509,7 @@ internal object RwCss {
                 decls += RwCssDecl("font", "inherit")
                 decls += RwCssDecl("min-height", "44px")
             }
+
             "Chip" -> {
                 decls += RwCssDecl("align-items", "center")
                 decls += RwCssDecl("gap", "6px")
@@ -485,6 +522,7 @@ internal object RwCss {
                 decls += RwCssDecl("font", "inherit")
                 decls += RwCssDecl("align-self", "flex-start")
             }
+
             "Fab" -> {
                 decls += RwCssDecl("position", "fixed")
                 decls += RwCssDecl("right", "16px")
@@ -502,6 +540,7 @@ internal object RwCss {
                 if (node.prop("color") == null) decls += RwCssDecl("color", "var(--on-primary)")
                 decls += RwCssDecl("z-index", "10")
             }
+
             "Card" -> {
                 if (node.prop("padding") == null) decls += RwCssDecl("padding", "16px")
                 if (node.prop("cornerRadius") == null) decls += RwCssDecl("border-radius", "12px")
@@ -510,6 +549,7 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("color", "var(--on-surface)")
             }
+
             "Avatar" -> {
                 val size = RwValue.nodeNumber(node, "size", 40.0)
                 decls += RwCssDecl("width", RwFormat.px(size))
@@ -523,6 +563,7 @@ internal object RwCss {
                 decls += RwCssDecl("font-weight", "600")
                 decls += RwCssDecl("flex", "none")
             }
+
             "Badge" -> {
                 decls += RwCssDecl("padding", "2px 6px")
                 decls += RwCssDecl("border-radius", "999px")
@@ -534,6 +575,7 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("color", "var(--on-error)")
             }
+
             "Divider" -> {
                 val vertical = RwValue.nodeBool(node, "vertical", false)
                 val thickness = RwValue.nodeNumber(node, "thickness", 1.0)
@@ -550,6 +592,7 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("margin", "0")
             }
+
             "Spacer" -> {
                 val amount =
                     RwValue.numberOrNull(
@@ -563,6 +606,7 @@ internal object RwCss {
                     decls += RwCssDecl("flex", "none")
                 }
             }
+
             "TopBar" -> {
                 decls += RwCssDecl("align-items", "center")
                 decls += RwCssDecl("gap", "12px")
@@ -573,6 +617,7 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("color", "var(--on-surface)")
             }
+
             "BottomBar" -> {
                 decls += RwCssDecl("align-items", "stretch")
                 decls += RwCssDecl("justify-content", "space-around")
@@ -582,17 +627,20 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("border-top", "1px solid var(--outline-variant)")
             }
+
             "List" -> {
                 decls += RwCssDecl("list-style", "none")
                 decls += RwCssDecl("margin", "0")
                 decls += RwCssDecl("padding", "0")
             }
+
             "ListItem" -> {
                 decls += RwCssDecl("align-items", "center")
                 decls += RwCssDecl("gap", "12px")
                 decls += RwCssDecl("padding", "12px 16px")
                 decls += RwCssDecl("min-height", "56px")
             }
+
             "TextField" -> {
                 decls += RwCssDecl("border", "1px solid var(--outline)")
                 decls += RwCssDecl("border-radius", "8px")
@@ -604,11 +652,13 @@ internal object RwCss {
                 decls += RwCssDecl("width", "100%")
                 decls += RwCssDecl("box-sizing", "border-box")
             }
+
             "Progress" -> {
                 decls += RwCssDecl("width", "100%")
                 decls += RwCssDecl("height", "4px")
                 decls += RwCssDecl("accent-color", "var(--primary)")
             }
+
             "Image" -> {
                 decls += RwCssDecl("max-width", "100%")
                 decls += RwCssDecl("display", "block")
@@ -628,6 +678,7 @@ internal object RwCss {
                     decls += RwCssDecl("aspect-ratio", "16 / 9")
                 }
             }
+
             "Scaffold" -> {
                 decls += RwCssDecl("min-height", "100dvh")
                 if (node.prop("background") == null) {
@@ -635,6 +686,7 @@ internal object RwCss {
                 }
                 decls += RwCssDecl("color", "var(--on-background)")
             }
+
             "Dialog" -> {
                 decls += RwCssDecl("border", "none")
                 decls += RwCssDecl("border-radius", "16px")
@@ -643,9 +695,11 @@ internal object RwCss {
                 decls += RwCssDecl("background-color", "var(--surface)")
                 decls += RwCssDecl("color", "var(--on-surface)")
             }
+
             "Text" -> {
                 decls += RwCssDecl("margin", "0")
             }
+
             "Switch" -> {
                 decls += RwCssDecl("width", "52px")
                 decls += RwCssDecl("height", "32px")
@@ -657,16 +711,19 @@ internal object RwCss {
                 decls += RwCssDecl("flex", "none")
                 decls += RwCssDecl("padding", "0")
             }
+
             "Checkbox" -> {
                 decls += RwCssDecl("width", "20px")
                 decls += RwCssDecl("height", "20px")
                 decls += RwCssDecl("accent-color", "var(--primary)")
                 decls += RwCssDecl("flex", "none")
             }
+
             "Slider" -> {
                 decls += RwCssDecl("accent-color", "var(--primary)")
                 decls += RwCssDecl("width", "100%")
             }
+
             "Icon" -> {
                 val size = RwValue.nodeNumber(node, "size", 24.0)
                 decls += RwCssDecl("font-size", RwFormat.px(size))

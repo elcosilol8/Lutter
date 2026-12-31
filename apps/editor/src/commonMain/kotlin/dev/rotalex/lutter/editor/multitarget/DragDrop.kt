@@ -55,7 +55,7 @@ public object MtDragDrop {
         val isContainer = target.kind in MtActionContext.CONTAINER_KINDS
         val band = edgeBand(target, point, parentDirection)
         return when {
-            band == MtDropPosition.INSIDE && isContainer ->
+            band == MtDropPosition.INSIDE && isContainer -> {
                 MtDropTarget(
                     parentId = target.id,
                     index = MtPicker.childrenOf(nodes, target.id).size,
@@ -63,7 +63,9 @@ public object MtDragDrop {
                     indicator = target.bounds.inflate(2.0),
                     referenceId = target.id,
                 )
-            band == MtDropPosition.BEFORE && parent != null ->
+            }
+
+            band == MtDropPosition.BEFORE && parent != null -> {
                 MtDropTarget(
                     parentId = parent.id,
                     index = siblingIndex(nodes, target),
@@ -71,7 +73,9 @@ public object MtDragDrop {
                     indicator = indicatorRect(target, parentDirection, before = true),
                     referenceId = target.id,
                 )
-            band == MtDropPosition.AFTER && parent != null ->
+            }
+
+            band == MtDropPosition.AFTER && parent != null -> {
                 MtDropTarget(
                     parentId = parent.id,
                     index = siblingIndex(nodes, target) + 1,
@@ -79,7 +83,9 @@ public object MtDragDrop {
                     indicator = indicatorRect(target, parentDirection, before = false),
                     referenceId = target.id,
                 )
-            isContainer ->
+            }
+
+            isContainer -> {
                 MtDropTarget(
                     parentId = target.id,
                     index = MtPicker.childrenOf(nodes, target.id).size,
@@ -87,7 +93,9 @@ public object MtDragDrop {
                     indicator = target.bounds.inflate(2.0),
                     referenceId = target.id,
                 )
-            parent != null ->
+            }
+
+            parent != null -> {
                 MtDropTarget(
                     parentId = parent.id,
                     index = siblingIndex(nodes, target) + 1,
@@ -95,7 +103,11 @@ public object MtDragDrop {
                     indicator = indicatorRect(target, parentDirection, before = false),
                     referenceId = target.id,
                 )
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -270,13 +282,15 @@ public object MtPreviewPresets {
         budget: Int = MtPreviewMatrix.DEFAULT_BUDGET,
     ): MtPreviewMatrix =
         when (presetId) {
-            "targets" ->
+            "targets" -> {
                 MtPreviewMatrix.build(
                     targets = targets.enabledInOrder,
                     devices = listOf(MtDevicePresets.byId("pixel-8")!!),
                     budget = budget,
                 )
-            "devices" ->
+            }
+
+            "devices" -> {
                 MtPreviewMatrix.build(
                     targets = listOf(targets.primary),
                     devices =
@@ -288,14 +302,18 @@ public object MtPreviewPresets {
                         ),
                     budget = budget,
                 )
-            "themes" ->
+            }
+
+            "themes" -> {
                 MtPreviewMatrix.build(
                     targets = targets.enabledInOrder,
                     devices = listOf(MtDevicePresets.byId("pixel-8")!!),
                     darkThemes = listOf(false, true),
                     budget = budget,
                 )
-            "accessibility" ->
+            }
+
+            "accessibility" -> {
                 MtPreviewMatrix.build(
                     targets = listOf(targets.primary),
                     devices = listOf(MtDevicePresets.byId("pixel-8")!!),
@@ -303,7 +321,9 @@ public object MtPreviewPresets {
                     rtlOptions = listOf(false, true),
                     budget = budget,
                 )
-            "responsive" ->
+            }
+
+            "responsive" -> {
                 MtPreviewMatrix.build(
                     targets = listOf(targets.primary),
                     devices =
@@ -315,7 +335,9 @@ public object MtPreviewPresets {
                         ),
                     budget = budget,
                 )
-            "locales" ->
+            }
+
+            "locales" -> {
                 MtPreviewMatrix.build(
                     targets = listOf(targets.primary),
                     devices = listOf(MtDevicePresets.byId("pixel-8")!!),
@@ -323,11 +345,14 @@ public object MtPreviewPresets {
                     rtlOptions = listOf(false),
                     budget = budget,
                 )
-            else ->
+            }
+
+            else -> {
                 MtPreviewMatrix.build(
                     targets = listOf(targets.primary),
                     devices = listOf(MtDevicePresets.defaultFor(targets.primary)),
                     budget = budget,
                 )
+            }
         }
 }

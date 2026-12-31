@@ -63,14 +63,30 @@ public object SwTheme {
     ): String? {
         val accessor = SwNames.tokenName(name)
         return when (value) {
-            is MtValue.Color -> "static let " + accessor + ": Color = " + SwValues.color(value.argb)
-            is MtValue.Number -> "static let " + accessor + ": CGFloat = " + SwValues.number(value.value)
-            is MtValue.Text -> "static let " + accessor + ": String = " + SwNames.stringLiteral(value.value)
-            is MtValue.Bool -> "static let " + accessor + ": Bool = " + value.value
-            is MtValue.TokenRef ->
+            is MtValue.Color -> {
+                "static let " + accessor + ": Color = " + SwValues.color(value.argb)
+            }
+
+            is MtValue.Number -> {
+                "static let " + accessor + ": CGFloat = " + SwValues.number(value.value)
+            }
+
+            is MtValue.Text -> {
+                "static let " + accessor + ": String = " + SwNames.stringLiteral(value.value)
+            }
+
+            is MtValue.Bool -> {
+                "static let " + accessor + ": Bool = " + value.value
+            }
+
+            is MtValue.TokenRef -> {
                 "static let " + accessor + ": Color = " +
                     "LutterTheme." + SwNames.tokenName(value.name)
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 

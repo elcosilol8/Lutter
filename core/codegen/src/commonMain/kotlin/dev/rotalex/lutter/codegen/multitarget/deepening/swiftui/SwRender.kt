@@ -72,12 +72,22 @@ public object SwRender {
         val icon = SwProps.text(node, "icon")
         val symbol = if (icon.isBlank()) null else SwNames.symbolName(icon)
         return when {
-            text.isNotBlank() && symbol != null ->
+            text.isNotBlank() && symbol != null -> {
                 "Label(" + SwNames.stringLiteral(text) + ", systemImage: " +
                     SwNames.stringLiteral(symbol) + ")"
-            text.isNotBlank() -> "Text(" + SwNames.stringLiteral(text) + ")"
-            symbol != null -> "Image(systemName: " + SwNames.stringLiteral(symbol) + ")"
-            else -> "Text(\"\")"
+            }
+
+            text.isNotBlank() -> {
+                "Text(" + SwNames.stringLiteral(text) + ")"
+            }
+
+            symbol != null -> {
+                "Image(systemName: " + SwNames.stringLiteral(symbol) + ")"
+            }
+
+            else -> {
+                "Text(\"\")"
+            }
         }
     }
 

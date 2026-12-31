@@ -70,8 +70,13 @@ class DeepMcpSessionMachineTest {
         val path = DeepMcpSessionTable.shortestPath(DeepMcpSessionTable.initial, DeepMcpSessionState.CLOSED)
         assertNotNull(path)
         assertTrue(path.isNotEmpty())
-        assertEquals(emptyList(), DeepMcpSessionTable.shortestPath(DeepMcpSessionTable.initial,
-            DeepMcpSessionTable.initial))
+        assertEquals(
+            emptyList(),
+            DeepMcpSessionTable.shortestPath(
+                DeepMcpSessionTable.initial,
+                DeepMcpSessionTable.initial,
+            ),
+        )
     }
 
     /** Every state is reachable and none is a dead end. */
@@ -79,8 +84,10 @@ class DeepMcpSessionMachineTest {
     fun reachability() {
         assertTrue(DeepMcpSessionTable.unreachableStates().isEmpty())
         assertTrue(DeepMcpSessionTable.deadEndStates().isEmpty())
-        assertEquals(DeepMcpSessionState.entries.size,
-            DeepMcpSessionTable.reachableFrom(DeepMcpSessionTable.initial).size)
+        assertEquals(
+            DeepMcpSessionState.entries.size,
+            DeepMcpSessionTable.reachableFrom(DeepMcpSessionTable.initial).size,
+        )
     }
 
     /** Terminal states have no outgoing transitions. */

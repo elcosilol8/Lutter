@@ -111,11 +111,26 @@ public object DrwTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "normal" -> "400"
-                    "medium" -> "500"
-                    "semibold" -> "600"
-                    "bold" -> "700"
-                    "black" -> "900"
+                    "normal" -> {
+                        "400"
+                    }
+
+                    "medium" -> {
+                        "500"
+                    }
+
+                    "semibold" -> {
+                        "600"
+                    }
+
+                    "bold" -> {
+                        "700"
+                    }
+
+                    "black" -> {
+                        "900"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -155,10 +170,22 @@ public object DrwTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "start" -> "start"
-                    "center" -> "center"
-                    "end" -> "end"
-                    "justify" -> "justify"
+                    "start" -> {
+                        "start"
+                    }
+
+                    "center" -> {
+                        "center"
+                    }
+
+                    "end" -> {
+                        "end"
+                    }
+
+                    "justify" -> {
+                        "justify"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -199,10 +226,22 @@ public object DrwTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "clip" -> "clip"
-                    "ellipsis" -> "ellipsis"
-                    "fade" -> "clip"
-                    "visible" -> "visible"
+                    "clip" -> {
+                        "clip"
+                    }
+
+                    "ellipsis" -> {
+                        "ellipsis"
+                    }
+
+                    "fade" -> {
+                        "clip"
+                    }
+
+                    "visible" -> {
+                        "visible"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -267,9 +306,18 @@ public object DrwTextEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "none" -> "none"
-                    "underline" -> "underline"
-                    "linethrough" -> "line-through"
+                    "none" -> {
+                        "none"
+                    }
+
+                    "underline" -> {
+                        "underline"
+                    }
+
+                    "linethrough" -> {
+                        "line-through"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -547,8 +595,14 @@ public object DrwImageEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "eager" -> "'eager'"
-                    "lazy" -> "'lazy'"
+                    "eager" -> {
+                        "'eager'"
+                    }
+
+                    "lazy" -> {
+                        "'lazy'"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -603,10 +657,22 @@ public object DrwImageEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "norepeat" -> "no-repeat"
-                    "repeat" -> "repeat"
-                    "repeatx" -> "repeat-x"
-                    "repeaty" -> "repeat-y"
+                    "norepeat" -> {
+                        "no-repeat"
+                    }
+
+                    "repeat" -> {
+                        "repeat"
+                    }
+
+                    "repeatx" -> {
+                        "repeat-x"
+                    }
+
+                    "repeaty" -> {
+                        "repeat-y"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -917,8 +983,14 @@ public object DrwIconEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "ltr" -> "ltr"
-                    "rtl" -> "rtl"
+                    "ltr" -> {
+                        "ltr"
+                    }
+
+                    "rtl" -> {
+                        "rtl"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1418,8 +1490,14 @@ public object DrwProgressEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "small" -> "24px"
-                    "large" -> "48px"
+                    "small" -> {
+                        "24px"
+                    }
+
+                    "large" -> {
+                        "48px"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(
@@ -1728,10 +1806,22 @@ public object DrwAvatarEmitter {
                     .replace("_", "")
             val converted =
                 when (raw) {
-                    "online" -> "'online'"
-                    "away" -> "'away'"
-                    "offline" -> "'offline'"
-                    "busy" -> "'busy'"
+                    "online" -> {
+                        "'online'"
+                    }
+
+                    "away" -> {
+                        "'away'"
+                    }
+
+                    "offline" -> {
+                        "'offline'"
+                    }
+
+                    "busy" -> {
+                        "'busy'"
+                    }
+
                     else -> {
                         losses +=
                             DrwLoss(

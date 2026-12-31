@@ -269,9 +269,18 @@ public object SwiftTheme {
                         found += value.name
                     }
                 }
-                is MtValue.ListValue -> value.items.forEach(::visitValue)
-                is MtValue.MapValue -> value.entries.values.forEach(::visitValue)
-                else -> Unit
+
+                is MtValue.ListValue -> {
+                    value.items.forEach(::visitValue)
+                }
+
+                is MtValue.MapValue -> {
+                    value.entries.values.forEach(::visitValue)
+                }
+
+                else -> {
+                    Unit
+                }
             }
         }
 

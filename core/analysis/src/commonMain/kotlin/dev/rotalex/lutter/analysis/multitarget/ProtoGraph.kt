@@ -272,6 +272,7 @@ public fun urlDecode(text: String): String {
                 builder.append(' ')
                 index++
             }
+
             current == '%' && index + 2 < text.length -> {
                 val hex = text.substring(index + 1, index + 3)
                 val code = hex.toIntOrNull(16)
@@ -283,6 +284,7 @@ public fun urlDecode(text: String): String {
                     index++
                 }
             }
+
             else -> {
                 builder.append(current)
                 index++
@@ -353,11 +355,16 @@ public fun matchRoutePattern(
                     parameters[name] = value
                     score += 1
                 }
+
                 part.startsWith(":") -> {
                     parameters[part.drop(1)] = coerceRouteValue(actual)
                     score += 1
                 }
-                part.equals(actual, ignoreCase = true) -> score += 3
+
+                part.equals(actual, ignoreCase = true) -> {
+                    score += 3
+                }
+
                 else -> {
                     matched = false
                     break
@@ -387,8 +394,14 @@ public fun buildRoute(
                     val name = segment.drop(1).dropLast(1).substringBefore(':')
                     urlEncode(parameters[name]?.display() ?: "")
                 }
-                segment.startsWith(":") -> urlEncode(parameters[segment.drop(1)]?.display() ?: "")
-                else -> segment
+
+                segment.startsWith(":") -> {
+                    urlEncode(parameters[segment.drop(1)]?.display() ?: "")
+                }
+
+                else -> {
+                    segment
+                }
             }
         }
     val base = "/" + segments.joinToString("/")

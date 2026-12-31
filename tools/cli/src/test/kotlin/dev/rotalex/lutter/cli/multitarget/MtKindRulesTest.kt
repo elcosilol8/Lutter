@@ -76,10 +76,13 @@ class MtKindRulesTest {
     /** Text with children reports MT1004. */
     @Test
     fun textRejectsChildren() {
-        val root = node(
-            "root", "Text", "text" to MtValue.Text("Hello"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Text",
+                "text" to MtValue.Text("Hello"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -103,10 +106,13 @@ class MtKindRulesTest {
     /** Button with children reports MT1004. */
     @Test
     fun buttonRejectsChildren() {
-        val root = node(
-            "root", "Button", "label" to MtValue.Text("Go"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Button",
+                "label" to MtValue.Text("Go"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -130,10 +136,14 @@ class MtKindRulesTest {
     /** Image with children reports MT1004. */
     @Test
     fun imageRejectsChildren() {
-        val root = node(
-            "root", "Image", "src" to MtValue.Text("a.png"), "contentDescription" to MtValue.Text("A"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Image",
+                "src" to MtValue.Text("a.png"),
+                "contentDescription" to MtValue.Text("A"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -157,10 +167,13 @@ class MtKindRulesTest {
     /** Icon with children reports MT1004. */
     @Test
     fun iconRejectsChildren() {
-        val root = node(
-            "root", "Icon", "icon" to MtValue.Text("star"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Icon",
+                "icon" to MtValue.Text("star"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -177,10 +190,13 @@ class MtKindRulesTest {
     /** TextField with children reports MT1004. */
     @Test
     fun textFieldRejectsChildren() {
-        val root = node(
-            "root", "TextField", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "TextField",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -197,10 +213,13 @@ class MtKindRulesTest {
     /** Switch with children reports MT1004. */
     @Test
     fun switchRejectsChildren() {
-        val root = node(
-            "root", "Switch", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Switch",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -217,10 +236,13 @@ class MtKindRulesTest {
     /** Checkbox with children reports MT1004. */
     @Test
     fun checkboxRejectsChildren() {
-        val root = node(
-            "root", "Checkbox", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Checkbox",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -237,10 +259,13 @@ class MtKindRulesTest {
     /** Slider with children reports MT1004. */
     @Test
     fun sliderRejectsChildren() {
-        val root = node(
-            "root", "Slider", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Slider",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -279,8 +304,20 @@ class MtKindRulesTest {
     /** ListItem with valid shape has no kind errors. */
     @Test
     fun listItemValidShape() {
-        val root = node("root", "ListItem", "label" to MtValue.Text("Label"), children = listOf(node("c0",
-            "Text", "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "ListItem",
+                "label" to MtValue.Text("Label"),
+                children =
+                    listOf(
+                        node(
+                            "c0",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         val found = codes(docWith(root))
         assertFalse("MT1001" in found, "unknown kind reported for ListItem: $found")
         assertFalse("MT1003" in found, "required prop reported for ListItem: $found")
@@ -296,8 +333,20 @@ class MtKindRulesTest {
     /** TopBar with valid shape has no kind errors. */
     @Test
     fun topBarValidShape() {
-        val root = node("root", "TopBar", "label" to MtValue.Text("Label"), children = listOf(node("c0", "Text",
-            "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "TopBar",
+                "label" to MtValue.Text("Label"),
+                children =
+                    listOf(
+                        node(
+                            "c0",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         val found = codes(docWith(root))
         assertFalse("MT1001" in found, "unknown kind reported for TopBar: $found")
         assertFalse("MT1003" in found, "required prop reported for TopBar: $found")
@@ -313,9 +362,19 @@ class MtKindRulesTest {
     /** TopBar over its child bound reports MT1006. */
     @Test
     fun topBarTooManyChildren() {
-        val root = node("root", "TopBar", children = listOf(node("c0", "Text", "text" to MtValue.Text("x")),
-            node("c1", "Text", "text" to MtValue.Text("x")), node("c2", "Text", "text" to MtValue.Text("x")),
-                node("c3", "Text", "text" to MtValue.Text("x")), node("c4", "Text", "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "TopBar",
+                children =
+                    listOf(
+                        node("c0", "Text", "text" to MtValue.Text("x")),
+                        node("c1", "Text", "text" to MtValue.Text("x")),
+                        node("c2", "Text", "text" to MtValue.Text("x")),
+                        node("c3", "Text", "text" to MtValue.Text("x")),
+                        node("c4", "Text", "text" to MtValue.Text("x")),
+                    ),
+            )
         assertTrue("MT1006" in codes(docWith(root)))
     }
 
@@ -338,19 +397,49 @@ class MtKindRulesTest {
     /** BottomBar over its child bound reports MT1006. */
     @Test
     fun bottomBarTooManyChildren() {
-        val root = node("root", "BottomBar", children = listOf(node("c0", "Text", "text" to MtValue.Text("x")),
-            node("c1", "Text", "text" to MtValue.Text("x")), node("c2", "Text", "text" to MtValue.Text("x")),
-                node("c3", "Text", "text" to MtValue.Text("x")), node("c4", "Text",
-                    "text" to MtValue.Text("x")), node("c5", "Text", "text" to MtValue.Text("x")), node("c6",
-                        "Text", "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "BottomBar",
+                children =
+                    listOf(
+                        node("c0", "Text", "text" to MtValue.Text("x")),
+                        node("c1", "Text", "text" to MtValue.Text("x")),
+                        node("c2", "Text", "text" to MtValue.Text("x")),
+                        node("c3", "Text", "text" to MtValue.Text("x")),
+                        node(
+                            "c4",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                        node("c5", "Text", "text" to MtValue.Text("x")),
+                        node(
+                            "c6",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         assertTrue("MT1006" in codes(docWith(root)))
     }
 
     /** Tabs with valid shape has no kind errors. */
     @Test
     fun tabsValidShape() {
-        val root = node("root", "Tabs", "label" to MtValue.Text("Label"), children = listOf(node("c0", "Text",
-            "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "Tabs",
+                "label" to MtValue.Text("Label"),
+                children =
+                    listOf(
+                        node(
+                            "c0",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         val found = codes(docWith(root))
         assertFalse("MT1001" in found, "unknown kind reported for Tabs: $found")
         assertFalse("MT1003" in found, "required prop reported for Tabs: $found")
@@ -360,12 +449,31 @@ class MtKindRulesTest {
     /** Tabs over its child bound reports MT1006. */
     @Test
     fun tabsTooManyChildren() {
-        val root = node("root", "Tabs", children = listOf(node("c0", "Text", "text" to MtValue.Text("x")),
-            node("c1", "Text", "text" to MtValue.Text("x")), node("c2", "Text", "text" to MtValue.Text("x")),
-                node("c3", "Text", "text" to MtValue.Text("x")), node("c4", "Text",
-                    "text" to MtValue.Text("x")), node("c5", "Text", "text" to MtValue.Text("x")), node("c6",
-                        "Text", "text" to MtValue.Text("x")), node("c7", "Text", "text" to MtValue.Text("x")),
-                            node("c8", "Text", "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "Tabs",
+                children =
+                    listOf(
+                        node("c0", "Text", "text" to MtValue.Text("x")),
+                        node("c1", "Text", "text" to MtValue.Text("x")),
+                        node("c2", "Text", "text" to MtValue.Text("x")),
+                        node("c3", "Text", "text" to MtValue.Text("x")),
+                        node(
+                            "c4",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                        node("c5", "Text", "text" to MtValue.Text("x")),
+                        node(
+                            "c6",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                        node("c7", "Text", "text" to MtValue.Text("x")),
+                        node("c8", "Text", "text" to MtValue.Text("x")),
+                    ),
+            )
         assertTrue("MT1006" in codes(docWith(root)))
     }
 
@@ -389,10 +497,13 @@ class MtKindRulesTest {
     /** Chip with children reports MT1004. */
     @Test
     fun chipRejectsChildren() {
-        val root = node(
-            "root", "Chip", "label" to MtValue.Text("Tag"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Chip",
+                "label" to MtValue.Text("Tag"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -409,18 +520,33 @@ class MtKindRulesTest {
     /** Fab with children reports MT1004. */
     @Test
     fun fabRejectsChildren() {
-        val root = node(
-            "root", "Fab", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Fab",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
     /** Dialog with valid shape has no kind errors. */
     @Test
     fun dialogValidShape() {
-        val root = node("root", "Dialog", "label" to MtValue.Text("Label"), children = listOf(node("c0", "Text",
-            "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "Dialog",
+                "label" to MtValue.Text("Label"),
+                children =
+                    listOf(
+                        node(
+                            "c0",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         val found = codes(docWith(root))
         assertFalse("MT1001" in found, "unknown kind reported for Dialog: $found")
         assertFalse("MT1003" in found, "required prop reported for Dialog: $found")
@@ -446,10 +572,12 @@ class MtKindRulesTest {
     /** Spacer with children reports MT1004. */
     @Test
     fun spacerRejectsChildren() {
-        val root = node(
-            "root", "Spacer",
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Spacer",
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -466,10 +594,12 @@ class MtKindRulesTest {
     /** Divider with children reports MT1004. */
     @Test
     fun dividerRejectsChildren() {
-        val root = node(
-            "root", "Divider",
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Divider",
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -486,10 +616,12 @@ class MtKindRulesTest {
     /** Progress with children reports MT1004. */
     @Test
     fun progressRejectsChildren() {
-        val root = node(
-            "root", "Progress",
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Progress",
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -506,10 +638,13 @@ class MtKindRulesTest {
     /** Avatar with children reports MT1004. */
     @Test
     fun avatarRejectsChildren() {
-        val root = node(
-            "root", "Avatar", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Avatar",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -526,10 +661,13 @@ class MtKindRulesTest {
     /** Badge with children reports MT1004. */
     @Test
     fun badgeRejectsChildren() {
-        val root = node(
-            "root", "Badge", "label" to MtValue.Text("Label"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "Badge",
+                "label" to MtValue.Text("Label"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -595,10 +733,13 @@ class MtKindRulesTest {
     /** ComponentInstance with children reports MT1004. */
     @Test
     fun componentInstanceRejectsChildren() {
-        val root = node(
-            "root", "ComponentInstance", "label" to MtValue.Text("Card"),
-            children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
-        )
+        val root =
+            node(
+                "root",
+                "ComponentInstance",
+                "label" to MtValue.Text("Card"),
+                children = listOf(node("kid", "Text", "text" to MtValue.Text("x"))),
+            )
         assertTrue("MT1004" in codes(docWith(root)))
     }
 
@@ -615,9 +756,25 @@ class MtKindRulesTest {
     /** Conditional over its child bound reports MT1006. */
     @Test
     fun conditionalTooManyChildren() {
-        val root = node("root", "Conditional", children = listOf(node("c0", "Text",
-            "text" to MtValue.Text("x")), node("c1", "Text", "text" to MtValue.Text("x")), node("c2", "Text",
-                "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "Conditional",
+                children =
+                    listOf(
+                        node(
+                            "c0",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                        node("c1", "Text", "text" to MtValue.Text("x")),
+                        node(
+                            "c2",
+                            "Text",
+                            "text" to MtValue.Text("x"),
+                        ),
+                    ),
+            )
         assertTrue("MT1006" in codes(docWith(root)))
     }
 
@@ -634,8 +791,16 @@ class MtKindRulesTest {
     /** Repeat over its child bound reports MT1006. */
     @Test
     fun repeatTooManyChildren() {
-        val root = node("root", "Repeat", children = listOf(node("c0", "Text", "text" to MtValue.Text("x")),
-            node("c1", "Text", "text" to MtValue.Text("x"))))
+        val root =
+            node(
+                "root",
+                "Repeat",
+                children =
+                    listOf(
+                        node("c0", "Text", "text" to MtValue.Text("x")),
+                        node("c1", "Text", "text" to MtValue.Text("x")),
+                    ),
+            )
         assertTrue("MT1006" in codes(docWith(root)))
     }
 

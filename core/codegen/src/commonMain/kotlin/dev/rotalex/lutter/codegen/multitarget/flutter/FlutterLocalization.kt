@@ -73,13 +73,34 @@ public object FlutterLocalization {
         builder.append('"')
         for (ch in value) {
             when (ch) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                '\b' -> builder.append("\\b")
-                '\u000C' -> builder.append("\\f")
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                '\b' -> {
+                    builder.append("\\b")
+                }
+
+                '\u000C' -> {
+                    builder.append("\\f")
+                }
+
                 else -> {
                     if (ch.code < 0x20) {
                         builder.append("\\u")

@@ -84,10 +84,11 @@ class DeepCliGlobTest {
     /** Filtering keeps surviving paths in order. */
     @Test
     fun filterIgnored() {
-        val kept = DeepCliGlob.filterIgnored(
-            listOf("*.tmp"),
-            listOf("a.kt", "b.tmp", "c.kt"),
-        )
+        val kept =
+            DeepCliGlob.filterIgnored(
+                listOf("*.tmp"),
+                listOf("a.kt", "b.tmp", "c.kt"),
+            )
         assertEquals(listOf("a.kt", "c.kt"), kept)
     }
 

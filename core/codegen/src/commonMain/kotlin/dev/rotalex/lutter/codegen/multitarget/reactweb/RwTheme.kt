@@ -107,15 +107,31 @@ internal object RwTheme {
     /** CSS value for a token, by shape. */
     fun tokenCssValue(value: MtValue): String? =
         when (value) {
-            is MtValue.Color -> RwValue.colorString(value.argb)
-            is MtValue.Number -> RwFormat.px(value.value)
-            is MtValue.Text ->
+            is MtValue.Color -> {
+                RwValue.colorString(value.argb)
+            }
+
+            is MtValue.Number -> {
+                RwFormat.px(value.value)
+            }
+
+            is MtValue.Text -> {
                 value.value.trim().takeIf { it.isNotEmpty() }?.let {
                     if (RwValue.isHexColor(it)) RwValue.normalizeHexColor(it) else it
                 }
-            is MtValue.Bool -> value.value.toString()
-            is MtValue.TokenRef -> RwValue.tokenCss(value.name)
-            else -> null
+            }
+
+            is MtValue.Bool -> {
+                value.value.toString()
+            }
+
+            is MtValue.TokenRef -> {
+                RwValue.tokenCss(value.name)
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Whether a token is a color token. */
@@ -319,13 +335,23 @@ internal object RwTheme {
         into: MutableSet<String>,
     ) {
         when (value) {
-            is MtValue.TokenRef -> into += value.name
-            is MtValue.ListValue -> value.items.forEach { collectTokens(it, into) }
-            is MtValue.MapValue ->
+            is MtValue.TokenRef -> {
+                into += value.name
+            }
+
+            is MtValue.ListValue -> {
+                value.items.forEach { collectTokens(it, into) }
+            }
+
+            is MtValue.MapValue -> {
                 value.entries.values.forEach {
                     collectTokens(it, into)
                 }
-            else -> Unit
+            }
+
+            else -> {
+                Unit
+            }
         }
     }
 

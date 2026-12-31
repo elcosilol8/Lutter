@@ -50,12 +50,25 @@ internal object RnImports {
     /** Third-party package a node kind needs, when any. */
     fun packageFor(node: MtNode): String? =
         when (node.kind) {
-            "Slider" -> "@react-native-community/slider"
-            "Icon" -> "react-native-vector-icons"
-            "Fab" -> if (node.prop("icon") != null) "react-native-vector-icons" else null
-            "TopBar", "BottomBar" ->
+            "Slider" -> {
+                "@react-native-community/slider"
+            }
+
+            "Icon" -> {
+                "react-native-vector-icons"
+            }
+
+            "Fab" -> {
                 if (node.prop("icon") != null) "react-native-vector-icons" else null
-            else -> null
+            }
+
+            "TopBar", "BottomBar" -> {
+                if (node.prop("icon") != null) "react-native-vector-icons" else null
+            }
+
+            else -> {
+                null
+            }
         }
 
     /** Default import name for a third-party package. */

@@ -111,12 +111,19 @@ internal fun composeAppFunctionLines(
             ctx.imports.add("androidx.compose.material3.Text")
             lines.add("        Text(text = " + composeKotlinStringLiteral(document.name) + ")")
         }
+
         !options.generateNavigation || document.screens.size == 1 -> {
             val screen = start ?: document.screens.first()
             lines.add("        " + composeScreenFunctionName(screen.name) + "()")
         }
-        options.useNavigationCompose -> lines.addAll(composeNavHostLines(document, options, ctx))
-        else -> lines.addAll(composeWhenHostLines(document, options, ctx))
+
+        options.useNavigationCompose -> {
+            lines.addAll(composeNavHostLines(document, options, ctx))
+        }
+
+        else -> {
+            lines.addAll(composeWhenHostLines(document, options, ctx))
+        }
     }
     lines.add("    }")
     lines.add("}")

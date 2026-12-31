@@ -54,15 +54,25 @@ public data class MtGestureClassifier(
      */
     public fun onEvent(event: MtPointerEvent): Pair<MtGestureClassifier, MtGestureKind> =
         when (event.kind) {
-            MtPointerEventKind.DOWN -> onDown(event)
-            MtPointerEventKind.MOVE -> onMove(event)
-            MtPointerEventKind.UP -> onUp(event)
-            MtPointerEventKind.CANCEL ->
+            MtPointerEventKind.DOWN -> {
+                onDown(event)
+            }
+
+            MtPointerEventKind.MOVE -> {
+                onMove(event)
+            }
+
+            MtPointerEventKind.UP -> {
+                onUp(event)
+            }
+
+            MtPointerEventKind.CANCEL -> {
                 copy(
                     activePointers = emptyMap(),
                     downPosition = null,
                     pinchStarted = false,
                 ) to MtGestureKind.NONE
+            }
         }
 
     private fun onDown(event: MtPointerEvent): Pair<MtGestureClassifier, MtGestureKind> {
@@ -342,22 +352,30 @@ public object MtPaddingHandles {
         val maxVertical = rect.height / 2.0
         var result =
             when (edge) {
-                MtPaddingEdge.LEFT ->
+                MtPaddingEdge.LEFT -> {
                     padding.copy(
                         left = (padding.left + deltaCanvas.x).coerceIn(0.0, maxHorizontal),
                     )
-                MtPaddingEdge.RIGHT ->
+                }
+
+                MtPaddingEdge.RIGHT -> {
                     padding.copy(
                         right = (padding.right - deltaCanvas.x).coerceIn(0.0, maxHorizontal),
                     )
-                MtPaddingEdge.TOP ->
+                }
+
+                MtPaddingEdge.TOP -> {
                     padding.copy(
                         top = (padding.top + deltaCanvas.y).coerceIn(0.0, maxVertical),
                     )
-                MtPaddingEdge.BOTTOM ->
+                }
+
+                MtPaddingEdge.BOTTOM -> {
                     padding.copy(
                         bottom = (padding.bottom - deltaCanvas.y).coerceIn(0.0, maxVertical),
                     )
+                }
+
                 MtPaddingEdge.ALL -> {
                     val value =
                         (padding.left + deltaCanvas.x)

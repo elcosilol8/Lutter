@@ -84,11 +84,26 @@ internal fun androidStateDefault(
             else -> null
         }
     return when (type) {
-        "Boolean" -> (sibling ?: false).toString()
-        "Float" -> androidFormatNumber(node.androidNumberProp("value") ?: 0.0) + "f"
-        "Double" -> androidFormatNumber(node.androidNumberProp(propName) ?: 0.0) + ".0"
-        "Int" -> androidFormatNumber(node.androidNumberProp(propName) ?: 0.0)
-        "List<String>" -> "emptyList()"
+        "Boolean" -> {
+            (sibling ?: false).toString()
+        }
+
+        "Float" -> {
+            androidFormatNumber(node.androidNumberProp("value") ?: 0.0) + "f"
+        }
+
+        "Double" -> {
+            androidFormatNumber(node.androidNumberProp(propName) ?: 0.0) + ".0"
+        }
+
+        "Int" -> {
+            androidFormatNumber(node.androidNumberProp(propName) ?: 0.0)
+        }
+
+        "List<String>" -> {
+            "emptyList()"
+        }
+
         else -> {
             val text = node.androidFirstText("text", "label", "value")
             if (text != null && propName in setOf("text", "label", "value")) {
@@ -174,35 +189,46 @@ internal fun collectAndroidListenerMethods(root: MtNode): List<AndroidListenerMe
             add("onNavigate", "route: String", node.id.value + ".route")
         }
         when (node.kind) {
-            "TextField" ->
+            "TextField" -> {
                 add(
                     androidChangeListenerName(node, "text"),
                     "value: String",
                     node.id.value,
                 )
-            "Switch", "Checkbox", "Chip" ->
+            }
+
+            "Switch", "Checkbox", "Chip" -> {
                 add(
                     androidChangeListenerName(node, "checked"),
                     "checked: Boolean",
                     node.id.value,
                 )
-            "Slider" ->
+            }
+
+            "Slider" -> {
                 add(
                     androidChangeListenerName(node, "value"),
                     "value: Float",
                     node.id.value,
                 )
-            "Tabs", "BottomBar" ->
+            }
+
+            "Tabs", "BottomBar" -> {
                 add(
                     "on" + androidPascalCase(node.id.value, "Selection") + "Selected",
                     "index: Int",
                     node.id.value,
                 )
+            }
+
             "Dialog" -> {
                 val dismiss = node.androidFirstText("onDismiss")
                 if (dismiss != null) add(dismiss, "", node.id.value + ".onDismiss")
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
         for (child in node.children) visit(child)
     }

@@ -143,21 +143,46 @@ public sealed interface ProtoValue {
  */
 public fun MtValue.toProtoValue(): ProtoValue =
     when (this) {
-        is MtValue.Text -> ProtoValue.Text(value)
-        is MtValue.Number -> ProtoValue.Number(value)
-        is MtValue.Bool -> ProtoValue.Bool(value)
-        is MtValue.Color -> ProtoValue.Number(argb.toDouble())
-        is MtValue.TokenRef -> ProtoValue.Text(name)
-        is MtValue.Binding -> ProtoValue.Text(path)
-        is MtValue.ListValue -> ProtoValue.Text(items.joinToString(",") { it.toProtoValue().display() })
-        is MtValue.MapValue ->
+        is MtValue.Text -> {
+            ProtoValue.Text(value)
+        }
+
+        is MtValue.Number -> {
+            ProtoValue.Number(value)
+        }
+
+        is MtValue.Bool -> {
+            ProtoValue.Bool(value)
+        }
+
+        is MtValue.Color -> {
+            ProtoValue.Number(argb.toDouble())
+        }
+
+        is MtValue.TokenRef -> {
+            ProtoValue.Text(name)
+        }
+
+        is MtValue.Binding -> {
+            ProtoValue.Text(path)
+        }
+
+        is MtValue.ListValue -> {
+            ProtoValue.Text(items.joinToString(",") { it.toProtoValue().display() })
+        }
+
+        is MtValue.MapValue -> {
             ProtoValue.Text(
                 entries.entries.sortedBy { it.key }.joinToString(",") {
                     it.key + "=" +
                         it.value.toProtoValue().display()
                 },
             )
-        MtValue.Null -> ProtoValue.Null
+        }
+
+        MtValue.Null -> {
+            ProtoValue.Null
+        }
     }
 
 /**
@@ -297,13 +322,26 @@ public sealed interface ProtoAction {
      */
     public fun navigationTargets(): List<String> =
         when (this) {
-            is Navigate -> listOf(screenId)
-            is SelectTab -> listOf(screenId)
-            is Sequence -> actions.flatMap { it.navigationTargets() }
-            is Conditional ->
+            is Navigate -> {
+                listOf(screenId)
+            }
+
+            is SelectTab -> {
+                listOf(screenId)
+            }
+
+            is Sequence -> {
+                actions.flatMap { it.navigationTargets() }
+            }
+
+            is Conditional -> {
                 thenActions.flatMap { it.navigationTargets() } +
                     elseActions.flatMap { it.navigationTargets() }
-            else -> emptyList()
+            }
+
+            else -> {
+                emptyList()
+            }
         }
 
     /**
@@ -311,15 +349,34 @@ public sealed interface ProtoAction {
      */
     public fun touchedVariables(): Set<String> =
         when (this) {
-            is SetVariable -> setOf(name)
-            is ToggleVariable -> setOf(name)
-            is IncrementVariable -> setOf(name)
-            is AppendText -> setOf(name)
-            is Sequence -> actions.flatMap { it.touchedVariables() }.toSet()
-            is Conditional ->
+            is SetVariable -> {
+                setOf(name)
+            }
+
+            is ToggleVariable -> {
+                setOf(name)
+            }
+
+            is IncrementVariable -> {
+                setOf(name)
+            }
+
+            is AppendText -> {
+                setOf(name)
+            }
+
+            is Sequence -> {
+                actions.flatMap { it.touchedVariables() }.toSet()
+            }
+
+            is Conditional -> {
                 thenActions.flatMap { it.touchedVariables() }.toSet() +
                     elseActions.flatMap { it.touchedVariables() }.toSet()
-            else -> emptySet()
+            }
+
+            else -> {
+                emptySet()
+            }
         }
 }
 

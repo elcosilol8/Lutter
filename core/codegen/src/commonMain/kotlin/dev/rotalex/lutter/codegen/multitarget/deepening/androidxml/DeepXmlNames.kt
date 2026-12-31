@@ -111,6 +111,7 @@ public fun deepXmlSplitWords(raw: String): List<String> {
                 current.append(char)
                 previousWasLowerOrDigit = char.isLowerCase() || char.isDigit()
             }
+
             else -> {
                 if (current.isNotEmpty()) {
                     words += current.toString()

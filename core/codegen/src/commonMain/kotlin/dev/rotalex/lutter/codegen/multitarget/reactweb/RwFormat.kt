@@ -44,18 +44,34 @@ internal object RwFormat {
         val builder = StringBuilder()
         for (ch in raw) {
             when (ch) {
-                '\\' -> builder.append("\\\\")
-                '\'' -> builder.append("\\'")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                else ->
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\'' -> {
+                    builder.append("\\'")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                else -> {
                     if (ch.code < 32) {
                         builder.append("\\u")
                         builder.append(ch.code.toString(16).padStart(4, '0'))
                     } else {
                         builder.append(ch)
                     }
+                }
             }
         }
         return builder.toString()
@@ -148,18 +164,34 @@ internal object RwFormat {
         val builder = StringBuilder()
         for (ch in raw) {
             when (ch) {
-                '"' -> builder.append("\\\"")
-                '\\' -> builder.append("\\\\")
-                '\n' -> builder.append("\\n")
-                '\r' -> builder.append("\\r")
-                '\t' -> builder.append("\\t")
-                else ->
+                '"' -> {
+                    builder.append("\\\"")
+                }
+
+                '\\' -> {
+                    builder.append("\\\\")
+                }
+
+                '\n' -> {
+                    builder.append("\\n")
+                }
+
+                '\r' -> {
+                    builder.append("\\r")
+                }
+
+                '\t' -> {
+                    builder.append("\\t")
+                }
+
+                else -> {
                     if (ch.code < 32) {
                         builder.append("\\u")
                         builder.append(ch.code.toString(16).padStart(4, '0'))
                     } else {
                         builder.append(ch)
                     }
+                }
             }
         }
         return builder.toString()

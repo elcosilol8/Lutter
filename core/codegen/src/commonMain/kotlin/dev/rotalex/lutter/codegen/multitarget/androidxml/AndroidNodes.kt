@@ -175,15 +175,22 @@ internal fun androidBarItems(node: MtNode): List<AndroidBarItem> {
     if (items is MtValue.ListValue) {
         return items.items.map { item ->
             when (item) {
-                is MtValue.Text -> AndroidBarItem(item.value, null, null, null)
-                is MtValue.MapValue ->
+                is MtValue.Text -> {
+                    AndroidBarItem(item.value, null, null, null)
+                }
+
+                is MtValue.MapValue -> {
                     AndroidBarItem(
                         label = (item.entries["label"] as? MtValue.Text)?.value ?: "Item",
                         icon = (item.entries["icon"] as? MtValue.Text)?.value,
                         route = (item.entries["route"] as? MtValue.Text)?.value,
                         node = null,
                     )
-                else -> AndroidBarItem("Item", null, null, null)
+                }
+
+                else -> {
+                    AndroidBarItem("Item", null, null, null)
+                }
             }
         }
     }

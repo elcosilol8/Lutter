@@ -154,38 +154,131 @@ public object HcDispatch {
     /** Declared losses for one node. */
     public fun losses(node: MtNode): List<HcLoss> =
         when (node.kind) {
-            "Column" -> HcKindColumn.losses(node)
-            "Row" -> HcKindRow.losses(node)
-            "Box" -> HcKindBox.losses(node)
-            "Text" -> HcKindText.losses(node)
-            "Button" -> HcKindButton.losses(node)
-            "Image" -> HcKindImage.losses(node)
-            "Icon" -> HcKindIcon.losses(node)
-            "TextField" -> HcKindTextField.losses(node)
-            "Switch" -> HcKindSwitch.losses(node)
-            "Checkbox" -> HcKindCheckbox.losses(node)
-            "Slider" -> HcKindSlider.losses(node)
-            "Card" -> HcKindCard.losses(node)
-            "List" -> HcKindList.losses(node)
-            "ListItem" -> HcKindListItem.losses(node)
-            "TopBar" -> HcKindTopBar.losses(node)
-            "BottomBar" -> HcKindBottomBar.losses(node)
-            "Tabs" -> HcKindTabs.losses(node)
-            "Chip" -> HcKindChip.losses(node)
-            "Fab" -> HcKindFab.losses(node)
-            "Dialog" -> HcKindDialog.losses(node)
-            "Spacer" -> HcKindSpacer.losses(node)
-            "Divider" -> HcKindDivider.losses(node)
-            "Progress" -> HcKindProgress.losses(node)
-            "Avatar" -> HcKindAvatar.losses(node)
-            "Badge" -> HcKindBadge.losses(node)
-            "Scaffold" -> HcKindScaffold.losses(node)
-            "Scroll" -> HcKindScroll.losses(node)
-            "Grid" -> HcKindGrid.losses(node)
-            "ComponentInstance" -> HcKindComponentInstance.losses(node)
-            "Conditional" -> HcKindConditional.losses(node)
-            "Repeat" -> HcKindRepeat.losses(node)
-            else ->
+            "Column" -> {
+                HcKindColumn.losses(node)
+            }
+
+            "Row" -> {
+                HcKindRow.losses(node)
+            }
+
+            "Box" -> {
+                HcKindBox.losses(node)
+            }
+
+            "Text" -> {
+                HcKindText.losses(node)
+            }
+
+            "Button" -> {
+                HcKindButton.losses(node)
+            }
+
+            "Image" -> {
+                HcKindImage.losses(node)
+            }
+
+            "Icon" -> {
+                HcKindIcon.losses(node)
+            }
+
+            "TextField" -> {
+                HcKindTextField.losses(node)
+            }
+
+            "Switch" -> {
+                HcKindSwitch.losses(node)
+            }
+
+            "Checkbox" -> {
+                HcKindCheckbox.losses(node)
+            }
+
+            "Slider" -> {
+                HcKindSlider.losses(node)
+            }
+
+            "Card" -> {
+                HcKindCard.losses(node)
+            }
+
+            "List" -> {
+                HcKindList.losses(node)
+            }
+
+            "ListItem" -> {
+                HcKindListItem.losses(node)
+            }
+
+            "TopBar" -> {
+                HcKindTopBar.losses(node)
+            }
+
+            "BottomBar" -> {
+                HcKindBottomBar.losses(node)
+            }
+
+            "Tabs" -> {
+                HcKindTabs.losses(node)
+            }
+
+            "Chip" -> {
+                HcKindChip.losses(node)
+            }
+
+            "Fab" -> {
+                HcKindFab.losses(node)
+            }
+
+            "Dialog" -> {
+                HcKindDialog.losses(node)
+            }
+
+            "Spacer" -> {
+                HcKindSpacer.losses(node)
+            }
+
+            "Divider" -> {
+                HcKindDivider.losses(node)
+            }
+
+            "Progress" -> {
+                HcKindProgress.losses(node)
+            }
+
+            "Avatar" -> {
+                HcKindAvatar.losses(node)
+            }
+
+            "Badge" -> {
+                HcKindBadge.losses(node)
+            }
+
+            "Scaffold" -> {
+                HcKindScaffold.losses(node)
+            }
+
+            "Scroll" -> {
+                HcKindScroll.losses(node)
+            }
+
+            "Grid" -> {
+                HcKindGrid.losses(node)
+            }
+
+            "ComponentInstance" -> {
+                HcKindComponentInstance.losses(node)
+            }
+
+            "Conditional" -> {
+                HcKindConditional.losses(node)
+            }
+
+            "Repeat" -> {
+                HcKindRepeat.losses(node)
+            }
+
+            else -> {
                 listOf(
                     HcLoss(
                         "htmlcss.unknown-kind",
@@ -193,6 +286,7 @@ public object HcDispatch {
                         "Unknown kind " + node.kind + " has no HTML emitter.",
                     ),
                 )
+            }
         }
 
     /** Stylesheet rules for every kind. */

@@ -288,7 +288,7 @@ public object MtPatcher {
         for (op in patch.ops) {
             current =
                 when (op) {
-                    is MtPatchOp.SetProp ->
+                    is MtPatchOp.SetProp -> {
                         MtTree.update(current, op.nodeId) { node ->
                             if (op.value == null) {
                                 node.withoutProp(op.name)
@@ -296,22 +296,35 @@ public object MtPatcher {
                                 node.withProp(op.name, op.value)
                             }
                         }
-                    is MtPatchOp.SetKind ->
+                    }
+
+                    is MtPatchOp.SetKind -> {
                         MtTree.update(current, op.nodeId) {
                             it.copy(kind = op.kind)
                         }
-                    is MtPatchOp.InsertNode -> MtTree.insert(current, op.parentId, op.node, op.index)
-                    is MtPatchOp.RemoveNode ->
+                    }
+
+                    is MtPatchOp.InsertNode -> {
+                        MtTree.insert(current, op.parentId, op.node, op.index)
+                    }
+
+                    is MtPatchOp.RemoveNode -> {
                         if (current.id == op.nodeId) {
                             current
                         } else {
                             MtTree.remove(current, op.nodeId) ?: current
                         }
-                    is MtPatchOp.MoveNode -> MtTree.move(current, op.nodeId, op.newParentId, op.index)
-                    is MtPatchOp.SetSlot ->
+                    }
+
+                    is MtPatchOp.MoveNode -> {
+                        MtTree.move(current, op.nodeId, op.newParentId, op.index)
+                    }
+
+                    is MtPatchOp.SetSlot -> {
                         MtTree.update(current, op.nodeId) {
                             it.copy(slot = op.slot)
                         }
+                    }
                 }
         }
         return current
@@ -381,12 +394,16 @@ public object MtPatcher {
                     val old = MtTree.find(current, op.nodeId)?.prop(op.name)
                     inverse.add(0, MtPatchOp.SetProp(op.nodeId, op.name, old))
                 }
+
                 is MtPatchOp.SetKind -> {
                     val old = MtTree.find(current, op.nodeId)?.kind ?: op.kind
                     inverse.add(0, MtPatchOp.SetKind(op.nodeId, old))
                 }
-                is MtPatchOp.InsertNode ->
+
+                is MtPatchOp.InsertNode -> {
                     inverse.add(0, MtPatchOp.RemoveNode(op.node.id))
+                }
+
                 is MtPatchOp.RemoveNode -> {
                     val node = MtTree.find(current, op.nodeId)
                     val parent = MtTree.parentOf(current, op.nodeId)
@@ -395,6 +412,7 @@ public object MtPatcher {
                         inverse.add(0, MtPatchOp.InsertNode(parent.id, index, node))
                     }
                 }
+
                 is MtPatchOp.MoveNode -> {
                     val parent = MtTree.parentOf(current, op.nodeId)
                     if (parent != null) {
@@ -402,6 +420,7 @@ public object MtPatcher {
                         inverse.add(0, MtPatchOp.MoveNode(op.nodeId, parent.id, index))
                     }
                 }
+
                 is MtPatchOp.SetSlot -> {
                     val old = MtTree.find(current, op.nodeId)?.slot
                     inverse.add(0, MtPatchOp.SetSlot(op.nodeId, old))

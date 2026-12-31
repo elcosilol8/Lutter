@@ -24,7 +24,13 @@ class DeepMcpErrorCatalogTest {
     /** Entry ids are unique. */
     @Test
     fun idsAreUnique() {
-        assertEquals(DeepMcpErrorCatalog.entries.size, DeepMcpErrorCatalog.entries.map { it.id }.distinct().size)
+        assertEquals(
+            DeepMcpErrorCatalog.entries.size,
+            DeepMcpErrorCatalog.entries
+                .map { it.id }
+                .distinct()
+                .size,
+        )
     }
 
     /** Lookup by id returns the entry. */

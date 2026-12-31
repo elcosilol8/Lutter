@@ -21,14 +21,38 @@ public object DartLiteral {
         out.append('\'')
         for (ch in value) {
             when (ch) {
-                '\'' -> out.append("\\'")
-                '\\' -> out.append("\\\\")
-                '$' -> out.append("\\$")
-                '\n' -> out.append("\\n")
-                '\r' -> out.append("\\r")
-                '\t' -> out.append("\\t")
-                '\b' -> out.append("\\b")
-                '\u000C' -> out.append("\\f")
+                '\'' -> {
+                    out.append("\\'")
+                }
+
+                '\\' -> {
+                    out.append("\\\\")
+                }
+
+                '$' -> {
+                    out.append("\\$")
+                }
+
+                '\n' -> {
+                    out.append("\\n")
+                }
+
+                '\r' -> {
+                    out.append("\\r")
+                }
+
+                '\t' -> {
+                    out.append("\\t")
+                }
+
+                '\b' -> {
+                    out.append("\\b")
+                }
+
+                '\u000C' -> {
+                    out.append("\\f")
+                }
+
                 else -> {
                     if (ch.code < 0x20 || ch.code == 0x7F) {
                         out.append("\\u{")
@@ -198,9 +222,18 @@ public object DartLiteral {
                 0xFF000000L or ((r * 17).toLong() shl 16) or
                     ((g * 17).toLong() shl 8) or (b * 17).toLong()
             }
-            6 -> 0xFF000000L or trimmed.toLong(16)
-            8 -> trimmed.toLong(16)
-            else -> null
+
+            6 -> {
+                0xFF000000L or trimmed.toLong(16)
+            }
+
+            8 -> {
+                trimmed.toLong(16)
+            }
+
+            else -> {
+                null
+            }
         }
     }
 

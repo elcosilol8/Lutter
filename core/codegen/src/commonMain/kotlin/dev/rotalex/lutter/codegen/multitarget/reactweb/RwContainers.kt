@@ -616,10 +616,17 @@ internal fun rwEmitDialog(
         closeAttrs.string("type", "button")
         val closeExpr =
             when {
-                closeAction != null && variable != null ->
+                closeAction != null && variable != null -> {
                     "() => { " + variable.setter + "(false); " + closeAction + "(); }"
-                variable != null -> "() => " + variable.setter + "(false)"
-                else -> closeAction ?: ""
+                }
+
+                variable != null -> {
+                    "() => " + variable.setter + "(false)"
+                }
+
+                else -> {
+                    closeAction ?: ""
+                }
             }
         closeAttrs.expr("onClick", closeExpr)
         closeAttrs.expr(

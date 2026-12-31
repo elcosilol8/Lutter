@@ -150,216 +150,217 @@ public object DeepCliWatchTable {
     public val initial: DeepCliWatchState = DeepCliWatchState.IDLE
 
     /** Every allowed transition, in declaration order. */
-    public val transitions: List<DeepCliWatchTransition> = listOf(
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.IDLE,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.DEBOUNCING,
-            requiredFlag = null,
-            effects = listOf("set:dirty", "start-debounce-timer"),
-            note = "First change starts the debounce window",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.IDLE,
-            event = DeepCliWatchEvent.PAUSE,
-            to = DeepCliWatchState.PAUSED,
-            requiredFlag = null,
-            effects = listOf("suspend-watcher"),
-            note = "Pause from idle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.IDLE,
-            event = DeepCliWatchEvent.RESET,
-            to = DeepCliWatchState.IDLE,
-            requiredFlag = null,
-            effects = listOf("clear:dirty", "clear:planned"),
-            note = "Reset clears pending flags",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.IDLE,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop from idle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.DEBOUNCING,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.DEBOUNCING,
-            requiredFlag = null,
-            effects = listOf("set:dirty", "restart-debounce-timer"),
-            note = "More changes extend the burst",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.DEBOUNCING,
-            event = DeepCliWatchEvent.QUIET_ELAPSED,
-            to = DeepCliWatchState.PLANNING,
-            requiredFlag = "dirty",
-            effects = listOf("set:planned", "snapshot-changes"),
-            note = "Quiet period ends the burst",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.DEBOUNCING,
-            event = DeepCliWatchEvent.MAX_WAIT_ELAPSED,
-            to = DeepCliWatchState.PLANNING,
-            requiredFlag = "dirty",
-            effects = listOf("set:planned", "snapshot-changes"),
-            note = "Maximum wait bounds latency",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.DEBOUNCING,
-            event = DeepCliWatchEvent.PAUSE,
-            to = DeepCliWatchState.PAUSED,
-            requiredFlag = null,
-            effects = listOf("suspend-watcher"),
-            note = "Pause during a burst keeps changes",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.DEBOUNCING,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop during a burst",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PLANNING,
-            event = DeepCliWatchEvent.PLAN_READY,
-            to = DeepCliWatchState.GENERATING,
-            requiredFlag = null,
-            effects = listOf("clear:dirty", "run-plan"),
-            note = "Plan starts generation",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PLANNING,
-            event = DeepCliWatchEvent.FAILURE,
-            to = DeepCliWatchState.FAILED,
-            requiredFlag = null,
-            effects = listOf("report-failure"),
-            note = "Planning failure is reported",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PLANNING,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop while planning",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.GENERATING,
-            event = DeepCliWatchEvent.GENERATION_DONE,
-            to = DeepCliWatchState.REPORTING,
-            requiredFlag = null,
-            effects = listOf("collect-results"),
-            note = "Generation finished",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.GENERATING,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.GENERATING,
-            requiredFlag = null,
-            effects = listOf("set:dirty", "queue-next-cycle"),
-            note = "Changes during generation queue up",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.GENERATING,
-            event = DeepCliWatchEvent.FAILURE,
-            to = DeepCliWatchState.FAILED,
-            requiredFlag = null,
-            effects = listOf("report-failure"),
-            note = "Generation failure is reported",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.GENERATING,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop while generating",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.REPORTING,
-            event = DeepCliWatchEvent.REPORT_DONE,
-            to = DeepCliWatchState.IDLE,
-            requiredFlag = null,
-            effects = listOf("clear:planned", "print-summary"),
-            note = "Cycle complete",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.REPORTING,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.DEBOUNCING,
-            requiredFlag = null,
-            effects = listOf("set:dirty", "start-debounce-timer"),
-            note = "Queued changes start a new cycle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.REPORTING,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop while reporting",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PAUSED,
-            event = DeepCliWatchEvent.RESUME,
-            to = DeepCliWatchState.IDLE,
-            requiredFlag = null,
-            effects = listOf("resume-watcher"),
-            note = "Resume returns to idle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PAUSED,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.PAUSED,
-            requiredFlag = null,
-            effects = listOf("set:dirty"),
-            note = "Changes accumulate while paused",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.PAUSED,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop while paused",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.FAILED,
-            event = DeepCliWatchEvent.RETRY,
-            to = DeepCliWatchState.PLANNING,
-            requiredFlag = null,
-            effects = listOf("set:planned", "snapshot-changes"),
-            note = "Retry replans from pending changes",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.FAILED,
-            event = DeepCliWatchEvent.RESET,
-            to = DeepCliWatchState.IDLE,
-            requiredFlag = null,
-            effects = listOf("clear:dirty", "clear:planned"),
-            note = "Reset abandons the failed cycle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.FAILED,
-            event = DeepCliWatchEvent.CHANGE_DETECTED,
-            to = DeepCliWatchState.DEBOUNCING,
-            requiredFlag = null,
-            effects = listOf("set:dirty", "start-debounce-timer"),
-            note = "New changes restart the cycle",
-        ),
-        DeepCliWatchTransition(
-            from = DeepCliWatchState.FAILED,
-            event = DeepCliWatchEvent.STOP,
-            to = DeepCliWatchState.STOPPED,
-            requiredFlag = null,
-            effects = listOf("close-watcher"),
-            note = "Stop after failure",
-        ),
-    )
+    public val transitions: List<DeepCliWatchTransition> =
+        listOf(
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.IDLE,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.DEBOUNCING,
+                requiredFlag = null,
+                effects = listOf("set:dirty", "start-debounce-timer"),
+                note = "First change starts the debounce window",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.IDLE,
+                event = DeepCliWatchEvent.PAUSE,
+                to = DeepCliWatchState.PAUSED,
+                requiredFlag = null,
+                effects = listOf("suspend-watcher"),
+                note = "Pause from idle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.IDLE,
+                event = DeepCliWatchEvent.RESET,
+                to = DeepCliWatchState.IDLE,
+                requiredFlag = null,
+                effects = listOf("clear:dirty", "clear:planned"),
+                note = "Reset clears pending flags",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.IDLE,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop from idle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.DEBOUNCING,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.DEBOUNCING,
+                requiredFlag = null,
+                effects = listOf("set:dirty", "restart-debounce-timer"),
+                note = "More changes extend the burst",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.DEBOUNCING,
+                event = DeepCliWatchEvent.QUIET_ELAPSED,
+                to = DeepCliWatchState.PLANNING,
+                requiredFlag = "dirty",
+                effects = listOf("set:planned", "snapshot-changes"),
+                note = "Quiet period ends the burst",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.DEBOUNCING,
+                event = DeepCliWatchEvent.MAX_WAIT_ELAPSED,
+                to = DeepCliWatchState.PLANNING,
+                requiredFlag = "dirty",
+                effects = listOf("set:planned", "snapshot-changes"),
+                note = "Maximum wait bounds latency",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.DEBOUNCING,
+                event = DeepCliWatchEvent.PAUSE,
+                to = DeepCliWatchState.PAUSED,
+                requiredFlag = null,
+                effects = listOf("suspend-watcher"),
+                note = "Pause during a burst keeps changes",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.DEBOUNCING,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop during a burst",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PLANNING,
+                event = DeepCliWatchEvent.PLAN_READY,
+                to = DeepCliWatchState.GENERATING,
+                requiredFlag = null,
+                effects = listOf("clear:dirty", "run-plan"),
+                note = "Plan starts generation",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PLANNING,
+                event = DeepCliWatchEvent.FAILURE,
+                to = DeepCliWatchState.FAILED,
+                requiredFlag = null,
+                effects = listOf("report-failure"),
+                note = "Planning failure is reported",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PLANNING,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop while planning",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.GENERATING,
+                event = DeepCliWatchEvent.GENERATION_DONE,
+                to = DeepCliWatchState.REPORTING,
+                requiredFlag = null,
+                effects = listOf("collect-results"),
+                note = "Generation finished",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.GENERATING,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.GENERATING,
+                requiredFlag = null,
+                effects = listOf("set:dirty", "queue-next-cycle"),
+                note = "Changes during generation queue up",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.GENERATING,
+                event = DeepCliWatchEvent.FAILURE,
+                to = DeepCliWatchState.FAILED,
+                requiredFlag = null,
+                effects = listOf("report-failure"),
+                note = "Generation failure is reported",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.GENERATING,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop while generating",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.REPORTING,
+                event = DeepCliWatchEvent.REPORT_DONE,
+                to = DeepCliWatchState.IDLE,
+                requiredFlag = null,
+                effects = listOf("clear:planned", "print-summary"),
+                note = "Cycle complete",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.REPORTING,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.DEBOUNCING,
+                requiredFlag = null,
+                effects = listOf("set:dirty", "start-debounce-timer"),
+                note = "Queued changes start a new cycle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.REPORTING,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop while reporting",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PAUSED,
+                event = DeepCliWatchEvent.RESUME,
+                to = DeepCliWatchState.IDLE,
+                requiredFlag = null,
+                effects = listOf("resume-watcher"),
+                note = "Resume returns to idle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PAUSED,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.PAUSED,
+                requiredFlag = null,
+                effects = listOf("set:dirty"),
+                note = "Changes accumulate while paused",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.PAUSED,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop while paused",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.FAILED,
+                event = DeepCliWatchEvent.RETRY,
+                to = DeepCliWatchState.PLANNING,
+                requiredFlag = null,
+                effects = listOf("set:planned", "snapshot-changes"),
+                note = "Retry replans from pending changes",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.FAILED,
+                event = DeepCliWatchEvent.RESET,
+                to = DeepCliWatchState.IDLE,
+                requiredFlag = null,
+                effects = listOf("clear:dirty", "clear:planned"),
+                note = "Reset abandons the failed cycle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.FAILED,
+                event = DeepCliWatchEvent.CHANGE_DETECTED,
+                to = DeepCliWatchState.DEBOUNCING,
+                requiredFlag = null,
+                effects = listOf("set:dirty", "start-debounce-timer"),
+                note = "New changes restart the cycle",
+            ),
+            DeepCliWatchTransition(
+                from = DeepCliWatchState.FAILED,
+                event = DeepCliWatchEvent.STOP,
+                to = DeepCliWatchState.STOPPED,
+                requiredFlag = null,
+                effects = listOf("close-watcher"),
+                note = "Stop after failure",
+            ),
+        )
 
     /** Transitions leaving the given state. */
     public fun transitionsFrom(state: DeepCliWatchState): List<DeepCliWatchTransition> =
@@ -374,8 +375,10 @@ public object DeepCliWatchTable {
         transitionsFrom(state).map { it.event }.distinct()
 
     /** Transition for a state and event pair, or null when not allowed. */
-    public fun transitionFor(state: DeepCliWatchState, event: DeepCliWatchEvent): DeepCliWatchTransition? =
-        transitions.firstOrNull { it.from == state && it.event == event }
+    public fun transitionFor(
+        state: DeepCliWatchState,
+        event: DeepCliWatchEvent,
+    ): DeepCliWatchTransition? = transitions.firstOrNull { it.from == state && it.event == event }
 
     /** States reachable from the given state, including itself. */
     public fun reachableFrom(start: DeepCliWatchState): Set<DeepCliWatchState> {
@@ -410,7 +413,10 @@ public object DeepCliWatchTable {
      * Returns an empty list when both states are equal and null when the
      * target cannot be reached at all.
      */
-    public fun shortestPath(from: DeepCliWatchState, to: DeepCliWatchState): List<DeepCliWatchEvent>? {
+    public fun shortestPath(
+        from: DeepCliWatchState,
+        to: DeepCliWatchState,
+    ): List<DeepCliWatchEvent>? {
         if (from == to) return emptyList()
         val previous = mutableMapOf<DeepCliWatchState, Pair<DeepCliWatchState, DeepCliWatchEvent>>()
         val seen = mutableSetOf(from)
@@ -506,7 +512,6 @@ public class DeepCliWatchMachine(
     /** State the machine starts in. */
     start: DeepCliWatchState = DeepCliWatchTable.initial,
 ) {
-
     /** Current state. */
     public var state: DeepCliWatchState = start
         private set
@@ -542,7 +547,8 @@ public class DeepCliWatchMachine(
 
     /** Events that would be accepted right now, guards included. */
     public fun allowedEvents(): List<DeepCliWatchEvent> =
-        DeepCliWatchTable.transitionsFrom(state)
+        DeepCliWatchTable
+            .transitionsFrom(state)
             .filter { it.requiredFlag == null || it.requiredFlag in mutableFlags }
             .map { it.event }
             .distinct()
@@ -563,15 +569,16 @@ public class DeepCliWatchMachine(
      */
     public fun fire(event: DeepCliWatchEvent): DeepCliWatchFireResult {
         val from = state
-        val transition = DeepCliWatchTable.transitionFor(from, event)
-            ?: return DeepCliWatchFireResult(
-                accepted = false,
-                from = from,
-                to = from,
-                event = event,
-                reason = "Event " + event.label + " is not allowed in state " + from.label,
-                effects = emptyList(),
-            )
+        val transition =
+            DeepCliWatchTable.transitionFor(from, event)
+                ?: return DeepCliWatchFireResult(
+                    accepted = false,
+                    from = from,
+                    to = from,
+                    event = event,
+                    reason = "Event " + event.label + " is not allowed in state " + from.label,
+                    effects = emptyList(),
+                )
         val flag = transition.requiredFlag
         if (flag != null && flag !in mutableFlags) {
             return DeepCliWatchFireResult(
@@ -590,13 +597,14 @@ public class DeepCliWatchMachine(
             }
         }
         state = transition.to
-        mutableHistory += DeepCliWatchHistoryEntry(
-            sequence = mutableHistory.size,
-            from = from,
-            event = event,
-            to = transition.to,
-            effects = transition.effects,
-        )
+        mutableHistory +=
+            DeepCliWatchHistoryEntry(
+                sequence = mutableHistory.size,
+                from = from,
+                event = event,
+                to = transition.to,
+                effects = transition.effects,
+            )
         return DeepCliWatchFireResult(
             accepted = true,
             from = from,
@@ -657,13 +665,14 @@ public class DeepCliWatchMachine(
         val rebuilt = mutableListOf<DeepCliWatchHistoryEntry>()
         for (event in events) {
             val transition = DeepCliWatchTable.transitionFor(cursor, event) ?: return false
-            rebuilt += DeepCliWatchHistoryEntry(
-                sequence = rebuilt.size,
-                from = cursor,
-                event = event,
-                to = transition.to,
-                effects = transition.effects,
-            )
+            rebuilt +=
+                DeepCliWatchHistoryEntry(
+                    sequence = rebuilt.size,
+                    from = cursor,
+                    event = event,
+                    to = transition.to,
+                    effects = transition.effects,
+                )
             cursor = transition.to
         }
         if (cursor != target) return false

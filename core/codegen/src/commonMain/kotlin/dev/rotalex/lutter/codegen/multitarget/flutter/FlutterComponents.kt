@@ -64,21 +64,37 @@ public object FlutterComponents {
         val default = param.default ?: return null
         if (!DartLiteral.isConst(default)) return null
         return when (dartType(param.type)) {
-            "Color" ->
+            "Color" -> {
                 when (default) {
-                    is MtValue.Color -> DartLiteral.color(default.argb)
-                    is MtValue.Text ->
+                    is MtValue.Color -> {
+                        DartLiteral.color(default.argb)
+                    }
+
+                    is MtValue.Text -> {
                         FlutterColors
                             .parseColorText(default.value)
                             ?.let { DartLiteral.color(it) }
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
-            "int" ->
+            }
+
+            "int" -> {
                 (default as? MtValue.Number)?.let {
                     DartLiteral.number(it.value, forceDouble = false)
                 }
-            "double" -> (default as? MtValue.Number)?.let { DartLiteral.number(it.value) }
-            else -> DartLiteral.value(default) { "null" }
+            }
+
+            "double" -> {
+                (default as? MtValue.Number)?.let { DartLiteral.number(it.value) }
+            }
+
+            else -> {
+                DartLiteral.value(default) { "null" }
+            }
         }
     }
 

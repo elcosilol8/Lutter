@@ -56,18 +56,37 @@ public object DrnTypes {
             val head = generic.groupValues[1].lowercase()
             val args = splitTopLevel(generic.groupValues[2]).map { map(it) }
             return when (head) {
-                "list", "array" -> "" + args.first() + "[]"
-                "set" -> "Set<" + args.first() + ">"
-                "map", "record" ->
+                "list", "array" -> {
+                    "" + args.first() + "[]"
+                }
+
+                "set" -> {
+                    "Set<" + args.first() + ">"
+                }
+
+                "map", "record" -> {
                     if (args.size >= 2) {
                         "Record<" + args[0] + ", " + args[1] + ">"
                     } else {
                         "Record<string, unknown>"
                     }
-                "future", "promise" -> "Promise<" + args.first() + ">"
-                "stream" -> "AsyncIterable<" + args.first() + ">"
-                "optional", "nullable" -> args.first() + "?"
-                else -> DrnNames.pascalCase(head) + "<" + args.joinToString(", ") + ">"
+                }
+
+                "future", "promise" -> {
+                    "Promise<" + args.first() + ">"
+                }
+
+                "stream" -> {
+                    "AsyncIterable<" + args.first() + ">"
+                }
+
+                "optional", "nullable" -> {
+                    args.first() + "?"
+                }
+
+                else -> {
+                    DrnNames.pascalCase(head) + "<" + args.joinToString(", ") + ">"
+                }
             }
         }
         if (trimmed.contains("->")) {
@@ -138,18 +157,24 @@ public object DrnTypes {
                     depth++
                     current.append(ch)
                 }
+
                 '>', ')' -> {
                     depth--
                     current.append(ch)
                 }
-                ',' ->
+
+                ',' -> {
                     if (depth == 0) {
                         parts += current.toString().trim()
                         current = StringBuilder()
                     } else {
                         current.append(ch)
                     }
-                else -> current.append(ch)
+                }
+
+                else -> {
+                    current.append(ch)
+                }
             }
         }
         val tail = current.toString().trim()
@@ -245,14 +270,20 @@ public object DrnTypes {
         val mapped = map(irType)
         val identifier = DrnNames.identifier(name)
         return when {
-            required ->
+            required -> {
                 "" + identifier +
                     ": " + "" +
                     (if (false) "" else mapped)
-            default != null -> identifier + " = " + default
-            else ->
+            }
+
+            default != null -> {
+                identifier + " = " + default
+            }
+
+            else -> {
                 identifier + "?: " +
                     (if (false) "" else mapped.removeSuffix("?"))
+            }
         }
     }
 

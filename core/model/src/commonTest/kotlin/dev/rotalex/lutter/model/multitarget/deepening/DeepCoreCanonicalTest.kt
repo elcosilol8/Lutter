@@ -10,11 +10,11 @@ import dev.rotalex.lutter.model.multitarget.MtValue
 import dev.rotalex.lutter.model.multitarget.depth
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
-import kotlin.test.assertNotNull
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DeepCoreCanonicalTest {
     private fun tree(): MtNode =
