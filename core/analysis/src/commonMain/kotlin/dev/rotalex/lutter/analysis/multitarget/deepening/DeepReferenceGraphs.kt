@@ -619,9 +619,9 @@ public object DeepChangeImpact {
             val referenced = DeepReferences.ofNode(entry.node).tokenNames
             if (referenced.none { it in affectedTokens }) continue
             if (entry.screenId != null) {
-                result.add(entry.screenId!!)
+                result.add(entry.screenId)
             } else if (entry.componentId != null) {
-                val component = document.component(entry.componentId!!)
+                val component = document.component(entry.componentId)
                 if (component != null) {
                     result.addAll(
                         DeepComponentGraph.affectedScreens(document, component.name),

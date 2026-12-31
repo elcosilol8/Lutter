@@ -962,7 +962,7 @@ public object DeepPerformanceLint {
             -> {
                 val ownerEntries =
                     if (entry.screenId != null) {
-                        index.entriesOfScreen(entry.screenId!!)
+                        index.entriesOfScreen(entry.screenId)
                     } else {
                         entry.componentId?.let { index.entriesOfComponent(it) }
                             ?: emptyList()

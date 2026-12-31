@@ -351,9 +351,9 @@ public object DeepGraphBuilder {
             if (parentId != null) {
                 graph.addEdge(key, nodeKey(entry.ownerKey, parentId))
             } else if (entry.screenId != null) {
-                graph.addEdge(key, screenKey(entry.screenId!!))
+                graph.addEdge(key, screenKey(entry.screenId))
             } else if (entry.componentId != null) {
-                val component = document.component(entry.componentId!!)
+                val component = document.component(entry.componentId)
                 if (component != null) {
                     graph.addEdge(key, componentKey(component.name))
                 }

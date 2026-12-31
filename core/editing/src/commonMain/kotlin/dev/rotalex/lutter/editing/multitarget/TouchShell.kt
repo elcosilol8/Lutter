@@ -471,7 +471,6 @@ public object GripLayout {
                 bottom += delta.y
             }
             GripKind.RESIZE_W -> left += delta.x
-            else -> Unit
         }
         if (lockAspect && selection.height > 0f && kind in cornerKinds) {
             val aspect = selection.width / selection.height
