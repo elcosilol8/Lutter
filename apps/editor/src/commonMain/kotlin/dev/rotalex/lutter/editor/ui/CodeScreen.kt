@@ -300,71 +300,71 @@ private fun CodeFileView(
         if (toolsOpen) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.weight(1f).testTag("code-search"),
-                label = { Text("Search in file") },
-                singleLine = true,
-            )
-            TextButton(
-                onClick = { previousCodeMatch(matches, highlightLine ?: lines.size)?.let { jumpTo(it) } },
-                enabled = matches.isNotEmpty(),
-                modifier = Modifier.testTag("code-search-previous"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text("Prev")
-            }
-            TextButton(
-                onClick = { nextCodeMatch(matches, highlightLine ?: -1)?.let { jumpTo(it) } },
-                enabled = matches.isNotEmpty(),
-                modifier = Modifier.testTag("code-search-next"),
-            ) {
-                Text("Next")
-            }
-        }
-        if (query.isNotBlank()) {
-            Text(
-                text =
-                    when (matches.size) {
-                        0 -> "No matches in this file"
-                        1 -> "1 match"
-                        else -> "${matches.size} matches"
-                    },
-                style = MaterialTheme.typography.labelSmall,
-                color = theme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp).testTag("code-search-count"),
-            )
-        }
-        if (outline.isNotEmpty()) {
-            Text(
-                text = "Outline",
-                style = MaterialTheme.typography.labelMedium,
-                color = theme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 10.dp, bottom = 4.dp),
-            )
-            LazyRow(
-                modifier = Modifier.fillMaxWidth().testTag("code-outline"),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                items(outline, key = { "${it.lineIndex}:${it.kind}:${it.name}" }) { declaration ->
-                    FilterChip(
-                        selected = highlightLine == declaration.lineIndex,
-                        onClick = { jumpTo(declaration.lineIndex) },
-                        modifier = Modifier.testTag("code-outline:${declaration.lineNumber}:${declaration.name}"),
-                        label = {
-                            Text(
-                                text =
-                                    "› ".repeat(declaration.depth) +
-                                        "${declaration.label} · ${declaration.lineNumber}",
-                            )
-                        },
-                    )
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.weight(1f).testTag("code-search"),
+                    label = { Text("Search in file") },
+                    singleLine = true,
+                )
+                TextButton(
+                    onClick = { previousCodeMatch(matches, highlightLine ?: lines.size)?.let { jumpTo(it) } },
+                    enabled = matches.isNotEmpty(),
+                    modifier = Modifier.testTag("code-search-previous"),
+                ) {
+                    Text("Prev")
+                }
+                TextButton(
+                    onClick = { nextCodeMatch(matches, highlightLine ?: -1)?.let { jumpTo(it) } },
+                    enabled = matches.isNotEmpty(),
+                    modifier = Modifier.testTag("code-search-next"),
+                ) {
+                    Text("Next")
                 }
             }
-        }
+            if (query.isNotBlank()) {
+                Text(
+                    text =
+                        when (matches.size) {
+                            0 -> "No matches in this file"
+                            1 -> "1 match"
+                            else -> "${matches.size} matches"
+                        },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp).testTag("code-search-count"),
+                )
+            }
+            if (outline.isNotEmpty()) {
+                Text(
+                    text = "Outline",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 10.dp, bottom = 4.dp),
+                )
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth().testTag("code-outline"),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    items(outline, key = { "${it.lineIndex}:${it.kind}:${it.name}" }) { declaration ->
+                        FilterChip(
+                            selected = highlightLine == declaration.lineIndex,
+                            onClick = { jumpTo(declaration.lineIndex) },
+                            modifier = Modifier.testTag("code-outline:${declaration.lineNumber}:${declaration.name}"),
+                            label = {
+                                Text(
+                                    text =
+                                        "› ".repeat(declaration.depth) +
+                                            "${declaration.label} · ${declaration.lineNumber}",
+                                )
+                            },
+                        )
+                    }
+                }
+            }
         }
         if (lines.isEmpty()) {
             Text(
