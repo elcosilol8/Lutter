@@ -335,24 +335,30 @@ setOf(
         is MtValue.Text -> McpJson.Str(value.value)
         is MtValue.Number -> value.value.toMcpJson()
         is MtValue.Bool -> McpJson.Bool(value.value)
-        is MtValue.Color -> mcpJsonObj(
-            "type" to "color".toMcpJson(),
-            "value" to formatColor(value.argb).toMcpJson(),
-        )
+        is MtValue.Color -> {
+            mcpJsonObj(
+                "type" to "color".toMcpJson(),
+                "value" to formatColor(value.argb).toMcpJson(),
+            )
+        }
         is MtValue.TokenRef ->
             mcpJsonObj(
                 "type" to "token".toMcpJson(),
                 "name" to value.name.toMcpJson(),
             )
-        is MtValue.Binding -> mcpJsonObj(
-            "type" to "binding".toMcpJson(),
-            "path" to value.path.toMcpJson(),
-        )
+        is MtValue.Binding -> {
+            mcpJsonObj(
+                "type" to "binding".toMcpJson(),
+                "path" to value.path.toMcpJson(),
+            )
+        }
         is MtValue.ListValue -> McpJson.Arr(value.items.map { encodeValue(it) })
-        is MtValue.MapValue -> mcpJsonObj(
-            "type" to "map".toMcpJson(),
-            "entries" to McpJson.Obj(value.entries.mapValues { (_, entry) -> encodeValue(entry) }),
-        )
+        is MtValue.MapValue -> {
+            mcpJsonObj(
+                "type" to "map".toMcpJson(),
+                "entries" to McpJson.Obj(value.entries.mapValues { (_, entry) -> encodeValue(entry) }),
+            )
+        }
         MtValue.Null -> McpJson.Null
     }
 
