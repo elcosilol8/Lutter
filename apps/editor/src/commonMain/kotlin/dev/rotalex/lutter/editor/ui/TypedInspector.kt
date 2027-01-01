@@ -87,6 +87,7 @@ import dev.rotalex.lutter.editor.PropertyRow
 import dev.rotalex.lutter.editor.PropertyRowState
 import dev.rotalex.lutter.editor.PropertyText
 import dev.rotalex.lutter.editor.PropertyWrite
+import dev.rotalex.lutter.editor.friendlyLabel
 import dev.rotalex.lutter.editor.isCompatibleWith
 import dev.rotalex.lutter.model.expr.PropertyValue
 import dev.rotalex.lutter.model.ids.PropertyKey
@@ -227,11 +228,17 @@ internal fun TypedRowField(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                row.key.value + if (row.required) " *" else "",
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(1f),
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    friendlyLabel(row.key.value) + if (row.required) " *" else "",
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Text(
+                    row.key.value,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = theme.onSurfaceVariant,
+                )
+            }
             Text(
                 row.typeLabel,
                 style = MaterialTheme.typography.labelSmall,

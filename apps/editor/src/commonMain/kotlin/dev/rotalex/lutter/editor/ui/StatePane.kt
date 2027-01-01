@@ -31,6 +31,7 @@ import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.InitialEdit
 import dev.rotalex.lutter.editor.PropertyWrite
 import dev.rotalex.lutter.editor.StateEditor
+import dev.rotalex.lutter.editor.friendlyTypeLabel
 import dev.rotalex.lutter.editor.initialEdit
 import dev.rotalex.lutter.model.doc.HostFunctionDecl
 import dev.rotalex.lutter.model.doc.Page
@@ -110,14 +111,21 @@ internal fun StatePane(
             failure = "a declaration needs a name"
             return
         }
-        val opening: Value? = when (val parsed = initialEdit(initial)) {
-            is InitialEdit.Literal -> parsed.value
-            InitialEdit.Absent -> null
-            is InitialEdit.Unparseable -> {
-                failure = parsed.message
-                return
+        val opening: Value? =
+            when (val parsed = initialEdit(initial)) {
+                is InitialEdit.Literal -> {
+                    parsed.value
+                }
+
+                InitialEdit.Absent -> {
+                    null
+                }
+
+                is InitialEdit.Unparseable -> {
+                    failure = parsed.message
+                    return
+                }
             }
-        }
         val taken: List<StateId> = page.state.map { it.id } + document.appState.map { it.id }
         val id: StateId = StateEditor.freshId(trimmed, taken)
         report(session.putState(page.id, StateDecl(id = id, name = trimmed, type = type, initial = opening)))
@@ -132,7 +140,12 @@ internal fun StatePane(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text("State", style = MaterialTheme.typography.titleMedium)
+        Text("Values this page remembers", style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = "State: what actions change and properties can read.",
+            style = MaterialTheme.typography.labelSmall,
+            color = theme.onSurfaceVariant,
+        )
         Text(
             text = if (fromSelection) page.name else "${page.name} (nothing is selected)",
             style = MaterialTheme.typography.labelSmall,
@@ -160,7 +173,7 @@ internal fun StatePane(
                         modifier = Modifier.testTag("state-row:${row.decl.id}"),
                     )
                     Text(
-                        text = row.typeLabel,
+                        text = friendlyTypeLabel(row.typeLabel) + " · " + row.typeLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = theme.onSurfaceVariant,
                     )
@@ -171,13 +184,17 @@ internal fun StatePane(
                         onCommit = { text ->
                             val parsed: InitialEdit = initialEdit(text)
                             when (parsed) {
-                                is InitialEdit.Literal ->
+                                is InitialEdit.Literal -> {
                                     report(session.putState(page.id, row.decl.copy(initial = parsed.value)))
+                                }
 
-                                InitialEdit.Absent ->
+                                InitialEdit.Absent -> {
                                     report(session.putState(page.id, row.decl.copy(initial = null)))
+                                }
 
-                                is InitialEdit.Unparseable -> failure = parsed.message
+                                is InitialEdit.Unparseable -> {
+                                    failure = parsed.message
+                                }
                             }
                         },
                     )
@@ -204,7 +221,7 @@ internal fun StatePane(
                 FilterChip(
                     selected = candidate == type,
                     onClick = { type = candidate },
-                    label = { Text(candidate.serialTag) },
+                    label = { Text(friendlyTypeLabel(candidate.serialTag)) },
                     modifier = Modifier.testTag("state-type:${candidate.serialTag}"),
                 )
             }
@@ -220,7 +237,12 @@ internal fun StatePane(
             Text("Add")
         }
 
-        Text("Host functions", style = MaterialTheme.typography.titleMedium)
+        Text("Things the app provides", style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = "Host functions: dependencies the document may call, supplied by the app.",
+            style = MaterialTheme.typography.labelSmall,
+            color = theme.onSurfaceVariant,
+        )
         if (document.hostFunctions.isEmpty()) {
             Text(
                 text = "No host functions declared.",
