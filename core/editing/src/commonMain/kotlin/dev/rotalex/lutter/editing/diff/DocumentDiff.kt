@@ -86,105 +86,104 @@ import dev.rotalex.lutter.model.ids.StateId
  * here depends on a hash map's iteration order.
  */
 public object DocumentDiff {
-
     /**
- * The patch that turns [old] into [new]: `apply(diff(old, new), old) == new`.
- *
- * ### The ordering rule, which is the part a caller has to know
- *
- * A patch is a list because the ops can see each other's effects, so the order below is
- * not a presentation choice — every one of these groups relies on the ones before it having
- * run. The rule is **removals, then additions, then structural rewrites, then field edits,
- * then records, then the component versions, then the theme selection**:
- *
- * 1. **Removals.** Every row [old] holds and [new] does not, as one unplaced
- * `RemoveSubtree` per maximal gone subtree, ascending by id. Unplaced on purpose: the
- * parent that still lists the removed child is rewritten in step 3, and leaving the
- * parent to be fixed here would mean computing an index that step 3 has not yet
- * invalidated. It also means step 1 has no position precondition to satisfy, which is
- * why the order within it is by id rather than by depth.
- * 2. **Additions.** One `PutNodes` holding every row [new] holds and [old] does not,
- * parents before children. applier requires such an id not to be in the table
- * already, and step 1 has emptied it of everything that is leaving, so the two steps
- * have to be in that order. Additions precede the rewrites for the same reason
- * `PutNodes` exists ahead of the `PutRecord` that makes a page root reachable: a row
- * exists before anything points at it.
- * 3. **Structural rewrites.** For a kept row whose `slots` changed — the case
- * normalization creates, where a node that moved is a change to *its parent* and not
- * to itself — an unplaced `RemoveSubtree` of the old row followed by a `PutNodes` of
- * the new one. This is where a reorder, a reparent and a lost child all land, and the
- * two ops are a pair rather than a sequence for the reason on [rewrittenRows]: the
- * applier refuses a `PutNodes` the table already holds, so the wrong way round does not
- * corrupt a document, it throws.
- * 4. **Field edits.** For a kept row whose `slots` did *not* change, one op per differing
- * field: `SetNodeName`, then `SetProp` per key in ascending key order, then
- * `SetModifiers`, then `SetHandler` per key in ascending key order.
- * 5. **Records.** The six maps in a fixed order, then `appState` and `hostFunctions`,
- * whose own two-phase order is described on [listOps].
- * 6. **The component versions**, ascending by type. The boundary between this group and
- * the next is the one place in the rule where nothing forces a choice — an op that moves
- * a number in `DocumentMeta.componentVersions` touches nothing a [PatchOp.SetTheme] reads,
- * and nothing a `SetTheme` writes can affect it — so the group sits here because the
- * theme selection was already last and keeping it there leaves [compute]'s documented
- * claim ("the theme selection is emitted last") true rather than editing it a second
- * time. Read it as a tie broken for stability, not as a dependency.
- * 7. **The theme selection**, last and unconditionally within its group. Its position is
- * free for a reason worth stating: the op addresses one field of the document, names no
- * node, no position and no declaration container, and no other group's validity can
- * depend on it. It goes last because its
- * subject is a declaration, and a patch that adds the theme and then selects it never
- * passes through a document whose selection names something it does not hold. The
- * reverse pairing cannot be had — a document that *removes* the theme it had selected
- * passes through one intermediate state where the selection is dangling whichever order
- * is chosen — and that limit is stated on [themeOps] rather than papered over.
- *
- * ### Why a rewrite rather than [PatchOp.MoveNode]
- *
- * `MoveNode` exists and it would express a reorder more cheaply, and it is not used here
- * for two reasons that are really one reason. Its `to` index is read against the slot
- * *after* `from` has been vacated, so a patch with several moves in one slot has to
- * account for the order its own earlier moves left the list in — a coupling between ops
- * that `PatchApplier`'s guards exist to catch and that a caller cannot check without
- * simulating the applier. Rewriting the parent row has no such rule: `PutNodes` has no
- * position at all, which is exactly why `PatchApplier` checks nothing for it, and the
- * whole of new slot list is written in one op.
- *
- * The second reason is that nothing this file can reach is uniform about slot keys.
- * `PatchApplier` drops a key only when the op says that op created it — D33's `slotExisted`
- * — so whether a splice would preserve one document's spelling and lose the other's depends
- * on ops this file does not build. Rewriting writes `new`'s row verbatim, so the result is
- * `new`'s row rather than a slot list this file re-derived — and that is also why the
- * per-field ops are skipped for a rewritten row: the row that lands is the whole of it.
- *
- * ### The total function it is and is not
- *
- * On a pair of documents that agree on `app` and on everything in `meta` except
- * `componentVersions`, the identity above holds: every row of the result is `new`'s row,
- * every declaration of the result is `new`'s declaration, the selection is `new`'s selection,
- * the recorded versions are `new`'s recorded versions, and the two refused fields are equal
- * by assumption. The one exception the class KDoc names is a kept row whose `type` changed,
- * for which no op exists; everything else is produced by an op, which is what makes the claim
- * checkable one row at a time.
- *
- * ### What it assumes about the documents themselves
- *
- * Nothing structural. invariants — one parent, no cycles, every slot naming a row
- * that exists — are to report, and this file is a walk over whatever it is handed.
- * [subtreeRows] carries a visited set for exactly that reason: a cycle in a document being
- * diffed must terminate, and which part of it is wrong is the structural pass's answer.
- *
- * @param old the document the patch applies to.
- * @param new the document it produces.
- * @return the ops, in the order above; an empty list when the two documents are equal,
- * which is a legal patch and not a degenerate one.
- * @throws IllegalArgumentException if [old] and [new] disagree on [UiDocument.app], or on
- * any field of [UiDocument.meta] other than `componentVersions`, because no op can carry
- * those. The patch would otherwise be a description of a third document, and this is a
- * property of the *pair* rather than of one op, which is why it is the only refusal here
- * and why it is an `IllegalArgumentException` rather than the `IllegalStateException`
- * [dev.rotalex.lutter.model.doc.NodeTable.require] throws for a row that is not in the
- * table.
- */
+     * The patch that turns [old] into [new]: `apply(diff(old, new), old) == new`.
+     *
+     * ### The ordering rule, which is the part a caller has to know
+     *
+     * A patch is a list because the ops can see each other's effects, so the order below is
+     * not a presentation choice — every one of these groups relies on the ones before it having
+     * run. The rule is **removals, then additions, then structural rewrites, then field edits,
+     * then records, then the component versions, then the theme selection**:
+     *
+     * 1. **Removals.** Every row [old] holds and [new] does not, as one unplaced
+     * `RemoveSubtree` per maximal gone subtree, ascending by id. Unplaced on purpose: the
+     * parent that still lists the removed child is rewritten in step 3, and leaving the
+     * parent to be fixed here would mean computing an index that step 3 has not yet
+     * invalidated. It also means step 1 has no position precondition to satisfy, which is
+     * why the order within it is by id rather than by depth.
+     * 2. **Additions.** One `PutNodes` holding every row [new] holds and [old] does not,
+     * parents before children. applier requires such an id not to be in the table
+     * already, and step 1 has emptied it of everything that is leaving, so the two steps
+     * have to be in that order. Additions precede the rewrites for the same reason
+     * `PutNodes` exists ahead of the `PutRecord` that makes a page root reachable: a row
+     * exists before anything points at it.
+     * 3. **Structural rewrites.** For a kept row whose `slots` changed — the case
+     * normalization creates, where a node that moved is a change to *its parent* and not
+     * to itself — an unplaced `RemoveSubtree` of the old row followed by a `PutNodes` of
+     * the new one. This is where a reorder, a reparent and a lost child all land, and the
+     * two ops are a pair rather than a sequence for the reason on [rewrittenRows]: the
+     * applier refuses a `PutNodes` the table already holds, so the wrong way round does not
+     * corrupt a document, it throws.
+     * 4. **Field edits.** For a kept row whose `slots` did *not* change, one op per differing
+     * field: `SetNodeName`, then `SetProp` per key in ascending key order, then
+     * `SetModifiers`, then `SetHandler` per key in ascending key order.
+     * 5. **Records.** The six maps in a fixed order, then `appState` and `hostFunctions`,
+     * whose own two-phase order is described on [listOps].
+     * 6. **The component versions**, ascending by type. The boundary between this group and
+     * the next is the one place in the rule where nothing forces a choice — an op that moves
+     * a number in `DocumentMeta.componentVersions` touches nothing a [PatchOp.SetTheme] reads,
+     * and nothing a `SetTheme` writes can affect it — so the group sits here because the
+     * theme selection was already last and keeping it there leaves [compute]'s documented
+     * claim ("the theme selection is emitted last") true rather than editing it a second
+     * time. Read it as a tie broken for stability, not as a dependency.
+     * 7. **The theme selection**, last and unconditionally within its group. Its position is
+     * free for a reason worth stating: the op addresses one field of the document, names no
+     * node, no position and no declaration container, and no other group's validity can
+     * depend on it. It goes last because its
+     * subject is a declaration, and a patch that adds the theme and then selects it never
+     * passes through a document whose selection names something it does not hold. The
+     * reverse pairing cannot be had — a document that *removes* the theme it had selected
+     * passes through one intermediate state where the selection is dangling whichever order
+     * is chosen — and that limit is stated on [themeOps] rather than papered over.
+     *
+     * ### Why a rewrite rather than [PatchOp.MoveNode]
+     *
+     * `MoveNode` exists and it would express a reorder more cheaply, and it is not used here
+     * for two reasons that are really one reason. Its `to` index is read against the slot
+     * *after* `from` has been vacated, so a patch with several moves in one slot has to
+     * account for the order its own earlier moves left the list in — a coupling between ops
+     * that `PatchApplier`'s guards exist to catch and that a caller cannot check without
+     * simulating the applier. Rewriting the parent row has no such rule: `PutNodes` has no
+     * position at all, which is exactly why `PatchApplier` checks nothing for it, and the
+     * whole of new slot list is written in one op.
+     *
+     * The second reason is that nothing this file can reach is uniform about slot keys.
+     * `PatchApplier` drops a key only when the op says that op created it — D33's `slotExisted`
+     * — so whether a splice would preserve one document's spelling and lose the other's depends
+     * on ops this file does not build. Rewriting writes `new`'s row verbatim, so the result is
+     * `new`'s row rather than a slot list this file re-derived — and that is also why the
+     * per-field ops are skipped for a rewritten row: the row that lands is the whole of it.
+     *
+     * ### The total function it is and is not
+     *
+     * On a pair of documents that agree on `app` and on everything in `meta` except
+     * `componentVersions`, the identity above holds: every row of the result is `new`'s row,
+     * every declaration of the result is `new`'s declaration, the selection is `new`'s selection,
+     * the recorded versions are `new`'s recorded versions, and the two refused fields are equal
+     * by assumption. The one exception the class KDoc names is a kept row whose `type` changed,
+     * for which no op exists; everything else is produced by an op, which is what makes the claim
+     * checkable one row at a time.
+     *
+     * ### What it assumes about the documents themselves
+     *
+     * Nothing structural. invariants — one parent, no cycles, every slot naming a row
+     * that exists — are to report, and this file is a walk over whatever it is handed.
+     * [subtreeRows] carries a visited set for exactly that reason: a cycle in a document being
+     * diffed must terminate, and which part of it is wrong is the structural pass's answer.
+     *
+     * @param old the document the patch applies to.
+     * @param new the document it produces.
+     * @return the ops, in the order above; an empty list when the two documents are equal,
+     * which is a legal patch and not a degenerate one.
+     * @throws IllegalArgumentException if [old] and [new] disagree on [UiDocument.app], or on
+     * any field of [UiDocument.meta] other than `componentVersions`, because no op can carry
+     * those. The patch would otherwise be a description of a third document, and this is a
+     * property of the *pair* rather than of one op, which is why it is the only refusal here
+     * and why it is an `IllegalArgumentException` rather than the `IllegalStateException`
+     * [dev.rotalex.lutter.model.doc.NodeTable.require] throws for a row that is not in the
+     * table.
+     */
     public fun diff(old: UiDocument, new: UiDocument): Patch {
         require(identityOf(old) == identityOf(new) && old.app == new.app) {
             "a diff needs UiDocument.meta's identity and UiDocument.app to be equal, because no " +

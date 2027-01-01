@@ -511,7 +511,7 @@ public final class dev/rotalex/lutter/editing/command/EditCodes {
 
 public final class dev/rotalex/lutter/editing/diff/DocumentDiff {
 	public static final field INSTANCE Ldev/rotalex/lutter/editing/diff/DocumentDiff;
-	public final fun compute (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/model/doc/UiDocument;)Ldev/rotalex/lutter/editing/patch/Patch;
+	public final fun diff (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/model/doc/UiDocument;)Ldev/rotalex/lutter/editing/patch/Patch;
 }
 
 public final class dev/rotalex/lutter/editing/history/History {
