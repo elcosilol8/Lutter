@@ -34,6 +34,18 @@ dependencyResolutionManagement {
     }
 }
 
+// The owner's own editor library, consumed as a composite build from the
+// pinned submodule: it is not published to Maven, and the substitution below
+// is the only resolution path, so a checkout without submodules fails loud
+// instead of silently resolving something else. Its own nested submodule
+// (the compiled core) is why CI checks out with `submodules: recursive`.
+includeBuild("external/sweeteditor") {
+    dependencySubstitution {
+        substitute(module("io.github.rotalexdev:sweeteditor-compose"))
+            .using(project(":sweeteditor-compose"))
+    }
+}
+
 rootProject.name = "lutter"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

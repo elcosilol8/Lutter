@@ -23,7 +23,12 @@ internal object ButtonRenderer : ComponentRenderer {
     @Composable
     override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
 
-        Button(onClick = { scope.Dispatch(node, ON_CLICK) }, modifier = scope.modifierFor(node)) {
+        val props = scope.props(node)
+        Button(
+            onClick = { scope.Dispatch(node, ON_CLICK) },
+            modifier = scope.modifierFor(node),
+            enabled = props[ButtonSpec.enabled] ?: true,
+        ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, ButtonSpec.content.name) }
         }
     }

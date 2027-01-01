@@ -35,8 +35,14 @@ class BuiltinModifierSpecsKotestTest :
             WeightModifier.spec.requiresScope shouldBe setOf(LayoutScopes.Row)
             WeightModifier.spec.emit.function shouldBe
                 KotlinSymbol("androidx.compose.foundation.layout", "weight")
-            WeightModifier.spec.emit.cases shouldBe emptyList()
-            WeightModifier.spec.params.map { it.key } shouldBe listOf(PropertyKey("weight"))
+            WeightModifier.spec.emit.cases.map { it.pattern } shouldBe
+                listOf(
+                    "weight(weight = {weight}, fill = {fill})",
+                    "weight({weight})",
+                    "weight(1f)",
+                )
+            WeightModifier.spec.params.map { it.key } shouldBe
+                listOf(PropertyKey("weight"), PropertyKey("fill"))
             WeightModifier.spec.params
                 .single()
                 .default shouldBe Value.Float32(1f)
@@ -59,16 +65,18 @@ class BuiltinModifierSpecsKotestTest :
                 setOf(PropertyKey("horizontal"), PropertyKey("vertical"))
         }
 
-        test("the argument-free modifiers carry no params and no cases") {
-            val bare: List<ModifierSpec> =
+        test("the fill modifiers carry an optional fraction and a bare case") {
+            val fills: List<ModifierSpec> =
                 listOf(
                     FillMaxSizeModifier.spec,
                     FillMaxWidthModifier.spec,
                     FillMaxHeightModifier.spec,
                 )
-            bare.forEach { spec ->
-                spec.params shouldBe emptyList()
-                spec.emit.cases shouldBe emptyList()
+            fills.forEach { spec ->
+                spec.params.map { it.key } shouldBe listOf(PropertyKey("fraction"))
+                spec.params.single().required shouldBe false
+                spec.emit.cases.map { it.whenPresent } shouldBe
+                    listOf(setOf(PropertyKey("fraction")), emptySet())
                 spec.requiresScope shouldBe emptySet()
             }
             FillMaxSizeModifier.spec.emit.function.packageName shouldBe
@@ -93,29 +101,46 @@ class BuiltinModifierSpecsKotestTest :
             ClipModifier.spec.emit.function.packageName shouldBe "androidx.compose.ui.draw"
         }
 
-        test("the set is the plan's twenty-five, and no type is claimed twice") {
-            specs.size shouldBe 25
+        test("the set is the forty-two, and no type is claimed twice") {
+            specs.size shouldBe 42
             specs.map { it.type }.toSet().size shouldBe specs.size
             specs.map { it.type.value }.sorted() shouldBe
-                listOf(
+listOf(
                     "decoration.alpha",
                     "decoration.background",
+                    "decoration.blur",
                     "decoration.border",
                     "decoration.clip",
                     "decoration.rotate",
                     "decoration.scale",
                     "decoration.shadow",
                     "interaction.clickable",
+                    "interaction.focusable",
+                    "interaction.selectable",
+                    "interaction.testTag",
+                    "interaction.toggleable",
                     "layout.align",
+                    "layout.animateContentSize",
                     "layout.aspectRatio",
+                    "layout.defaultMinSize",
                     "layout.fillMaxHeight",
                     "layout.fillMaxSize",
                     "layout.fillMaxWidth",
                     "layout.height",
                     "layout.heightIn",
+                    "layout.imePadding",
+                    "layout.matchParentSize",
+                    "layout.navigationBarsPadding",
                     "layout.offset",
                     "layout.padding",
+                    "layout.requiredHeight",
+                    "layout.requiredSize",
+                    "layout.requiredWidth",
+                    "layout.safeDrawingPadding",
                     "layout.size",
+                    "layout.sizeIn",
+                    "layout.statusBarsPadding",
+                    "layout.systemBarsPadding",
                     "layout.weight",
                     "layout.width",
                     "layout.widthIn",
@@ -145,7 +170,7 @@ class BuiltinModifierSpecsKotestTest :
             specs.forEach { spec ->
                 schema.modifiers[spec.type] shouldBeSameInstanceAs spec
             }
-            schema.modifiers.all().size shouldBe 25
+            schema.modifiers.all().size shouldBe 42
             schema.types[AlignmentSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
             schema.types[ShapeSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
         }

@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.editor.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -67,7 +68,18 @@ import dev.rotalex.lutter.model.ids.NodeId
  * narrower pane wraps a long line onto more rows, so the line the reader was looking at is no
  * longer where it was. Keying the scroll on the measured size re-anchors the range after any
  * reflow, which is what "the pane follows a resize" has to mean for a wrapped text pane — the
- * alternative, no wrapping, would trade the bug for clipped code.
+ * alternative, no wrapping, would trade the bug for clipped code. The scroll only moves when the
+ * range is off screen, though: clicking a line here selects its node on the canvas, and yanking
+ * the clicked line to the top would move the text out from under the reader's finger for a
+ * selection they can already see.
+ *
+ * ### Why a click selects, and only where a node owns the line
+ *
+ * The mirror is read-only, but read-only is not inert: the trace already knows which node each
+ * line belongs to ([CodeMirror.lineNodes]), so a click on a node's line selects that node and
+ * the canvas and inspector follow — the inverse of the tint, from the same spans, so the two
+ * directions cannot disagree. Lines no node owns (package, imports) are not clickable at all:
+ * a dead target that silently cleared the canvas selection would punish reading the boilerplate.
  */
 @Composable
 internal fun CodePane(
@@ -164,24 +176,35 @@ internal fun CodePane(
                         }
                     }
                 }
-                if (mirror != null) CodeLines(mirror = mirror, style = style)
+                if (mirror != null) {
+                    CodeLines(
+                        mirror = mirror,
+                        style = style,
+                        onSelectNode = { node -> session.selectNodes(setOf(node)) },
+                    )
+                }
             }
         }
     }
 }
 
-/** The file's lines, numbered, with the selection's range tinted and scrolled into view. */
+/** The file's lines, numbered, the selection's range tinted; a node's line selects it on click. */
 @Composable
 private fun CodeLines(
     mirror: CodeMirror,
     style: TextStyle,
+    onSelectNode: (NodeId) -> Unit,
 ) {
     val list = rememberLazyListState()
     var size: IntSize by remember { mutableStateOf(IntSize.Zero) }
     val theme = MaterialTheme.colorScheme
 
     LaunchedEffect(mirror, size) {
-        if (mirror.highlight != null) list.scrollToItem(mirror.anchor)
+        val highlight: IntRange? = mirror.highlight
+        val visible: Boolean =
+            highlight != null &&
+                list.layoutInfo.visibleItemsInfo.any { it.index == highlight.first }
+        if (highlight != null && !visible) list.scrollToItem(mirror.anchor)
     }
 
     LazyColumn(
@@ -194,12 +217,21 @@ private fun CodeLines(
     ) {
         itemsIndexed(mirror.lines, key = { index, _ -> index }) { index, line ->
             val highlighted: Boolean = mirror.highlight?.contains(index) == true
+            val node: NodeId? = mirror.lineNodes.getOrNull(index)
             Row(
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .background(if (highlighted) theme.primaryContainer else Color.Transparent)
-                        .padding(horizontal = LutterSpacing.xs, vertical = 1.dp)
+                        .then(
+                            if (node != null) {
+                                Modifier.clickable(onClickLabel = "Select node") {
+                                    onSelectNode(node)
+                                }
+                            } else {
+                                Modifier
+                            },
+                        ).padding(horizontal = LutterSpacing.xs, vertical = 1.dp)
                         .testTag("code-line:${index + 1}"),
                 horizontalArrangement = Arrangement.spacedBy(LutterSpacing.xs),
             ) {

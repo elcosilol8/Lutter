@@ -23,6 +23,17 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # The editor library's Android native core is built with CMake against
+      # this NDK (the version its own CI pins); without it the Android
+      # packaging of :core:ui's editor dependency cannot run.
+      - name: Install Android NDK for the editor native core
+        run: |
+          SDK=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.14904198" >/dev/null
+          ls "$SDK/ndk"
 
       - name: Apply the CI-only Gradle properties
         run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties

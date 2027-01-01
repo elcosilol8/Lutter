@@ -78,6 +78,20 @@ class BuiltinRenderersTest {
         assertNotNull(registry[NavigationDrawerSpec.spec.type])
         assertNotNull(registry[NavigationItemSpec.spec.type])
 
-        assertEquals(45, registry.types().size)
+        assertEquals(77, registry.types().size)
+    }
+
+    @Test
+    fun `every registered component resolves to a renderer`() {
+        val registry =
+            RendererRegistryBuilder()
+                .apply { registerBuiltinRenderers() }
+                .build()
+        val schema = BuiltinEngine.schema()
+
+        assertEquals(77, schema.components.all().size)
+        for (spec in schema.components.all()) {
+            assertNotNull(registry[spec.type], "${spec.type}")
+        }
     }
 }

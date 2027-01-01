@@ -1,0 +1,60 @@
+package dev.rotalex.lutter.builtins
+
+import dev.rotalex.lutter.model.ids.ComponentType
+import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.model.value.Value
+import dev.rotalex.lutter.schema.component.Cardinality
+import dev.rotalex.lutter.schema.component.Category
+import dev.rotalex.lutter.schema.component.ComponentSpec
+import dev.rotalex.lutter.schema.component.EditorHints
+import dev.rotalex.lutter.schema.component.KotlinSymbol
+import dev.rotalex.lutter.schema.component.LambdaTarget
+import dev.rotalex.lutter.schema.component.PropertySpec
+import dev.rotalex.lutter.schema.component.SlotSpec
+import dev.rotalex.lutter.schema.component.componentSpec
+import dev.rotalex.lutter.schema.component.prop
+
+/**
+  * The `m3.PrimaryScrollableTabRow` spec: the primary strip of tabs that scrolls sideways when the tabs outgrow the
+  * width.
+ *
+ * The shape follows the specs beside it: state the document owns is a typed property, a press
+ * or change Material hands back is an event, and colours, shapes and elevations the theme owns
+ * stay unbound rather than becoming a second path to one decision. The binding names the
+ * Compose call and wires exactly the properties, events and slots declared here, so the
+ * renderer and the generated code read the same surface.
+ */
+public object PrimaryScrollableTabRowSpec {
+    /** Position of the selected tab, counting from zero. */
+    public val selectedTabIndex: PropertySpec<Int> =
+        prop(
+            "selectedTabIndex", TypeRef.Int32, default = Value.Int32(0),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    step = 1.0,
+                    hardRange = true,
+                ),
+        )
+
+    /** The content area, receiverless as Compose declares it. */
+    public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
+
+    /** The spec renderers, validation and codegen share. */
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.PrimaryScrollableTabRow"), version = 1) {
+            metadata(
+                displayName = "Primary scrollable tab row",
+                category = Category.Layout,
+                description = "The primary strip of tabs that scrolls sideways when the tabs outgrow the width.",
+                keywords = listOf("tabs", "primary", "scrollable", "tab strip"),
+            )
+            property(selectedTabIndex)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "PrimaryScrollableTabRow")) {
+                param("selectedTabIndex", from = selectedTabIndex, omitWhenDefault = false)
+                slot("content", LambdaTarget.Trailing)
+            }
+        }
+}

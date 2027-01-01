@@ -48,11 +48,12 @@ public data class CodeRange(
 /**
  * Read-only code surface backed by the project's own editor library.
  *
- * Integration of that library is paused until it is ready; this interface is
- * the seam it will implement. Implementations render [document] with syntax
- * highlighting, folding and selection, and report selection changes through
- * [onSelectionChange]. There is deliberately no completion or editing API:
- * autocomplete stays out of scope until the library is included.
+ * [CodeEditorView] is the implementation, over SweetEditor consumed as a
+ * composite build from the pinned submodule. Implementations render
+ * [document] with syntax highlighting, folding and selection, and report
+ * selection changes through [onSelectionChange]. There is deliberately no
+ * completion or editing API: the generated code is a projection, never a
+ * source to edit.
  */
 public interface CodeEditorSurface {
     /** Document currently shown, one per tab. */

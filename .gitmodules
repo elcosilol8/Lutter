@@ -1,0 +1,3 @@
+[submodule "external/sweeteditor"]
+	path = external/sweeteditor
+	url = https://github.com/elcosilol8/SweetEditor.git

@@ -1,6 +1,8 @@
 package dev.rotalex.lutter.editor
 
 import dev.rotalex.lutter.builtins.compose.BuiltinEngine
+import dev.rotalex.lutter.editing.choice.PropertyControl
+import dev.rotalex.lutter.editing.choice.propertyChoices
 import dev.rotalex.lutter.model.doc.Node
 import dev.rotalex.lutter.model.doc.TextRole
 import dev.rotalex.lutter.model.doc.ThemeDecl
@@ -73,50 +75,70 @@ class TypedInspectorModelTest {
 
     @Test
     fun `derivation covers every type variant`() {
-        assertEquals(EditorHints.Toggle, deriveHint(TypeRef.Bool))
-        assertEquals(EditorHints.Color(), deriveHint(TypeRef.Color))
-        assertEquals(
-            EditorHints.Choice(),
-            deriveHint(
-                TypeRef.Enum(
-                    dev.rotalex.lutter.model.ids
-                        .TypeId("t"),
-                ),
-            ),
-        )
-        assertEquals(EditorHints.Numeric(step = 1.0), deriveHint(TypeRef.Int32))
-        assertEquals(EditorHints.Numeric(step = 1.0), deriveHint(TypeRef.Int64))
-        assertEquals(EditorHints.Numeric(step = 0.01), deriveHint(TypeRef.Float32))
-        assertEquals(EditorHints.Numeric(step = 0.01), deriveHint(TypeRef.Float64))
+        val types =
+            listOf(
+                "bool" to TypeRef.Bool,
+                "colour" to TypeRef.Color,
+                "choice" to TypeRef.Enum(dev.rotalex.lutter.model.ids.TypeId("t")),
+                "int" to TypeRef.Int32,
+                "long" to TypeRef.Int64,
+                "float" to TypeRef.Float32,
+                "double" to TypeRef.Float64,
+                "dp" to TypeRef.Dp,
+                "sp" to TypeRef.Sp,
+                "str" to TypeRef.Str,
+                "url" to TypeRef.Url,
+                "token" to TypeRef.Token(TokenKind.Color),
+                "icon" to TypeRef.Icon(null),
+                "texts" to TypeRef.ListOf(TypeRef.Str),
+                "numbers" to TypeRef.ListOf(TypeRef.Int32),
+                "map" to TypeRef.MapOf(TypeRef.Str),
+                "object" to TypeRef.Object(dev.rotalex.lutter.model.ids.TypeId("t")),
+                "ref" to TypeRef.Ref(RefKind.Page),
+                "dimension" to TypeRef.Dimension,
+                "maybeDp" to TypeRef.Nullable(TypeRef.Dp),
+            )
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                component(
+                    componentSpec(LABEL, 1) {
+                        metadata("Label", Category.Basic)
+                        types.forEach { (key, type) -> property(prop<Any>(key, type)) }
+                        intrinsic()
+                    },
+                )
+            }
+        val model = assertNotNull(Inspector.of(editorDocument(), schema, LEAF))
+        val hints = model.properties.associate { it.key.value to it.hint }
+
+        assertEquals(EditorHints.Toggle, hints["bool"])
+        assertEquals(EditorHints.Color(), hints["colour"])
+        assertEquals(EditorHints.Choice(), hints["choice"])
+        assertEquals(EditorHints.Numeric(step = 1.0), hints["int"])
+        assertEquals(EditorHints.Numeric(step = 1.0), hints["long"])
+        assertEquals(EditorHints.Numeric(step = 0.01), hints["float"])
+        assertEquals(EditorHints.Numeric(step = 0.01), hints["double"])
         assertEquals(
             EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Dp),
-            deriveHint(TypeRef.Dp),
+            hints["dp"],
         )
         assertEquals(
             EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Sp),
-            deriveHint(TypeRef.Sp),
+            hints["sp"],
         )
-        assertEquals(EditorHints.Text(), deriveHint(TypeRef.Str))
-        assertEquals(EditorHints.Text(), deriveHint(TypeRef.Url))
-        assertEquals(EditorHints.TokenPicker, deriveHint(TypeRef.Token(TokenKind.Color)))
-        assertEquals(EditorHints.IconPicker, deriveHint(TypeRef.Icon(null)))
-        assertEquals(EditorHints.StringList, deriveHint(TypeRef.ListOf(TypeRef.Str)))
-        assertEquals(EditorHints.Expression, deriveHint(TypeRef.ListOf(TypeRef.Int32)))
-        assertEquals(EditorHints.Expression, deriveHint(TypeRef.MapOf(TypeRef.Str)))
-        assertEquals(
-            EditorHints.Expression,
-            deriveHint(
-                TypeRef.Object(
-                    dev.rotalex.lutter.model.ids
-                        .TypeId("t"),
-                ),
-            ),
-        )
-        assertEquals(EditorHints.Expression, deriveHint(TypeRef.Ref(RefKind.Page)))
-        assertEquals(EditorHints.Expression, deriveHint(TypeRef.Dimension))
+        assertEquals(EditorHints.Text(), hints["str"])
+        assertEquals(EditorHints.Text(), hints["url"])
+        assertEquals(EditorHints.TokenPicker, hints["token"])
+        assertEquals(EditorHints.IconPicker, hints["icon"])
+        assertEquals(EditorHints.StringList, hints["texts"])
+        assertEquals(EditorHints.Expression, hints["numbers"])
+        assertEquals(EditorHints.Expression, hints["map"])
+        assertEquals(EditorHints.Expression, hints["object"])
+        assertEquals(EditorHints.Expression, hints["ref"])
+        assertEquals(EditorHints.Expression, hints["dimension"])
         assertEquals(
             EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Dp),
-            deriveHint(TypeRef.Nullable(TypeRef.Dp)),
+            hints["maybeDp"],
         )
     }
 
@@ -145,21 +167,96 @@ class TypedInspectorModelTest {
 
     @Test
     fun `a declared hint wins over derivation and numeric validation fires at construction`() {
-        val declared =
-            prop<String>(
-                "custom",
-                TypeRef.Str,
-                editor = EditorHints.Text(multiline = true),
-            )
-        assertEquals(EditorHints.Text(multiline = true), resolveHint(declared))
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                component(
+                    componentSpec(LABEL, 1) {
+                        metadata("Label", Category.Basic)
+                        property(
+                            prop<String>(
+                                "custom",
+                                TypeRef.Str,
+                                editor = EditorHints.Text(multiline = true),
+                            ),
+                        )
+                        property(prop<Int>("other", TypeRef.Int32))
+                        intrinsic()
+                    },
+                )
+            }
+        val model = assertNotNull(Inspector.of(editorDocument(), schema, LEAF))
 
-        val derived = prop<Int>("other", TypeRef.Int32)
-        assertEquals(EditorHints.Numeric(step = 1.0), resolveHint(derived))
+        assertEquals(
+            EditorHints.Text(multiline = true),
+            model.properties.single { it.key == PropertyKey("custom") }.hint,
+        )
+        assertEquals(
+            EditorHints.Numeric(step = 1.0),
+            model.properties.single { it.key == PropertyKey("other") }.hint,
+        )
 
         assertTrue(runCatching { EditorHints.Numeric(step = 0.0) }.isFailure)
         assertTrue(runCatching { EditorHints.Numeric(min = 2.0, max = 1.0) }.isFailure)
         assertTrue(runCatching { EditorHints.Numeric(slider = true) }.isFailure)
         assertTrue(runCatching { EditorHints.Text(maxLength = 0) }.isFailure)
+    }
+
+    @Test
+    fun `inspector rows derive from the core property choices`() {
+        val leaf =
+            Node(
+                id = LEAF,
+                type = ComponentType("core.Column"),
+                props =
+                    mapOf(
+                        PropertyKey("spacing") to PropertyValue.Const(Value.Dp(8f)),
+                        PropertyKey("verticalArrangement") to
+                            PropertyValue.Const(Value.Enum("Center")),
+                    ),
+            )
+        val document = editorDocument(leaf = leaf)
+        val schema = BuiltinEngine.schema()
+        val choices = assertNotNull(propertyChoices(document, schema, LEAF))
+        val model = assertNotNull(Inspector.of(document, schema, LEAF))
+
+        assertEquals(choices.map { it.spec.key }, model.properties.map { it.key })
+        val arrangementChoice =
+            choices.single { it.spec.key == PropertyKey("verticalArrangement") }
+        val arrangementRow =
+            model.properties.single { it.key == PropertyKey("verticalArrangement") }
+        assertEquals(
+            (arrangementChoice.control as PropertyControl.Choice).options
+                .mapNotNull { (it.value as? Value.Enum)?.name },
+            arrangementRow.enumOptions.map { it.name },
+        )
+        assertEquals(arrangementChoice.presentConflicts, arrangementRow.presentConflicts)
+        assertEquals(listOf(PropertyKey("spacing")), arrangementRow.presentConflicts)
+        assertEquals(
+            PropertyRowState.Literal(Value.Enum("Center")),
+            arrangementRow.state,
+        )
+    }
+
+    @Test
+    fun `the dynamic Choice over Str keeps its entries`() {
+        val leaf =
+            Node(
+                id = LEAF,
+                type = ComponentType("m3.Icon"),
+                props =
+                    mapOf(
+                        PropertyKey("set") to PropertyValue.Const(Value.Str("material")),
+                        PropertyKey("name") to PropertyValue.Const(Value.Str("home")),
+                    ),
+            )
+        val model = assertNotNull(Inspector.of(editorDocument(leaf = leaf), BuiltinEngine.schema(), LEAF))
+        val setRow = model.properties.single { it.key == PropertyKey("set") }
+
+        assertTrue(setRow.hint is EditorHints.Choice, "m3.Icon.set hint was ${setRow.hint}")
+        assertTrue(
+            setRow.enumOptions.any { it.name == "material" },
+            "icon sets offered: ${setRow.enumOptions.map { it.name }}",
+        )
     }
 
     @Test

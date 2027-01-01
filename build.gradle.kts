@@ -60,6 +60,9 @@ spotless {
     ratchetFrom("origin/dev")
     kotlin {
         target("**/src/**/*.kt")
+        // The editor submodule is another repository; its sources are never
+        // formatted or auto-committed from here.
+        targetExclude("external/**")
         ktlint()
     }
 }

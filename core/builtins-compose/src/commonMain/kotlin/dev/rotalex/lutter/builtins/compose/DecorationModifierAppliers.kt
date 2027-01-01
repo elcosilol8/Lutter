@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
@@ -11,6 +12,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.builtins.AlphaModifier
 import dev.rotalex.lutter.builtins.BackgroundModifier
+import dev.rotalex.lutter.builtins.BlurModifier
 import dev.rotalex.lutter.builtins.BorderModifier
 import dev.rotalex.lutter.builtins.ClipModifier
 import dev.rotalex.lutter.builtins.RotateModifier
@@ -29,8 +31,14 @@ internal object BackgroundApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val color = args.reader()[BackgroundModifier.color] ?: return modifier
-        return modifier.background(color.toCompose())
+        val props = args.reader()
+        val color = props[BackgroundModifier.color] ?: return modifier
+        val shape = props[BackgroundModifier.shape]
+        return if (shape == null) {
+            modifier.background(color.toCompose())
+        } else {
+            modifier.background(color.toCompose(), ShapeMaps.of(shape))
+        }
     }
 }
 
@@ -54,7 +62,12 @@ internal object BorderApplier : ModifierApplier {
         val props = args.reader()
         val width = props[BorderModifier.width] ?: return modifier
         val color = props[BorderModifier.color] ?: return modifier
-        return modifier.border(width.dp, color.toCompose())
+        val shape = props[BorderModifier.shape]
+        return if (shape == null) {
+            modifier.border(width.dp, color.toCompose())
+        } else {
+            modifier.border(width.dp, color.toCompose(), ShapeMaps.of(shape))
+        }
     }
 }
 
@@ -104,5 +117,17 @@ internal object ShadowApplier : ModifierApplier {
     ): Modifier {
         val elevation = args.reader()[ShadowModifier.elevation] ?: return modifier
         return modifier.shadow(elevation.dp)
+    }
+}
+
+/** Blur applies only when the document wrote a radius. */
+internal object BlurApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
+        val radius = args.reader()[BlurModifier.radius] ?: return modifier
+        return modifier.blur(radius.dp)
     }
 }

@@ -33,6 +33,7 @@ import dev.rotalex.lutter.editor.EditorPreview
 import dev.rotalex.lutter.editor.EditorSelection
 import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.PreviewState
+import dev.rotalex.lutter.editor.ui.CodeScreen
 import dev.rotalex.lutter.editor.ui.EditorShell
 import dev.rotalex.lutter.editor.ui.theme.LutterTheme
 import dev.rotalex.lutter.model.action.ActionSequence
@@ -327,6 +328,53 @@ class EditorScreenTest {
             ).assertIsDisplayed()
 
             onAllNodesWithTag("code-line:1", useUnmergedTree = true).assertCountEquals(0)
+        }
+
+    @Test
+    fun `clicking a line in the code pane selects its node on the canvas`() =
+        runComposeUiTest {
+            val session = session(longDocument())
+            val preview = preview(session)
+            session.select(EditorSelection.Node(NodeId("n_t1")))
+            setContent {
+                LutterTheme { EditorShell(session, preview, BuiltinEngine.runtime(schema), save = null) }
+            }
+            waitForIdle()
+
+            onNodeWithTag("code-toggle").performClick()
+            waitForIdle()
+            onNode(
+                hasText("\"Item 2\"", substring = true) and hasAnyAncestor(hasTestTag("code-pane")),
+                useUnmergedTree = true,
+            ).performClick()
+            waitForIdle()
+
+            assertEquals(EditorSelection.Node(NodeId("n_t2")), session.selection.value)
+        }
+
+    @Test
+    fun `clicking a line on the code screen selects its node on the canvas`() =
+        runComposeUiTest {
+            val session = session(longDocument())
+            val preview = preview(session)
+            setContent {
+                LutterTheme { CodeScreen(session, preview) }
+            }
+            waitForIdle()
+
+            onNode(
+                hasText("HomeScreen.kt") and hasAnyAncestor(hasTestTag("code-tabs")),
+                useUnmergedTree = true,
+            ).performClick()
+            waitForIdle()
+            onNodeWithTag("code").performScrollToNode(hasText("\"Item 2\"", substring = true))
+            onNode(
+                hasText("\"Item 2\"", substring = true) and hasAnyAncestor(hasTestTag("code")),
+                useUnmergedTree = true,
+            ).performClick()
+            waitForIdle()
+
+            assertEquals(EditorSelection.Node(NodeId("n_t2")), session.selection.value)
         }
 
     @Test

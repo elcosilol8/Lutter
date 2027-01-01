@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           ref: ${{ inputs.ref }}
 
       - name: Apply the CI-only Gradle properties

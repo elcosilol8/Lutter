@@ -6,6 +6,18 @@ public final class dev/rotalex/lutter/builtins/AccessibilitySpecs {
 	public final fun role (Ljava/lang/String;)Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
+public final class dev/rotalex/lutter/builtins/AlertDialogSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/AlertDialogSpec;
+	public final fun getConfirmButton ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getDismissButton ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnDismiss ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getText ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getVisible ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
 public final class dev/rotalex/lutter/builtins/AlignModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/AlignModifier;
 	public final fun getAlignment ()Ldev/rotalex/lutter/schema/component/PropertySpec;
@@ -27,8 +39,14 @@ public final class dev/rotalex/lutter/builtins/AlphaModifier {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/AnimateContentSizeModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/AnimateContentSizeModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/AspectRatioModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/AspectRatioModifier;
+	public final fun getMatchHeightConstraintsFirst ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getRatio ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
@@ -46,6 +64,7 @@ public final class dev/rotalex/lutter/builtins/AssistChipSpec {
 public final class dev/rotalex/lutter/builtins/BackgroundModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/BackgroundModifier;
 	public final fun getColor ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getShape ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
@@ -55,11 +74,32 @@ public final class dev/rotalex/lutter/builtins/BadgeSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/BadgedBoxSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/BadgedBoxSpec;
+	public final fun getBadge ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/BlurModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/BlurModifier;
+	public final fun getRadius ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/BorderModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/BorderModifier;
 	public final fun getColor ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getShape ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 	public final fun getWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
+public final class dev/rotalex/lutter/builtins/BottomAppBarSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/BottomAppBarSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getFloatingActionButton ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/BottomSheetSpec {
@@ -95,6 +135,7 @@ public final class dev/rotalex/lutter/builtins/BuiltinsKt {
 public final class dev/rotalex/lutter/builtins/ButtonSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ButtonSpec;
 	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
@@ -105,11 +146,26 @@ public final class dev/rotalex/lutter/builtins/CardSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/CenterAlignedTopAppBarSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/CenterAlignedTopAppBarSpec;
+	public final fun getActions ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getNavigationIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/CheckboxSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/CheckboxSpec;
 	public final fun getChecked ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getOnCheckedChange ()Ldev/rotalex/lutter/schema/component/EventSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/CircularProgressIndicatorSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/CircularProgressIndicatorSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getStrokeWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
 public final class dev/rotalex/lutter/builtins/ClickableModifier {
@@ -137,6 +193,13 @@ public final class dev/rotalex/lutter/builtins/DecorationModifiers {
 	public final fun getAll ()Ljava/util/List;
 }
 
+public final class dev/rotalex/lutter/builtins/DefaultMinSizeModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/DefaultMinSizeModifier;
+	public final fun getMinHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getMinWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/DialogSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/DialogSpec;
 	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -147,6 +210,40 @@ public final class dev/rotalex/lutter/builtins/DialogSpec {
 
 public final class dev/rotalex/lutter/builtins/DividerSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/DividerSpec;
+	public final fun getColor ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getThickness ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
+public final class dev/rotalex/lutter/builtins/DropdownMenuItemSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/DropdownMenuItemSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getLeadingIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getText ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getTrailingIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/DropdownMenuSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/DropdownMenuSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getExpanded ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnDismiss ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/ElevatedButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ElevatedButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/ElevatedCardSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ElevatedCardSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
@@ -161,17 +258,44 @@ public final class dev/rotalex/lutter/builtins/ExtendedFloatingActionButtonSpec 
 
 public final class dev/rotalex/lutter/builtins/FillMaxHeightModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FillMaxHeightModifier;
+	public final fun getFraction ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/FillMaxSizeModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FillMaxSizeModifier;
+	public final fun getFraction ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/FillMaxWidthModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FillMaxWidthModifier;
+	public final fun getFraction ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/FilledIconButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FilledIconButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/FilledTonalButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FilledTonalButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/FilledTonalIconButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FilledTonalIconButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/FilterChipSpec {
@@ -210,6 +334,12 @@ public final class dev/rotalex/lutter/builtins/FlowRowSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/FocusableModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/FocusableModifier;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/HeightInModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/HeightInModifier;
 	public final fun getMax ()Ldev/rotalex/lutter/schema/component/PropertySpec;
@@ -246,6 +376,11 @@ public final class dev/rotalex/lutter/builtins/ImageSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/ImePaddingModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ImePaddingModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/InputChipSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/InputChipSpec;
 	public final fun getAvatar ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -261,6 +396,21 @@ public final class dev/rotalex/lutter/builtins/InputChipSpec {
 public final class dev/rotalex/lutter/builtins/InteractionModifiers {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/InteractionModifiers;
 	public final fun getAll ()Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/builtins/LargeFloatingActionButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LargeFloatingActionButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/LargeTopAppBarSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LargeTopAppBarSpec;
+	public final fun getActions ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getNavigationIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/LayoutModifiers {
@@ -287,6 +437,26 @@ public final class dev/rotalex/lutter/builtins/LazyColumnSpec {
 	public final fun getVerticalArrangement ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
+public final class dev/rotalex/lutter/builtins/LazyHorizontalGridSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LazyHorizontalGridSpec;
+	public final fun getChildren ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getItems ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getIteration ()Ldev/rotalex/lutter/schema/component/IterationSpec;
+	public final fun getRows ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpacing ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/LazyHorizontalStaggeredGridSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LazyHorizontalStaggeredGridSpec;
+	public final fun getChildren ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getItems ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getIteration ()Ldev/rotalex/lutter/schema/component/IterationSpec;
+	public final fun getRows ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpacing ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/LazyRowSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LazyRowSpec;
 	public final fun getArrangementId-7JNyzJc ()Ljava/lang/String;
@@ -308,6 +478,16 @@ public final class dev/rotalex/lutter/builtins/LazyVerticalGridSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/LazyVerticalStaggeredGridSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/LazyVerticalStaggeredGridSpec;
+	public final fun getChildren ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getColumns ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getItems ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getIteration ()Ldev/rotalex/lutter/schema/component/IterationSpec;
+	public final fun getSpacing ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/ListItemSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ListItemSpec;
 	public final fun getHeadlineContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -318,15 +498,43 @@ public final class dev/rotalex/lutter/builtins/ListItemSpec {
 	public final fun getTrailingContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/MatchParentSizeModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/MatchParentSizeModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/MaterialIconSet {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/MaterialIconSet;
 	public static final field NAME Ljava/lang/String;
 	public final fun getSet ()Ldev/rotalex/lutter/schema/types/IconSet;
 }
 
+public final class dev/rotalex/lutter/builtins/MediumTopAppBarSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/MediumTopAppBarSpec;
+	public final fun getActions ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getNavigationIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/NavigationBarSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/NavigationBarSpec;
 	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/NavigationBarsPaddingModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/NavigationBarsPaddingModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/NavigationDrawerItemSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/NavigationDrawerItemSpec;
+	public final fun getBadge ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getLabel ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSelected ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
@@ -339,6 +547,16 @@ public final class dev/rotalex/lutter/builtins/NavigationDrawerSpec {
 
 public final class dev/rotalex/lutter/builtins/NavigationItemSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/NavigationItemSpec;
+	public final fun getIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getLabel ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSelected ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/NavigationRailItemSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/NavigationRailItemSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 	public final fun getLabel ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
@@ -360,12 +578,63 @@ public final class dev/rotalex/lutter/builtins/OffsetModifier {
 	public final fun getY ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
+public final class dev/rotalex/lutter/builtins/OutlinedButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/OutlinedButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/OutlinedCardSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/OutlinedCardSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/OutlinedIconButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/OutlinedIconButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/OutlinedTextFieldSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/OutlinedTextFieldSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getLabel ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getLeadingIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnValueChange ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getPlaceholder ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getReadOnly ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSingleLine ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getSupportingText ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getTrailingIcon ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getValue ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
 public final class dev/rotalex/lutter/builtins/PaddingModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/PaddingModifier;
 	public final fun getAll ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getHorizontal ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 	public final fun getVertical ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
+public final class dev/rotalex/lutter/builtins/PrimaryScrollableTabRowSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/PrimaryScrollableTabRowSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSelectedTabIndex ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/PrimaryTabRowSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/PrimaryTabRowSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSelectedTabIndex ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/ProgressIndicatorSpec {
@@ -375,9 +644,29 @@ public final class dev/rotalex/lutter/builtins/ProgressIndicatorSpec {
 
 public final class dev/rotalex/lutter/builtins/RadioButtonSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RadioButtonSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
 	public final fun getSelected ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/RequiredHeightModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RequiredHeightModifier;
+	public final fun getHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/RequiredSizeModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RequiredSizeModifier;
+	public final fun getHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+	public final fun getWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
+public final class dev/rotalex/lutter/builtins/RequiredWidthModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RequiredWidthModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+	public final fun getWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
 public final class dev/rotalex/lutter/builtins/RotateModifier {
@@ -395,6 +684,11 @@ public final class dev/rotalex/lutter/builtins/RowSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/SafeDrawingPaddingModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SafeDrawingPaddingModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/ScaffoldSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ScaffoldSpec;
 	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -408,6 +702,20 @@ public final class dev/rotalex/lutter/builtins/ScaleModifier {
 	public final fun getScaleX ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getScaleY ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/SecondaryScrollableTabRowSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SecondaryScrollableTabRowSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSelectedTabIndex ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/SecondaryTabRowSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SecondaryTabRowSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSelectedTabIndex ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/SegmentedButtonRowSpec {
@@ -428,6 +736,12 @@ public final class dev/rotalex/lutter/builtins/SegmentedButtonSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/SelectableModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SelectableModifier;
+	public final fun getSelected ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/ShadowModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ShadowModifier;
 	public final fun getElevation ()Ldev/rotalex/lutter/schema/component/PropertySpec;
@@ -442,6 +756,15 @@ public final class dev/rotalex/lutter/builtins/ShapeSpec {
 	public final fun getType ()Ldev/rotalex/lutter/model/type/TypeRef;
 }
 
+public final class dev/rotalex/lutter/builtins/SizeInModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SizeInModifier;
+	public final fun getMaxHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getMaxWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getMinHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getMinWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/SizeModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SizeModifier;
 	public final fun getHeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
@@ -451,6 +774,7 @@ public final class dev/rotalex/lutter/builtins/SizeModifier {
 
 public final class dev/rotalex/lutter/builtins/SliderSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SliderSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getOnValueChange ()Ldev/rotalex/lutter/schema/component/EventSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 	public final fun getValue ()Ldev/rotalex/lutter/schema/component/PropertySpec;
@@ -462,9 +786,30 @@ public final class dev/rotalex/lutter/builtins/SlotOutletSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/SmallFloatingActionButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SmallFloatingActionButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/SnackbarSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SnackbarSpec;
+	public final fun getAction ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getActionOnNewLine ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getDismissAction ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/SpacerSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SpacerSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/StatusBarsPaddingModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/StatusBarsPaddingModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/SuggestionChipSpec {
@@ -488,8 +833,14 @@ public final class dev/rotalex/lutter/builtins/SurfaceSpec {
 public final class dev/rotalex/lutter/builtins/SwitchSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SwitchSpec;
 	public final fun getChecked ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getOnCheckedChange ()Ldev/rotalex/lutter/schema/component/EventSpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
+public final class dev/rotalex/lutter/builtins/SystemBarsPaddingModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/SystemBarsPaddingModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/TabRowSpec {
@@ -509,6 +860,20 @@ public final class dev/rotalex/lutter/builtins/TabSpec {
 	public final fun getText ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/TestTagModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/TestTagModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+	public final fun getTag ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
+public final class dev/rotalex/lutter/builtins/TextButtonSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/TextButtonSpec;
+	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
+	public final fun getEnabled ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getOnClick ()Ldev/rotalex/lutter/schema/component/EventSpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+}
+
 public final class dev/rotalex/lutter/builtins/TextFieldSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/TextFieldSpec;
 	public final fun getOnValueChange ()Ldev/rotalex/lutter/schema/component/EventSpec;
@@ -525,6 +890,12 @@ public final class dev/rotalex/lutter/builtins/TextSpec {
 	public final fun getText ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }
 
+public final class dev/rotalex/lutter/builtins/ToggleableModifier {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ToggleableModifier;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
+	public final fun getValue ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
 public final class dev/rotalex/lutter/builtins/TopAppBarSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/TopAppBarSpec;
 	public final fun getActions ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -533,8 +904,16 @@ public final class dev/rotalex/lutter/builtins/TopAppBarSpec {
 	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 }
 
+public final class dev/rotalex/lutter/builtins/VerticalDividerSpec {
+	public static final field INSTANCE Ldev/rotalex/lutter/builtins/VerticalDividerSpec;
+	public final fun getColor ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
+	public final fun getThickness ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+}
+
 public final class dev/rotalex/lutter/builtins/WeightModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/WeightModifier;
+	public final fun getFill ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 	public final fun getWeight ()Ldev/rotalex/lutter/schema/component/PropertySpec;
 }

@@ -211,6 +211,7 @@ class BuiltinSpecsKotestTest :
             ButtonSpec.spec.metadata.category shouldBe Category.Basic
             ButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
+                    PropertyKey("enabled"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -223,7 +224,7 @@ class BuiltinSpecsKotestTest :
             val call =
                 ButtonSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Button")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("enabled")
             call.events shouldBe listOf(EventBinding(EventKey("onClick"), "onClick"))
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }

@@ -29,6 +29,7 @@ internal object SwitchRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_CHECKED_CHANGE, mapOf("checked" to Value.Bool(checked)))
             },
             modifier = scope.modifierFor(node),
+            enabled = props[SwitchSpec.enabled] ?: true,
         )
     }
 }

@@ -34,6 +34,14 @@ internal data class CodeMirror(
     val lines: List<String>,
     /** The lines the selected node occupies, or null when nothing is selected or nothing traced. */
     val highlight: IntRange?,
+    /**
+     * The node a click on each line selects, parallel to [lines]; null where no node owns the line.
+     *
+     * The inverse of [highlight], from the same spans: highlight answers "where is the selection",
+     * this answers "what would selecting here mean", so the two directions can never disagree
+     * about which lines a node owns.
+     */
+    val lineNodes: List<NodeId?> = emptyList(),
 ) {
     /**
      * Where the pane anchors: the line it scrolls to the top.
@@ -73,12 +81,72 @@ internal fun codeMirror(
         selected
             ?.let { node -> traces.firstOrNull { it.spanOf(node) != null } }
             ?: traces.first()
+    return mirrorOf(chosen, selected)
+}
+
+/** [chosen] as a mirror, with [selected]'s range tinted and every line's node resolved. */
+private fun mirrorOf(
+    chosen: TracedFile,
+    selected: NodeId?,
+): CodeMirror {
     val span: EmitSpan? = selected?.let { chosen.spanOf(it) }
     return CodeMirror(
         path = chosen.path,
         lines = linesOf(chosen.text),
         highlight = span?.let { lineRange(chosen.text, it) },
+        lineNodes = codeLineNodes(chosen),
     )
+}
+
+/**
+ * The node each line of [trace] belongs to, parallel to the file's lines.
+ *
+ * A line belongs to the innermost span that touches it — the same answer
+ * [TracedFile.nodeAt] gives for a character, widened to the line a reader clicks. Innermost is
+ * what makes the inverse direction agree with the canvas: a `Text` call inside a `Column` selects
+ * the text, not the column that also covers the line, while the column's own opening, argument,
+ * and closing lines select the column. A line no span touches — the package, the imports, the
+ * function around the calls — belongs to no node and selects nothing, rather than clearing a
+ * selection the reader made on the canvas by clicking boilerplate.
+ *
+ * Resolved by painting each span over the lines it covers and keeping the smallest span per
+ * line, so the cost is the spans' line coverage rather than lines times spans on a long file.
+ */
+internal fun codeLineNodes(trace: TracedFile): List<NodeId?> {
+    val starts: List<Int> = lineStarts(trace.text)
+    val owners: MutableList<NodeId?> = MutableList(starts.size) { null }
+    val smallest: IntArray = IntArray(starts.size) { Int.MAX_VALUE }
+    for (span in trace.spans) {
+        if (span.end <= span.start) continue
+        val first: Int = lineIndexAt(starts, span.start)
+        val last: Int = lineIndexAt(starts, span.end - 1)
+        for (line in first..last) {
+            if (span.length < smallest[line]) {
+                smallest[line] = span.length
+                owners[line] = span.nodeId
+            }
+        }
+    }
+    return owners
+}
+
+/** The offset each line of [text] starts at, counted the way [linesOf] splits it. */
+private fun lineStarts(text: String): List<Int> {
+    val starts: MutableList<Int> = mutableListOf(0)
+    for (index in text.indices) {
+        if (text[index] == '\n') starts += index + 1
+    }
+    if (text.endsWith("\n")) starts.removeAt(starts.lastIndex)
+    return starts
+}
+
+/** The zero-based line [offset] falls on, given each line's start offset. */
+private fun lineIndexAt(
+    starts: List<Int>,
+    offset: Int,
+): Int {
+    val found: Int = starts.binarySearch(offset)
+    return if (found >= 0) found else -found - 2
 }
 
 /** [text] split into lines, with the final newline not inventing an empty line at the end. */
@@ -122,10 +190,5 @@ internal fun codeMirrorFor(
 ): CodeMirror? {
     val chosen: TracedFile =
         traces.firstOrNull { it.path == path } ?: return codeMirror(traces, selected)
-    val span: EmitSpan? = selected?.let { chosen.spanOf(it) }
-    return CodeMirror(
-        path = chosen.path,
-        lines = linesOf(chosen.text),
-        highlight = span?.let { lineRange(chosen.text, it) },
-    )
+    return mirrorOf(chosen, selected)
 }

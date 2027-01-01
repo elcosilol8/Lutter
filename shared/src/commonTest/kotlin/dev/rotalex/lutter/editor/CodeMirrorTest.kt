@@ -103,17 +103,89 @@ class CodeMirrorTest {
         assertEquals(1..1, retired?.highlight)
     }
 
+    @Test
+    fun `a line belongs to the innermost node covering it and boilerplate to none`() {
+        val text = "package app\n\nColumn {\n    Text()\n}\n"
+        val home =
+            file(
+                "Home.kt",
+                text,
+                "n_column" to "Column {\n    Text()\n}",
+                "n_text" to "Text()",
+            )
+
+        assertEquals(
+            listOf(null, null, NodeId("n_column"), NodeId("n_text"), NodeId("n_column")),
+            codeMirror(listOf(home), selected = null)?.lineNodes,
+        )
+    }
+
+    @Test
+    fun `the argument lines of a wrapped call belong to that call's node`() {
+        val text = "Card(\n    modifier = Modifier,\n) {\n    Text()\n}\n"
+        val home =
+            file(
+                "Home.kt",
+                text,
+                "n_card" to text.removeSuffix("\n"),
+                "n_text" to "Text()",
+            )
+
+        assertEquals(
+            listOf(
+                NodeId("n_card"),
+                NodeId("n_card"),
+                NodeId("n_card"),
+                NodeId("n_text"),
+                NodeId("n_card"),
+            ),
+            codeLineNodes(home),
+        )
+    }
+
+    @Test
+    fun `a line shared by a parent and a child selects the child`() {
+        val text = "Row { Text(\"a\") }\n"
+        val home =
+            file(
+                "Home.kt",
+                text,
+                "n_row" to "Row { Text(\"a\") }",
+                "n_text" to "Text(\"a\")",
+            )
+
+        assertEquals(listOf(NodeId("n_text")), codeLineNodes(home))
+    }
+
+    @Test
+    fun `a picked sibling file carries its own lines' nodes`() {
+        val home = file("screens/HomeScreen.kt", text = "Column(\n    Text()\n)\n", "n_text" to "Text()")
+        val settings = file("screens/SettingsScreen.kt", text = "Column(\n)\n", "n_settings" to "Column(")
+
+        val sibling = codeMirrorFor(listOf(home, settings), "screens/SettingsScreen.kt", NodeId("n_text"))
+
+        assertEquals(listOf(NodeId("n_settings"), null), sibling?.lineNodes)
+    }
+
+    @Test
+    fun `a file no node was traced in has no selectable line`() {
+        val home = TracedFile(path = "App.kt", text = "package app\n", spans = emptyList())
+
+        assertEquals(listOf(null), codeLineNodes(home))
+    }
+
     private fun file(
         path: String,
         text: String,
-        span: Pair<String, String>,
-    ): TracedFile {
-        val (node, written) = span
-        val start = text.indexOf(written)
-        return TracedFile(
+        vararg spans: Pair<String, String>,
+    ): TracedFile =
+        TracedFile(
             path = path,
             text = text,
-            spans = listOf(EmitSpan(NodeId(node), start, start + written.length)),
+            spans =
+                spans.map { (node, written) ->
+                    val start = text.indexOf(written)
+                    EmitSpan(NodeId(node), start, start + written.length)
+                },
         )
-    }
 }

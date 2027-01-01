@@ -1,5 +1,12 @@
 package dev.rotalex.lutter.editor
 
+import dev.rotalex.lutter.editing.choice.ChoiceValueState
+import dev.rotalex.lutter.editing.choice.PropertyChoice
+import dev.rotalex.lutter.editing.choice.PropertyControl
+import dev.rotalex.lutter.editing.choice.modifierChoices
+import dev.rotalex.lutter.editing.choice.modifierOffers
+import dev.rotalex.lutter.editing.choice.propertyChoice
+import dev.rotalex.lutter.editing.choice.propertyChoices
 import dev.rotalex.lutter.model.doc.ResourceKind
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -18,11 +25,10 @@ import dev.rotalex.lutter.schema.SchemaView
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
 import dev.rotalex.lutter.schema.component.ModifierPolicy
-import dev.rotalex.lutter.schema.component.PropertyRule
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.ScopeId
 import dev.rotalex.lutter.schema.modifier.ModifierSpec
-import dev.rotalex.lutter.schema.types.EnumTypeSpec
+import dev.rotalex.lutter.schema.types.TypeSpec
 
 /**
  * One editable row of the inspector: a declared property, and what the document currently says
@@ -59,8 +65,11 @@ public class PropertyRow(
     public val resourceOptions: List<ResourceOption> = emptyList(),
     /** The id the current value references, or `null` when it is not a resource reference. */
     public val selectedResourceId: String? = null,
-    /** The resolved hint: the declared hint, or the one derived from the type
-     * when the declared hint is [EditorHints.None]. */
+    /**
+     * The resolved hint: the core choice's control translated back into the hint vocabulary
+     * the typed controls render, with the declared hint kept when it cannot edit the type so
+     * the mismatch can be named beside the expression editor.
+     */
     public val hint: EditorHints = EditorHints.None,
     /** The value state the document currently holds for this key. */
     public val state: PropertyRowState = PropertyRowState.AbsentNoDefault,
@@ -227,54 +236,60 @@ public class InspectorModel(
  * which is the truth, and the canvas is where the diagnostic is already visible.
  */
 public object Inspector {
-    /** The rows for [node], or null when the document or the schema cannot describe it. */
-    public fun of(
+    /**
+     * The rows for [node], or null when the document or the schema cannot describe it.
+     *
+     * The derivation itself is the core's: property, modifier and catalog choices come from
+     * `core:editing` (`propertyChoices`, `modifierChoices`, `modifierOffers`), so the control,
+     * the options and the value state a row shows are the same answers every other surface
+     * gets. What stays here is translation into the row model the panes render, plus the
+     * facts the core choice does not carry: the spelled text, the technical type label, the
+     * dynamic Choice options of `m3.Icon.set` and `core.SlotOutlet.slot`, the sibling icon
+     * set filter, the resolved-theme token options, catalog legality and add-form seeds, and
+     * the arguments of a modifier the schema no longer describes.
+     */
+    public fun <A : Any, F : Any> of(
         document: UiDocument,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
         node: NodeId,
     ): InspectorModel? {
         val row = document.nodes[node] ?: return null
         val spec = schema.components[row.type] ?: return null
+        val choices = propertyChoices(document, schema, node) ?: return null
         return InspectorModel(
             node = node,
             type = spec.type,
             displayName = spec.metadata.displayName.ifBlank { spec.type.value },
             description = spec.metadata.description,
             properties =
-                spec.properties.map { property ->
-                    val conflicts =
-                        spec.rules
-                            .filterIsInstance<PropertyRule.MutuallyExclusive>()
-                            .filter { property.key in it.keys }
-                            .flatMap { it.keys - property.key }
-                            .filter { it in row.props }
+                choices.map { choice ->
                     propertyRow(
-                        property,
-                        row.props[property.key],
+                        choice,
+                        row.props[choice.spec.key],
                         document,
                         schema,
                         spec.type,
                         row.props,
                         node,
-                        conflicts,
                     )
                 },
             modifiers =
-                row.modifiers.mapIndexed { index, entry ->
-                    val modifierSpec: ModifierSpec? = schema.modifiers[entry.type]
+                modifierChoices(document, schema, node).map { choice ->
+                    val entry = row.modifiers[choice.index]
                     ModifierRow(
-                        type = entry.type,
+                        type = choice.type,
                         displayName =
-                            modifierSpec?.metadata?.displayName?.ifBlank { entry.type.value }
-                                ?: entry.type.value,
+                            schema.modifiers[choice.type]
+                                ?.metadata
+                                ?.displayName
+                                ?.ifBlank { choice.type.value }
+                                ?: choice.type.value,
                         args =
-                            if (modifierSpec == null) {
-                                entry.args.map { (key, value) -> unknownArgRow(key, value) }
-                            } else {
-                                modifierSpec.params.map { param ->
+                            if (choice.known) {
+                                choice.args.map { arg ->
                                     propertyRow(
-                                        param,
-                                        entry.args[param.key],
+                                        arg,
+                                        entry.args[arg.spec.key],
                                         document,
                                         schema,
                                         spec.type,
@@ -282,10 +297,12 @@ public object Inspector {
                                         node,
                                     )
                                 }
+                            } else {
+                                entry.args.map { (key, value) -> unknownArgRow(key, value) }
                             },
-                        index = index,
-                        description = modifierSpec?.metadata?.description.orEmpty(),
-                        known = modifierSpec != null,
+                        index = choice.index,
+                        description = choice.description,
+                        known = choice.known,
                     )
                 },
             modifierCatalog =
@@ -328,9 +345,9 @@ public object Inspector {
      * The node itself is not consulted — a row inside a Row is offered RowScope members, the
      * row that is the Row is not.
      */
-    private fun providedScopes(
+    private fun <A : Any, F : Any> providedScopes(
         document: UiDocument,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
         node: NodeId,
     ): Set<ScopeId> {
         val parents = mutableMapOf<NodeId, Pair<NodeId, SlotName>>()
@@ -354,9 +371,9 @@ public object Inspector {
         return scopes
     }
 
-    private fun catalogEntries(
+    private fun <A : Any, F : Any> catalogEntries(
         document: UiDocument,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
         component: ComponentSpec,
         node: NodeId,
         chain: List<dev.rotalex.lutter.model.doc.ModifierEntry>,
@@ -381,10 +398,10 @@ public object Inspector {
                     null
                 }
             }
-        return schema.modifiers
-            .all()
-            .map { spec: ModifierSpec ->
-                val type = spec.type
+        return modifierOffers(document, schema)
+            .mapNotNull { offer ->
+                val spec = schema.modifiers[offer.type] ?: return@mapNotNull null
+                val type = offer.type
                 val reason =
                     policyReason ?: when (policy) {
                         is ModifierPolicy.Only -> {
@@ -414,24 +431,25 @@ public object Inspector {
                 ModifierCatalogEntry(
                     type = type,
                     displayName = spec.metadata.displayName.ifBlank { type.value },
-                    description = spec.metadata.description,
+                    description = offer.description,
                     group = type.value.substringBefore('.'),
-                    paramNames = spec.params.map { it.key.value },
+                    paramNames = offer.args.map { it.spec.key.value },
                     paramSummary =
-                        if (spec.params.isEmpty()) {
+                        if (offer.args.isEmpty()) {
                             "no arguments"
                         } else {
-                            spec.params.joinToString(", ") { "${it.key.value}: ${typeLabel(it.type)}" }
+                            offer.args.joinToString(", ") { "${it.spec.key.value}: ${typeLabel(it.spec.type)}" }
                         },
                     available = reason == null,
                     unavailableReason = reason,
                     inChain = chain.count { it.type == type },
                     args =
-                        spec.params.map { param ->
-                            val seeded = param.default ?: seedFor(type.value, param, document, schema)
+                        offer.args.map { arg ->
+                            val seeded = arg.spec.default ?: seedFor(type.value, arg, document, schema)
+                            val current = seeded?.let { PropertyValue.Const(it) }
                             propertyRow(
-                                param,
-                                seeded?.let { PropertyValue.Const(it) },
+                                propertyChoice(document, schema, arg.spec, current),
+                                current,
                                 document,
                                 schema,
                                 component.type,
@@ -482,12 +500,13 @@ public object Inspector {
      * inhabitant of the declared type. Null only when the type has no honest inhabitant to
      * offer, which the form then leaves for the person to fill.
      */
-    private fun seedFor(
+    private fun <A : Any, F : Any> seedFor(
         modifierType: String,
-        param: PropertySpec<*>,
+        choice: PropertyChoice,
         document: UiDocument,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
     ): Value? {
+        val param = choice.spec
         val key = param.key.value
         val named: Value? =
             when {
@@ -575,8 +594,13 @@ public object Inspector {
             }
 
             is TypeRef.Enum -> {
-                val entries =
-                    (schema.types[inner.id] as? EnumTypeSpec)?.entries?.map { it.name }.orEmpty()
+                val asked =
+                    (choice.control as? PropertyControl.Choice)?.options
+                        ?: (
+                            propertyChoice(document, schema, param.withEditor(EditorHints.Choice()), null)
+                                .control as? PropertyControl.Choice
+                            )?.options.orEmpty()
+                val entries = asked.mapNotNull { (it.value as? Value.Enum)?.name }
                 val pick = if ("Center" in entries) "Center" else entries.firstOrNull()
                 pick?.let { Value.Enum(it) }
             }
@@ -664,121 +688,296 @@ public object Inspector {
             else -> TypeRef.Dimension
         }
 
-    private fun propertyRow(
-        spec: PropertySpec<*>,
+    /**
+     * One core [PropertyChoice] as the row the panes render.
+     *
+     * The choice already resolved the control, the options and the value state; this only
+     * translates them into the row vocabulary and adds what the choice does not carry: the
+     * spelled text, the technical type label, and the option lists whose semantics are the
+     * pane's own (dynamic Choice entries, the sibling icon set, resolved-theme tokens).
+     */
+    private fun <A : Any, F : Any> propertyRow(
+        choice: PropertyChoice,
         current: PropertyValue?,
         document: UiDocument,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
         componentType: ComponentType,
         nodeProps: Map<PropertyKey, PropertyValue>,
         nodeId: NodeId,
-        presentConflicts: List<PropertyKey> = emptyList(),
-    ): PropertyRow =
-        PropertyRow(
+    ): PropertyRow {
+        val spec = choice.spec
+        return PropertyRow(
             key = spec.key,
             type = spec.type,
-            required = spec.required,
-            doc = spec.doc,
+            required = choice.required,
+            doc = choice.doc,
             text = spell(current ?: spec.default?.let { PropertyValue.Const(it) }),
             isExpression = current is PropertyValue.Computed,
             editor = spec.editor,
             resourceKind = spec.resourceKind,
-            resourceOptions =
-                spec.resourceKind
-                    ?.let { kind ->
-                        document.resources.values
-                            .filter { it.kind == kind }
-                            .map { ResourceOption(it.id, it.name) }
-                    }.orEmpty(),
-            selectedResourceId =
-                ((current as? PropertyValue.Const)?.value as? Value.Ref)
-                    ?.takeIf { it.kind == RefKind.Resource }
-                    ?.id,
-            hint =
-                resolveHint(spec).let { resolved ->
-                    val inner = (spec.type as? TypeRef.Nullable)?.inner ?: spec.type
-                    val choiceOnStr =
-                        resolved is EditorHints.Choice &&
-                            inner is TypeRef.Str &&
-                            !(
-                                (componentType == ComponentType("m3.Icon") && spec.key.value == "set") ||
-                                    (componentType == ComponentType("core.SlotOutlet") && spec.key.value == "slot")
-                            )
-                    if (choiceOnStr) EditorHints.Expression else resolved
-                },
-            state = valueState(spec, current),
-            bindable = spec.bindable,
+            resourceOptions = resourceOptionsFor(choice, document, schema),
+            selectedResourceId = (choice.state as? ChoiceValueState.ResourceRef)?.id?.value,
+            hint = hintFor(choice, componentType),
+            state = rowState(choice.state, current),
+            bindable = choice.bindable,
             typeLabel = typeLabel(spec.type),
             defaultValue = spec.default,
-            presentConflicts = presentConflicts,
-            enumOptions = enumOptionsFor(spec, schema, document, componentType, nodeId),
-            iconOptions = iconOptionsFor(spec, schema, nodeProps),
+            presentConflicts = choice.presentConflicts,
+            enumOptions = enumOptionsFor(choice, document, schema, componentType, nodeId),
+            iconOptions = iconOptionsFor(choice, schema, nodeProps),
             tokenOptions = tokenOptionsFor(document, spec.type),
         )
+    }
 
-    private fun valueState(
-        spec: PropertySpec<*>,
+    /** The core value state in the row vocabulary; a computed state carries its spelling. */
+    private fun rowState(
+        state: ChoiceValueState,
         current: PropertyValue?,
     ): PropertyRowState =
-        when (current) {
-            null -> {
-                spec.default?.let { PropertyRowState.AbsentDefault(it) } ?: PropertyRowState.AbsentNoDefault
+        when (state) {
+            is ChoiceValueState.AbsentDefault -> {
+                PropertyRowState.AbsentDefault(state.value)
             }
 
-            is PropertyValue.Computed -> {
+            ChoiceValueState.Absent -> {
+                PropertyRowState.AbsentNoDefault
+            }
+
+            ChoiceValueState.ExplicitNull -> {
+                PropertyRowState.ExplicitNull
+            }
+
+            is ChoiceValueState.Literal -> {
+                PropertyRowState.Literal(state.value)
+            }
+
+            is ChoiceValueState.Computed -> {
                 PropertyRowState.Computed(spell(current))
             }
 
-            is PropertyValue.Const -> {
-                when (val value = current.value) {
-                    is Value.Null -> {
-                        PropertyRowState.ExplicitNull
-                    }
-
-                    is Value.Ref -> {
-                        if (value.kind == RefKind.Resource) {
-                            PropertyRowState.ResourceRef(ResourceId(value.id))
-                        } else {
-                            PropertyRowState.Literal(value)
-                        }
-                    }
-
-                    else -> {
-                        PropertyRowState.Literal(value)
-                    }
-                }
+            is ChoiceValueState.ResourceRef -> {
+                PropertyRowState.ResourceRef(state.id)
             }
         }
 
-    private fun enumOptionsFor(
-        spec: PropertySpec<*>,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
-        document: UiDocument,
+    /**
+     * The hint the typed controls render for [choice]: its core control translated back into
+     * the hint vocabulary, with three pane rules the core does not decide.
+     *
+     * A declared hint that cannot edit its type stays declared, so the pane can name the
+     * mismatch beside the expression editor instead of showing a bare expression field; the
+     * one exception is a Choice over a plain `Str` outside the two dynamic cases, which
+     * degrades to the expression editor outright. The dynamic cases themselves —
+     * `m3.Icon.set` and `core.SlotOutlet.slot`, whose entries are the installed icon sets
+     * and the enclosing component's slots — stay a Choice even though the core, which knows
+     * no component names, resolves them as a mismatch. And a property with no declared hint
+     * keeps the numeric step and unit its type implies, and a bare reference stays an
+     * expression, exactly as derivation spelled them before the core owned the control.
+     */
+    private fun hintFor(
+        choice: PropertyChoice,
         componentType: ComponentType,
-        nodeId: NodeId,
-    ): List<EnumOption> {
-        val inner = (spec.type as? TypeRef.Nullable)?.inner ?: spec.type
-        return when {
-            inner is TypeRef.Enum -> {
-                (schema.types[inner.id] as? EnumTypeSpec)
-                    ?.entries
-                    ?.map { EnumOption(it.name, friendlyChoiceLabel(it.name)) }
-                    .orEmpty()
+    ): EditorHints {
+        val spec = choice.spec
+        val declared = spec.editor
+        val inner = innerType(spec.type)
+        if (declared is EditorHints.Choice && inner is TypeRef.Str) {
+            return if (isDynamicChoice(spec, componentType)) declared else EditorHints.Expression
+        }
+        if (choice.control is PropertyControl.Expression &&
+            declared != EditorHints.None &&
+            declared != EditorHints.Expression &&
+            !declared.isCompatibleWith(spec.type, spec.resourceKind)
+        ) {
+            return declared
+        }
+        if (declared == EditorHints.None && inner is TypeRef.Ref) return EditorHints.Expression
+        return when (val control = choice.control) {
+            PropertyControl.Toggle -> {
+                EditorHints.Toggle
             }
 
-            componentType == ComponentType("m3.Icon") && spec.key == PropertyKey("set") -> {
-                schema.icons.all().map { EnumOption(it.name, it.name) }
+            is PropertyControl.Choice -> {
+                EditorHints.Choice(control.presentation)
             }
 
-            componentType == ComponentType("core.SlotOutlet") && spec.key == PropertyKey("slot") -> {
-                enclosingSlotNames(document, nodeId).map { EnumOption(it, it) }
+            is PropertyControl.Numeric -> {
+                if (declared == EditorHints.None) derivedNumericHint(inner) else control.hint
             }
 
-            else -> {
-                emptyList()
+            is PropertyControl.Colour -> {
+                EditorHints.Color(control.allowAlpha)
+            }
+
+            is PropertyControl.Text -> {
+                EditorHints.Text(control.multiline, control.maxLength)
+            }
+
+            is PropertyControl.Resource -> {
+                EditorHints.ResourcePicker
+            }
+
+            is PropertyControl.Icon -> {
+                EditorHints.IconPicker
+            }
+
+            is PropertyControl.ThemeValue -> {
+                EditorHints.TokenPicker
+            }
+
+            PropertyControl.TextList -> {
+                EditorHints.StringList
+            }
+
+            is PropertyControl.Expression -> {
+                EditorHints.Expression
             }
         }
     }
+
+    /** The numeric presentation a hintless numeric type implies: whole steps, its own unit. */
+    private fun derivedNumericHint(inner: TypeRef): EditorHints.Numeric =
+        when (inner) {
+            is TypeRef.Float32, is TypeRef.Float64 -> {
+                EditorHints.Numeric(step = 0.01)
+            }
+
+            is TypeRef.Dp -> {
+                EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Dp)
+            }
+
+            is TypeRef.Sp -> {
+                EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Sp)
+            }
+
+            else -> {
+                EditorHints.Numeric(step = 1.0)
+            }
+        }
+
+    /** Whether [spec] is one of the two Choice-over-`Str` cases whose entries are dynamic. */
+    private fun isDynamicChoice(
+        spec: PropertySpec<*>,
+        componentType: ComponentType,
+    ): Boolean =
+        (componentType == ComponentType("m3.Icon") && spec.key.value == "set") ||
+            (componentType == ComponentType("core.SlotOutlet") && spec.key.value == "slot")
+
+    /**
+     * The Choice entries a row offers: the core control's options, relabelled in the pane's
+     * plain words, or the dynamic entries of the two Choice-over-`Str` cases. An enum whose
+     * declared hint is not a Choice still lists its entries, because the expression editor
+     * accepts a bare entry name as the enum literal it spells; those entries are read from
+     * the core by asking it for the same spec under a Choice hint.
+     */
+    private fun <A : Any, F : Any> enumOptionsFor(
+        choice: PropertyChoice,
+        document: UiDocument,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
+        componentType: ComponentType,
+        nodeId: NodeId,
+    ): List<EnumOption> {
+        val spec = choice.spec
+        if (isDynamicChoice(spec, componentType)) {
+            return if (componentType == ComponentType("m3.Icon")) {
+                schema.icons.all().map { EnumOption(it.name, it.name) }
+            } else {
+                enclosingSlotNames(document, nodeId).map { EnumOption(it, it) }
+            }
+        }
+        val options =
+            (choice.control as? PropertyControl.Choice)?.options
+                ?: if (innerType(spec.type) is TypeRef.Enum) {
+                    val asked =
+                        propertyChoice(document, schema, spec.withEditor(EditorHints.Choice()), null)
+                    (asked.control as? PropertyControl.Choice)?.options.orEmpty()
+                } else {
+                    emptyList()
+                }
+        return options.mapNotNull { option ->
+            (option.value as? Value.Enum)?.let { EnumOption(it.name, friendlyChoiceLabel(it.name)) }
+        }
+    }
+
+    /**
+     * The declared resources a reference can point at, from the core control's options. A
+     * resource-backed property whose hint is not the picker still lists them — the text
+     * control offers the literal/resource mode — so those are read from the core by asking
+     * it for the same spec under a ResourcePicker hint. The label stays the declaration's
+     * own name, blank included, as the row always spelled it.
+     */
+    private fun <A : Any, F : Any> resourceOptionsFor(
+        choice: PropertyChoice,
+        document: UiDocument,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
+    ): List<ResourceOption> {
+        val spec = choice.spec
+        if (spec.resourceKind == null) return emptyList()
+        val options =
+            (choice.control as? PropertyControl.Resource)?.options
+                ?: run {
+                    val asked =
+                        propertyChoice(document, schema, spec.withEditor(EditorHints.ResourcePicker), null)
+                    (asked.control as? PropertyControl.Resource)?.options.orEmpty()
+                }
+        return options.mapNotNull { option ->
+            (option.value as? Value.Ref)?.let { ref ->
+                val id = ResourceId(ref.id)
+                ResourceOption(id, document.resources[id]?.name ?: option.label)
+            }
+        }
+    }
+
+    /**
+     * The icons a row offers: the core control's options, narrowed to the one set the row
+     * edits through — the type's own set, the sibling `set` property's literal, or the only
+     * installed set. With no set to narrow to, the row offers none, as it always did.
+     */
+    private fun <A : Any, F : Any> iconOptionsFor(
+        choice: PropertyChoice,
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
+        nodeProps: Map<PropertyKey, PropertyValue>,
+    ): List<IconOption> {
+        val options = (choice.control as? PropertyControl.Icon)?.options ?: return emptyList()
+        val inner = innerType(choice.spec.type)
+        val sibling = nodeProps[PropertyKey("set")]
+        val siblingName = ((sibling as? PropertyValue.Const)?.value as? Value.Str)?.v
+        val setName =
+            when (inner) {
+                is TypeRef.Icon -> inner.set ?: singleIconSet(schema)
+                else -> siblingName ?: singleIconSet(schema)
+            } ?: return emptyList()
+        return options
+            .filter { it.source == setName }
+            .mapNotNull { option ->
+                (option.value as? Value.Icon)?.let { IconOption(it.set, it.name) }
+            }
+    }
+
+    private fun <A : Any, F : Any> singleIconSet(
+        schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
+    ): String? =
+        schema.icons
+            .all()
+            .singleOrNull()
+            ?.name
+
+    /** The same spec under another declared hint, for asking the core a narrower question. */
+    private fun PropertySpec<*>.withEditor(editor: EditorHints): PropertySpec<*> =
+        PropertySpec(
+            key = key,
+            type = type,
+            default = default,
+            required = required,
+            bindable = bindable,
+            editor = editor,
+            doc = doc,
+            resourceKind = resourceKind,
+        )
+
+    /** The type under any nullable wrappers, which is the type a control edits. */
+    private fun innerType(type: TypeRef): TypeRef =
+        if (type is TypeRef.Nullable) innerType(type.inner) else type
 
     private fun enclosingSlotNames(
         document: UiDocument,
@@ -797,33 +996,6 @@ public object Inspector {
         }
         return emptyList()
     }
-
-    private fun iconOptionsFor(
-        spec: PropertySpec<*>,
-        schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
-        nodeProps: Map<PropertyKey, PropertyValue>,
-    ): List<IconOption> {
-        if (resolveHint(spec) !is EditorHints.IconPicker) return emptyList()
-        val inner = (spec.type as? TypeRef.Nullable)?.inner ?: spec.type
-        val sibling = nodeProps[PropertyKey("set")]
-        val siblingName = ((sibling as? PropertyValue.Const)?.value as? Value.Str)?.v
-        val setName =
-            when (inner) {
-                is TypeRef.Icon -> inner.set ?: singleIconSet(schema)
-                else -> siblingName ?: singleIconSet(schema)
-            } ?: return emptyList()
-        return schema.icons[setName]
-            ?.icons
-            ?.keys
-            ?.map { IconOption(setName, it) }
-            .orEmpty()
-    }
-
-    private fun singleIconSet(schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>): String? =
-        schema.icons
-            .all()
-            .singleOrNull()
-            ?.name
 
     private fun tokenOptionsFor(
         document: UiDocument,
@@ -936,29 +1108,6 @@ private val MATERIAL_TEXT_ROLES: List<String> =
 
 /** The Material shape roles `md.shape.*` names address. */
 private val MATERIAL_SHAPE_ROLES: List<String> = listOf("extraSmall", "small", "medium", "large", "extraLarge")
-
-/** The declared hint, or the one derived from the type when the declared hint is [EditorHints.None]. */
-internal fun resolveHint(spec: PropertySpec<*>): EditorHints =
-    if (spec.editor == EditorHints.None) deriveHint(spec.type) else spec.editor
-
-/** The control a property with no declared hint gets, decided by its type alone. */
-internal fun deriveHint(type: TypeRef): EditorHints {
-    val inner = (type as? TypeRef.Nullable)?.inner ?: type
-    return when (inner) {
-        is TypeRef.Bool -> EditorHints.Toggle
-        is TypeRef.Color -> EditorHints.Color()
-        is TypeRef.Enum -> EditorHints.Choice()
-        is TypeRef.Int32, is TypeRef.Int64 -> EditorHints.Numeric(step = 1.0)
-        is TypeRef.Float32, is TypeRef.Float64 -> EditorHints.Numeric(step = 0.01)
-        is TypeRef.Dp -> EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Dp)
-        is TypeRef.Sp -> EditorHints.Numeric(step = 1.0, unit = EditorHints.Numeric.Unit.Sp)
-        is TypeRef.Str, is TypeRef.Url -> EditorHints.Text()
-        is TypeRef.Token -> EditorHints.TokenPicker
-        is TypeRef.Icon -> EditorHints.IconPicker
-        is TypeRef.ListOf -> if (inner.element is TypeRef.Str) EditorHints.StringList else EditorHints.Expression
-        else -> EditorHints.Expression
-    }
-}
 
 /** Whether this hint can present values of [type]; a mismatch renders the expression editor. */
 internal fun EditorHints.isCompatibleWith(

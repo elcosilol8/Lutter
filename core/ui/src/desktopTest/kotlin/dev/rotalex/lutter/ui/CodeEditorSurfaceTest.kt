@@ -26,6 +26,14 @@ class CodeEditorSurfaceTest {
     }
 
     @Test
+    fun `editor offsets map to a normalized range`() {
+        assertEquals(CodeRange(2, 7), codeRangeOf(2 to 7))
+        assertEquals(CodeRange(2, 7), codeRangeOf(7 to 2))
+        assertEquals(CodeRange(4, 4), codeRangeOf(4 to 4))
+        assertEquals(null, codeRangeOf(null))
+    }
+
+    @Test
     fun `invalid ranges are rejected`() {
         assertFailsWith<IllegalArgumentException> { CodeRange(-1, 2) }
         assertFailsWith<IllegalArgumentException> { CodeRange(3, 2) }
