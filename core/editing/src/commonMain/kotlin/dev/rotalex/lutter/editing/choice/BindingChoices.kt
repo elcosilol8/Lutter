@@ -1,21 +1,3 @@
-package dev.rotalex.lutter.editing.choice
-
-import dev.rotalex.lutter.model.doc.HostFunctionDecl
-import dev.rotalex.lutter.model.doc.Persistence
-import dev.rotalex.lutter.model.doc.StateDecl
-import dev.rotalex.lutter.model.doc.UiDocument
-import dev.rotalex.lutter.model.expr.Expr
-import dev.rotalex.lutter.model.expr.PropertyValue
-import dev.rotalex.lutter.model.expr.RefTarget
-import dev.rotalex.lutter.model.ids.FunctionId
-import dev.rotalex.lutter.model.ids.NodeId
-import dev.rotalex.lutter.model.ids.ParamName
-import dev.rotalex.lutter.model.index.DocumentIndex
-import dev.rotalex.lutter.model.index.NodeOwner
-import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.schema.presentation.friendlyLabel
-import dev.rotalex.lutter.schema.presentation.friendlyName
-
 /**
  * The state, ViewModel and dependency choices a property can bind to, derived from the
  * document.
@@ -35,6 +17,25 @@ import dev.rotalex.lutter.schema.presentation.friendlyName
  * Page and component inputs are offered the same way. Nothing here names a dependency
  * framework; how generated code injects the host is a codegen strategy, not a document fact.
  */
+
+package dev.rotalex.lutter.editing.choice
+
+import dev.rotalex.lutter.model.doc.HostFunctionDecl
+import dev.rotalex.lutter.model.doc.Persistence
+import dev.rotalex.lutter.model.doc.StateDecl
+import dev.rotalex.lutter.model.doc.UiDocument
+import dev.rotalex.lutter.model.expr.Expr
+import dev.rotalex.lutter.model.expr.PropertyValue
+import dev.rotalex.lutter.model.expr.RefTarget
+import dev.rotalex.lutter.model.ids.FunctionId
+import dev.rotalex.lutter.model.ids.NodeId
+import dev.rotalex.lutter.model.ids.ParamName
+import dev.rotalex.lutter.model.index.DocumentIndex
+import dev.rotalex.lutter.model.index.NodeOwner
+import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.schema.presentation.friendlyLabel
+import dev.rotalex.lutter.schema.presentation.friendlyName
+
 
 /** Where one remembered value lives, in the words a surface shows. */
 public enum class StateScope {

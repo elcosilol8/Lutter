@@ -1,15 +1,3 @@
-package dev.rotalex.lutter.schema.presentation
-
-import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.schema.action.ActionSpec
-import dev.rotalex.lutter.schema.action.ArgRule
-import dev.rotalex.lutter.schema.action.BranchSpec
-import dev.rotalex.lutter.schema.component.ComponentSpec
-import dev.rotalex.lutter.schema.component.EventSpec
-import dev.rotalex.lutter.schema.component.PropertySpec
-import dev.rotalex.lutter.schema.modifier.ModifierSpec
-import dev.rotalex.lutter.schema.types.EnumEntrySpec
-
 /**
  * Plain-words labels derived from schema spellings, never from a name catalog.
  *
@@ -26,6 +14,19 @@ import dev.rotalex.lutter.schema.types.EnumEntrySpec
  * deriving one from the id or key. Properties, events, branches and arguments declare no
  * display name at all, so theirs is always derived.
  */
+
+package dev.rotalex.lutter.schema.presentation
+
+import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.schema.action.ActionSpec
+import dev.rotalex.lutter.schema.action.ArgRule
+import dev.rotalex.lutter.schema.action.BranchSpec
+import dev.rotalex.lutter.schema.component.ComponentSpec
+import dev.rotalex.lutter.schema.component.EventSpec
+import dev.rotalex.lutter.schema.component.PropertySpec
+import dev.rotalex.lutter.schema.modifier.ModifierSpec
+import dev.rotalex.lutter.schema.types.EnumEntrySpec
+
 
 /**
  * [raw] split into words at camel-case, snake-case, kebab and digit boundaries, with the
