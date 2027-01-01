@@ -81,7 +81,7 @@ class ThemeResourceRunUiTest {
 
     @Test
     fun `theme and resource panes open from the shell and create declarations`() =
-        runDesktopComposeUiTest {
+        runDesktopComposeUiTest(width = 1400, height = 850) {
             val schema = editorSchema()
             val session = session()
             val preview = EditorPreview(session, analyze = { Analyzer(schema).analyze(it) })
@@ -109,7 +109,7 @@ class ThemeResourceRunUiTest {
 
     @Test
     fun `run mode shows why editing is disabled and disables page actions`() =
-        runDesktopComposeUiTest {
+        runDesktopComposeUiTest(width = 1400, height = 850) {
             val schema = editorSchema()
             val session = session()
             val preview = EditorPreview(session, analyze = { Analyzer(schema).analyze(it) })
@@ -135,7 +135,7 @@ class ThemeResourceRunUiTest {
 
     @Test
     fun `desktop frame lays out at its real dp inside a narrower canvas`() =
-        runDesktopComposeUiTest {
+        runDesktopComposeUiTest(width = 1400, height = 850) {
             val schema = editorSchema()
             val document = editorDocument()
             val session = session(document, schema)

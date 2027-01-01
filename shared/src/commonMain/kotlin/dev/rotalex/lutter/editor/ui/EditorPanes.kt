@@ -209,7 +209,7 @@ internal fun CanvasPane(
 ) {
     val theme = MaterialTheme.colorScheme
     val activePageId: dev.rotalex.lutter.model.ids.PageId? by session.activePage.collectAsState()
-    Column(modifier.background(theme.surfaceContainerHighest).padding(16.dp)) {
+    Column(modifier.background(theme.surfaceContainerHighest).padding(12.dp)) {
         when (state) {
             PreviewState.Empty -> {
                 PaneMessage("Nothing resolved yet.", isError = false)
