@@ -144,7 +144,8 @@ public fun main(args: Array<String>): Unit {
     val recentsStore = EditorSessionStore(FileDocumentStorage())
     val recentsState = MutableStateFlow(
         runBlocking {
-            (recentsStore.loadRecents(File(directory, RECENTS_FILE).path) ?: EditorRecentsRecord()).locations
+            (recentsStore.loadRecents(File(directory, RECENTS_FILE).path)
+                ?: EditorRecentsRecord()).locations
         },
     )
     val recentsLocation: String = File(directory, RECENTS_FILE).path
@@ -154,7 +155,9 @@ public fun main(args: Array<String>): Unit {
     val location: String = locations.first()
 
     fun openTab(tabLocation: String, primary: Boolean): EditorTab = runBlocking {
-        val seed: UiDocument = readDocument(if (tabLocation in namedLocations) tabLocation else DEFAULT_DOCUMENT)
+        val seedLocation: String =
+            if (tabLocation in namedLocations) tabLocation else DEFAULT_DOCUMENT
+        val seed: UiDocument = readDocument(seedLocation)
         val recordLocation: String = if (primary) {
             File(directory, SESSION_FILE).path
         } else {
