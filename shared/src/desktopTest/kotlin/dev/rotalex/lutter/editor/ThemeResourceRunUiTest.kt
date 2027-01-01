@@ -22,12 +22,12 @@ import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.editor.ui.CanvasPane
 import dev.rotalex.lutter.editor.ui.EditorShell
 import dev.rotalex.lutter.editor.ui.theme.LutterTheme
+import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.Implementations
 import dev.rotalex.lutter.runtime.ModifierApplierRegistryBuilder
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
-import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.runtime.UiRuntime
 import dev.rotalex.lutter.schema.component.prop
 import kotlin.test.Test
