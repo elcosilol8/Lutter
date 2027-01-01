@@ -26,13 +26,19 @@ import dev.rotalex.lutter.runtime.Implementations
 import dev.rotalex.lutter.runtime.ModifierApplierRegistryBuilder
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
+import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.runtime.UiRuntime
+import dev.rotalex.lutter.schema.component.prop
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class ThemeResourceRunUiTest {
+    private companion object {
+        val TextProp = prop<String>(TEXT.value, TypeRef.Str, required = true, doc = "The line.")
+    }
+
     private object PanelRenderer : ComponentRenderer {
         @Composable
         override fun Render(
