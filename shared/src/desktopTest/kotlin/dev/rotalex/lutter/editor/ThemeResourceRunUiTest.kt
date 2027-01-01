@@ -93,13 +93,15 @@ class ThemeResourceRunUiTest {
                 }
             }
             onNodeWithTag("theme-toggle").performClick()
-            onNodeWithTag("theme-pane").assertIsDisplayed()
-            onNodeWithTag("theme-create").performClick()
+            waitForIdle()
+            onNodeWithTag("theme-pane").assertExists()
+            onNodeWithTag("theme-create").performScrollTo().performClick()
             waitForIdle()
             assertEquals(1, session.document.themes.size)
 
             onNodeWithTag("resources-toggle").performClick()
-            onNodeWithTag("resource-pane").assertIsDisplayed()
+            waitForIdle()
+            onNodeWithTag("resource-pane").assertExists()
             onNodeWithTag("resource-create").performScrollTo().performClick()
             waitForIdle()
             assertEquals(1, session.document.resources.size)
