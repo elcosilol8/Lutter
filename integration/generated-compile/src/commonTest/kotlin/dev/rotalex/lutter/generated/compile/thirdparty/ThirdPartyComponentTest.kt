@@ -504,7 +504,10 @@ class ThirdPartyComponentTest {
         const val BASE_PACKAGE: String = "com.example.app"
         const val SCREEN: String = "screens/HomeScreen.kt"
 
-        /** `registerBuiltinSpecs` registers thirty components; MVP layout row, wave 2's leaves, wave 3's containers, its windows, its frame and its navigation family. */
+        /**
+         * `registerBuiltinSpecs` registers forty-five components: the layout row, the leaves,
+         * the containers, the windows, the frame, navigation, chips, tabs and the grid.
+         */
         const val BUILTIN_COUNT: Int = 45
 
         val HOME: PageId = PageId("p_home")

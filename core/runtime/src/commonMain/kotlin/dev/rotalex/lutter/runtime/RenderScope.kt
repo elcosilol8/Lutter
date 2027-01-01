@@ -159,5 +159,6 @@ public interface RenderScope {
  * lambda, so a composable dispatch could not be called from the one place a button needs it.
  * The coroutine scope is the screen's, held by the implementation, for the same reason.
  */
+    @Suppress("ktlint:standard:function-naming")
     public fun Dispatch(node: ResolvedNode, event: EventKey, args: Map<String, Value> = emptyMap())
 }
