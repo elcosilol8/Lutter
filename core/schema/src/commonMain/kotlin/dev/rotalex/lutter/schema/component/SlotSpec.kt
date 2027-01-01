@@ -30,8 +30,14 @@ public enum class Cardinality {
 /** Which component types a slot admits. Sets, for the same reason as [PropertyRule]. */
 public sealed interface ChildFilter {
     public data object Any : ChildFilter
-    public data class Only(public val types: Set<ComponentType>) : ChildFilter
-    public data class Except(public val types: Set<ComponentType>) : ChildFilter
+
+    public data class Only(
+        public val types: Set<ComponentType>,
+    ) : ChildFilter
+
+    public data class Except(
+        public val types: Set<ComponentType>,
+    ) : ChildFilter
 }
 
 /**
@@ -40,7 +46,9 @@ public sealed interface ChildFilter {
  * and require them.
  */
 @JvmInline
-public value class ScopeId(public val value: String) {
+public value class ScopeId(
+    public val value: String,
+) {
     init {
         require(value.isNotBlank()) { "Invalid ScopeId: '$value'" }
     }
@@ -60,4 +68,13 @@ public data class IterationSpec(
     public val itemName: String,
     public val itemType: TypeRef,
     public val source: PropertyKey,
+    /**
+     * The `items` extension the generated frame calls, in the scope the slot's lambda opens.
+     *
+     * A lazy list and a lazy grid spell it in different packages (`foundation.lazy` against
+     * `foundation.lazy.grid`), and importing the wrong one is generated code that does not
+     * compile, so the spec that owns the slot names its own. The list spelling is the default
+     * because it was the only one until the grid arrived.
+     */
+    public val itemsSymbol: KotlinSymbol = KotlinSymbol("androidx.compose.foundation.lazy", "items"),
 )

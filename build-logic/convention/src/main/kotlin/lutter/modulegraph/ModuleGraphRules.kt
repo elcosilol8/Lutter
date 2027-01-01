@@ -57,9 +57,9 @@ object ModuleGraphRules {
             ":integration:generated-compile",
             ":integration:fixture-plugin",
             ":samples:desktop-preview",
-            ":apps:editor",
-            ":apps:desktop",
-            ":apps:android",
+            ":shared",
+            ":desktopApp",
+            ":androidApp",
         )
 
     /**
@@ -193,7 +193,7 @@ object ModuleGraphRules {
                 setOf(
                     ":core:model",
                 ),
-            ":apps:editor" to
+            ":shared" to
                 setOf(
                     ":core:model",
                     ":core:schema",
@@ -204,17 +204,17 @@ object ModuleGraphRules {
                     ":core:runtime",
                     ":core:codegen",
                 ),
-            ":apps:android" to
+            ":androidApp" to
                 setOf(
-                    ":apps:editor",
+                    ":shared",
                     ":tools:mcp",
                     ":core:builtins-compose",
                     ":core:runtime",
                     ":core:serialization",
                 ),
-            ":apps:desktop" to
+            ":desktopApp" to
                 setOf(
-                    ":apps:editor",
+                    ":shared",
                     ":core:builtins-compose",
                     ":core:runtime",
                     ":core:serialization",
@@ -275,7 +275,7 @@ object ModuleGraphRules {
             ":integration:generated-compile" to setOf(":core:test-support"),
             ":integration:fixture-plugin" to setOf(":tools:plugin-container"),
             ":core:scaffold" to setOf(":core:test-support"),
-            ":apps:editor" to setOf(":core:builtins-compose"),
+            ":shared" to setOf(":core:builtins-compose"),
         )
 
     /**

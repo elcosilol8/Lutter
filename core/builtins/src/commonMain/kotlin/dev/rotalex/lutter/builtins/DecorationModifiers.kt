@@ -102,6 +102,107 @@ public object AlphaModifier {
         )
 }
 
+/** `decoration.rotate`: turns the whole subtree by an angle, layout untouched. */
+public object RotateModifier {
+    /** The angle in degrees, clockwise. */
+    public val degrees: PropertySpec<Float> =
+        prop(
+            "degrees",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = -360.0,
+                    max = 360.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = false,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("decoration.rotate"),
+            metadata = ModifierMetadata("Rotate", "Turns the subtree by an angle"),
+            params = listOf(degrees),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "rotate")),
+        )
+}
+
+/** `decoration.scale`: grows or shrinks the drawn subtree, layout untouched. */
+public object ScaleModifier {
+    /** Horizontal scale. One is natural size. */
+    public val scaleX: PropertySpec<Float> =
+        prop(
+            "scaleX",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 4.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = false,
+                ),
+        )
+
+    /** Vertical scale. One is natural size. */
+    public val scaleY: PropertySpec<Float> =
+        prop(
+            "scaleY",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 4.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = false,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("decoration.scale"),
+            metadata = ModifierMetadata("Scale", "Grows or shrinks the drawn subtree"),
+            params = listOf(scaleX, scaleY),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "scale")),
+        )
+}
+
+/** `decoration.shadow`: a soft shadow under the node, as if lifted off the page. */
+public object ShadowModifier {
+    /** How high the node floats; higher casts a larger, softer shadow. */
+    public val elevation: PropertySpec<Float> =
+        prop(
+            "elevation",
+            TypeRef.Dp,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 64.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("decoration.shadow"),
+            metadata = ModifierMetadata("Shadow", "A soft shadow under the node"),
+            params = listOf(elevation),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "shadow")),
+        )
+}
+
 /** The decoration family, in registration order. */
 public object DecorationModifiers {
     public val all: List<ModifierSpec> =
@@ -110,5 +211,8 @@ public object DecorationModifiers {
             ClipModifier.spec,
             BorderModifier.spec,
             AlphaModifier.spec,
+            RotateModifier.spec,
+            ScaleModifier.spec,
+            ShadowModifier.spec,
         )
 }

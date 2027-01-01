@@ -83,8 +83,8 @@ replicate the exact workflow commands. Current truth from the workflows:
 | Required checks on `dev` | `Build, test and verify`, `Branch type and PR title`, `Runtime versus generated code`, `Fuzz batch of generated documents` (PR seeds 1–50, nightly 200) |
 | Advisory only | Benchmark six rows — never blocks a merge; never widen its tolerance to go green |
 | Formatting rotation | Dispatch `spotless-format.yml` (`gradle spotlessApply`, auto-commits `**/src/**/*.kt`); PR checks verify |
-| Android goldens | Dispatch `paparazzi.yml` to record (`:apps:android:recordPaparazziDebug`); verify runs in unit tests |
-| Desktop goldens | Dispatch `roborazzi.yml` to record (`:apps:editor:recordRoborazziDesktop`); verify via `verifyRoborazziDesktop` in `check` |
+| Android goldens | Dispatch `paparazzi.yml` to record (`:androidApp:recordPaparazziDebug`); verify runs in unit tests |
+| Desktop goldens | Dispatch `roborazzi.yml` to record (`:shared:recordRoborazziDesktop`); verify via `verifyRoborazziDesktop` in `check` |
 | Mutation | `pitest.yml` schedule/dispatch only (`:core:model:pitest :core:editing:pitest`) |
 | E2E smoke | `maestro.yml` nightly/manual only |
 

@@ -1,3 +1,53 @@
+public final class dev/rotalex/lutter/ui/CodeDocument {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/ui/CodeFramework;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/rotalex/lutter/ui/CodeFramework;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ldev/rotalex/lutter/ui/CodeFramework;Ljava/lang/String;)Ldev/rotalex/lutter/ui/CodeDocument;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/ui/CodeDocument;Ljava/lang/String;Ldev/rotalex/lutter/ui/CodeFramework;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/ui/CodeDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFramework ()Ldev/rotalex/lutter/ui/CodeFramework;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/rotalex/lutter/ui/CodeEditorSurface {
+	public abstract fun getDocument ()Ldev/rotalex/lutter/ui/CodeDocument;
+	public abstract fun getOnSelectionChange ()Lkotlin/jvm/functions/Function1;
+	public abstract fun getSelection ()Ldev/rotalex/lutter/ui/CodeRange;
+	public fun selectedText ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/ui/CodeEditorSurface$DefaultImpls {
+	public static fun selectedText (Ldev/rotalex/lutter/ui/CodeEditorSurface;)Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/ui/CodeFramework : java/lang/Enum {
+	public static final field Compose Ldev/rotalex/lutter/ui/CodeFramework;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/ui/CodeFramework;
+	public static fun values ()[Ldev/rotalex/lutter/ui/CodeFramework;
+}
+
+public final class dev/rotalex/lutter/ui/CodeRange {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/rotalex/lutter/ui/CodeRange;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/ui/CodeRange;IIILjava/lang/Object;)Ldev/rotalex/lutter/ui/CodeRange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()I
+	public final fun getLength ()I
+	public final fun getStart ()I
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/rotalex/lutter/ui/ComposableSingletons$SheetOrDialogKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/ui/ComposableSingletons$SheetOrDialogKt;
 	public fun <init> ()V
