@@ -1,6 +1,6 @@
 # 9. Grid, rulers and snap
 
-- Module: `:apps:editor`
+- Module: `:shared`
 - Package: `dev.rotalex.lutter.editor.multitarget`
 - Base: `origin/dev` at `d3f5a1f4abc2e2820ec70c4e449b9d25f957c556`
 - Status: delivered in zip, not closed. Close only after merge, green CI on the exact merge SHA, and verification against `dev`.

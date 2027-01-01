@@ -37,7 +37,7 @@ repo contract/structure was used and all shipped code is new).
 | 36, 37 | `:core:codegen` | `dev.rotalex.lutter.codegen.multitarget.html` / `.swiftui` |
 | 39 | `:tools:cli` | `dev.rotalex.lutter.cli.multitarget` |
 | 40 | `:tools:mcp` | `dev.rotalex.lutter.mcp.multitarget` |
-| 41, 7, 8, 9, 10, 11, 12 | `:apps:editor` | `dev.rotalex.lutter.editor.multitarget` |
+| 41, 7, 8, 9, 10, 11, 12 | `:shared` | `dev.rotalex.lutter.editor.multitarget` |
 | 17, 18, 19, 20 | `:core:editing` | `dev.rotalex.lutter.editing.multitarget` |
 | 42 (related 21) | `:core:builtins` | `dev.rotalex.lutter.builtins.multitarget` |
 | 43 (23), 44 (24), 45 (27), 46 (28) | `:core:analysis` | `dev.rotalex.lutter.analysis.multitarget` |

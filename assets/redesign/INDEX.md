@@ -1,7 +1,7 @@
 # Editor UI redesign assets (lane H redo)
 
 Rendered with Fast Compose CLI 0.3.0 (interpreter, not type-checked) from
-`apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/redesign/preview/RedesignPreviews.kt`
+`shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/redesign/preview/RedesignPreviews.kt`
 (render-only source, excluded from the app source set), density 1.
 Desktop previews are 1600x900dp (1600x900px). Mobile previews are
 720x1280 render-dp (720x1280px), representing a 360x640dp phone at 2x
@@ -27,7 +27,7 @@ mobile touch density.
 Source: Lutter clone, `origin/dev` at `d3f5a1f4`
 ("feat(editor): real pages, multi-configuration preview and run mode
 (#544)"). Paths below are relative to the repository root; the theme is
-`apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/ui/theme/LutterTheme.kt`.
+`shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/ui/theme/LutterTheme.kt`.
 
 ### Real palette (indigo and slate, not graphite and amber)
 
@@ -58,7 +58,7 @@ dark scheme `DarkColors` (LutterTheme.kt:115-144):
 | inverseSurface | #303038 | #E4E1E9 | LutterTheme.kt:110,141 |
 
 No `Color(0x...)` literal exists outside the theme file in
-`apps/editor` or `core/ui` commonMain (grep-verified): panes ask for
+`shared` or `core/ui` commonMain (grep-verified): panes ask for
 Material roles, never their own colours. There is no warning role; the
 Warning icon is tinted `error` (TreePane.kt:584-586). The redesign
 token table (`redesign/DesignTokens.kt`) now carries exactly these

@@ -1,6 +1,6 @@
 # 12. Complete auto-layout
 
-- Module: `:apps:editor`
+- Module: `:shared`
 - Package: `dev.rotalex.lutter.editor.multitarget`
 - Base: `origin/dev` at `d3f5a1f4abc2e2820ec70c4e449b9d25f957c556`
 - Status: delivered in zip, not closed. Close only after merge, green CI on the exact merge SHA, and verification against `dev`.
@@ -14,9 +14,9 @@ no parity is faked between targets.
 
 ## Files in this zip for this number (3 files, 1616 lines in matched paths)
 
-- `apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayout.kt`
-- `apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayoutSolver.kt`
-- `apps/editor/src/commonTest/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayoutTest.kt`
+- `shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayout.kt`
+- `shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayoutSolver.kt`
+- `shared/src/commonTest/kotlin/dev/rotalex/lutter/editor/multitarget/AutoLayoutTest.kt`
 
 ## Integration
 

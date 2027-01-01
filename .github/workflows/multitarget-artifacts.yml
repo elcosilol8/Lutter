@@ -35,7 +35,7 @@ jobs:
 
       - name: Build CLI distribution, debug APK and API site
         run: |
-          gradle :tools:cli:installDist :apps:android:assembleDebug :dokkaHtml --no-configuration-cache
+          gradle :tools:cli:installDist :androidApp:assembleDebug :dokkaHtml --no-configuration-cache
 
       - name: Upload the CLI distribution
         uses: actions/upload-artifact@v7
@@ -49,7 +49,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: lutter-apk
-          path: apps/android/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
 

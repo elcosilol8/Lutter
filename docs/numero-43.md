@@ -14,8 +14,8 @@ no parity is faked between targets.
 
 ## Files in this zip for this number (11 files, 4174 lines in matched paths)
 
-- `apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/PrototypePreview.kt`
-- `apps/editor/src/commonTest/kotlin/dev/rotalex/lutter/editor/multitarget/PrototypePreviewTest.kt`
+- `shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/multitarget/PrototypePreview.kt`
+- `shared/src/commonTest/kotlin/dev/rotalex/lutter/editor/multitarget/PrototypePreviewTest.kt`
 - `core/analysis/src/commonMain/kotlin/dev/rotalex/lutter/analysis/multitarget/ProtoExplorer.kt`
 - `core/analysis/src/commonMain/kotlin/dev/rotalex/lutter/analysis/multitarget/ProtoGraph.kt`
 - `core/analysis/src/commonMain/kotlin/dev/rotalex/lutter/analysis/multitarget/ProtoGraphDiff.kt`

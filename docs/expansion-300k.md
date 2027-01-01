@@ -42,10 +42,10 @@ design-only, declared in `assets/redesign/INDEX.md`).
   duplicates, complexity, WCAG accessibility audit, performance lint,
   incremental recomputation, invertible edit ops, OT-lite, snapping,
   alignment, clipboard, selection.
-- G `tools/cli` + `tools/mcp` + `apps/editor` deepening (+20,202): CLI
+- G `tools/cli` + `tools/mcp` + `shared` deepening (+20,202): CLI
   parsing/scaffold/export pipeline/watch planner, MCP tools/validation/
   response shaping/rate budget, editor preview/target/export logic.
-- H `apps/editor/.../redesign/` (+8,149 incl. preview and tests): editor
+- H `shared/.../redesign/` (+8,149 incl. preview and tests): editor
   UI redesign grounded in the real dev theme (indigo `#3F51B5` light /
   `#BAC3FF` dark, evidence file:line in `assets/redesign/INDEX.md`),
   one primary per surface, secondary/destructive in overflow, same
