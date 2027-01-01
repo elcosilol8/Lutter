@@ -434,7 +434,7 @@ private fun <A : Any, F : Any> controlFor(
         }
 
         is EditorHints.Numeric -> {
-            if (isNumeric(type)) PropertyControl.Numeric(hint) else mismatch(spec, "a number field")
+            if (isNumeric(declared)) PropertyControl.Numeric(hint) else mismatch(spec, "a number field")
         }
 
         is EditorHints.Color -> {
@@ -539,7 +539,7 @@ private fun <A : Any, F : Any> derivedControl(
         }
 
         else -> {
-            if (isNumeric(type)) {
+            if (isNumeric(declared)) {
                 PropertyControl.Numeric(EditorHints.Numeric())
             } else {
                 PropertyControl.Expression("This value is edited as an expression.")
