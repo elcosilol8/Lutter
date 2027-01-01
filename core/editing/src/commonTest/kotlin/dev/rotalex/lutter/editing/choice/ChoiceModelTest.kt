@@ -22,6 +22,7 @@ import dev.rotalex.lutter.model.expr.RefTarget
 import dev.rotalex.lutter.model.ids.ActionId
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.EventKey
+import dev.rotalex.lutter.model.ids.IdGenerator
 import dev.rotalex.lutter.model.ids.ModifierType
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.PageId
@@ -461,7 +462,7 @@ class ChoiceModelTest {
         var linked: UiDocument = document
         for (command: Command in commands) {
             val result: CommandResult =
-                CommandPlanner.plan(command, linked, schema()) { NodeId("n_minted") }
+                CommandPlanner.plan(command, linked, schema(), IdGenerator { NodeId("n_minted") })
             val ok: CommandResult.Ok = assertIs(result, "planning $command refused: $result")
             linked = PatchApplier.apply(ok.patch, linked)
         }

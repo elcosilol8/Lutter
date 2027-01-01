@@ -1522,7 +1522,7 @@ private fun SwatchRow(
                     .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
                     .background(color.argb.toCompose(), RoundedCornerShape(8.dp))
                     .clickable { onPick(color) }
-                    .semantics { contentDescription = row.enumOptions.firstOrNull { it.name == name }?.label ?: name },
+                    .semantics { contentDescription = name },
             )
         }
     }
