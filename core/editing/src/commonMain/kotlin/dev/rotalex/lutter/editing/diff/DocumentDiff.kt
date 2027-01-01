@@ -184,7 +184,10 @@ public object DocumentDiff {
      * [dev.rotalex.lutter.model.doc.NodeTable.require] throws for a row that is not in the
      * table.
      */
-    public fun diff(old: UiDocument, new: UiDocument): Patch {
+    public fun diff(
+        old: UiDocument,
+        new: UiDocument,
+    ): Patch {
         require(identityOf(old) == identityOf(new) && old.app == new.app) {
             "a diff needs UiDocument.meta's identity and UiDocument.app to be equal, because no " +
                 "PatchOp edits either — componentVersions is the one field of meta a PatchOp does " +
@@ -209,46 +212,46 @@ public object DocumentDiff {
     }
 
     /**
- * [document]'s `meta` with `componentVersions` blanked out: the part of it a diff refuses
- * to compare because a difference in it is not an edit.
- *
- * **A `copy` rather than two comparisons of `name` and `plugins`**, because the rule is
- * about *which fields* are editable and a field-by-field spelling of it is one more place to
- * luttert to update when a field is added. `DocumentMeta` is a data class, so blanking one
- * field and comparing is the whole of "compare everything else", and the message at
- * [compute] prints the blanked form — which is what makes the refusal readable: it names the
- * two records as they would have to be equal, with the one movable field already gone.
- */
+     * [document]'s `meta` with `componentVersions` blanked out: the part of it a diff refuses
+     * to compare because a difference in it is not an edit.
+     *
+     * **A `copy` rather than two comparisons of `name` and `plugins`**, because the rule is
+     * about *which fields* are editable and a field-by-field spelling of it is one more place to
+     * luttert to update when a field is added. `DocumentMeta` is a data class, so blanking one
+     * field and comparing is the whole of "compare everything else", and the message at
+     * [compute] prints the blanked form — which is what makes the refusal readable: it names the
+     * two records as they would have to be equal, with the one movable field already gone.
+     */
     private fun identityOf(document: UiDocument): DocumentMeta =
         document.meta.copy(componentVersions = emptyMap())
 
     /**
- * One unplaced [PatchOp.RemoveSubtree] per subtree [old] holds and [new] does not.
- *
- * The capture is the gone rows below the root, root first, and only the *maximal* gone
- * rows get an op: a gone row's gone descendants are already inside an ancestor's capture,
- * and emitting them again would produce a second op for rows the first one deleted.
- * Ascending by id is therefore the whole of the determinism requirement, and it is the
- * same order a reader would pick.
- *
- * **The capture is filtered to the rows that are actually leaving, and that filter is the
- * whole difference between a subtree and a removal.** A subtree walk reaches whatever
- * [old] hangs below the root, and a node can be reparented out of a subtree that is going
- * away: drag a child onto a column that is staying and then delete the column it came
- * from, and the child's own row is in [new] and in [old]. Capturing it would have the
- * applier delete a row that the next three groups have no reason to write back — it is in
- * [old], so [addedNodes] will not call it added — and the result would be a document
- * missing a node it still has a parent for. So a row is captured if and only if it is
- * gone, and what the capture still means is the same thing: *these rows existed and
- * nothing points at them any more*.
- *
- * **Unplaced, and that is what makes this step position-free.** The applier's strictest
- * check — that the node an op claims at a position is the node actually there — exists
- * because a wrong-order document is invisible to every existence check in the engine.
- * Step 3 below replaces the parent row with `new`'s, and the parent's slot list goes with
- * it, so there is nothing for this step to get wrong about. `slotExisted = true` for the
- * same reason: there is no slot here, so there is no slot key this op can lose.
- */
+     * One unplaced [PatchOp.RemoveSubtree] per subtree [old] holds and [new] does not.
+     *
+     * The capture is the gone rows below the root, root first, and only the *maximal* gone
+     * rows get an op: a gone row's gone descendants are already inside an ancestor's capture,
+     * and emitting them again would produce a second op for rows the first one deleted.
+     * Ascending by id is therefore the whole of the determinism requirement, and it is the
+     * same order a reader would pick.
+     *
+     * **The capture is filtered to the rows that are actually leaving, and that filter is the
+     * whole difference between a subtree and a removal.** A subtree walk reaches whatever
+     * [old] hangs below the root, and a node can be reparented out of a subtree that is going
+     * away: drag a child onto a column that is staying and then delete the column it came
+     * from, and the child's own row is in [new] and in [old]. Capturing it would have the
+     * applier delete a row that the next three groups have no reason to write back — it is in
+     * [old], so [addedNodes] will not call it added — and the result would be a document
+     * missing a node it still has a parent for. So a row is captured if and only if it is
+     * gone, and what the capture still means is the same thing: *these rows existed and
+     * nothing points at them any more*.
+     *
+     * **Unplaced, and that is what makes this step position-free.** The applier's strictest
+     * check — that the node an op claims at a position is the node actually there — exists
+     * because a wrong-order document is invisible to every existence check in the engine.
+     * Step 3 below replaces the parent row with `new`'s, and the parent's slot list goes with
+     * it, so there is nothing for this step to get wrong about. `slotExisted = true` for the
+     * same reason: there is no slot here, so there is no slot key this op can lose.
+     */
     private fun removedNodes(old: UiDocument, new: UiDocument): List<PatchOp> {
         val gone: Set<NodeId> = old.nodes.ids().filterNot { it in new.nodes }.toSet()
 
@@ -265,22 +268,22 @@ public object DocumentDiff {
     }
 
     /**
- * One [PatchOp.PutNodes] holding every row [new] holds and [old] does not.
- *
- * A single op rather than one per subtree, for the reason the applier's guards give: it
- * refuses a row the table already holds, and rows that were *just* removed are in no slot
- * and no other op claims them. One op also means one place where "which rows are new" is
- * answered, which is the question a caller reading the patch has first.
- *
- * **Roots before their descendants, components in ascending id.** [subtreeRows] already
- * walks parents first, and a row is emitted under the first root that reaches it. The
- * `written` set is load-bearing rather than defensive: gives every node one parent,
- * but two added roots can reach the same new row through a *kept* row between them — the
- * kept row is not in `referenced`'s scope, so both roots qualify — and a row written into
- * one `PutNodes` twice is refused as a duplicate by the applier. The order itself is for
- * the reader: `PutNodes` writes a table and does not care, but "sorted when
- * written" habit is worth keeping in a list a person will read in a log.
- */
+     * One [PatchOp.PutNodes] holding every row [new] holds and [old] does not.
+     *
+     * A single op rather than one per subtree, for the reason the applier's guards give: it
+     * refuses a row the table already holds, and rows that were *just* removed are in no slot
+     * and no other op claims them. One op also means one place where "which rows are new" is
+     * answered, which is the question a caller reading the patch has first.
+     *
+     * **Roots before their descendants, components in ascending id.** [subtreeRows] already
+     * walks parents first, and a row is emitted under the first root that reaches it. The
+     * `written` set is load-bearing rather than defensive: gives every node one parent,
+     * but two added roots can reach the same new row through a *kept* row between them — the
+     * kept row is not in `referenced`'s scope, so both roots qualify — and a row written into
+     * one `PutNodes` twice is refused as a duplicate by the applier. The order itself is for
+     * the reader: `PutNodes` writes a table and does not care, but "sorted when
+     * written" habit is worth keeping in a list a person will read in a log.
+     */
     private fun addedNodes(old: UiDocument, new: UiDocument): List<PatchOp> {
         val added: Set<NodeId> = new.nodes.ids().filterNot { it in old.nodes }.toSet()
         if (added.isEmpty()) return emptyList()
@@ -304,31 +307,31 @@ public object DocumentDiff {
     }
 
     /**
- * For every kept row whose `slots` changed, the whole row replaced: an unplaced
- * [PatchOp.RemoveSubtree] of `old`'s row then a [PatchOp.PutNodes] of `new`'s.
- *
- * This is the step normalization exists to make cheap, and it is why there is no
- * move logic anywhere in this file. put a node's position in its **parent's slot**,
- * so a node dragged from index 0 to index 2 has not changed: its parent has. Comparing
- * the two slot maps is therefore the whole of "did anything move", and the parent is a row
- * this file can write.
- *
- * The two ops are not a pair that could be one, and their order inside the patch is not a
- * style choice either. `PutNodes` refuses an id the table already holds, so writing the
- * replacement first would *replace* a live row — silently deleting the node and everything
- * under it — except that it does not silently do it: the applier's guard turns the wrong
- * order round into an `IllegalArgumentException` naming the id. That is what makes this the
- * one ordering constraint in this file that a test can pin by watching something fail;
- * every other group boundary is free, because the ops in different groups touch disjoint
- * ids, containers and positions. Read as a unit the pair says: this row's content is now
- * that.
- *
- * **The whole slot map travels in the replacement row, so D33's question never arises here.**
- * A diff rewrites the parent rather than splicing one slot of it, which means a move, an
- * insert and a removal inside one slot are all the same single fact — "`before`'s `slots`
- * and `after`'s `slots` differ" — and the spelling each side used comes across inside the
- * two rows. `slotExisted = true` because the removal is unplaced and can lose no key.
- */
+     * For every kept row whose `slots` changed, the whole row replaced: an unplaced
+     * [PatchOp.RemoveSubtree] of `old`'s row then a [PatchOp.PutNodes] of `new`'s.
+     *
+     * This is the step normalization exists to make cheap, and it is why there is no
+     * move logic anywhere in this file. put a node's position in its **parent's slot**,
+     * so a node dragged from index 0 to index 2 has not changed: its parent has. Comparing
+     * the two slot maps is therefore the whole of "did anything move", and the parent is a row
+     * this file can write.
+     *
+     * The two ops are not a pair that could be one, and their order inside the patch is not a
+     * style choice either. `PutNodes` refuses an id the table already holds, so writing the
+     * replacement first would *replace* a live row — silently deleting the node and everything
+     * under it — except that it does not silently do it: the applier's guard turns the wrong
+     * order round into an `IllegalArgumentException` naming the id. That is what makes this the
+     * one ordering constraint in this file that a test can pin by watching something fail;
+     * every other group boundary is free, because the ops in different groups touch disjoint
+     * ids, containers and positions. Read as a unit the pair says: this row's content is now
+     * that.
+     *
+     * **The whole slot map travels in the replacement row, so D33's question never arises here.**
+     * A diff rewrites the parent rather than splicing one slot of it, which means a move, an
+     * insert and a removal inside one slot are all the same single fact — "`before`'s `slots`
+     * and `after`'s `slots` differ" — and the spelling each side used comes across inside the
+     * two rows. `slotExisted = true` because the removal is unplaced and can lose no key.
+     */
     private fun rewrittenRows(old: UiDocument, new: UiDocument): List<PatchOp> {
         val ops: MutableList<PatchOp> = mutableListOf()
 
@@ -345,23 +348,23 @@ public object DocumentDiff {
     }
 
     /**
- * One op per differing field of a kept row whose `slots` did not change.
- *
- * Rows that [rewrittenRows] already owns are skipped: the `PutNodes` in that step carries
- * the whole new row, so a `SetProp` for the same row would be a second description of a
- * change already made.
- *
- * Every map here is walked as the union of both key sets, so a property that was cleared
- * and a handler that was added both produce an op with a null on one side — which is
- * exactly what [PatchOp.SetProp] and [PatchOp.SetHandler] mean by a null, and why an
- * absent key is not the same fact as a key holding null. Keys are sorted on their string
- * form because these are value classes over `String` with no natural ordering, and
- * [dev.rotalex.lutter.model.doc.NodeTable.ids] sorts the same way for the same reason.
- *
- * Within a row the order is name, props, modifiers, handlers, and [PatchOp.SetModifiers]
- * replaces the whole chain rather than one entry because order is the meaning — a chain
- * that was reordered has no "changed entry", only a changed list.
- */
+     * One op per differing field of a kept row whose `slots` did not change.
+     *
+     * Rows that [rewrittenRows] already owns are skipped: the `PutNodes` in that step carries
+     * the whole new row, so a `SetProp` for the same row would be a second description of a
+     * change already made.
+     *
+     * Every map here is walked as the union of both key sets, so a property that was cleared
+     * and a handler that was added both produce an op with a null on one side — which is
+     * exactly what [PatchOp.SetProp] and [PatchOp.SetHandler] mean by a null, and why an
+     * absent key is not the same fact as a key holding null. Keys are sorted on their string
+     * form because these are value classes over `String` with no natural ordering, and
+     * [dev.rotalex.lutter.model.doc.NodeTable.ids] sorts the same way for the same reason.
+     *
+     * Within a row the order is name, props, modifiers, handlers, and [PatchOp.SetModifiers]
+     * replaces the whole chain rather than one entry because order is the meaning — a chain
+     * that was reordered has no "changed entry", only a changed list.
+     */
     private fun editedFields(old: UiDocument, new: UiDocument): List<PatchOp> {
         val ops: MutableList<PatchOp> = mutableListOf()
 
@@ -399,19 +402,19 @@ public object DocumentDiff {
         document.nodes[id]?.slots?.values?.flatten().orEmpty()
 
     /**
- * Every differing declaration, in a fixed container order.
- *
- * The order is written out rather than derived because nothing requires it to be any
- * particular order and determinism requires it to be *this* one: `PutRecord` ops on
- * different containers cannot see each other, so the list is only ever read by a person or
- * a log. `appState` and `hostFunctions` come last because they are the two containers with
- * a position in them, and [listOps] is where that becomes visible.
- *
- * Every container in `UiDocument` is here. declares seven and D31 added the eighth,
- * and a container left out would be one this file silently reproduces as equal — which is
- * the failure the class KDoc's refusal was written to prevent, arrived at by a different
- * route.
- */
+     * Every differing declaration, in a fixed container order.
+     *
+     * The order is written out rather than derived because nothing requires it to be any
+     * particular order and determinism requires it to be *this* one: `PutRecord` ops on
+     * different containers cannot see each other, so the list is only ever read by a person or
+     * a log. `appState` and `hostFunctions` come last because they are the two containers with
+     * a position in them, and [listOps] is where that becomes visible.
+     *
+     * Every container in `UiDocument` is here. declares seven and D31 added the eighth,
+     * and a container left out would be one this file silently reproduces as equal — which is
+     * the failure the class KDoc's refusal was written to prevent, arrived at by a different
+     * route.
+     */
     private fun recordOps(old: UiDocument, new: UiDocument): List<PatchOp> {
         val ops: MutableList<PatchOp> = mutableListOf()
 
@@ -441,21 +444,21 @@ public object DocumentDiff {
     }
 
     /**
- * The [PatchOp.PutRecord]s for one declaration map, one per key that differs, ascending.
- *
- * One generic helper rather than six hand-written loops, and the reason is the address check.
- * Each op names a key in its [RecordRef] and carries a record that names its own id, and
- * [dev.rotalex.lutter.editing.patch.PatchApplier] refuses the two when they disagree. The
- * two lambdas are what pair them; writing them out six times would have put that pairing
- * in six places, and a sixth one nobody cross-checks is the kind of thing that rots.
- *
- * `null` on one side is an insertion or a removal and is how the two are told apart
- * without a flag — the applier's own contract for `PutRecord`.
- *
- * Sorted on `toString` rather than on the key, because `K` is an id type and the map's
- * key order is the document's, not a contract. `IdSyntax` restricts an id to letters,
- * digits and underscore, so this is the same order `NodeTable.ids` publishes.
- */
+     * The [PatchOp.PutRecord]s for one declaration map, one per key that differs, ascending.
+     *
+     * One generic helper rather than six hand-written loops, and the reason is the address check.
+     * Each op names a key in its [RecordRef] and carries a record that names its own id, and
+     * [dev.rotalex.lutter.editing.patch.PatchApplier] refuses the two when they disagree. The
+     * two lambdas are what pair them; writing them out six times would have put that pairing
+     * in six places, and a sixth one nobody cross-checks is the kind of thing that rots.
+     *
+     * `null` on one side is an insertion or a removal and is how the two are told apart
+     * without a flag — the applier's own contract for `PutRecord`.
+     *
+     * Sorted on `toString` rather than on the key, because `K` is an id type and the map's
+     * key order is the document's, not a contract. `IdSyntax` restricts an id to letters,
+     * digits and underscore, so this is the same order `NodeTable.ids` publishes.
+     */
     private fun <K, V> mapOps(
         before: Map<K, V>,
         after: Map<K, V>,
@@ -474,44 +477,44 @@ public object DocumentDiff {
     }
 
     /**
- * The [PatchOp.PutRecord]s that turn one declaration **list** into another, in two phases.
- *
- * [UiDocument.appState] and [UiDocument.hostFunctions] are the two containers that are
- * lists rather than maps, and [RecordRef.State] and [RecordRef.HostFunction] carry an index
- * for that. That index turns out to be the awkward part, and it is worth being precise about
- * what the applier will and will not accept at it:
- *
- * * **Writing** at index `i` with a record in hand replaces whatever occupies `i`, and
- * only appends when `i` is one past the end. So "insert at `i`" is really "overwrite
- * the occupant, or append", which is exactly right for producing a final list one
- * position at a time and is why the first phase can be ascending.
- * * **Removing** at index `i` is refused unless position `i` holds the declaration the
- * ref names. A removal therefore cannot be issued by the index the caller computed
- * against `before` if anything has already shifted that position.
- *
- * So: **writes first, ascending, then removals, descending.** A replacement moves nothing,
- * so index `i` still holds `before[i]` when its op runs; a removal moves everything above
- * it down by one, and going from the top down means a later removal never addresses a
- * position an earlier one has already changed.
- *
- * Every index the two lists share is compared positionally rather than by id, and that is
- * deliberate: `["a","b"] → ["b","a"]` is a different document even though it holds the
- * same two declarations, which is the sentence [RecordRef.State]'s KDoc makes when it
- * explains why the index is in the address.
- *
- * ### One function for both containers, and what that is and is not
- *
- * [idOf] and the two lambdas are the whole of the difference between them, and there is
- * nothing to be gained by writing the protocol twice: state declarations key a
- * checked `StateId` while host functions are named by a plain `String`, and the
- * *protocol* — which positions, which order, which check — is identical, because
- * [PatchApplier] implements it identically too. A second copy would be a second thing to
- * keep in step with the applier, and nothing about it would be easier to read.
- *
- * What is not shared is the naming: `idOf` reads a declaration's own name, and that name
- * is what [RecordRef.State]'s typed id and [RecordRef.HostFunction]'s string both reduce to
- * when a comparison or a message needs it.
- */
+     * The [PatchOp.PutRecord]s that turn one declaration **list** into another, in two phases.
+     *
+     * [UiDocument.appState] and [UiDocument.hostFunctions] are the two containers that are
+     * lists rather than maps, and [RecordRef.State] and [RecordRef.HostFunction] carry an index
+     * for that. That index turns out to be the awkward part, and it is worth being precise about
+     * what the applier will and will not accept at it:
+     *
+     * * **Writing** at index `i` with a record in hand replaces whatever occupies `i`, and
+     * only appends when `i` is one past the end. So "insert at `i`" is really "overwrite
+     * the occupant, or append", which is exactly right for producing a final list one
+     * position at a time and is why the first phase can be ascending.
+     * * **Removing** at index `i` is refused unless position `i` holds the declaration the
+     * ref names. A removal therefore cannot be issued by the index the caller computed
+     * against `before` if anything has already shifted that position.
+     *
+     * So: **writes first, ascending, then removals, descending.** A replacement moves nothing,
+     * so index `i` still holds `before[i]` when its op runs; a removal moves everything above
+     * it down by one, and going from the top down means a later removal never addresses a
+     * position an earlier one has already changed.
+     *
+     * Every index the two lists share is compared positionally rather than by id, and that is
+     * deliberate: `["a","b"] → ["b","a"]` is a different document even though it holds the
+     * same two declarations, which is the sentence [RecordRef.State]'s KDoc makes when it
+     * explains why the index is in the address.
+     *
+     * ### One function for both containers, and what that is and is not
+     *
+     * [idOf] and the two lambdas are the whole of the difference between them, and there is
+     * nothing to be gained by writing the protocol twice: state declarations key a
+     * checked `StateId` while host functions are named by a plain `String`, and the
+     * *protocol* — which positions, which order, which check — is identical, because
+     * [PatchApplier] implements it identically too. A second copy would be a second thing to
+     * keep in step with the applier, and nothing about it would be easier to read.
+     *
+     * What is not shared is the naming: `idOf` reads a declaration's own name, and that name
+     * is what [RecordRef.State]'s typed id and [RecordRef.HostFunction]'s string both reduce to
+     * when a comparison or a message needs it.
+     */
     private fun <D> listOps(
         before: List<D>,
         after: List<D>,
@@ -544,22 +547,22 @@ public object DocumentDiff {
     }
 
     /**
- * The [PatchOp.SetComponentVersion]s that turn one recorded version map into another.
- *
- * Written like [mapOps] and for the same reason: one op per key that differs, ascending by
- * the type's string form, so that "which components moved" is a single readable list and
- * two engines walk a pair in the same order. `null` on one side is an entry added or dropped,
- * which is how the two are told apart without a flag and what
- * [dev.rotalex.lutter.editing.patch.PatchApplier]'s `null` arm already means.
- *
- * **This is the group migration patch is read against.** The pass does not use this
- * file — it builds its ops from the registry's steps, one node at a time, and that is the
- * more reviewable shape for an upgrade because each step's contribution is legible on its
- * own. What this group buys is the other direction: two documents where one has been
- * upgraded diff to a patch that says *only* what the upgrade changed to the record, which is
- * the question "did this document get migrated, and what did the engine think about it?"
- * and the one a collaboration round trip has to be able to answer.
- */
+     * The [PatchOp.SetComponentVersion]s that turn one recorded version map into another.
+     *
+     * Written like [mapOps] and for the same reason: one op per key that differs, ascending by
+     * the type's string form, so that "which components moved" is a single readable list and
+     * two engines walk a pair in the same order. `null` on one side is an entry added or dropped,
+     * which is how the two are told apart without a flag and what
+     * [dev.rotalex.lutter.editing.patch.PatchApplier]'s `null` arm already means.
+     *
+     * **This is the group migration patch is read against.** The pass does not use this
+     * file — it builds its ops from the registry's steps, one node at a time, and that is the
+     * more reviewable shape for an upgrade because each step's contribution is legible on its
+     * own. What this group buys is the other direction: two documents where one has been
+     * upgraded diff to a patch that says *only* what the upgrade changed to the record, which is
+     * the question "did this document get migrated, and what did the engine think about it?"
+     * and the one a collaboration round trip has to be able to answer.
+     */
     private fun componentVersionOps(old: UiDocument, new: UiDocument): List<PatchOp> {
         val before = old.meta.componentVersions
         val after = new.meta.componentVersions
@@ -575,31 +578,31 @@ public object DocumentDiff {
     }
 
     /**
- * The one [PatchOp.SetTheme], or nothing.
- *
- * A single op rather than a pair of puts, because the selection is one nullable field and
- * [PatchApplier] has one branch for it. The comparison is plain equality on the id, which
- * is rule for ids made visible: two selections are the same fact when they name the
- * same theme, including when both name none, and `null` is a selection rather than
- * an absence — which is why an unchanged document produces nothing here rather than an op
- * setting `null` to `null`.
- *
- * ### Where it runs, and the one case the order cannot save
- *
- * [compute]'s ordering rule puts this last, and the reason is that a selection is only
- * meaningful against the `themes` map the records above it write: a patch that adds
- * `t_base` and then selects it never passes through a document whose selection names a
- * theme it does not hold.
- *
- * **That is one direction only, and the other one is stated rather than hidden.** A
- * document that removes the theme it had selected must put both facts in one patch, and
- * whichever order they are issued in, one intermediate document is out of step: with the
- * removal first the selection dangles for the length of one op, with the selection first the
- * selection falls back to rule while the theme still exists. Nothing here decides
- * which of those two is worse, because the applier checks neither and resolution is
- * a total function of both fields at once — a patch is not a document, and invariants
- * are properties of the document each op leaves behind.
- */
+     * The one [PatchOp.SetTheme], or nothing.
+     *
+     * A single op rather than a pair of puts, because the selection is one nullable field and
+     * [PatchApplier] has one branch for it. The comparison is plain equality on the id, which
+     * is rule for ids made visible: two selections are the same fact when they name the
+     * same theme, including when both name none, and `null` is a selection rather than
+     * an absence — which is why an unchanged document produces nothing here rather than an op
+     * setting `null` to `null`.
+     *
+     * ### Where it runs, and the one case the order cannot save
+     *
+     * [compute]'s ordering rule puts this last, and the reason is that a selection is only
+     * meaningful against the `themes` map the records above it write: a patch that adds
+     * `t_base` and then selects it never passes through a document whose selection names a
+     * theme it does not hold.
+     *
+     * **That is one direction only, and the other one is stated rather than hidden.** A
+     * document that removes the theme it had selected must put both facts in one patch, and
+     * whichever order they are issued in, one intermediate document is out of step: with the
+     * removal first the selection dangles for the length of one op, with the selection first the
+     * selection falls back to rule while the theme still exists. Nothing here decides
+     * which of those two is worse, because the applier checks neither and resolution is
+     * a total function of both fields at once — a patch is not a document, and invariants
+     * are properties of the document each op leaves behind.
+     */
     private fun themeOps(old: UiDocument, new: UiDocument): List<PatchOp> =
         if (old.theme == new.theme) {
             emptyList()
@@ -608,9 +611,9 @@ public object DocumentDiff {
         }
 
     /**
- * The one [PatchOp.SetBreakpoints], or nothing, whole-set like the theme selection.
- * Runs after the record ops because rows name the nodes they write.
- */
+     * The one [PatchOp.SetBreakpoints], or nothing, whole-set like the theme selection.
+     * Runs after the record ops because rows name the nodes they write.
+     */
     private fun breakpointsOps(old: UiDocument, new: UiDocument): List<PatchOp> =
         if (old.breakpoints == new.breakpoints) {
             emptyList()
