@@ -351,7 +351,7 @@ jobs:
           name: smoke-screenshot
           path: |
             integration/generated-compile/build/screenshots/*.png
-            apps/editor/build/screenshots/*.png
+            shared/build/screenshots/*.png
           if-no-files-found: ignore
           retention-days: 14
 
