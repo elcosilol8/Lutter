@@ -1280,6 +1280,17 @@ private fun MoreOptions(
                     modifier = Modifier.testTag("diagnostics-menu-item"),
                 )
             }
+            HorizontalDivider()
+            DropdownMenuItem(
+                text = { Text("Settings") },
+                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+                onClick = {
+                    open = false
+                    onSettings()
+                },
+                modifier = Modifier.testTag("settings-menu-item"),
+            )
+            HorizontalDivider()
             structural.forEach { action ->
                 DropdownMenuItem(
                     leadingIcon = { Icon(action.icon, contentDescription = null) },
@@ -1303,16 +1314,6 @@ private fun MoreOptions(
                     modifier = Modifier.testTag(action.tag),
                 )
             }
-            HorizontalDivider()
-            DropdownMenuItem(
-                text = { Text("Settings") },
-                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                onClick = {
-                    open = false
-                    onSettings()
-                },
-                modifier = Modifier.testTag("settings-menu-item"),
-            )
         }
     }
 }
