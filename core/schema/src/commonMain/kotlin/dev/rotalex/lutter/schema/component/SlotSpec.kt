@@ -30,8 +30,14 @@ public enum class Cardinality {
 /** Which component types a slot admits. Sets, for the same reason as [PropertyRule]. */
 public sealed interface ChildFilter {
     public data object Any : ChildFilter
-    public data class Only(public val types: Set<ComponentType>) : ChildFilter
-    public data class Except(public val types: Set<ComponentType>) : ChildFilter
+
+    public data class Only(
+        public val types: Set<ComponentType>,
+    ) : ChildFilter
+
+    public data class Except(
+        public val types: Set<ComponentType>,
+    ) : ChildFilter
 }
 
 /**
@@ -40,7 +46,9 @@ public sealed interface ChildFilter {
  * and require them.
  */
 @JvmInline
-public value class ScopeId(public val value: String) {
+public value class ScopeId(
+    public val value: String,
+) {
     init {
         require(value.isNotBlank()) { "Invalid ScopeId: '$value'" }
     }
@@ -60,7 +68,6 @@ public data class IterationSpec(
     public val itemName: String,
     public val itemType: TypeRef,
     public val source: PropertyKey,
-
     /**
      * The `items` extension the generated frame calls, in the scope the slot's lambda opens.
      *
