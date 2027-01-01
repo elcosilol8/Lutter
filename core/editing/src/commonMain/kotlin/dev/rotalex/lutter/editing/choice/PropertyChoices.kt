@@ -620,9 +620,9 @@ private fun themeOptions(
 private fun seedFor(
     type: TypeRef,
     control: PropertyControl,
-): Value? =
+): Value? {
     val inner = unwrapNullable(type)
-    when (inner) {
+    return when (inner) {
         TypeRef.Bool -> {
             Value.Bool(false)
         }
@@ -675,6 +675,7 @@ private fun seedFor(
             null
         }
     }
+}
 
 private fun numericSeed(control: PropertyControl): Double = (control as? PropertyControl.Numeric)?.hint?.min ?: 0.0
 
