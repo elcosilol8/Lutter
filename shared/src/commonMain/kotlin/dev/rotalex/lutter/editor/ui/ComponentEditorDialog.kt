@@ -262,14 +262,23 @@ internal fun ComponentEditorContent(
             }
             for (decl in declarations) {
                 val instances: Int = session.instancesOf(decl.id).size
-                Row(
+                Surface(
+                    onClick = { selectedId = decl.id },
+                    shape = MaterialTheme.shapes.small,
+                    color =
+                        if (decl.id == selected?.id) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = rowMinHeight)
-                            .clickable { selectedId = decl.id }
-                            .padding(horizontal = 8.dp, vertical = 6.dp)
                             .testTag("component-row:${decl.id.value}"),
+                ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column {
@@ -289,6 +298,7 @@ internal fun ComponentEditorContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
                 }
             }
 

@@ -1,6 +1,5 @@
 package dev.rotalex.lutter.editor.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -106,14 +106,24 @@ internal fun WrapDialogContent(
             )
             options.forEachIndexed { index, option ->
                 val legal: Boolean = option.reason == null
-                Row(
+                Surface(
+                    onClick = { selected = index },
+                    enabled = legal,
+                    shape = MaterialTheme.shapes.small,
+                    color =
+                        if (selected == index) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .clickable(enabled = legal) { selected = index }
-                            .padding(vertical = 4.dp)
                             .testTag("structural-wrap-option:${option.wrapper.value}:${option.slot.value}"),
+                ) {
+                Row(
+                    modifier = Modifier.padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
@@ -140,6 +150,7 @@ internal fun WrapDialogContent(
                             )
                         }
                     }
+                }
                 }
             }
             RefusalText(refusal, "structural-wrap-refusal")

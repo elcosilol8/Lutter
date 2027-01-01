@@ -1,7 +1,6 @@
 package dev.rotalex.lutter.editor.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -587,14 +586,17 @@ private fun PaletteSectionHeader(
     collapsed: Boolean,
     onToggle: () -> Unit,
 ) {
-    Row(
+    Surface(
+        onClick = onToggle,
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onToggle)
-                .padding(horizontal = 8.dp, vertical = 8.dp)
                 .testTag("palette-section:${group.key}"),
+    ) {
+    Row(
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -614,6 +616,7 @@ private fun PaletteSectionHeader(
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
     }
 }
 
@@ -646,18 +649,21 @@ private fun PaletteRow(
     // that can honestly fit it.
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val stacked: Boolean = compact || maxWidth < MIN_SINGLE_LINE_WIDTH
-        Row(
+        Surface(
+            onClick = onInsert,
+            shape = MaterialTheme.shapes.small,
+            color = if (active) theme.primaryContainer else theme.surfaceContainerLow,
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = if (compact) 48.dp else 40.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(
-                        color = if (active) theme.primaryContainer else Color.Transparent,
-                        shape = RoundedCornerShape(8.dp),
-                    ).onGloballyPositioned { rowOrigin = it.positionInRoot() }
+                    .testTag("palette:${entry.type.value}"),
+        ) {
+        Row(
+            modifier =
+                Modifier
+                    .onGloballyPositioned { rowOrigin = it.positionInRoot() }
                     .onFocusChanged { focus -> if (focus.isFocused) onFocused() }
-                    .clickable(onClick = onInsert)
                     .pointerInput(entry.type, onDropAvailable) {
                         if (onDropAvailable) {
                             detectDragGesturesAfterLongPress(
@@ -670,8 +676,7 @@ private fun PaletteRow(
                                 onDragCancel = onDragCancel,
                             )
                         }
-                    }.padding(horizontal = 8.dp, vertical = 8.dp)
-                    .testTag("palette:${entry.type.value}"),
+                    }.padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -734,6 +739,7 @@ private fun PaletteRow(
                     },
                 )
             }
+        }
         }
     }
 }

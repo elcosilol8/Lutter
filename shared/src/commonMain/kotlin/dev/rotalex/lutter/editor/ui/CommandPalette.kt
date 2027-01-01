@@ -123,7 +123,7 @@ internal fun CommandPalette(
             Modifier
                 .fillMaxSize()
                 .testTag("command-palette")
-                .background(Color.Black.copy(alpha = 0.55f))
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f))
                 .clickable(onClick = onDismiss),
         contentAlignment = Alignment.TopCenter,
     ) {
@@ -191,17 +191,22 @@ private fun CommandRow(
             enabled -> MaterialTheme.colorScheme.onSurface
             else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         }
-    Column(
+    Surface(
+        onClick = onRun,
+        enabled = enabled,
+        shape = MaterialTheme.shapes.small,
+        color =
+            if (active) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
         modifier =
             Modifier
                 .fillMaxWidth()
-                .testTag("command-palette:${command.id}")
-                .background(
-                    color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                    shape = RoundedCornerShape(8.dp),
-                ).clickable(enabled = enabled, onClick = onRun)
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .testTag("command-palette:${command.id}"),
     ) {
+    Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = command.title,
@@ -229,5 +234,6 @@ private fun CommandRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
     }
 }
