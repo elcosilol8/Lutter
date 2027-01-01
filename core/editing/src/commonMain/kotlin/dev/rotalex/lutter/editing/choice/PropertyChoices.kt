@@ -495,9 +495,9 @@ private fun <A : Any, F : Any> derivedControl(
     document: UiDocument,
     schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
     spec: PropertySpec<*>,
-    type: TypeRef,
+    declared: TypeRef,
 ): PropertyControl =
-    when (type) {
+    when (declared) {
         TypeRef.Bool -> {
             PropertyControl.Toggle
         }
@@ -511,19 +511,19 @@ private fun <A : Any, F : Any> derivedControl(
         }
 
         is TypeRef.Enum -> {
-            PropertyControl.Choice(enumOptions(document, schema, type))
+            PropertyControl.Choice(enumOptions(document, schema, declared))
         }
 
         is TypeRef.Icon -> {
-            PropertyControl.Icon(iconOptions(schema, type))
+            PropertyControl.Icon(iconOptions(schema, declared))
         }
 
         is TypeRef.Token -> {
-            PropertyControl.ThemeValue(type.kind, themeOptions(document, type.kind))
+            PropertyControl.ThemeValue(declared.kind, themeOptions(document, declared.kind))
         }
 
         is TypeRef.Ref -> {
-            if (type.kind == RefKind.Resource && spec.resourceKind != null) {
+            if (declared.kind == RefKind.Resource && spec.resourceKind != null) {
                 PropertyControl.Resource(resourceOptions(document, spec))
             } else {
                 PropertyControl.Expression("This reference is edited as an expression.")
