@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import dev.rotalex.lutter.editor.ui.StatePane
@@ -26,7 +27,7 @@ class HostFunctionPaneUiTest {
             }
 
             onNodeWithTag("hostfunction-new-name").performTextReplacement("fetchAccount")
-            onNodeWithTag("hostfunction-add").performClick()
+            onNodeWithTag("hostfunction-add").performScrollTo().performClick()
 
             assertEquals(listOf("fetchAccount"), session.document.hostFunctions.map { it.name })
         }

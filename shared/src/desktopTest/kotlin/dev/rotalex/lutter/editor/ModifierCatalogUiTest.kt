@@ -732,16 +732,16 @@ class ModifierCatalogUiTest {
             onNodeWithTag("modifier-catalog:layout.align").performClick()
             waitForIdle()
             waitUntil(timeoutMillis = 5_000L) {
-                onAllNodesWithContentDescription("BottomLeft", useUnmergedTree = true)
+                onAllNodesWithContentDescription("Bottom left", useUnmergedTree = true)
                     .fetchSemanticsNodes()
                     .isNotEmpty()
             }
             onNode(
-                hasScrollAction() and hasAnyDescendant(hasContentDescription("BottomLeft")),
+                hasScrollAction() and hasAnyDescendant(hasContentDescription("Bottom left")),
                 useUnmergedTree = true,
-            ).performScrollToNode(hasContentDescription("BottomLeft"))
+            ).performScrollToNode(hasContentDescription("Bottom left"))
             waitForIdle()
-            onNodeWithContentDescription("BottomLeft", useUnmergedTree = true).performClick()
+            onNodeWithContentDescription("Bottom left", useUnmergedTree = true).performClick()
             waitForIdle()
             onNodeWithTag("modifier-form-add", useUnmergedTree = true).performClick()
             waitForIdle()

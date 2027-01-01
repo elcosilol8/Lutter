@@ -212,7 +212,8 @@ public class PropertyChoice(
      */
     public val seed: Value?
         get() =
-            when (val current: ChoiceValueState = state) {
+            val current = state
+            when (current) {
                 is ChoiceValueState.Literal -> current.value
                 is ChoiceValueState.AbsentDefault -> current.value
                 else -> spec.default ?: seedFor(spec.type, control)
@@ -386,7 +387,8 @@ private fun stateFor(
         }
 
         is PropertyValue.Const -> {
-            when (val value: Value = current.value) {
+            val value = current.value
+            when (value) {
                 Value.Null -> {
                     ChoiceValueState.ExplicitNull
                 }
@@ -412,7 +414,8 @@ private fun <A : Any, F : Any> controlFor(
     spec: PropertySpec<*>,
 ): PropertyControl {
     val type: TypeRef = unwrapNullable(spec.type)
-    return when (val hint: EditorHints = spec.editor) {
+    val hint = spec.editor
+    return when (hint) {
         EditorHints.None -> {
             derivedControl(document, schema, spec, type)
         }
@@ -617,7 +620,8 @@ private fun seedFor(
     type: TypeRef,
     control: PropertyControl,
 ): Value? =
-    when (val inner: TypeRef = unwrapNullable(type)) {
+    val inner = unwrapNullable(type)
+    when (inner) {
         TypeRef.Bool -> {
             Value.Bool(false)
         }

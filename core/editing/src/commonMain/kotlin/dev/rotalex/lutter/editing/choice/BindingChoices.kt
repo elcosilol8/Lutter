@@ -126,7 +126,8 @@ public fun stateChoices(
 ): List<StateChoice> {
     val choices: MutableList<StateChoice> = mutableListOf()
     choices += document.appState.map { stateChoice(it, StateScope.App) }
-    when (val owner: NodeOwner? = DocumentIndex(document).ownerOf(node)) {
+    val owner = DocumentIndex(document).ownerOf(node)
+    when (owner) {
         is NodeOwner.Page -> {
             document.pages[owner.id]?.state?.let { states: List<StateDecl> ->
                 choices += states.map { stateChoice(it, StateScope.Page) }
