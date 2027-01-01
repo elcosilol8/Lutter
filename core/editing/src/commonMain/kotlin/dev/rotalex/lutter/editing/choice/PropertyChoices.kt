@@ -211,13 +211,14 @@ public class PropertyChoice(
      * picked yet), which is the control's cue to keep Apply disabled.
      */
     public val seed: Value?
-        get() =
+        get() {
             val current = state
-            when (current) {
+            return when (current) {
                 is ChoiceValueState.Literal -> current.value
                 is ChoiceValueState.AbsentDefault -> current.value
                 else -> spec.default ?: seedFor(spec.type, control)
             }
+        }
 
     /**
      * The exact value committing [value] writes, or null when the commit is refused: a
