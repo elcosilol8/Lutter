@@ -21,27 +21,36 @@ import dev.rotalex.lutter.schema.component.componentSpec
  */
 public object ButtonSpec {
     /** The label. Exactly one, per; the row scope is what `Button` puts there. */
-    public val content: SlotSpec = SlotSpec(
-        SlotName("content"),
-        Cardinality.ExactlyOne,
-        provides = setOf(LayoutScopes.Row),
-    )
+    public val content: SlotSpec =
+        SlotSpec(
+            SlotName("content"),
+            Cardinality.ExactlyOne,
+            provides = setOf(LayoutScopes.Row),
+        )
 
     /** The press, which a document names in the node's events and the binding receives. */
     public val onClick: EventSpec = EventSpec(EventKey("onClick"))
 
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.Button"), version = 1) {
-        metadata(displayName = "Button", category = Category.Basic)
-        property(AccessibilitySpecs.label)
-        property(AccessibilitySpecs.role("Button"))
-        property(AccessibilitySpecs.hidden)
-        property(AccessibilitySpecs.focusOrder)
-        event(onClick)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.material3", "Button")) {
-            event(onClick, "onClick")
-            slot("content", LambdaTarget.Trailing)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.Button"), version = 1) {
+            metadata(
+                displayName = "Button",
+                category = Category.Basic,
+                description =
+                    "A tappable button. Give it something to do in Actions: show a " +
+                        "dialog, change a value, or go to another page.",
+                keywords = listOf("tap", "click", "action"),
+            )
+            property(AccessibilitySpecs.label)
+            property(AccessibilitySpecs.role("Button"))
+            property(AccessibilitySpecs.hidden)
+            property(AccessibilitySpecs.focusOrder)
+            event(onClick)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "Button")) {
+                event(onClick, "onClick")
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

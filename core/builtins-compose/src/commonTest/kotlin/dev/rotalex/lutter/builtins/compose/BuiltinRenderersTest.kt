@@ -37,12 +37,12 @@ import kotlin.test.assertNotNull
 
 /** Wiring only: every renderer registered, misses still null. No composition harness yet. */
 class BuiltinRenderersTest {
-
     @Test
     fun `the runtime pair wires every builtin renderer`() {
-        val registry = RendererRegistryBuilder()
-            .apply { registerBuiltinRenderers() }
-            .build()
+        val registry =
+            RendererRegistryBuilder()
+                .apply { registerBuiltinRenderers() }
+                .build()
 
         assertNotNull(registry[ColumnSpec.spec.type])
         assertNotNull(registry[RowSpec.spec.type])
@@ -78,6 +78,6 @@ class BuiltinRenderersTest {
         assertNotNull(registry[NavigationDrawerSpec.spec.type])
         assertNotNull(registry[NavigationItemSpec.spec.type])
 
-        assertEquals(30, registry.types().size)
+        assertEquals(45, registry.types().size)
     }
 }

@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package dev.rotalex.lutter.generated.compile.thirdparty
 
 import dev.rotalex.lutter.analysis.AnalysisResult
@@ -106,7 +108,6 @@ import kotlin.test.assertTrue
  * because a test that quietly encodes a bug is worse than one that records it.
  */
 class ThirdPartyComponentTest {
-
     private val badge: ComponentType = ComponentType(StatusBadgeSpec.TYPE)
 
     @Test
@@ -117,10 +118,15 @@ class ThirdPartyComponentTest {
         assertEquals(
             BUILTIN_COUNT + 1,
             schema.components.all().size,
-            "the pack has twenty-three components and the plugin added a twenty-fourth",
+            "the pack has forty-five components and the plugin added a forty-sixth",
         )
 
-        assertEquals("Text", schema.components.require(TEXT).metadata.displayName)
+        assertEquals(
+            "Text",
+            schema.components
+                .require(TEXT)
+                .metadata.displayName,
+        )
     }
 
     @Test
@@ -130,7 +136,10 @@ class ThirdPartyComponentTest {
 
         assertEquals(
             bare.components.all().map { it.type },
-            extended.components.all().map { it.type }.filter { it != badge },
+            extended.components
+                .all()
+                .map { it.type }
+                .filter { it != badge },
         )
         assertEquals(bare.modifiers.all().map { it.type }, extended.modifiers.all().map { it.type })
         assertEquals(bare.actions.all().map { it.id }, extended.actions.all().map { it.id })
@@ -141,12 +150,13 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `applying the contribution twice fails naming the key and the registry`() {
-        val failure = assertFailsWith<SchemaBuildException> {
-            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
-                StatusBadgeContribution.contribute(this)
-                StatusBadgeContribution.contribute(this)
+        val failure =
+            assertFailsWith<SchemaBuildException> {
+                Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                    StatusBadgeContribution.contribute(this)
+                    StatusBadgeContribution.contribute(this)
+                }
             }
-        }
 
         assertTrue(failure.message?.contains(StatusBadgeSpec.TYPE) == true, failure.message)
         assertTrue(failure.message?.contains("components") == true, failure.message)
@@ -163,7 +173,6 @@ class ThirdPartyComponentTest {
             listOf(PluginRequirement(PluginId("lutter.builtins"), "1.0")),
             descriptor.dependsOn,
         )
-
     }
 
     @Test
@@ -173,7 +182,11 @@ class ThirdPartyComponentTest {
         assertTrue(errorCodes(result).isEmpty(), "got ${result.diagnostics}")
 
         val resolved = assertNotNull(result.resolved, "the document resolved nothing")
-        val node = assertNotNull(resolved.pages[HOME]).root.slots.getValue(CHILDREN).single()
+        val node =
+            assertNotNull(resolved.pages[HOME])
+                .root.slots
+                .getValue(CHILDREN)
+                .single()
         assertEquals(badge, node.type)
 
         assertEquals(listOf(TEXT_NODE), node.slots[StatusBadgeSpec.content]?.map { it.id })
@@ -192,9 +205,10 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `the plugin's range rule refuses a count outside it`() {
-        val result = analyze(
-            badgeDocument(badgeProps = DEFAULT_PROPS + ("unread" to Value.Int32(120))),
-        )
+        val result =
+            analyze(
+                badgeDocument(badgeProps = DEFAULT_PROPS + ("unread" to Value.Int32(120))),
+            )
 
         assertEquals(listOf(DiagnosticCodes.PropRange), errorCodes(result))
         assertEquals(
@@ -205,12 +219,13 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `a token whose kind the property did not declare is refused`() {
-
-        val result = analyze(
-            badgeDocument(
-                badgeProps = DEFAULT_PROPS + ("accent" to Value.Token(TokenKind.Typography, "md.typography.bodyLarge")),
-            ),
-        )
+        val result =
+            analyze(
+                badgeDocument(
+                    badgeProps =
+                        DEFAULT_PROPS + ("accent" to Value.Token(TokenKind.Typography, "md.typography.bodyLarge")),
+                ),
+            )
 
         assertEquals(listOf(DiagnosticCodes.PropTypeMismatch), errorCodes(result))
         assertEquals(
@@ -223,14 +238,16 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `two children break cardinality and nothing else`() {
-        val result = analyze(
-            badgeDocument(
-                contentChildren = listOf(
-                    "m3.Text" to mapOf("text" to Value.Str("first")),
-                    "m3.Text" to mapOf("text" to Value.Str("second")),
+        val result =
+            analyze(
+                badgeDocument(
+                    contentChildren =
+                        listOf(
+                            "m3.Text" to mapOf("text" to Value.Str("first")),
+                            "m3.Text" to mapOf("text" to Value.Str("second")),
+                        ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(listOf(DiagnosticCodes.ComponentSlotCardinality), errorCodes(result))
         assertEquals(listOf("content"), onlyError(result).location.path)
@@ -238,10 +255,10 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `one wrong child breaks the filter and nothing else`() {
-
-        val result = analyze(
-            badgeDocument(contentChildren = listOf("core.Spacer" to emptyMap())),
-        )
+        val result =
+            analyze(
+                badgeDocument(contentChildren = listOf("core.Spacer" to emptyMap())),
+            )
 
         assertEquals(listOf(DiagnosticCodes.ComponentChildNotAllowed), errorCodes(result))
         assertEquals(listOf("content", "0"), onlyError(result).location.path)
@@ -249,7 +266,6 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `the slot the node never writes is not checked at all`() {
-
         val result = analyze(badgeDocument(writeContentSlot = false))
 
         assertTrue(errorCodes(result).isEmpty(), "got ${result.diagnostics}")
@@ -258,29 +274,29 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `the plugin's spec survives the document overlay`() {
-
-        val document = buildDocument("ThirdPartyBadgeWithADeclaration") {
-            component(
-                id = ComponentDeclId("c_strip"),
-                name = "Strip",
-                params = listOf(ParamDecl(LABEL_NAME, TypeRef.Str)),
-            ) {
-                node("core.Column") {
-                    slot("children", listOf(node("m3.Text") { prop("text", Value.Str("declared")) }))
-                }
-            }
-            page(name = "Home", route = "home", id = HOME) {
-                node("core.Column") {
-
-                    val strip: NodeId = node("doc.c_strip") { prop("label", Value.Str("x")) }
-                    val badgeNode: NodeId = node(StatusBadgeSpec.TYPE) {
-                        prop("label", Value.Str("Inbox"))
-                        prop("unread", Value.Int32(3))
+        val document =
+            buildDocument("ThirdPartyBadgeWithADeclaration") {
+                component(
+                    id = ComponentDeclId("c_strip"),
+                    name = "Strip",
+                    params = listOf(ParamDecl(LABEL_NAME, TypeRef.Str)),
+                ) {
+                    node("core.Column") {
+                        slot("children", listOf(node("m3.Text") { prop("text", Value.Str("declared")) }))
                     }
-                    slot(CHILDREN, listOf(strip, badgeNode))
+                }
+                page(name = "Home", route = "home", id = HOME) {
+                    node("core.Column") {
+                        val strip: NodeId = node("doc.c_strip") { prop("label", Value.Str("x")) }
+                        val badgeNode: NodeId =
+                            node(StatusBadgeSpec.TYPE) {
+                                prop("label", Value.Str("Inbox"))
+                                prop("unread", Value.Int32(3))
+                            }
+                        slot(CHILDREN, listOf(strip, badgeNode))
+                    }
                 }
             }
-        }
 
         val result = analyze(document)
 
@@ -288,15 +304,19 @@ class ThirdPartyComponentTest {
         val resolved = assertNotNull(result.resolved)
         assertEquals(
             badge,
-            assertNotNull(resolved.pages[HOME]).root.slots.getValue(CHILDREN)[1].type,
+            assertNotNull(resolved.pages[HOME])
+                .root.slots
+                .getValue(CHILDREN)[1]
+                .type,
         )
     }
 
     @Test
     fun `the runtime refuses to start when the plugin's renderer is missing`() {
-        val failure = assertFailsWith<IllegalStateException> {
-            ThirdPartyEngine.runtime(ThirdPartyEngine.schema(), withPluginRenderers = false)
-        }
+        val failure =
+            assertFailsWith<IllegalStateException> {
+                ThirdPartyEngine.runtime(ThirdPartyEngine.schema(), withPluginRenderers = false)
+            }
 
         assertTrue(failure.message?.contains(StatusBadgeSpec.TYPE) == true, failure.message)
     }
@@ -312,24 +332,25 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `the generator refuses to start when the plugin's binding is missing`() {
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                registerBuiltinSpecs()
+                registerBuiltinModifiers()
+                registerBuiltinEnums()
+                registerBuiltinFunctions()
+                registerBuiltinActions()
+                component(
+                    componentSpec(ComponentType(UNBOUND), version = 1) {
+                        metadata(displayName = "Unbound", category = Category.Basic)
+                        custom(EmitterId("lutter.status.nothing"))
+                    },
+                )
+            }
 
-        val schema = Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
-            registerBuiltinSpecs()
-            registerBuiltinModifiers()
-            registerBuiltinEnums()
-            registerBuiltinFunctions()
-            registerBuiltinActions()
-            component(
-                componentSpec(ComponentType(UNBOUND), version = 1) {
-                    metadata(displayName = "Unbound", category = Category.Basic)
-                    custom(EmitterId("lutter.status.nothing"))
-                },
-            )
-        }
-
-        val failure = assertFailsWith<IllegalStateException> {
-            KotlinGenerator(schema, CodegenOptions(BASE_PACKAGE))
-        }
+        val failure =
+            assertFailsWith<IllegalStateException> {
+                KotlinGenerator(schema, CodegenOptions(BASE_PACKAGE))
+            }
 
         assertTrue(failure.message?.contains(UNBOUND) == true, failure.message)
     }
@@ -356,13 +377,14 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `a lone label becomes a positional argument`() {
-        val result = generate(
-            badgeDocument(
-                badgeProps = listOf("label" to Value.Str("Inbox")),
-                badgeModifiers = false,
-                writeContentSlot = false,
-            ),
-        )
+        val result =
+            generate(
+                badgeDocument(
+                    badgeProps = listOf("label" to Value.Str("Inbox")),
+                    badgeModifiers = false,
+                    writeContentSlot = false,
+                ),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = content(result, SCREEN)
@@ -373,10 +395,10 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `a token whose name its own kind does not address analyses clean and is refused by codegen`() {
-
-        val document = badgeDocument(
-            badgeProps = DEFAULT_PROPS + ("accent" to Value.Token(TokenKind.Color, "md.typography.bodyLarge")),
-        )
+        val document =
+            badgeDocument(
+                badgeProps = DEFAULT_PROPS + ("accent" to Value.Token(TokenKind.Color, "md.typography.bodyLarge")),
+            )
 
         assertTrue(
             errorCodes(analyze(document)).isEmpty(),
@@ -398,10 +420,11 @@ class ThirdPartyComponentTest {
         val badgeNode = decoded.nodes.require(NodeId(BADGE))
         assertEquals(badge, badgeNode.type)
 
-        val accent = assertNotNull(
-            badgeNode.props[StatusBadgeSpec.accent.key],
-            "the accent token did not survive the wire",
-        )
+        val accent =
+            assertNotNull(
+                badgeNode.props[StatusBadgeSpec.accent.key],
+                "the accent token did not survive the wire",
+            )
         assertEquals(PropertyValue.Const(Value.Token(TokenKind.Color, "md.color.primary")), accent)
     }
 
@@ -415,7 +438,6 @@ class ThirdPartyComponentTest {
 
     @Test
     fun `the decoded document is the one the engine can still resolve`() {
-
         val decoded = JsonDocumentCodec.decode(JsonDocumentCodec.encode(badgeDocument())).document
 
         val result = analyze(decoded)
@@ -435,60 +457,65 @@ class ThirdPartyComponentTest {
     }
 
     /**
- * One page, one column, one plugin badge with its slot filled — the document every stage runs.
- *
- * [contentChildren] is a list of type-to-properties pairs rather than of text, because the
- * filter row needs a child that takes no properties at all. `core.Spacer` is the only child
- * type in the pack that refuses one, which is what makes it the one that proves the filter.
- */
+     * One page, one column, one plugin badge with its slot filled — the document every stage runs.
+     *
+     * [contentChildren] is a list of type-to-properties pairs rather than of text, because the
+     * filter row needs a child that takes no properties at all. `core.Spacer` is the only child
+     * type in the pack that refuses one, which is what makes it the one that proves the filter.
+     */
     private fun badgeDocument(
         badgeProps: List<Pair<String, Value>> = DEFAULT_PROPS,
         badgeModifiers: Boolean = true,
         contentChildren: List<Pair<String, Map<String, Value>>> = listOf(BODY_TEXT),
         writeContentSlot: Boolean = true,
-    ): UiDocument = buildDocument("ThirdPartyBadge") {
-        page(name = "Home", route = "home", id = HOME) {
-            node("core.Column") {
-
-                val badgeNode: NodeId = node(StatusBadgeSpec.TYPE) {
-                    for ((key, value) in badgeProps) prop(key, value)
-                    if (badgeModifiers) {
-                        modifier("layout.padding", mapOf(PADDING to PropertyValue.Const(Value.Dp(8f))))
-                    }
-                    if (writeContentSlot) {
-                        slot(
-                            "content",
-                            contentChildren.map { (type, properties) ->
-                                node(type) { for ((key, value) in properties) prop(key, value) }
-                            },
-                        )
-                    }
+    ): UiDocument =
+        buildDocument("ThirdPartyBadge") {
+            page(name = "Home", route = "home", id = HOME) {
+                node("core.Column") {
+                    val badgeNode: NodeId =
+                        node(StatusBadgeSpec.TYPE) {
+                            for ((key, value) in badgeProps) prop(key, value)
+                            if (badgeModifiers) {
+                                modifier("layout.padding", mapOf(PADDING to PropertyValue.Const(Value.Dp(8f))))
+                            }
+                            if (writeContentSlot) {
+                                slot(
+                                    "content",
+                                    contentChildren.map { (type, properties) ->
+                                        node(type) { for ((key, value) in properties) prop(key, value) }
+                                    },
+                                )
+                            }
+                        }
+                    slot(CHILDREN, listOf(badgeNode))
                 }
-                slot(CHILDREN, listOf(badgeNode))
             }
         }
-    }
 
     private fun analyze(document: UiDocument): AnalysisResult =
         Analyzer<ActionSpec, FunctionSpec, TypeSpec>(ThirdPartyEngine.schema()).analyze(document)
 
     /**
- * Generation over the analyzed document, with the analysis asserted first.
- *
- * `generate` refuses an error-carrying document by echoing the incoming diagnostics back
- * (`KotlinGenerator.generate`), so a validation regression here would read as a codegen
- * failure. This check makes the stage that failed the first one to say so.
- */
+     * Generation over the analyzed document, with the analysis asserted first.
+     *
+     * `generate` refuses an error-carrying document by echoing the incoming diagnostics back
+     * (`KotlinGenerator.generate`), so a validation regression here would read as a codegen
+     * failure. This check makes the stage that failed the first one to say so.
+     */
     private fun generate(document: UiDocument): CodegenResult {
         val analyzed = analyze(document)
         val resolved = assertNotNull(analyzed.resolved, "the document does not resolve: ${analyzed.diagnostics}")
         return KotlinGenerator(ThirdPartyEngine.schema(), CodegenOptions(BASE_PACKAGE)).generate(resolved)
     }
 
-    private fun content(result: CodegenResult, path: String): String = assertNotNull(
-        result.files.files.firstOrNull { it.path == path },
-        "no '$path' in ${result.files.files.map { it.path }}",
-    ).content
+    private fun content(
+        result: CodegenResult,
+        path: String,
+    ): String =
+        assertNotNull(
+            result.files.files.firstOrNull { it.path == path },
+            "no '$path' in ${result.files.files.map { it.path }}",
+        ).content
 
     /** Error-severity codes in order, so a row that gains a second diagnostic fails visibly. */
     private fun errorCodes(result: AnalysisResult): List<DiagnosticCode> =
@@ -504,8 +531,11 @@ class ThirdPartyComponentTest {
         const val BASE_PACKAGE: String = "com.example.app"
         const val SCREEN: String = "screens/HomeScreen.kt"
 
-        /** `registerBuiltinSpecs` registers thirty components; MVP layout row, wave 2's leaves, wave 3's containers, its windows, its frame and its navigation family. */
-        const val BUILTIN_COUNT: Int = 30
+        /**
+         * `registerBuiltinSpecs` registers forty-five components: the layout row, the leaves,
+         * the containers, the windows, the frame, navigation, chips, tabs and the grid.
+         */
+        const val BUILTIN_COUNT: Int = 45
 
         val HOME: PageId = PageId("p_home")
         val TEXT: ComponentType = ComponentType("m3.Text")
@@ -515,12 +545,12 @@ class ThirdPartyComponentTest {
         val LABEL_NAME: ParamName = ParamName("label")
 
         /**
- * The accent token the happy path carries: `md.color.primary`.
- *
- * Because the value's `kind` and the name's `md.<kind>.` segment agree, which is the
- * invariant the mismatch rows above break on purpose and the reason this one reaches
- * `MaterialTheme.colorScheme.primary` rather than a refusal.
- */
+         * The accent token the happy path carries: `md.color.primary`.
+         *
+         * Because the value's `kind` and the name's `md.<kind>.` segment agree, which is the
+         * invariant the mismatch rows above break on purpose and the reason this one reaches
+         * `MaterialTheme.colorScheme.primary` rather than a refusal.
+         */
         val ACCENT: Pair<String, Value> = "accent" to Value.Token(TokenKind.Color, "md.color.primary")
 
         val DEFAULT_PROPS: List<Pair<String, Value>> =

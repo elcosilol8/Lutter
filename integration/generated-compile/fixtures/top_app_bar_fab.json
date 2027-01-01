@@ -1,0 +1,235 @@
+{
+  "format": "lutter.ui-document",
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "payload": {
+    "app": {
+      "packageName": "com.example.conformance",
+      "startPage": "p_home"
+    },
+    "components": {},
+    "meta": {
+      "name": "TopAppBarFab"
+    },
+    "nodes": {
+      "n_root": {
+        "id": "n_root",
+        "type": "core.Column",
+        "slots": {
+          "children": [
+            "n_bar",
+            "n_fab",
+            "n_extended",
+            "n_icon_button"
+          ]
+        }
+      },
+      "n_bar": {
+        "id": "n_bar",
+        "type": "m3.TopAppBar",
+        "slots": {
+          "title": [
+            "n_title"
+          ],
+          "navigationIcon": [
+            "n_nav"
+          ],
+          "actions": [
+            "n_action"
+          ]
+        }
+      },
+      "n_title": {
+        "id": "n_title",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Inbox"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_nav": {
+        "id": "n_nav",
+        "type": "m3.IconButton",
+        "slots": {
+          "content": [
+            "n_nav_icon"
+          ]
+        }
+      },
+      "n_nav_icon": {
+        "id": "n_nav_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "home"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_action": {
+        "id": "n_action",
+        "type": "m3.IconButton",
+        "slots": {
+          "content": [
+            "n_action_icon"
+          ]
+        }
+      },
+      "n_action_icon": {
+        "id": "n_action_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "settings"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_fab": {
+        "id": "n_fab",
+        "type": "m3.FloatingActionButton",
+        "slots": {
+          "content": [
+            "n_fab_icon"
+          ]
+        }
+      },
+      "n_fab_icon": {
+        "id": "n_fab_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "add"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_extended": {
+        "id": "n_extended",
+        "type": "m3.ExtendedFloatingActionButton",
+        "slots": {
+          "text": [
+            "n_extended_text"
+          ],
+          "icon": [
+            "n_extended_icon"
+          ]
+        }
+      },
+      "n_extended_text": {
+        "id": "n_extended_text",
+        "props": {
+          "text": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "Compose"
+            }
+          }
+        },
+        "type": "m3.Text"
+      },
+      "n_extended_icon": {
+        "id": "n_extended_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "check"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      },
+      "n_icon_button": {
+        "id": "n_icon_button",
+        "type": "m3.IconButton",
+        "props": {
+          "enabled": {
+            "type": "const",
+            "value": {
+              "type": "bool",
+              "v": false
+            }
+          }
+        },
+        "slots": {
+          "content": [
+            "n_ib_icon"
+          ]
+        }
+      },
+      "n_ib_icon": {
+        "id": "n_ib_icon",
+        "props": {
+          "set": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "material"
+            }
+          },
+          "name": {
+            "type": "const",
+            "value": {
+              "type": "str",
+              "v": "search"
+            }
+          }
+        },
+        "type": "m3.Icon"
+      }
+    },
+    "pages": {
+      "p_home": {
+        "id": "p_home",
+        "name": "Home",
+        "root": "n_root",
+        "route": "home"
+      }
+    }
+  }
+}

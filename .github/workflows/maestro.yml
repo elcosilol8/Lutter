@@ -37,7 +37,7 @@ jobs:
           gradle-version: '9.5.0'
 
       - name: Assemble the debug APK
-        run: gradle :apps:android:assembleDebug
+        run: gradle :androidApp:assembleDebug
 
       - name: Enable KVM for the emulator
         run: |
@@ -64,7 +64,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            adb install -r "$(find apps/android/build/outputs/apk/debug -name '*.apk' | head -1)"
+            adb install -r "$(find androidApp/build/outputs/apk/debug -name '*.apk' | head -1)"
             maestro test .maestro/smoke.yaml
 
       - name: Upload Maestro artifacts on failure
