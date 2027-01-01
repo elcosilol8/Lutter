@@ -125,7 +125,7 @@ import kotlinx.serialization.json.JsonClassDiscriminator
  * opens on, and a patch that could express one would describe a document that is not the one
  * that was edited. A diff refuses a pair that disagrees on them rather than emitting a patch
  * that reproduces every other field and leaves these two behind — see
- * [dev.rotalex.lutter.editing.diff.DocumentDiff.compute].
+ * [dev.rotalex.lutter.editing.diff.DocumentDiff.diff].
  * * **`DocumentMeta.componentVersions` is the one field of `meta` that moves, and
  * [SetComponentVersion] is why the bullet above is narrower than "no op edits `meta`".** The
  * distinction is not cosmetic: a document's *name* is what it is, and a document's
@@ -140,7 +140,7 @@ import kotlinx.serialization.json.JsonClassDiscriminator
  * refusal is the honest answer for now and the op that fixes it is the real answer. It is
  * still unwritten, and did not need it: a component contract migration rewrites the
  * *body* of a node of that type, and "type changes" is a column's `TypeRef` rather
- * than `Node.type`. See [dev.rotalex.lutter.editing.diff.DocumentDiff.compute].
+ * than `Node.type`. See [dev.rotalex.lutter.editing.diff.DocumentDiff.diff].
  * * **Page- and component-scoped state is not addressed by [RecordRef.State].** puts
  * state at three scopes and two of them live *inside* a `Page` or a `ComponentDecl`, so
  * changing one is a `PutRecord` of the record that owns the list. See that type's KDoc.

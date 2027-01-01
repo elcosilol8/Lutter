@@ -469,7 +469,7 @@ public class EditorSession(
         label: String,
     ): Boolean {
         if (next == document) return false
-        val patch = DocumentDiff.compute(document, next)
+        val patch = DocumentDiff.diff(document, next)
         if (patch.ops.isEmpty()) return false
         return dispatch(Command.ApplyPatch(patch), label) is CommandResult.Ok
     }

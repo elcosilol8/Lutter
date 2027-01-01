@@ -79,7 +79,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * `DocumentDiff.compute`, as the identity its own KDoc claims: `apply(compute(a, b), a) == b`.
+ * `DocumentDiff.diff`, as the identity its own KDoc claims: `apply(diff(a, b), a) == b`.
  *
  * ### Why the round trip is the whole subject, and what it is not
  *
@@ -166,7 +166,7 @@ class DocumentDiffTest {
  */
     @Test
     fun `a node reparented out of a subtree that is removed is not removed with it`() {
-        val patch = DocumentDiff.compute(ISOLATED_BEFORE, ISOLATED_AFTER)
+        val patch = DocumentDiff.diff(ISOLATED_BEFORE, ISOLATED_AFTER)
         val applied = PatchApplier.apply(patch, ISOLATED_BEFORE)
 
         assertSameDocument(ISOLATED_AFTER, applied, "the round trip")
@@ -194,7 +194,7 @@ class DocumentDiffTest {
     fun `a kept row whose type changed is the one pair the diff cannot express`() {
         val before = isolated()
         val after = before.copy(nodes = before.nodes.with(textRow(ALPHA, type = CARD)))
-        val patch = DocumentDiff.compute(before, after)
+        val patch = DocumentDiff.diff(before, after)
 
         assertEquals(Patch(emptyList()), patch, "the diff claims the documents are equal")
         assertEquals(
@@ -215,7 +215,7 @@ class DocumentDiffTest {
  */
     @Test
     fun `the same pair diffed twice gives equal patches`() {
-        assertEquals(DocumentDiff.compute(BEFORE, AFTER), DocumentDiff.compute(BEFORE, AFTER))
+        assertEquals(DocumentDiff.diff(BEFORE, AFTER), DocumentDiff.diff(BEFORE, AFTER))
     }
 
     /**
@@ -269,8 +269,8 @@ class DocumentDiffTest {
         assertEquals(AFTER, afterReordered, "the two orders did not hold the same content")
 
         assertEquals(
-            DocumentDiff.compute(BEFORE, AFTER),
-            DocumentDiff.compute(beforeReordered, afterReordered),
+            DocumentDiff.diff(BEFORE, AFTER),
+            DocumentDiff.diff(beforeReordered, afterReordered),
             "the diff read the documents' map order",
         )
     }
@@ -317,7 +317,7 @@ class DocumentDiffTest {
 
         for ((field, other) in diverged) {
             val failure = assertFailsWith<IllegalArgumentException>(message = "$field was not refused") {
-                DocumentDiff.compute(base, other)
+                DocumentDiff.diff(base, other)
             }
             val message = failure.message.orEmpty()
 
@@ -325,7 +325,7 @@ class DocumentDiffTest {
             assertTrue(message.contains("app"), "$field: the message does not name app: $message")
         }
 
-        assertEquals(Patch(emptyList()), DocumentDiff.compute(base, base))
+        assertEquals(Patch(emptyList()), DocumentDiff.diff(base, base))
     }
 
     /**
@@ -354,7 +354,7 @@ class DocumentDiffTest {
         val before = isolated(componentVersions = mapOf(TEXT to 1, COLUMN to 1))
         val after = isolated(componentVersions = mapOf(TEXT to 2, BANNER to 1))
 
-        val patch = DocumentDiff.compute(before, after)
+        val patch = DocumentDiff.diff(before, after)
 
         assertEquals(
             listOf(
@@ -399,7 +399,7 @@ class DocumentDiffTest {
             ),
         )
 
-        val ops = DocumentDiff.compute(before, after).ops
+        val ops = DocumentDiff.diff(before, after).ops
         assertEquals(2, ops.size, "a pure reorder is one rewrite pair and nothing else")
 
         val removal = assertNotNull(ops[0] as? PatchOp.RemoveSubtree)
@@ -431,7 +431,7 @@ class DocumentDiffTest {
  */
     @Test
     fun `the op groups run in the order the diff documents`() {
-        val ops = DocumentDiff.compute(BEFORE, AFTER).ops
+        val ops = DocumentDiff.diff(BEFORE, AFTER).ops
 
         val positions = listOf(
             "removals" to ops.indexOfFirst { it is PatchOp.RemoveSubtree && it.root == ECHO },
@@ -464,7 +464,7 @@ class DocumentDiffTest {
         val withSet = BEFORE.copy(
             breakpoints = BreakpointSet(listOf(BreakpointRow(BreakpointClass.Expanded))),
         )
-        val patch = DocumentDiff.compute(BEFORE, withSet)
+        val patch = DocumentDiff.diff(BEFORE, withSet)
 
         assertEquals(listOf(PatchOp.SetBreakpoints(null, withSet.breakpoints)), patch.ops)
         assertEquals(withSet, PatchApplier.apply(patch, BEFORE))
@@ -487,7 +487,7 @@ class DocumentDiffTest {
  */
     @Test
     fun `the pair exercises every op a diff can emit and every declaration container`() {
-        val ops = DocumentDiff.compute(BEFORE, AFTER).ops
+        val ops = DocumentDiff.diff(BEFORE, AFTER).ops
         val classes = ops.mapTo(mutableSetOf()) { it::class }
 
         for (emitted in listOf(
@@ -540,7 +540,7 @@ class DocumentDiffTest {
     private fun assertRoundTrip(before: UiDocument, after: UiDocument, name: String = "the pair") {
         assertSameDocument(
             after,
-            PatchApplier.apply(DocumentDiff.compute(before, after), before),
+            PatchApplier.apply(DocumentDiff.diff(before, after), before),
             "compute/apply did not reproduce the second document for $name",
         )
     }

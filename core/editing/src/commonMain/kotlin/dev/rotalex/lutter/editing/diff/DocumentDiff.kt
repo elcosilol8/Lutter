@@ -88,7 +88,7 @@ import dev.rotalex.lutter.model.ids.StateId
 public object DocumentDiff {
 
     /**
- * The patch that turns [old] into [new]: `apply(compute(old, new), old) == new`.
+ * The patch that turns [old] into [new]: `apply(diff(old, new), old) == new`.
  *
  * ### The ordering rule, which is the part a caller has to know
  *
@@ -185,7 +185,7 @@ public object DocumentDiff {
  * [dev.rotalex.lutter.model.doc.NodeTable.require] throws for a row that is not in the
  * table.
  */
-    public fun compute(old: UiDocument, new: UiDocument): Patch {
+    public fun diff(old: UiDocument, new: UiDocument): Patch {
         require(identityOf(old) == identityOf(new) && old.app == new.app) {
             "a diff needs UiDocument.meta's identity and UiDocument.app to be equal, because no " +
                 "PatchOp edits either — componentVersions is the one field of meta a PatchOp does " +

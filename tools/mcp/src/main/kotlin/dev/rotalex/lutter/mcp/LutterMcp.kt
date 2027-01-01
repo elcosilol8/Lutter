@@ -267,7 +267,7 @@ public object LutterMcp {
                 val from = state.load(request.requireString("from"))
                 val to = state.load(request.requireString("to"))
                 val patch: Patch = try {
-                    DocumentDiff.compute(from, to)
+                    DocumentDiff.diff(from, to)
                 } catch (failure: IllegalArgumentException) {
                     return@runTool errorResult("not diffable: ${failure.message}", null)
                 }
