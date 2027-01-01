@@ -18,7 +18,6 @@ import kotlin.test.assertTrue
  * here instead of shipping a second implementation of every command.
  */
 class CommandRegistryTest {
-
     @Test
     fun `every command has an id, a title, a shortcut and a reason`() {
         val commands: List<EditorCommand> = CommandRegistry.all
@@ -55,13 +54,14 @@ class CommandRegistryTest {
     fun `the binding table is exactly the shortcut list`() {
         for (command in CommandRegistry.all) {
             for (shortcut in command.shortcuts) {
-                val found: EditorCommand? = CommandRegistry.binding(
-                    key = shortcut.key,
-                    shift = shortcut.shift,
-                    alt = shortcut.alt,
-                    ctrl = shortcut.ctrl,
-                    meta = shortcut.meta,
-                )
+                val found: EditorCommand? =
+                    CommandRegistry.binding(
+                        key = shortcut.key,
+                        shift = shortcut.shift,
+                        alt = shortcut.alt,
+                        ctrl = shortcut.ctrl,
+                        meta = shortcut.meta,
+                    )
                 assertEquals(command.id, found?.id, "${shortcut.label} does not reach ${command.id}")
             }
         }
@@ -131,10 +131,11 @@ class CommandRegistryTest {
     fun `align needs two measured nodes and distribute needs three`() {
         val session = session()
         session.selectNodes(setOf(ROOT, LEAF))
-        val two = EditorCommandState(
-            session = session,
-            boxes = mapOf(LEAF to CanvasBox(0f, 0f, 40f, 20f), ROOT to CanvasBox(100f, 0f, 200f, 20f)),
-        )
+        val two =
+            EditorCommandState(
+                session = session,
+                boxes = mapOf(LEAF to CanvasBox(0f, 0f, 40f, 20f), ROOT to CanvasBox(100f, 0f, 200f, 20f)),
+            )
 
         assertTrue(CommandRegistry.enabled("align.left", two))
         assertTrue(!CommandRegistry.enabled("distribute.horizontal", two))
@@ -169,10 +170,11 @@ class CommandRegistryTest {
         val byRegistry = session()
         val byHand = session()
         for (session in listOf(byRegistry, byHand)) session.selectNodes(setOf(ROOT, LEAF))
-        val boxes = mapOf(
-            LEAF to CanvasBox(0f, 0f, 40f, 20f),
-            ROOT to CanvasBox(100f, 0f, 200f, 20f),
-        )
+        val boxes =
+            mapOf(
+                LEAF to CanvasBox(0f, 0f, 40f, 20f),
+                ROOT to CanvasBox(100f, 0f, 200f, 20f),
+            )
 
         assertTrue(CommandRegistry.run("align.left", EditorCommandState(byRegistry, boxes)))
 

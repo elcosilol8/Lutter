@@ -18,12 +18,15 @@ import kotlin.test.assertTrue
  * at once.
  */
 class EditorResizeTest {
-
     private fun sizeOf(session: EditorSession): ModifierEntry? =
-        session.document.nodes[LEAF]?.modifiers?.firstOrNull { it.type == Placement.size }
+        session.document.nodes[LEAF]
+            ?.modifiers
+            ?.firstOrNull { it.type == Placement.size }
 
     private fun offsetOf(session: EditorSession): ModifierEntry? =
-        session.document.nodes[LEAF]?.modifiers?.firstOrNull { it.type == Placement.offset }
+        session.document.nodes[LEAF]
+            ?.modifiers
+            ?.firstOrNull { it.type == Placement.offset }
 
     @Test
     fun `a resize writes both sides`() {
@@ -43,7 +46,12 @@ class EditorResizeTest {
         session.resizeBy(LEAF, width = 120f, height = 60f, shiftX = 0f, shiftY = 0f)
 
         assertEquals(null, offsetOf(session))
-        assertEquals(listOf(Placement.size), session.document.nodes[LEAF]?.modifiers?.map { it.type })
+        assertEquals(
+            listOf(Placement.size),
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.map { it.type },
+        )
     }
 
     @Test
@@ -78,6 +86,10 @@ class EditorResizeTest {
 
         assertEquals(null, sizeOf(session))
         assertEquals(null, offsetOf(session))
-        assertTrue(session.document.nodes[LEAF]?.modifiers?.isEmpty() == true)
+        assertTrue(
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.isEmpty() == true,
+        )
     }
 }

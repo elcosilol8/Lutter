@@ -34,7 +34,6 @@ import kotlin.test.assertTrue
  * the diagnostics.
  */
 class BundledDocumentTest {
-
     @Test
     fun the_starter_document_is_on_disk_where_gradle_run_reads_it() {
         val file = java.io.File(DEFAULT_DOCUMENT)

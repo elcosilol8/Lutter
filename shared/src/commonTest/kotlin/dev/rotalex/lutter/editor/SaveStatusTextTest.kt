@@ -18,7 +18,6 @@ import kotlin.test.assertTrue
  * once and rot; a string is checked on every run.
  */
 class SaveStatusTextTest {
-
     private val androidLocation = "/data/user/0/dev.rotalex.lutter/files/document.json"
 
     @Test
@@ -32,7 +31,6 @@ class SaveStatusTextTest {
 
     @Test
     fun the_saved_line_keeps_the_word_a_test_waits_on() {
-
         assertContains(saveStatusText(androidLocation, SaveState.Saved(at = "08:00:00"), null), "Saved")
     }
 
@@ -46,11 +44,12 @@ class SaveStatusTextTest {
 
     @Test
     fun a_failure_says_it_and_says_why() {
-        val text = saveStatusText(
-            location = androidLocation,
-            state = SaveState.Failed(at = "23:35:21", reason = "No space left on device"),
-            notice = null,
-        )
+        val text =
+            saveStatusText(
+                location = androidLocation,
+                state = SaveState.Failed(at = "23:35:21", reason = "No space left on device"),
+                notice = null,
+            )
 
         assertTrue(text.startsWith("NOT SAVED 23:35:21:"), text)
         assertContains(text, "No space left on device")
@@ -58,11 +57,12 @@ class SaveStatusTextTest {
 
     @Test
     fun a_notice_leads_and_the_status_follows() {
-        val text = saveStatusText(
-            location = androidLocation,
-            state = SaveState.Saved(at = "23:35:20"),
-            notice = "The previous document could not be read; this is a new one.",
-        )
+        val text =
+            saveStatusText(
+                location = androidLocation,
+                state = SaveState.Saved(at = "23:35:20"),
+                notice = "The previous document could not be read; this is a new one.",
+            )
 
         assertTrue(text.startsWith("The previous document"), text)
         assertContains(text, "Saved 23:35:20 · document.json")
@@ -70,11 +70,12 @@ class SaveStatusTextTest {
 
     @Test
     fun windows_separators_are_stripped_too() {
-        val text = saveStatusText(
-            location = "C:\\Users\\someone\\AppData\\Local\\Lutter\\document.json",
-            state = SaveState.Saved(at = "23:35:20"),
-            notice = null,
-        )
+        val text =
+            saveStatusText(
+                location = "C:\\Users\\someone\\AppData\\Local\\Lutter\\document.json",
+                state = SaveState.Saved(at = "23:35:20"),
+                notice = null,
+            )
 
         assertEquals("Saved 23:35:20 · document.json", text)
         assertFalse(text.contains("C:\\"), text)

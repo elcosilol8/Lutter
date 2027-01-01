@@ -22,15 +22,15 @@ import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.serialization.JsonDocumentCodec
 import dev.rotalex.lutter.serialization.storage.DocumentStorage
-import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.LooperMode
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * The settings screen, inside the frame it is opened from.
@@ -43,7 +43,6 @@ import org.robolectric.annotation.LooperMode
 @RunWith(RobolectricTestRunner::class)
 @LooperMode(LooperMode.Mode.PAUSED)
 class AndroidSettingsScreenTest {
-
     @Suppress("DEPRECATION")
     @get:Rule
     val compose = createComposeRule()
@@ -51,10 +50,10 @@ class AndroidSettingsScreenTest {
     private val schema = BuiltinEngine.schema()
 
     /**
- * The primary navigation is the only way between the two screens, and it is a destination in
- * the back stack rather than a flag: what this asserts is that the bar reaches the code and
- * that the editor is not left drawn underneath it.
- */
+     * The primary navigation is the only way between the two screens, and it is a destination in
+     * the back stack rather than a flag: what this asserts is that the bar reaches the code and
+     * that the editor is not left drawn underneath it.
+     */
     @Test
     fun the_navigation_bar_reaches_the_code_destination() {
         val session = session()
@@ -135,24 +134,25 @@ class AndroidSettingsScreenTest {
     }
 
     /**
- * Autosave off is a manual write, and the frame has to offer it.
- *
- * The assertion is the disk: with the switch off nothing is written on its own, and the Save
- * action the frame grew is what puts the selection in the session record. An `EditorShell`
- * that showed the button and did nothing would pass a screenshot and lose the work.
- */
+     * Autosave off is a manual write, and the frame has to offer it.
+     *
+     * The assertion is the disk: with the switch off nothing is written on its own, and the Save
+     * action the frame grew is what puts the selection in the session record. An `EditorShell`
+     * that showed the button and did nothing would pass a screenshot and lose the work.
+     */
     @Test
     fun turning_autosave_off_puts_a_save_action_in_the_frame_that_writes() {
         val storage = RecordingStorage()
         val document: UiDocument = JsonDocumentCodec.decode(DOCUMENT.encodeToByteArray()).document
-        val opened: Opened = runBlocking {
-            EditorWorkspace.open(
-                documentLocation = "document.json",
-                recordLocation = "session.json",
-                seed = document,
-                storage = storage,
-            )
-        }
+        val opened: Opened =
+            runBlocking {
+                EditorWorkspace.open(
+                    documentLocation = "document.json",
+                    recordLocation = "session.json",
+                    seed = document,
+                    storage = storage,
+                )
+            }
         val session = EditorSession.open(opened.document, schema)
         val saver = WorkspaceSaver(opened.workspace) { "12:00:00" }
         val store = InMemorySettingsStore(EditorSettings(autosave = false))
@@ -165,11 +165,12 @@ class AndroidSettingsScreenTest {
                     session = session,
                     preview = preview(session),
                     runtime = BuiltinEngine.runtime(schema),
-                    save = EditorShellSave(
-                        saver = saver,
-                        location = opened.workspace.documentLocation,
-                        notice = opened.notice,
-                    ),
+                    save =
+                        EditorShellSave(
+                            saver = saver,
+                            location = opened.workspace.documentLocation,
+                            notice = opened.notice,
+                        ),
                     settings = store,
                 )
             }
@@ -189,10 +190,10 @@ class AndroidSettingsScreenTest {
     }
 
     /**
- * Settings, the way a person reaches it: the app bar's "more options" menu.
- *
- * Not a tag on a hidden screen — the point of the test is the route, so it takes the route.
- */
+     * Settings, the way a person reaches it: the app bar's "more options" menu.
+     *
+     * Not a tag on a hidden screen — the point of the test is the route, so it takes the route.
+     */
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.openSettings() {
         onNodeWithTag("more-options").performClick()
         waitForIdle()
@@ -215,7 +216,10 @@ class AndroidSettingsScreenTest {
         override suspend fun read(location: String): ByteArray =
             files[location] ?: throw IllegalStateException("no document at '$location'")
 
-        override suspend fun write(location: String, bytes: ByteArray) {
+        override suspend fun write(
+            location: String,
+            bytes: ByteArray,
+        ) {
             files[location] = bytes
         }
 

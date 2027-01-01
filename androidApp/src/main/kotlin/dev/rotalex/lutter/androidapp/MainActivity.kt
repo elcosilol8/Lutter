@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,11 +13,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.DisposableEffect
-import dev.rotalex.lutter.mcp.LutterMcp
-import dev.rotalex.lutter.mcp.installMcpBearerAuth
-import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,43 +23,45 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import dev.rotalex.lutter.builtins.compose.BuiltinEngine
 import dev.rotalex.lutter.builtins.compose.AssetsBundleRoot
+import dev.rotalex.lutter.builtins.compose.BuiltinEngine
 import dev.rotalex.lutter.builtins.compose.DocumentResources
-import dev.rotalex.lutter.editor.EditorTabs
-import dev.rotalex.lutter.editor.EditorTab
 import dev.rotalex.lutter.editor.EditorPreview
 import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.EditorSessionRecord
+import dev.rotalex.lutter.editor.EditorTab
+import dev.rotalex.lutter.editor.EditorTabs
 import dev.rotalex.lutter.editor.EditorWorkspace
 import dev.rotalex.lutter.editor.Opened
 import dev.rotalex.lutter.editor.WorkspaceSaver
 import dev.rotalex.lutter.editor.open
 import dev.rotalex.lutter.editor.settings.EditorSettings
-import dev.rotalex.lutter.editor.settings.ThemeChoice
 import dev.rotalex.lutter.editor.settings.SettingsStore
+import dev.rotalex.lutter.editor.settings.ThemeChoice
 import dev.rotalex.lutter.editor.ui.CrashReportScreen
 import dev.rotalex.lutter.editor.ui.EditorShell
 import dev.rotalex.lutter.editor.ui.EditorShellSave
 import dev.rotalex.lutter.editor.ui.theme.LutterTheme
-import dev.rotalex.lutter.model.doc.UiDocument
+import dev.rotalex.lutter.mcp.LutterMcp
+import dev.rotalex.lutter.mcp.installMcpBearerAuth
 import dev.rotalex.lutter.model.doc.Qualifier
-import dev.rotalex.lutter.runtime.UiRuntime
+import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.runtime.ResourceProvider
+import dev.rotalex.lutter.runtime.UiRuntime
 import dev.rotalex.lutter.serialization.JsonDocumentCodec
-import java.io.File
-import kotlin.math.roundToInt
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.coroutines.cancellation.CancellationException
+import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.math.roundToInt
 
 /** Loopback port the MCP-HTTP host serves on while the setting is on. */
 private const val MCP_HTTP_PORT: Int = 8321
@@ -83,9 +83,7 @@ private const val MCP_HTTP_PORT: Int = 8321
  * desktop window takes when it is closed and opened again.
  */
 public class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
-
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val schema = BuiltinEngine.schema()
@@ -115,11 +113,12 @@ public class MainActivity : ComponentActivity() {
                         )
                     } else {
                         val densityDpi: Int = (LocalDensity.current.density * 160).roundToInt()
-                        val dark: Boolean = when (preferences.theme) {
-                            ThemeChoice.System -> isSystemInDarkTheme()
-                            ThemeChoice.Light -> false
-                            ThemeChoice.Dark -> true
-                        }
+                        val dark: Boolean =
+                            when (preferences.theme) {
+                                ThemeChoice.System -> isSystemInDarkTheme()
+                                ThemeChoice.Light -> false
+                                ThemeChoice.Dark -> true
+                            }
                         val qualifiers: Set<Qualifier> =
                             setOf(Qualifier.Density(densityDpi), Qualifier.Theme(if (dark) "dark" else "light"))
                         EditorHost(
@@ -143,13 +142,13 @@ public class MainActivity : ComponentActivity() {
     }
 
     /**
- * The bundled starter, decoded — the **seed** only.
- *
- * It is the same file the desktop app opens on, packaged straight out of that module's
- * resources, so a failure here means the packaging changed rather than the document. What it
- * seeds is the first run and nothing else: after that the workspace holds the document, and
- * this asset is never consulted again.
- */
+     * The bundled starter, decoded — the **seed** only.
+     *
+     * It is the same file the desktop app opens on, packaged straight out of that module's
+     * resources, so a failure here means the packaging changed rather than the document. What it
+     * seeds is the first run and nothing else: after that the workspace holds the document, and
+     * this asset is never consulted again.
+     */
     private fun readDocument(): UiDocument {
         val bytes = assets.open(DOCUMENT_ASSET).use { it.readBytes() }
         return JsonDocumentCodec.decode(bytes).document
@@ -164,7 +163,6 @@ public class MainActivity : ComponentActivity() {
 
         /** The trace of the last uncaught exception, read on the launch after it. */
         const val CRASH_FILE: String = "crash.txt"
-
     }
 }
 
@@ -187,28 +185,28 @@ private fun EditorHost(
     seed: () -> UiDocument,
     resources: (UiDocument) -> ResourceProvider,
 ) {
-
     val schema = remember { BuiltinEngine.schema() }
 
     var opened: Opened? by remember { mutableStateOf(null) }
     var failure: String? by remember { mutableStateOf(null) }
 
     LaunchedEffect(documentLocation, recordLocation) {
-        opened = withContext(Dispatchers.IO) {
-            try {
-                EditorWorkspace.open(
-                    documentLocation = documentLocation,
-                    recordLocation = recordLocation,
-                    seed = seed(),
-                    storage = AtomicFileStorage(),
-                )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (refused: Exception) {
-                failure = refused.message ?: (refused::class.simpleName ?: "unknown failure")
-                null
+        opened =
+            withContext(Dispatchers.IO) {
+                try {
+                    EditorWorkspace.open(
+                        documentLocation = documentLocation,
+                        recordLocation = recordLocation,
+                        seed = seed(),
+                        storage = AtomicFileStorage(),
+                    )
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (refused: Exception) {
+                    failure = refused.message ?: (refused::class.simpleName ?: "unknown failure")
+                    null
+                }
             }
-        }
     }
 
     val current: Opened? = opened
@@ -218,29 +216,33 @@ private fun EditorHost(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = failure?.let { "The editor could not open its document: $it" }
-                    ?: "Opening the document…",
+                text =
+                    failure?.let { "The editor could not open its document: $it" }
+                        ?: "Opening the document…",
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
         return
     }
 
-    val session: EditorSession = remember(current) {
-        EditorSession.open(
-            document = current.document,
-            schema = schema,
-            record = current.record ?: EditorSessionRecord(documentLocation),
-        )
-    }
-    val preview: EditorPreview = remember(session) {
-        EditorPreview(session, analyze = { BuiltinEngine.analyze(schema, it) })
-    }
-    val saver: WorkspaceSaver = remember(current) {
-        WorkspaceSaver(current.workspace) {
-            SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+    val session: EditorSession =
+        remember(current) {
+            EditorSession.open(
+                document = current.document,
+                schema = schema,
+                record = current.record ?: EditorSessionRecord(documentLocation),
+            )
         }
-    }
+    val preview: EditorPreview =
+        remember(session) {
+            EditorPreview(session, analyze = { BuiltinEngine.analyze(schema, it) })
+        }
+    val saver: WorkspaceSaver =
+        remember(current) {
+            WorkspaceSaver(current.workspace) {
+                SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+            }
+        }
 
     val hostPreferences: EditorSettings by settings.settings.collectAsState()
     val hostScope = rememberCoroutineScope()
@@ -251,18 +253,20 @@ private fun EditorHost(
     }
     DisposableEffect(hostPreferences.mcpHttp, hostPreferences.mcpToken, schema) {
         val token: String = hostPreferences.mcpToken
-        val engine = if (hostPreferences.mcpHttp && token.isNotBlank()) {
-            hostScope.async(Dispatchers.IO) {
-                io.ktor.server.engine.embeddedServer(io.ktor.server.cio.CIO, host = "127.0.0.1", port = MCP_HTTP_PORT) {
-                    installMcpBearerAuth { token }
-                    mcpStreamableHttp {
-                        LutterMcp.createServer(schema)
-                    }
-                }.start(wait = false)
+        val engine =
+            if (hostPreferences.mcpHttp && token.isNotBlank()) {
+                hostScope.async(Dispatchers.IO) {
+                    io.ktor.server.engine
+                        .embeddedServer(io.ktor.server.cio.CIO, host = "127.0.0.1", port = MCP_HTTP_PORT) {
+                            installMcpBearerAuth { token }
+                            mcpStreamableHttp {
+                                LutterMcp.createServer(schema)
+                            }
+                        }.start(wait = false)
+                }
+            } else {
+                null
             }
-        } else {
-            null
-        }
         onDispose {
             engine?.invokeOnCompletion { }
             hostScope.launch(Dispatchers.IO) {
@@ -271,24 +275,26 @@ private fun EditorHost(
         }
     }
 
-    val save: EditorShellSave = remember(current, saver) {
-        EditorShellSave(
-            saver = saver,
-            location = current.workspace.documentLocation,
-            notice = current.notice,
-        )
-    }
+    val save: EditorShellSave =
+        remember(current, saver) {
+            EditorShellSave(
+                saver = saver,
+                location = current.workspace.documentLocation,
+                notice = current.notice,
+            )
+        }
 
-    val tab: EditorTab = remember(current, session, preview, saver) {
-        EditorTab(
-            location = current.workspace.documentLocation,
-            workspace = current.workspace,
-            session = session,
-            preview = preview,
-            saver = saver,
-            notice = current.notice,
-        )
-    }
+    val tab: EditorTab =
+        remember(current, session, preview, saver) {
+            EditorTab(
+                location = current.workspace.documentLocation,
+                workspace = current.workspace,
+                session = session,
+                preview = preview,
+                saver = saver,
+                notice = current.notice,
+            )
+        }
     val tabs: EditorTabs = remember(tab) { EditorTabs(tab) }
 
     EditorShell(
@@ -300,6 +306,8 @@ private fun EditorHost(
         modifier = Modifier.fillMaxSize(),
         settings = settings,
         resources = resources,
-        locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag(),
+        locale =
+            androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                .toLanguageTag(),
     )
 }

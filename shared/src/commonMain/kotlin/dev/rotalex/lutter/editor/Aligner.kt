@@ -31,7 +31,6 @@ internal enum class SpreadAxis { Horizontal, Vertical }
  * rather than a preference, so [spread] answers nothing for fewer than three.
  */
 internal object Aligner {
-
     /** Per-node deltas that line [ids] up on [edge] of their own bounding box. */
     fun deltas(
         ids: List<NodeId>,
@@ -42,19 +41,29 @@ internal object Aligner {
         val present: List<Pair<NodeId, CanvasBox>> =
             ids.distinct().mapNotNull { id -> boxes[id]?.let { id to it } }
         if (present.size < 2) return emptyMap()
-        val target: Float = when (edge) {
-            AlignEdge.Start -> present.minOf { (_, box) -> startOf(box, axis) }
-            AlignEdge.Center -> present.minOf { (_, box) -> startOf(box, axis) } / 2f +
-                present.maxOf { (_, box) -> endOf(box, axis) } / 2f
-            AlignEdge.End -> present.maxOf { (_, box) -> endOf(box, axis) }
-        }
+        val target: Float =
+            when (edge) {
+                AlignEdge.Start -> {
+                    present.minOf { (_, box) -> startOf(box, axis) }
+                }
+
+                AlignEdge.Center -> {
+                    present.minOf { (_, box) -> startOf(box, axis) } / 2f +
+                        present.maxOf { (_, box) -> endOf(box, axis) } / 2f
+                }
+
+                AlignEdge.End -> {
+                    present.maxOf { (_, box) -> endOf(box, axis) }
+                }
+            }
         return buildMap {
             for ((id, box) in present) {
-                val current: Float = when (edge) {
-                    AlignEdge.Start -> startOf(box, axis)
-                    AlignEdge.Center -> centerOf(box, axis)
-                    AlignEdge.End -> endOf(box, axis)
-                }
+                val current: Float =
+                    when (edge) {
+                        AlignEdge.Start -> startOf(box, axis)
+                        AlignEdge.Center -> centerOf(box, axis)
+                        AlignEdge.End -> endOf(box, axis)
+                    }
                 val distance: Float = target - current
                 if (distance != 0f) put(id, deltaOf(distance, axis))
             }
@@ -62,21 +71,23 @@ internal object Aligner {
     }
 
     /**
- * Per-node deltas that leave equal gaps between [ids] along [axis].
- *
- * The first and the last keep their place, so the selection's extent is what the edit
- * preserves and the nodes between them are what moves. Equal *gaps*, not equal centres: a
- * wide node and a narrow one with the same gap read as evenly spaced, while equal centres
- * would bunch the narrow ones.
- */
+     * Per-node deltas that leave equal gaps between [ids] along [axis].
+     *
+     * The first and the last keep their place, so the selection's extent is what the edit
+     * preserves and the nodes between them are what moves. Equal *gaps*, not equal centres: a
+     * wide node and a narrow one with the same gap read as evenly spaced, while equal centres
+     * would bunch the narrow ones.
+     */
     fun spread(
         ids: List<NodeId>,
         boxes: Map<NodeId, CanvasBox>,
         axis: SpreadAxis,
     ): Map<NodeId, Pair<Float, Float>> {
-        val ordered: List<Pair<NodeId, CanvasBox>> = ids.distinct()
-            .mapNotNull { id -> boxes[id]?.let { id to it } }
-            .sortedBy { (_, box) -> startOf(box, axis) }
+        val ordered: List<Pair<NodeId, CanvasBox>> =
+            ids
+                .distinct()
+                .mapNotNull { id -> boxes[id]?.let { id to it } }
+                .sortedBy { (_, box) -> startOf(box, axis) }
         if (ordered.size < 3) return emptyMap()
         val first: CanvasBox = ordered.first().second
         val last: CanvasBox = ordered.last().second
@@ -96,27 +107,43 @@ internal object Aligner {
         }
     }
 
-    private fun startOf(box: CanvasBox, axis: AlignAxis): Float =
-        if (axis == AlignAxis.Horizontal) box.left else box.top
+    private fun startOf(
+        box: CanvasBox,
+        axis: AlignAxis,
+    ): Float = if (axis == AlignAxis.Horizontal) box.left else box.top
 
-    private fun startOf(box: CanvasBox, axis: SpreadAxis): Float =
-        if (axis == SpreadAxis.Horizontal) box.left else box.top
+    private fun startOf(
+        box: CanvasBox,
+        axis: SpreadAxis,
+    ): Float = if (axis == SpreadAxis.Horizontal) box.left else box.top
 
-    private fun endOf(box: CanvasBox, axis: AlignAxis): Float =
-        if (axis == AlignAxis.Horizontal) box.right else box.bottom
+    private fun endOf(
+        box: CanvasBox,
+        axis: AlignAxis,
+    ): Float = if (axis == AlignAxis.Horizontal) box.right else box.bottom
 
-    private fun endOf(box: CanvasBox, axis: SpreadAxis): Float =
-        if (axis == SpreadAxis.Horizontal) box.right else box.bottom
+    private fun endOf(
+        box: CanvasBox,
+        axis: SpreadAxis,
+    ): Float = if (axis == SpreadAxis.Horizontal) box.right else box.bottom
 
-    private fun centerOf(box: CanvasBox, axis: AlignAxis): Float =
-        if (axis == AlignAxis.Horizontal) box.centerX else box.centerY
+    private fun centerOf(
+        box: CanvasBox,
+        axis: AlignAxis,
+    ): Float = if (axis == AlignAxis.Horizontal) box.centerX else box.centerY
 
-    private fun sizeOf(box: CanvasBox, axis: SpreadAxis): Float =
-        if (axis == SpreadAxis.Horizontal) box.width else box.height
+    private fun sizeOf(
+        box: CanvasBox,
+        axis: SpreadAxis,
+    ): Float = if (axis == SpreadAxis.Horizontal) box.width else box.height
 
-    private fun deltaOf(distance: Float, axis: AlignAxis): Pair<Float, Float> =
-        if (axis == AlignAxis.Horizontal) distance to 0f else 0f to distance
+    private fun deltaOf(
+        distance: Float,
+        axis: AlignAxis,
+    ): Pair<Float, Float> = if (axis == AlignAxis.Horizontal) distance to 0f else 0f to distance
 
-    private fun deltaOf(distance: Float, axis: SpreadAxis): Pair<Float, Float> =
-        if (axis == SpreadAxis.Horizontal) distance to 0f else 0f to distance
+    private fun deltaOf(
+        distance: Float,
+        axis: SpreadAxis,
+    ): Pair<Float, Float> = if (axis == SpreadAxis.Horizontal) distance to 0f else 0f to distance
 }

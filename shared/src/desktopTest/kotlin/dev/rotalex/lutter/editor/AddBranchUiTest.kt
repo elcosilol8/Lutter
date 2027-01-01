@@ -19,43 +19,53 @@ import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class AddBranchUiTest {
-
     private val onClick: EventKey = EventKey("onClick")
 
     @Test
-    fun `the add-branch chip gives a then-only step its else arm`() = runComposeUiTest {
-        val step = ActionStep(
-            action = ActionId("flow.if"),
-            branches = mapOf(
-                BranchName("then") to ActionSequence(
-                    listOf(ActionStep(ActionId("nav.back"))),
-                ),
-            ),
-        )
-        val leaf = Node(
-            id = LEAF,
-            type = LABEL,
-            props = mapOf(TEXT to HELLO),
-            events = mapOf(onClick to ActionSequence(listOf(step))),
-        )
-        val schema = editorSchema(withFlowIf = true)
-        val session = session(document = editorDocument(leaf = leaf), schema = schema)
-        val preview = EditorPreview(session, analyze = { Analyzer(schema).analyze(it) })
+    fun `the add-branch chip gives a then-only step its else arm`() =
+        runComposeUiTest {
+            val step =
+                ActionStep(
+                    action = ActionId("flow.if"),
+                    branches =
+                        mapOf(
+                            BranchName("then") to
+                                ActionSequence(
+                                    listOf(ActionStep(ActionId("nav.back"))),
+                                ),
+                        ),
+                )
+            val leaf =
+                Node(
+                    id = LEAF,
+                    type = LABEL,
+                    props = mapOf(TEXT to HELLO),
+                    events = mapOf(onClick to ActionSequence(listOf(step))),
+                )
+            val schema = editorSchema(withFlowIf = true)
+            val session = session(document = editorDocument(leaf = leaf), schema = schema)
+            val preview = EditorPreview(session, analyze = { Analyzer(schema).analyze(it) })
 
-        setContent {
-            MaterialTheme {
-                ActionPane(session, preview, LEAF)
+            setContent {
+                MaterialTheme {
+                    ActionPane(session, preview, LEAF)
+                }
             }
+
+            onNodeWithTag("action-step-select:step0").performClick()
+            onNodeWithTag("action-add-branch:step0:else").performClick()
+
+            val updated =
+                session.document.nodes
+                    .require(LEAF)
+                    .events
+                    .getValue(onClick)
+                    .steps
+                    .single()
+            assertTrue(BranchName("else") in updated.branches)
+            assertEquals(
+                listOf(ActionStep(ActionId("nav.back"))),
+                updated.branches.getValue(BranchName("then")).steps,
+            )
         }
-
-        onNodeWithTag("action-step-select:step0").performClick()
-        onNodeWithTag("action-add-branch:step0:else").performClick()
-
-        val updated = session.document.nodes.require(LEAF).events.getValue(onClick).steps.single()
-        assertTrue(BranchName("else") in updated.branches)
-        assertEquals(
-            listOf(ActionStep(ActionId("nav.back"))),
-            updated.branches.getValue(BranchName("then")).steps,
-        )
-    }
 }

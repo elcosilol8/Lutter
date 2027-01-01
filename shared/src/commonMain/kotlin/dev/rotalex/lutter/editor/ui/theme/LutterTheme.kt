@@ -44,12 +44,12 @@ public fun LutterTheme(
     theme: ThemeChoice = ThemeChoice.System,
     content: @Composable () -> Unit,
 ) {
-
-    val dark: Boolean = when (theme) {
-        ThemeChoice.System -> isSystemInDarkTheme()
-        ThemeChoice.Light -> false
-        ThemeChoice.Dark -> true
-    }
+    val dark: Boolean =
+        when (theme) {
+            ThemeChoice.System -> isSystemInDarkTheme()
+            ThemeChoice.Light -> false
+            ThemeChoice.Dark -> true
+        }
     MaterialTheme(
         colorScheme = if (dark) DarkColors else LightColors,
         typography = LutterTypography,
@@ -81,67 +81,69 @@ public object LutterSpacing {
  * `error` is a refusal. Naming a hex here is the only place a hex is allowed; the panes ask for
  * `MaterialTheme.colorScheme.primary` and never for a colour of their own.
  */
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF3F51B5),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFDEE0FF),
-    onPrimaryContainer = Color(0xFF00105C),
-    secondary = Color(0xFF5B5D72),
-    onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE0E0F9),
-    onSecondaryContainer = Color(0xFF181A2C),
-    tertiary = Color(0xFF00696E),
-    onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFF9CF1F8),
-    onTertiaryContainer = Color(0xFF002022),
-    error = Color(0xFFBA1A1A),
-    onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = Color(0xFFFBF8FF),
-    onBackground = Color(0xFF1B1B21),
-    surface = Color(0xFFFBF8FF),
-    onSurface = Color(0xFF1B1B21),
-    surfaceVariant = Color(0xFFE3E1EC),
-    onSurfaceVariant = Color(0xFF46464F),
-    outline = Color(0xFF777680),
-    outlineVariant = Color(0xFFC7C5D0),
-    scrim = Color(0xFF000000),
-    inverseSurface = Color(0xFF303038),
-    inverseOnSurface = Color(0xFFF3EFF7),
-    inversePrimary = Color(0xFFBAC3FF),
-)
+private val LightColors =
+    lightColorScheme(
+        primary = Color(0xFF3F51B5),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFFDEE0FF),
+        onPrimaryContainer = Color(0xFF00105C),
+        secondary = Color(0xFF5B5D72),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFE0E0F9),
+        onSecondaryContainer = Color(0xFF181A2C),
+        tertiary = Color(0xFF00696E),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFF9CF1F8),
+        onTertiaryContainer = Color(0xFF002022),
+        error = Color(0xFFBA1A1A),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF410002),
+        background = Color(0xFFFBF8FF),
+        onBackground = Color(0xFF1B1B21),
+        surface = Color(0xFFFBF8FF),
+        onSurface = Color(0xFF1B1B21),
+        surfaceVariant = Color(0xFFE3E1EC),
+        onSurfaceVariant = Color(0xFF46464F),
+        outline = Color(0xFF777680),
+        outlineVariant = Color(0xFFC7C5D0),
+        scrim = Color(0xFF000000),
+        inverseSurface = Color(0xFF303038),
+        inverseOnSurface = Color(0xFFF3EFF7),
+        inversePrimary = Color(0xFFBAC3FF),
+    )
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFFBAC3FF),
-    onPrimary = Color(0xFF08218A),
-    primaryContainer = Color(0xFF2A3A9E),
-    onPrimaryContainer = Color(0xFFDEE0FF),
-    secondary = Color(0xFFC4C5DD),
-    onSecondary = Color(0xFF2D2F42),
-    secondaryContainer = Color(0xFF434559),
-    onSecondaryContainer = Color(0xFFE0E0F9),
-    tertiary = Color(0xFF80D4DA),
-    onTertiary = Color(0xFF00363A),
-    tertiaryContainer = Color(0xFF004F53),
-    onTertiaryContainer = Color(0xFF9CF1F8),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF131318),
-    onBackground = Color(0xFFE4E1E9),
-    surface = Color(0xFF131318),
-    onSurface = Color(0xFFE4E1E9),
-    surfaceVariant = Color(0xFF46464F),
-    onSurfaceVariant = Color(0xFFC7C5D0),
-    outline = Color(0xFF918F9A),
-    outlineVariant = Color(0xFF46464F),
-    scrim = Color(0xFF000000),
-    inverseSurface = Color(0xFFE4E1E9),
-    inverseOnSurface = Color(0xFF303038),
-    inversePrimary = Color(0xFF3F51B5),
-)
+private val DarkColors =
+    darkColorScheme(
+        primary = Color(0xFFBAC3FF),
+        onPrimary = Color(0xFF08218A),
+        primaryContainer = Color(0xFF2A3A9E),
+        onPrimaryContainer = Color(0xFFDEE0FF),
+        secondary = Color(0xFFC4C5DD),
+        onSecondary = Color(0xFF2D2F42),
+        secondaryContainer = Color(0xFF434559),
+        onSecondaryContainer = Color(0xFFE0E0F9),
+        tertiary = Color(0xFF80D4DA),
+        onTertiary = Color(0xFF00363A),
+        tertiaryContainer = Color(0xFF004F53),
+        onTertiaryContainer = Color(0xFF9CF1F8),
+        error = Color(0xFFFFB4AB),
+        onError = Color(0xFF690005),
+        errorContainer = Color(0xFF93000A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        background = Color(0xFF131318),
+        onBackground = Color(0xFFE4E1E9),
+        surface = Color(0xFF131318),
+        onSurface = Color(0xFFE4E1E9),
+        surfaceVariant = Color(0xFF46464F),
+        onSurfaceVariant = Color(0xFFC7C5D0),
+        outline = Color(0xFF918F9A),
+        outlineVariant = Color(0xFF46464F),
+        scrim = Color(0xFF000000),
+        inverseSurface = Color(0xFFE4E1E9),
+        inverseOnSurface = Color(0xFF303038),
+        inversePrimary = Color(0xFF3F51B5),
+    )
 
 /**
  * The baseline scale with the three weights a tool actually needs changed.
@@ -152,14 +154,15 @@ private val DarkColors = darkColorScheme(
  * more tracking for the same reason at 11sp. Nothing else is overridden — the scale itself is
  * Material's and it is already good.
  */
-private val LutterTypography: Typography = Typography().let { baseline ->
-    baseline.copy(
-        titleLarge = baseline.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-        titleMedium = baseline.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        titleSmall = baseline.titleSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp),
-        labelSmall = baseline.labelSmall.copy(letterSpacing = 0.6.sp),
-    )
-}
+private val LutterTypography: Typography =
+    Typography().let { baseline ->
+        baseline.copy(
+            titleLarge = baseline.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            titleMedium = baseline.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            titleSmall = baseline.titleSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp),
+            labelSmall = baseline.labelSmall.copy(letterSpacing = 0.6.sp),
+        )
+    }
 
 /**
  * Rounded, but not playful: 8–16dp.
@@ -167,10 +170,11 @@ private val LutterTypography: Typography = Typography().let { baseline ->
  * The panes are cards on a page, and their radius is what tells a reader that a block of controls
  * belongs together. `extraLarge` is left for sheets and dialogs, which Material draws itself.
  */
-private val LutterShapes: Shapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(24.dp),
-)
+private val LutterShapes: Shapes =
+    Shapes(
+        extraSmall = RoundedCornerShape(4.dp),
+        small = RoundedCornerShape(8.dp),
+        medium = RoundedCornerShape(12.dp),
+        large = RoundedCornerShape(16.dp),
+        extraLarge = RoundedCornerShape(24.dp),
+    )

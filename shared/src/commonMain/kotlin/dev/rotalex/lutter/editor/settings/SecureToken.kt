@@ -12,5 +12,9 @@ internal expect fun secureRandomBytes(count: Int): ByteArray
 /** A fresh MCP token: 256 bits of entropy as lowercase hex. */
 public fun newMcpToken(): String =
     secureRandomBytes(32).joinToString("") { byte ->
-        byte.toInt().and(0xff).toString(16).padStart(2, '0')
+        byte
+            .toInt()
+            .and(0xff)
+            .toString(16)
+            .padStart(2, '0')
     }

@@ -15,8 +15,11 @@ import kotlin.test.assertTrue
  * leaves the viewport untouched instead of drifting.
  */
 class EditorViewportTest {
-
-    private fun assertPoint(expected: ViewPoint, actual: ViewPoint, tolerance: Float = 1e-3f) {
+    private fun assertPoint(
+        expected: ViewPoint,
+        actual: ViewPoint,
+        tolerance: Float = 1e-3f,
+    ) {
         assertTrue(
             abs(expected.x - actual.x) <= tolerance && abs(expected.y - actual.y) <= tolerance,
             "expected $expected but was $actual",
@@ -121,8 +124,14 @@ class EditorViewportTest {
         val jumped: EditorViewport = viewport.scaledTo(anchor, 2.5f)
 
         assertEquals(jumped.scale, stepped.scale)
-        assertTrue(abs(jumped.translationX - stepped.translationX) < 0.01f, "x: ${jumped.translationX} vs ${stepped.translationX}")
-        assertTrue(abs(jumped.translationY - stepped.translationY) < 0.01f, "y: ${jumped.translationY} vs ${stepped.translationY}")
+        assertTrue(
+            abs(jumped.translationX - stepped.translationX) < 0.01f,
+            "x: ${jumped.translationX} vs ${stepped.translationX}",
+        )
+        assertTrue(
+            abs(jumped.translationY - stepped.translationY) < 0.01f,
+            "y: ${jumped.translationY} vs ${stepped.translationY}",
+        )
     }
 
     @Test

@@ -13,17 +13,21 @@ import kotlin.test.assertTrue
  * actually shares the dragged box's row or column.
  */
 class SnappingTest {
-
-    private fun box(left: Float, top: Float, width: Float = 60f, height: Float = 40f): CanvasBox =
-        CanvasBox(left, top, left + width, top + height)
+    private fun box(
+        left: Float,
+        top: Float,
+        width: Float = 60f,
+        height: Float = 40f,
+    ): CanvasBox = CanvasBox(left, top, left + width, top + height)
 
     @Test
     fun `a near edge snaps and draws its guide`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(200f, 100f)),
-            delta = ViewPoint(96f, 0f),
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(200f, 100f)),
+                delta = ViewPoint(96f, 0f),
+            )
 
         assertEquals(100f, snap.dx)
         assertEquals(0f, snap.dy)
@@ -35,12 +39,13 @@ class SnappingTest {
 
     @Test
     fun `a delta beyond the threshold is left alone`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(200f, 100f)),
-            delta = ViewPoint(50f, 0f),
-            threshold = 8f,
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(200f, 100f)),
+                delta = ViewPoint(50f, 0f),
+                threshold = 8f,
+            )
 
         assertEquals(50f, snap.dx)
         assertTrue(snap.guides.none { it.vertical }, "a line 50 px away must not claim the axis")
@@ -48,12 +53,13 @@ class SnappingTest {
 
     @Test
     fun `a centre alignment is a candidate like an edge`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(230f, 100f, width = 100f)),
-            delta = ViewPoint(147f, 0f),
-            threshold = 8f,
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(230f, 100f, width = 100f)),
+                delta = ViewPoint(147f, 0f),
+                threshold = 8f,
+            )
 
         assertEquals(150f, snap.dx)
         assertEquals(280f, snap.guides.single { it.vertical }.at)
@@ -61,12 +67,13 @@ class SnappingTest {
 
     @Test
     fun `each axis snaps on its own`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(200f, 300f)),
-            delta = ViewPoint(97f, 40f),
-            threshold = 8f,
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(200f, 300f)),
+                delta = ViewPoint(97f, 40f),
+                threshold = 8f,
+            )
 
         assertEquals(100f, snap.dx)
         assertEquals(40f, snap.dy)
@@ -76,12 +83,13 @@ class SnappingTest {
 
     @Test
     fun `the grid fills an axis no line claimed`() {
-        val snap = Snapping.snap(
-            moving = box(101f, 99f),
-            others = emptyList(),
-            delta = ViewPoint(0f, 0f),
-            grid = 8f,
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(101f, 99f),
+                others = emptyList(),
+                delta = ViewPoint(0f, 0f),
+                grid = 8f,
+            )
 
         assertEquals(3f, snap.dx)
         assertEquals(-3f, snap.dy)
@@ -89,12 +97,13 @@ class SnappingTest {
 
     @Test
     fun `a neighbour's edge beats the grid`() {
-        val snap = Snapping.snap(
-            moving = box(101f, 100f),
-            others = listOf(box(103f, 100f)),
-            delta = ViewPoint(0f, 0f),
-            grid = 8f,
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(101f, 100f),
+                others = listOf(box(103f, 100f)),
+                delta = ViewPoint(0f, 0f),
+                grid = 8f,
+            )
 
         assertEquals(2f, snap.dx)
         assertEquals(103f, snap.guides.single { it.vertical }.at)
@@ -102,11 +111,12 @@ class SnappingTest {
 
     @Test
     fun `a gap is measured to the nearest neighbour in the same row`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(0f, 100f, width = 80f)),
-            delta = ViewPoint(0f, 0f),
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(0f, 100f, width = 80f)),
+                delta = ViewPoint(0f, 0f),
+            )
 
         val gap = snap.gaps.single { it.vertical }
         assertEquals(20f, gap.size)
@@ -116,11 +126,12 @@ class SnappingTest {
 
     @Test
     fun `a neighbour that shares no row is not measured`() {
-        val snap = Snapping.snap(
-            moving = box(100f, 100f),
-            others = listOf(box(0f, 400f, width = 80f)),
-            delta = ViewPoint(0f, 0f),
-        )
+        val snap =
+            Snapping.snap(
+                moving = box(100f, 100f),
+                others = listOf(box(0f, 400f, width = 80f)),
+                delta = ViewPoint(0f, 0f),
+            )
 
         assertTrue(snap.gaps.none { it.vertical }, "a box 300 px below has no horizontal gap")
     }

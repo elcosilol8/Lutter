@@ -15,7 +15,6 @@ import kotlin.test.assertTrue
  * question, and it is whether the dependency exists and classifies widths as Material does.
  */
 class AdaptiveCapabilityTest {
-
     @Test
     fun `the window size class resolves on this target and splits the three layouts`() {
         val compact = WindowSizeClass.BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 320f, heightDp = 500f)

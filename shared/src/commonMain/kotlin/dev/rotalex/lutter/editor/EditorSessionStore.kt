@@ -10,10 +10,10 @@ import dev.rotalex.lutter.schema.function.FunctionSpec
 import dev.rotalex.lutter.schema.modifier.ModifierSpec
 import dev.rotalex.lutter.schema.types.TypeSpec
 import dev.rotalex.lutter.serialization.storage.DocumentStorage
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * What reopening a document should restore.
@@ -41,11 +41,15 @@ public data class EditorSessionRecord(
 
         @Serializable
         @SerialName("node")
-        public data class Node(public val id: String) : SelectionRecord
+        public data class Node(
+            public val id: String,
+        ) : SelectionRecord
 
         @Serializable
         @SerialName("page")
-        public data class Page(public val id: String) : SelectionRecord
+        public data class Page(
+            public val id: String,
+        ) : SelectionRecord
     }
 
     /** Which panes the host had open. The host decides what "open" means; this only remembers. */
@@ -93,13 +97,13 @@ public data class EditorRecentsRecord(
     /** Where the documents live, in [DocumentStorage]'s spelling, newest first. */
     public val locations: List<String> = emptyList(),
 ) {
-
     /** This list with [location] moved to the front, duplicates and overflow beyond [cap] dropped. */
-    public fun withOpened(location: String, cap: Int = MAX_RECENTS): EditorRecentsRecord =
-        EditorRecentsRecord((listOf(location) + locations.filter { it != location }).take(cap))
+    public fun withOpened(
+        location: String,
+        cap: Int = MAX_RECENTS,
+    ): EditorRecentsRecord = EditorRecentsRecord((listOf(location) + locations.filter { it != location }).take(cap))
 
     public companion object {
-
         /** How many recent documents the list remembers. */
         public const val MAX_RECENTS: Int = 10
     }
@@ -123,28 +127,34 @@ public class EditorSessionStore(
     private val storage: DocumentStorage,
     private val json: Json = DEFAULT_JSON,
 ) {
-
     /** Writes [record] at [location], replacing whatever was there. */
-    public suspend fun save(location: String, record: EditorSessionRecord): Unit {
+    public suspend fun save(
+        location: String,
+        record: EditorSessionRecord,
+    ) {
         val text: String = json.encodeToString(EditorSessionRecord.serializer(), record)
         storage.write(location, text.encodeToByteArray())
     }
 
     /** Writes [record] at [location], replacing whatever was there. */
-    public suspend fun saveRecents(location: String, record: EditorRecentsRecord): Unit {
+    public suspend fun saveRecents(
+        location: String,
+        record: EditorRecentsRecord,
+    ) {
         val text: String = json.encodeToString(EditorRecentsRecord.serializer(), record)
         storage.write(location, text.encodeToByteArray())
     }
 
     /** The recents at [location], or null when nothing is stored there or it does not parse. */
     public suspend fun loadRecents(location: String): EditorRecentsRecord? {
-        val bytes: ByteArray = try {
-            storage.read(location)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (missing: Exception) {
-            return null
-        }
+        val bytes: ByteArray =
+            try {
+                storage.read(location)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (missing: Exception) {
+                return null
+            }
         return try {
             json.decodeFromString(EditorRecentsRecord.serializer(), bytes.decodeToString())
         } catch (cancelled: CancellationException) {
@@ -156,13 +166,14 @@ public class EditorSessionStore(
 
     /** The record at [location], or null when nothing is stored there or it does not parse. */
     public suspend fun load(location: String): EditorSessionRecord? {
-        val bytes: ByteArray = try {
-            storage.read(location)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (missing: Exception) {
-            return null
-        }
+        val bytes: ByteArray =
+            try {
+                storage.read(location)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (missing: Exception) {
+                return null
+            }
         return try {
             json.decodeFromString(EditorSessionRecord.serializer(), bytes.decodeToString())
         } catch (cancelled: CancellationException) {
@@ -174,16 +185,17 @@ public class EditorSessionStore(
 
     private companion object {
         /**
- * Strict about what it reads in one direction only: unknown keys are ignored so a record
- * written by a later editor still opens here, and missing optional fields take their
- * defaults. Everything else — a wrong type, a bad discriminator — is a null record rather
- * than a crash, because the caller's answer to both is the same.
- */
-        val DEFAULT_JSON: Json = Json {
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-            prettyPrint = true
-        }
+         * Strict about what it reads in one direction only: unknown keys are ignored so a record
+         * written by a later editor still opens here, and missing optional fields take their
+         * defaults. Everything else — a wrong type, a bad discriminator — is a null record rather
+         * than a crash, because the caller's answer to both is the same.
+         */
+        val DEFAULT_JSON: Json =
+            Json {
+                ignoreUnknownKeys = true
+                encodeDefaults = true
+                prettyPrint = true
+            }
     }
 }
 
@@ -193,7 +205,8 @@ public typealias EditorSchema = SchemaView<
     ModifierSpec,
     ActionSpec,
     FunctionSpec,
-    TypeSpec>
+    TypeSpec,
+>
 
 /**
  * A session reopened on [document], with [record]'s selection when the document still backs it.
@@ -219,11 +232,19 @@ public fun EditorSession.Companion.open(
 /** [selection] when [EditorSession.document] holds what it names, [EditorSelection.None] otherwise. */
 public fun EditorSession.backedSelection(selection: EditorSelection): EditorSelection =
     when (selection) {
-        EditorSelection.None -> EditorSelection.None
-        is EditorSelection.Node ->
+        EditorSelection.None -> {
+            EditorSelection.None
+        }
+
+        is EditorSelection.Node -> {
             if (selection.id in document.nodes) selection else EditorSelection.None
-        is EditorSelection.Page ->
+        }
+
+        is EditorSelection.Page -> {
             if (document.pages.containsKey(selection.id)) selection else EditorSelection.None
-        is EditorSelection.Nodes ->
+        }
+
+        is EditorSelection.Nodes -> {
             if (selection.ids.all { it in document.nodes }) selection else EditorSelection.None
+        }
     }

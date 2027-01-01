@@ -1,8 +1,8 @@
 package dev.rotalex.lutter.editor
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Text
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -19,11 +19,11 @@ import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
 import dev.rotalex.lutter.runtime.UiRuntime
 import dev.rotalex.lutter.schema.component.prop
+import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skia.Image
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.jetbrains.skia.EncodedImageFormat
-import org.jetbrains.skia.Image
 
 /**
  * The shell itself as a PNG, so a CI run leaves something a human can look at.
@@ -35,17 +35,22 @@ import org.jetbrains.skia.Image
  */
 @OptIn(ExperimentalComposeUiApi::class)
 class EditorShellScreenshotTest {
-
     private object PanelRenderer : ComponentRenderer {
         @Composable
-        override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+        override fun Render(
+            node: ResolvedNode,
+            scope: RenderScope,
+        ) {
             Column { scope.RenderSlot(node, CHILDREN) }
         }
     }
 
     private object LabelRenderer : ComponentRenderer {
         @Composable
-        override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+        override fun Render(
+            node: ResolvedNode,
+            scope: RenderScope,
+        ) {
             Text(scope.props(node)[TextProp] ?: "")
         }
     }
@@ -63,25 +68,26 @@ class EditorShellScreenshotTest {
         val schema = editorSchema()
         val session = session()
         val preview = EditorPreview(session, analyze = { Analyzer(schema).analyze(it) })
-        val runtime = UiRuntime(
-            RendererRegistryBuilder()
-                .apply {
-                    register(PANEL, PanelRenderer)
-                    register(LABEL, LabelRenderer)
-                }
-                .build(),
-            ModifierApplierRegistryBuilder().build(),
-            Implementations.None,
-            schema,
-        )
+        val runtime =
+            UiRuntime(
+                RendererRegistryBuilder()
+                    .apply {
+                        register(PANEL, PanelRenderer)
+                        register(LABEL, LabelRenderer)
+                    }.build(),
+                ModifierApplierRegistryBuilder().build(),
+                Implementations.None,
+                schema,
+            )
 
-        val image: Image = renderComposeScene(width = WIDTH, height = HEIGHT) {
-            LutterTheme {
-                Surface {
-                    EditorShell(session, preview, runtime, save = null)
+        val image: Image =
+            renderComposeScene(width = WIDTH, height = HEIGHT) {
+                LutterTheme {
+                    Surface {
+                        EditorShell(session, preview, runtime, save = null)
+                    }
                 }
             }
-        }
 
         val bytes: ByteArray = image.encodeToData(EncodedImageFormat.PNG)!!.bytes
         output.resolve("editor-shell.png").writeBytes(bytes)

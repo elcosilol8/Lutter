@@ -49,17 +49,13 @@ import dev.rotalex.lutter.schema.modifier.ModifierSpec
 internal data class ActionGraph(
     /** The event this handler answers, such as `onClick`. */
     val event: EventKey,
-
     /** Every step of every branch, depth first, in document order. */
     val nodes: List<ActionNode>,
-
     /** Every place a step can be inserted, in the same walk order. */
     val slots: List<ActionSlot>,
-
     /** The address of the selected step, or null when nothing is selected. */
     val selection: String? = null,
 ) {
-
     /** The step at [address], or null when no step is there. */
     fun node(address: String): ActionNode? = nodes.firstOrNull { it.address == address }
 
@@ -70,14 +66,13 @@ internal data class ActionGraph(
     fun slot(address: String): ActionSlot? = slots.firstOrNull { it.address == address }
 
     /**
- * The same graph with [address] selected — kept when it still names a step, cleared when not.
- *
- * This is the rule that makes a selection survive an edit: [nodes] is rebuilt from the document
- * after every command, and the caller passes the address it held. Nothing here depends on the
- * previous instance, so a graph that skipped a rebuild cannot disagree with the document.
- */
-    fun withSelection(address: String?): ActionGraph =
-        copy(selection = address?.takeIf { node(it) != null })
+     * The same graph with [address] selected — kept when it still names a step, cleared when not.
+     *
+     * This is the rule that makes a selection survive an edit: [nodes] is rebuilt from the document
+     * after every command, and the caller passes the address it held. Nothing here depends on the
+     * previous instance, so a graph that skipped a rebuild cannot disagree with the document.
+     */
+    fun withSelection(address: String?): ActionGraph = copy(selection = address?.takeIf { node(it) != null })
 }
 
 /**
@@ -89,19 +84,14 @@ internal data class ActionGraph(
 internal data class ActionNode(
     /** The analysis path joined with `.`, such as `step0.then.step1`. */
     val address: String,
-
     /** The path as the analysis spells it, such as `[step0, then, step1]`. */
     val path: List<String>,
-
     /** How many branches deep this step sits; zero at the top level. */
     val depth: Int,
-
     /** The action this step invokes. */
     val action: ActionId,
-
     /** The arguments as written; the argument editor reads them through the action's spec. */
     val args: Map<PropertyKey, PropertyValue>,
-
     /** The branch names this step declares, in document order. */
     val branches: List<BranchName>,
 )
@@ -154,13 +144,10 @@ private fun ActionGraph.addressOf(path: List<String>): String? {
 internal data class ActionSlot(
     /** The address the step inserted here will own. */
     val address: String,
-
     /** The sequence's own path, such as `[step0, then]`; empty at the handler's top level. */
     val path: List<String>,
-
     /** The address of the step whose branch holds this slot, or null at the top level. */
     val parent: String?,
-
     /** The index in [parent]'s branch (or the handler) the inserted step takes. */
     val index: Int,
 )
@@ -214,15 +201,23 @@ private fun walk(
  * it owns without a second indent rule.
  */
 internal sealed interface ActionRow {
-
     /** A step, with everything the row draws and every command it offers. */
-    data class Step(val node: ActionNode) : ActionRow
+    data class Step(
+        val node: ActionNode,
+    ) : ActionRow
 
     /** One place a step can be inserted; [depth] is the sequence's own indent. */
-    data class Slot(val slot: ActionSlot, val depth: Int) : ActionRow
+    data class Slot(
+        val slot: ActionSlot,
+        val depth: Int,
+    ) : ActionRow
 
     /** A branch heading above the steps it owns. */
-    data class Branch(val name: BranchName, val parent: String, val depth: Int) : ActionRow
+    data class Branch(
+        val name: BranchName,
+        val parent: String,
+        val depth: Int,
+    ) : ActionRow
 }
 
 /**
@@ -234,9 +229,12 @@ internal sealed interface ActionRow {
  */
 internal fun ActionGraph.rows(): List<ActionRow> {
     val out = mutableListOf<ActionRow>()
-    fun emit(parent: String?, depth: Int) {
-        for (slot in slots.filter { it.parent == parent }.sortedBy { it.index }) {
 
+    fun emit(
+        parent: String?,
+        depth: Int,
+    ) {
+        for (slot in slots.filter { it.parent == parent }.sortedBy { it.index }) {
             out += ActionRow.Slot(slot, depth)
             val step = node(slot.address) ?: continue
             out += ActionRow.Step(step)
@@ -256,11 +254,10 @@ internal data class ActionChoice(
     val title: String,
     val branches: List<BranchName>,
 ) {
-
     /**
- * The branch a wrap should land in: `then` when the action names it, its first branch
- * otherwise, and none for an action with no branches — which cannot wrap anything.
- */
+     * The branch a wrap should land in: `then` when the action names it, its first branch
+     * otherwise, and none for an action with no branches — which cannot wrap anything.
+     */
     val wrapBranch: BranchName?
         get() = branches.firstOrNull { it.value == "then" } ?: branches.firstOrNull()
 }
@@ -274,12 +271,14 @@ internal data class ActionChoice(
  */
 internal fun <F : Any, T : Any> actionChoices(
     schema: SchemaView<ComponentSpec, ModifierSpec, ActionSpec, F, T>,
-): List<ActionChoice> = schema.actions.all()
-    .sortedBy { it.id.value }
-    .map { spec ->
-        ActionChoice(
-            id = spec.id,
-            title = spec.metadata.displayName,
-            branches = spec.branches.map { it.name },
-        )
-    }
+): List<ActionChoice> =
+    schema.actions
+        .all()
+        .sortedBy { it.id.value }
+        .map { spec ->
+            ActionChoice(
+                id = spec.id,
+                title = spec.metadata.displayName,
+                branches = spec.branches.map { it.name },
+            )
+        }

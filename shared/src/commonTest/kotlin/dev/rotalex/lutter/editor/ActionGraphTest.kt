@@ -20,7 +20,6 @@ import kotlin.test.assertTrue
  * are drawn and a click selects one; this proves the addresses they carry.
  */
 class ActionGraphTest {
-
     @Test
     fun `a handler flattens depth first with its analysis addresses`() {
         val graph = actionGraph(event, conditional())
@@ -99,25 +98,40 @@ private val event = EventKey("onClick")
 
 private fun navBack(): ActionStep = ActionStep(ActionId("nav.back"))
 
-private fun appendToBranch(sequence: ActionSequence, branch: String, step: ActionStep): ActionSequence =
+private fun appendToBranch(
+    sequence: ActionSequence,
+    branch: String,
+    step: ActionStep,
+): ActionSequence =
     ActionSequence(
         sequence.steps.map { outer ->
-            outer.copy(branches = outer.branches.mapValues { (name, nested) ->
-                if (name.value == branch) ActionSequence(nested.steps + step) else nested
-            })
+            outer.copy(
+                branches =
+                    outer.branches.mapValues { (name, nested) ->
+                        if (name.value == branch) ActionSequence(nested.steps + step) else nested
+                    },
+            )
         },
     )
 
 class ActionRowsTest {
-
     @Test
     fun `a sequence reads slot, step, slot, step, slot`() {
-        val graph = actionGraph(event, sequence { step("nav.back"); step("nav.back") })
+        val graph =
+            actionGraph(
+                event,
+                sequence {
+                    step("nav.back")
+                    step("nav.back")
+                },
+            )
 
         assertEquals(
             listOf(
-                "slot:step0", "step:step0",
-                "slot:step1", "step:step1",
+                "slot:step0",
+                "step:step0",
+                "slot:step1",
+                "step:step1",
                 "slot:step2",
             ),
             graph.rows().map { row ->
@@ -138,8 +152,14 @@ class ActionRowsTest {
             listOf(
                 "slot:step0",
                 "step:step0",
-                "branch:then", "slot:step0.then.step0", "step:step0.then.step0", "slot:step0.then.step1",
-                "branch:else", "slot:step0.else.step0", "step:step0.else.step0", "slot:step0.else.step1",
+                "branch:then",
+                "slot:step0.then.step0",
+                "step:step0.then.step0",
+                "slot:step0.then.step1",
+                "branch:else",
+                "slot:step0.else.step0",
+                "step:step0.else.step0",
+                "slot:step0.else.step1",
                 "slot:step1",
             ),
             graph.rows().map { row ->

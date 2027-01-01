@@ -45,15 +45,17 @@ internal data object SettingsRoute : NavKey
  * not told. Android alone has an overload that reflects its way to the same answer, and a frame
  * that relied on it would be a frame whose rotation behaviour differs between the two hosts.
  */
-internal val EditorSavedState: SavedStateConfiguration = SavedStateConfiguration {
-    serializersModule = SerializersModule {
-        polymorphic(NavKey::class) {
-            subclass(EditorRoute::class, EditorRoute.serializer())
-            subclass(CodeRoute::class, CodeRoute.serializer())
-            subclass(SettingsRoute::class, SettingsRoute.serializer())
-        }
+internal val EditorSavedState: SavedStateConfiguration =
+    SavedStateConfiguration {
+        serializersModule =
+            SerializersModule {
+                polymorphic(NavKey::class) {
+                    subclass(EditorRoute::class, EditorRoute.serializer())
+                    subclass(CodeRoute::class, CodeRoute.serializer())
+                    subclass(SettingsRoute::class, SettingsRoute.serializer())
+                }
+            }
     }
-}
 
 /**
  * The destinations the primary navigation lists, in the order it lists them.
@@ -64,12 +66,13 @@ internal val EditorSavedState: SavedStateConfiguration = SavedStateConfiguration
 internal val PrimaryRoutes: List<NavKey> = listOf(EditorRoute, CodeRoute)
 
 /** What the navigation suite calls [route]. */
-internal fun labelOf(route: NavKey): String = when (route) {
-    EditorRoute -> "Editor"
-    CodeRoute -> "Code"
-    SettingsRoute -> "Settings"
-    else -> route.toString()
-}
+internal fun labelOf(route: NavKey): String =
+    when (route) {
+        EditorRoute -> "Editor"
+        CodeRoute -> "Code"
+        SettingsRoute -> "Settings"
+        else -> route.toString()
+    }
 
 /**
  * Makes [route] the destination on screen, the way a tap on a top-level item does.

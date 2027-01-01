@@ -16,10 +16,16 @@ import kotlin.test.assertTrue
  * than through document fixtures alone.
  */
 class EditorClipboardTest {
-
-    private fun labelText(session: EditorSession, id: NodeId): String? =
-        (session.document.nodes[id]?.props?.get(TEXT) as? dev.rotalex.lutter.model.expr.PropertyValue.Const)
-            ?.value?.let { (it as? dev.rotalex.lutter.model.value.Value.Str)?.v }
+    private fun labelText(
+        session: EditorSession,
+        id: NodeId,
+    ): String? =
+        (
+            session.document.nodes[id]
+                ?.props
+                ?.get(TEXT) as? dev.rotalex.lutter.model.expr.PropertyValue.Const
+        )?.value
+            ?.let { (it as? dev.rotalex.lutter.model.value.Value.Str)?.v }
 
     @Test
     fun `copy then paste duplicates the subtree with fresh ids`() {
@@ -36,7 +42,9 @@ class EditorClipboardTest {
         assertEquals("Hello", labelText(session, pasted))
         assertEquals(
             listOf(LEAF, pasted),
-            session.document.nodes[ROOT]?.slots?.get(CHILDREN),
+            session.document.nodes[ROOT]
+                ?.slots
+                ?.get(CHILDREN),
             "the paste lands after the copied node, in its slot",
         )
     }
@@ -56,10 +64,18 @@ class EditorClipboardTest {
         assertNotEquals(LEAF, pasted)
         assertEquals("Hello", labelText(target, pasted))
 
-        assertEquals(listOf(LEAF), source.document.nodes[ROOT]?.slots?.get(CHILDREN))
+        assertEquals(
+            listOf(LEAF),
+            source.document.nodes[ROOT]
+                ?.slots
+                ?.get(CHILDREN),
+        )
         assertEquals(
             listOf(LEAF, pasted).sortedBy { it.value },
-            target.document.nodes[ROOT]?.slots?.get(CHILDREN)?.sortedBy { it.value },
+            target.document.nodes[ROOT]
+                ?.slots
+                ?.get(CHILDREN)
+                ?.sortedBy { it.value },
         )
     }
 
@@ -71,7 +87,12 @@ class EditorClipboardTest {
         session.selectNodes(setOf(LEAF))
         val cut = session.cutSelection(clipboard)
         assertTrue(cut is CommandResult.Ok, "cut landed: $cut")
-        assertEquals(emptyList<NodeId>(), session.document.nodes[ROOT]?.slots?.get(CHILDREN))
+        assertEquals(
+            emptyList<NodeId>(),
+            session.document.nodes[ROOT]
+                ?.slots
+                ?.get(CHILDREN),
+        )
         assertTrue(EditorClipboardPayload.decode(clipboard.readText()) != null, "cut left a payload")
 
         val pasted = session.paste(clipboard)
@@ -93,7 +114,12 @@ class EditorClipboardTest {
             dev.rotalex.lutter.editing.command.EditCodes.EmptySubtree,
             result.reasons.single().code,
         )
-        assertEquals(listOf(LEAF), session.document.nodes[ROOT]?.slots?.get(CHILDREN))
+        assertEquals(
+            listOf(LEAF),
+            session.document.nodes[ROOT]
+                ?.slots
+                ?.get(CHILDREN),
+        )
     }
 
     @Test
@@ -133,15 +159,23 @@ class EditorClipboardTest {
         val session = session()
         val leaf: Node = checkNotNull(session.document.nodes[LEAF])
 
-        val decoded = EditorClipboardPayload.decode(
-            EditorClipboardPayload.encode(dev.rotalex.lutter.editing.template.NodeTemplate(listOf(leaf))),
-        )
+        val decoded =
+            EditorClipboardPayload.decode(
+                EditorClipboardPayload.encode(
+                    dev.rotalex.lutter.editing.template
+                        .NodeTemplate(listOf(leaf)),
+                ),
+            )
         assertEquals(listOf(leaf), decoded?.nodes)
 
         val dangling = leaf.copy(slots = mapOf(SlotName("children") to listOf(NodeId("n_ghost"))))
-        val refused = EditorClipboardPayload.decode(
-            EditorClipboardPayload.encode(dev.rotalex.lutter.editing.template.NodeTemplate(listOf(dangling))),
-        )
+        val refused =
+            EditorClipboardPayload.decode(
+                EditorClipboardPayload.encode(
+                    dev.rotalex.lutter.editing.template
+                        .NodeTemplate(listOf(dangling)),
+                ),
+            )
         assertEquals(null, refused, "rows naming nodes outside the payload do not decode")
     }
 }

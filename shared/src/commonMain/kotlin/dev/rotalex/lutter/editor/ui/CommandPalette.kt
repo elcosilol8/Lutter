@@ -67,15 +67,16 @@ internal fun CommandPalette(
     onDismiss: () -> Unit,
 ) {
     var query: String by remember { mutableStateOf("") }
-    val results: List<EditorCommand> = remember(query, recents) {
-        val matched: List<EditorCommand> = CommandRegistry.search(query)
-        if (query.isBlank()) {
-            val recent: List<EditorCommand> = recents.mapNotNull { id -> CommandRegistry.byId(id) }
-            recent + matched.filterNot { it in recent }
-        } else {
-            matched
+    val results: List<EditorCommand> =
+        remember(query, recents) {
+            val matched: List<EditorCommand> = CommandRegistry.search(query)
+            if (query.isBlank()) {
+                val recent: List<EditorCommand> = recents.mapNotNull { id -> CommandRegistry.byId(id) }
+                recent + matched.filterNot { it in recent }
+            } else {
+                matched
+            }
         }
-    }
     var active: Int by remember(query) { mutableStateOf(0) }
     val field: FocusRequester = remember { FocusRequester() }
 
@@ -111,24 +112,28 @@ internal fun CommandPalette(
                 true
             }
 
-            else -> false
+            else -> {
+                false
+            }
         }
     }
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("command-palette")
-            .background(Color.Black.copy(alpha = 0.55f))
-            .clickable(onClick = onDismiss),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .testTag("command-palette")
+                .background(Color.Black.copy(alpha = 0.55f))
+                .clickable(onClick = onDismiss),
         contentAlignment = Alignment.TopCenter,
     ) {
         Surface(
-            modifier = Modifier
-                .padding(16.dp)
-                .widthIn(max = 560.dp)
-                .fillMaxWidth()
-                .onPreviewKeyEvent { event -> onKey(event) },
+            modifier =
+                Modifier
+                    .padding(16.dp)
+                    .widthIn(max = 560.dp)
+                    .fillMaxWidth()
+                    .onPreviewKeyEvent { event -> onKey(event) },
             shape = RoundedCornerShape(16.dp),
             tonalElevation = 6.dp,
             shadowElevation = 12.dp,
@@ -137,10 +142,11 @@ internal fun CommandPalette(
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(field)
-                        .testTag("command-palette-query"),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .focusRequester(field)
+                            .testTag("command-palette-query"),
                     singleLine = true,
                     placeholder = { Text("Type a command") },
                     shape = RoundedCornerShape(10.dp),
@@ -179,21 +185,22 @@ private fun CommandRow(
 ) {
     val enabled: Boolean = command.enabled(state)
     val reason: String? = if (enabled) null else command.reason(state)
-    val tint: Color = when {
-        active -> MaterialTheme.colorScheme.onPrimaryContainer
-        enabled -> MaterialTheme.colorScheme.onSurface
-        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-    }
+    val tint: Color =
+        when {
+            active -> MaterialTheme.colorScheme.onPrimaryContainer
+            enabled -> MaterialTheme.colorScheme.onSurface
+            else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        }
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("command-palette:${command.id}")
-            .background(
-                color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                shape = RoundedCornerShape(8.dp),
-            )
-            .clickable(enabled = enabled, onClick = onRun)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .testTag("command-palette:${command.id}")
+                .background(
+                    color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    shape = RoundedCornerShape(8.dp),
+                ).clickable(enabled = enabled, onClick = onRun)
+                .padding(horizontal = 8.dp, vertical = 8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -206,11 +213,12 @@ private fun CommandRow(
                 text = command.shortcuts.first().label,
                 style = MaterialTheme.typography.labelMedium,
                 fontFamily = FontFamily.Monospace,
-                color = if (active) {
-                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
+                color =
+                    if (active) {
+                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
             )
         }
         reason?.let { sentence ->

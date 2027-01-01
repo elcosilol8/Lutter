@@ -20,11 +20,16 @@ internal fun workspaceDirectory(): File {
     val home: String = System.getProperty("user.home")
     val os: String = System.getProperty("os.name").orEmpty()
     return when {
-        os.startsWith("Windows", ignoreCase = true) ->
+        os.startsWith("Windows", ignoreCase = true) -> {
             File(System.getenv("APPDATA") ?: "$home\\AppData\\Roaming", "LutterEditor")
-        os.startsWith("Mac", ignoreCase = true) ->
+        }
+
+        os.startsWith("Mac", ignoreCase = true) -> {
             File(home, "Library/Application Support/LutterEditor")
-        else ->
+        }
+
+        else -> {
             File(System.getenv("XDG_DATA_HOME") ?: "$home/.local/share", "lutter-editor")
+        }
     }
 }

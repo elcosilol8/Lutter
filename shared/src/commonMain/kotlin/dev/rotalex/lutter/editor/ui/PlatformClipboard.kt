@@ -28,7 +28,7 @@ internal fun rememberEditorClipboard(): EditorClipboard {
     val manager = LocalClipboardManager.current
     return remember(manager) {
         object : EditorClipboard {
-            override fun writeText(text: String): Unit {
+            override fun writeText(text: String) {
                 manager.setText(AnnotatedString(text))
             }
 

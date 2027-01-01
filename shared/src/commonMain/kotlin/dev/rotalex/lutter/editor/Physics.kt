@@ -29,7 +29,6 @@ import kotlin.math.sqrt
  * holds state to cancel, which is the reason these are functions and not objects.
  */
 internal object Physics {
-
     /** How quickly a fling loses speed, in reciprocal seconds. */
     const val FRICTION = 6f
 
@@ -37,25 +36,29 @@ internal object Physics {
     const val STIFFNESS = 220f
 
     /**
- * How far a fling has travelled [seconds] after release, from an initial [velocity].
- *
- * The integral of `v(t) = v₀e^(−ft)`: the distance grows towards `v₀/f` and never past it, so
- * a hard fling goes further and takes longer to look stopped, and a gentle one stops soon.
- */
-    fun decay(velocity: Float, seconds: Float, friction: Float = FRICTION): Float {
+     * How far a fling has travelled [seconds] after release, from an initial [velocity].
+     *
+     * The integral of `v(t) = v₀e^(−ft)`: the distance grows towards `v₀/f` and never past it, so
+     * a hard fling goes further and takes longer to look stopped, and a gentle one stops soon.
+     */
+    fun decay(
+        velocity: Float,
+        seconds: Float,
+        friction: Float = FRICTION,
+    ): Float {
         if (friction <= 0f) return velocity * seconds
         return velocity / friction * (1f - exp(-friction * seconds))
     }
 
     /**
- * Where a critically damped spring is [seconds] after being released from [from] towards [to]
- * with [velocity].
- *
- * `x(t) = to + (A + Bt)e^(−ωt)` with `ω = √k`, `A = from − to` and `B = v₀ + ωA`. Critical
- * damping is the case where the two roots of the characteristic equation coincide, which is
- * exactly what makes the `Bt` term appear; a stiffer spring settles sooner and never overshoots
- * for a release with no velocity.
- */
+     * Where a critically damped spring is [seconds] after being released from [from] towards [to]
+     * with [velocity].
+     *
+     * `x(t) = to + (A + Bt)e^(−ωt)` with `ω = √k`, `A = from − to` and `B = v₀ + ωA`. Critical
+     * damping is the case where the two roots of the characteristic equation coincide, which is
+     * exactly what makes the `Bt` term appear; a stiffer spring settles sooner and never overshoots
+     * for a release with no velocity.
+     */
     fun spring(
         from: Float,
         to: Float,
@@ -70,27 +73,30 @@ internal object Physics {
     }
 
     /**
- * How long a fling needs to cover all but [remaining] of the distance it will ever cover.
- *
- * `x(t) = (v₀/f)(1 − e^(−ft))`, so the fraction left is `e^(−ft)` and the answer is
- * `ln(1/remaining)/f` — a duration the UI can hand to a frame loop instead of watching for a
- * speed threshold that would depend on the frame rate.
- */
-    fun decayDuration(remaining: Float = 0.01f, friction: Float = FRICTION): Float {
+     * How long a fling needs to cover all but [remaining] of the distance it will ever cover.
+     *
+     * `x(t) = (v₀/f)(1 − e^(−ft))`, so the fraction left is `e^(−ft)` and the answer is
+     * `ln(1/remaining)/f` — a duration the UI can hand to a frame loop instead of watching for a
+     * speed threshold that would depend on the frame rate.
+     */
+    fun decayDuration(
+        remaining: Float = 0.01f,
+        friction: Float = FRICTION,
+    ): Float {
         if (friction <= 0f) return 0f
         return ln(1f / remaining.coerceIn(0.0001f, 1f)) / friction
     }
 
     /**
- * How long a critically damped spring needs to come within [tolerance] of its target.
- *
- * There is no closed form for the crossing, and a thrown release can leave the tolerance,
- * come back and leave again, so this is not a bisection: it walks [limit] in [SAMPLES] steps
- * and reports the first sample after the last one still outside. The answer is therefore an
- * upper bound with a resolution of `limit / SAMPLES`, which at the defaults is under a frame —
- * what a frame loop needs, without a formula that would only be right for a release with no
- * velocity.
- */
+     * How long a critically damped spring needs to come within [tolerance] of its target.
+     *
+     * There is no closed form for the crossing, and a thrown release can leave the tolerance,
+     * come back and leave again, so this is not a bisection: it walks [limit] in [SAMPLES] steps
+     * and reports the first sample after the last one still outside. The answer is therefore an
+     * upper bound with a resolution of `limit / SAMPLES`, which at the defaults is under a frame —
+     * what a frame loop needs, without a formula that would only be right for a release with no
+     * velocity.
+     */
     fun springDuration(
         from: Float,
         to: Float,

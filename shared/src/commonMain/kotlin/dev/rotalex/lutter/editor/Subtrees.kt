@@ -15,8 +15,12 @@ import dev.rotalex.lutter.model.ids.NodeId
  * selected node's subtree is not a second thing to remove, and asking the planner to remove it
  * would refuse the second command against a document where it no longer exists.
  */
-internal fun subtreeOf(document: UiDocument, id: NodeId): Set<NodeId> {
+internal fun subtreeOf(
+    document: UiDocument,
+    id: NodeId,
+): Set<NodeId> {
     val seen: MutableSet<NodeId> = mutableSetOf()
+
     fun walk(current: NodeId) {
         if (!seen.add(current)) return
         val node = document.nodes[current] ?: return
@@ -33,6 +37,10 @@ internal fun subtreeOf(document: UiDocument, id: NodeId): Set<NodeId> {
  * a second removal for a node the first one already deleted. Filtering to the roots keeps the
  * commands independent of each other, which is what lets them share one transaction.
  */
-internal fun rootsOf(document: UiDocument, ids: Set<NodeId>): List<NodeId> = ids.filter { id ->
-    ids.none { other -> other != id && id in subtreeOf(document, other) }
-}
+internal fun rootsOf(
+    document: UiDocument,
+    ids: Set<NodeId>,
+): List<NodeId> =
+    ids.filter { id ->
+        ids.none { other -> other != id && id in subtreeOf(document, other) }
+    }

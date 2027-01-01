@@ -64,12 +64,12 @@ internal fun CommitField(
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { commit() }),
-            modifier = modifier
-                .onFocusChanged {
-                    focus.value = it.isFocused
-                    if (!it.isFocused) commit()
-                }
-                .testTag(tag),
+            modifier =
+                modifier
+                    .onFocusChanged {
+                        focus.value = it.isFocused
+                        if (!it.isFocused) commit()
+                    }.testTag(tag),
         )
     }
 }

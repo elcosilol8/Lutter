@@ -8,6 +8,8 @@ import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.ResourceKind
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
+import dev.rotalex.lutter.model.ids.ActionId
+import dev.rotalex.lutter.model.ids.BranchName
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.ModifierType
 import dev.rotalex.lutter.model.ids.NodeId
@@ -18,8 +20,6 @@ import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.Schema
 import dev.rotalex.lutter.schema.SchemaView
-import dev.rotalex.lutter.model.ids.ActionId
-import dev.rotalex.lutter.model.ids.BranchName
 import dev.rotalex.lutter.schema.action.ActionEmit
 import dev.rotalex.lutter.schema.action.ActionMetadata
 import dev.rotalex.lutter.schema.action.ActionSpec
@@ -78,9 +78,10 @@ internal fun editorDocument(
     rootType: ComponentType = PANEL,
     leaf: Node = Node(id = LEAF, type = LABEL, props = mapOf(TEXT to HELLO)),
 ): UiDocument {
-    val table: NodeTable = NodeTable.EMPTY
-        .with(Node(id = ROOT, type = rootType, slots = mapOf(CHILDREN to listOf(LEAF))))
-        .with(leaf)
+    val table: NodeTable =
+        NodeTable.EMPTY
+            .with(Node(id = ROOT, type = rootType, slots = mapOf(CHILDREN to listOf(LEAF))))
+            .with(leaf)
     return UiDocument(
         meta = DocumentMeta("EditorFixture"),
         app = AppSpec("com.example.editor", HOME),
@@ -138,10 +139,11 @@ internal fun editorSchema(
                     id = ActionId("flow.if"),
                     metadata = ActionMetadata("If"),
                     params = listOf(prop<Nothing>("cond", TypeRef.Bool, required = true)),
-                    branches = listOf(
-                        BranchSpec(BranchName("then"), required = true),
-                        BranchSpec(BranchName("else")),
-                    ),
+                    branches =
+                        listOf(
+                            BranchSpec(BranchName("then"), required = true),
+                            BranchSpec(BranchName("else")),
+                        ),
                     emit = ActionEmit.Intrinsic,
                 ),
             )
@@ -152,10 +154,11 @@ internal fun editorSchema(
                 ModifierSpec(
                     type = PADDING,
                     metadata = ModifierMetadata("Padding"),
-                    params = listOf(
-                        prop<Float>(ALL.value, TypeRef.Dp),
-                        prop<Float>(HORIZONTAL.value, TypeRef.Dp),
-                    ),
+                    params =
+                        listOf(
+                            prop<Float>(ALL.value, TypeRef.Dp),
+                            prop<Float>(HORIZONTAL.value, TypeRef.Dp),
+                        ),
                     emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "padding")),
                 ),
             )
@@ -174,7 +177,10 @@ internal class MapStorage : dev.rotalex.lutter.serialization.storage.DocumentSto
     override suspend fun read(location: String): ByteArray =
         files[location] ?: throw IllegalStateException("no document at '$location'")
 
-    override suspend fun write(location: String, bytes: ByteArray) {
+    override suspend fun write(
+        location: String,
+        bytes: ByteArray,
+    ) {
         files[location] = bytes
     }
 

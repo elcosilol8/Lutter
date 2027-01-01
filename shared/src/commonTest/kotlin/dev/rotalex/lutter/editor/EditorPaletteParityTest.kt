@@ -18,7 +18,6 @@ import kotlin.test.assertTrue
  * this test noticing.
  */
 class EditorPaletteParityTest {
-
     @Test
     fun `every offered target accepts the insert`() {
         val offered: List<DropTarget> = session().dropTargets(LABEL)

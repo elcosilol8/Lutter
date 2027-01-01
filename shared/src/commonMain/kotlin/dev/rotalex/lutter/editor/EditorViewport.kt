@@ -8,7 +8,10 @@ package dev.rotalex.lutter.editor
  * arithmetic lives here instead of inside a modifier where it could only be tested through a
  * window.
  */
-internal data class ViewPoint(val x: Float, val y: Float)
+internal data class ViewPoint(
+    val x: Float,
+    val y: Float,
+)
 
 /**
  * Where the canvas is looking: a zoom and a pan.
@@ -31,7 +34,6 @@ internal data class EditorViewport(
     val translationX: Float = 0f,
     val translationY: Float = 0f,
 ) {
-
     init {
         require(scale in MIN_SCALE..MAX_SCALE) { "scale $scale is outside $MIN_SCALE..$MAX_SCALE" }
     }
@@ -45,25 +47,33 @@ internal data class EditorViewport(
         ViewPoint((point.x - translationX) / scale, (point.y - translationY) / scale)
 
     /** The same zoom, moved by a drag delta in screen units. */
-    fun panned(byX: Float, byY: Float): EditorViewport =
-        copy(translationX = translationX + byX, translationY = translationY + byY)
+    fun panned(
+        byX: Float,
+        byY: Float,
+    ): EditorViewport = copy(translationX = translationX + byX, translationY = translationY + byY)
 
     /**
- * A new zoom that keeps the canvas point under [anchor] under it.
- *
- * Clamped rather than refused: a wheel at either limit keeps the view where it is, because
- * zooming past a limit and back would otherwise move the document for no reason.
- */
-    fun zoomedAt(anchor: ViewPoint, factor: Float): EditorViewport = scaledTo(anchor, scale * factor)
+     * A new zoom that keeps the canvas point under [anchor] under it.
+     *
+     * Clamped rather than refused: a wheel at either limit keeps the view where it is, because
+     * zooming past a limit and back would otherwise move the document for no reason.
+     */
+    fun zoomedAt(
+        anchor: ViewPoint,
+        factor: Float,
+    ): EditorViewport = scaledTo(anchor, scale * factor)
 
     /**
- * The viewport at [scale], keeping the canvas point under [anchor] under it.
- *
- * This is the step a spring animates: each frame asks for the zoom the spring has reached and
- * keeps the pointer's canvas point fixed, so a chained sequence of these lands exactly where
- * one jump to the final scale would, and the anchor never drifts during the settle.
- */
-    fun scaledTo(anchor: ViewPoint, scale: Float): EditorViewport {
+     * The viewport at [scale], keeping the canvas point under [anchor] under it.
+     *
+     * This is the step a spring animates: each frame asks for the zoom the spring has reached and
+     * keeps the pointer's canvas point fixed, so a chained sequence of these lands exactly where
+     * one jump to the final scale would, and the anchor never drifts during the settle.
+     */
+    fun scaledTo(
+        anchor: ViewPoint,
+        scale: Float,
+    ): EditorViewport {
         val target = scale.coerceIn(MIN_SCALE, MAX_SCALE)
         if (target == this.scale) return this
         val fixed = screenToCanvas(anchor)

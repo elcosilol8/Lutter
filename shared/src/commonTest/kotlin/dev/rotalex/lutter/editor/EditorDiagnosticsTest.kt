@@ -15,7 +15,6 @@ import kotlin.test.assertTrue
  * and the findings a panel may show are this session's own.
  */
 class EditorDiagnosticsTest {
-
     private fun diagnostic(location: DiagnosticLocation): Diagnostic =
         Diagnostic(Severity.Warning, DiagnosticCode("test.finding"), location, "something is off")
 
@@ -56,28 +55,33 @@ class EditorDiagnosticsTest {
     fun `only this session's findings reach the panel`() {
         val finding = diagnostic(DiagnosticLocation(nodeId = LEAF))
         val document = editorDocument()
-        val resolved = checkNotNull(
-            dev.rotalex.lutter.analysis.Analyzer(
-                editorSchema(),
-            ).analyze(document).resolved,
-        )
+        val resolved =
+            checkNotNull(
+                dev.rotalex.lutter.analysis
+                    .Analyzer(
+                        editorSchema(),
+                    ).analyze(document)
+                    .resolved,
+            )
 
-        val sessionRendered = PreviewState.Rendered(
-            document = document,
-            resolved = resolved,
-            origin = PreviewOrigin.Session,
-            diagnostics = listOf(finding),
-        )
+        val sessionRendered =
+            PreviewState.Rendered(
+                document = document,
+                resolved = resolved,
+                origin = PreviewOrigin.Session,
+                diagnostics = listOf(finding),
+            )
         assertEquals(listOf(finding), sessionRendered.findings())
 
         val externalRendered = sessionRendered.copy(origin = PreviewOrigin.External)
         assertEquals(emptyList(), externalRendered.findings(), "watched-file findings are not this document's")
 
-        val refused = PreviewState.Refused(
-            origin = PreviewOrigin.Session,
-            diagnostics = listOf(finding),
-            lastRendered = null,
-        )
+        val refused =
+            PreviewState.Refused(
+                origin = PreviewOrigin.Session,
+                diagnostics = listOf(finding),
+                lastRendered = null,
+            )
         assertEquals(listOf(finding), refused.findings())
     }
 }

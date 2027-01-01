@@ -8,8 +8,8 @@ import dev.rotalex.lutter.model.doc.Node
 import dev.rotalex.lutter.model.doc.NodeTable
 import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.UiDocument
-import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.expr.PropertyValue
+import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.PageId
 import dev.rotalex.lutter.model.ids.PropertyKey
@@ -46,7 +46,6 @@ import kotlin.test.assertTrue
  * instead of the first.
  */
 class PaletteGenerationTest {
-
     private val schema: Schema<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> =
         BuiltinEngine.schema()
 
@@ -90,7 +89,6 @@ class PaletteGenerationTest {
 
     @Test
     fun `the starter document itself generates`() {
-
         val analyzed = Analyzer(schema).analyze(starter())
         val resolved = assertNotNull(analyzed.resolved, "the starter must analyze: ${analyzed.diagnostics}")
 
@@ -101,12 +99,12 @@ class PaletteGenerationTest {
     }
 
     /**
- * The bundled document in code: a column holding a heading and a button with a label.
- *
- * `core.Column` with `spacing` rather than a bare column, because the spacing path is the one
- * property-emission shape a document reaches without editing anything, and a generator that
- * cannot write `spacing` would fail on the very first document every author sees.
- */
+     * The bundled document in code: a column holding a heading and a button with a label.
+     *
+     * `core.Column` with `spacing` rather than a bare column, because the spacing path is the one
+     * property-emission shape a document reaches without editing anything, and a generator that
+     * cannot write `spacing` would fail on the very first document every author sees.
+     */
     private fun starter(): UiDocument {
         val children = SlotName("children")
         val content = SlotName("content")
@@ -115,23 +113,22 @@ class PaletteGenerationTest {
             app = AppSpec(PACKAGE, HOME),
             pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "home", root = ROOT)),
             components = emptyMap(),
-            nodes = NodeTable.EMPTY
-                .with(
-                    Node(
-                        id = ROOT,
-                        type = ComponentType("core.Column"),
-                        slots = mapOf(children to listOf(TITLE, BUTTON)),
-                    ),
-                )
-                .with(Node(id = TITLE, type = ComponentType("m3.Text"), props = mapOf(TEXT to HELLO)))
-                .with(
-                    Node(
-                        id = BUTTON,
-                        type = ComponentType("m3.Button"),
-                        slots = mapOf(content to listOf(LABEL)),
-                    ),
-                )
-                .with(Node(id = LABEL, type = ComponentType("m3.Text"), props = mapOf(TEXT to CONTINUE))),
+            nodes =
+                NodeTable.EMPTY
+                    .with(
+                        Node(
+                            id = ROOT,
+                            type = ComponentType("core.Column"),
+                            slots = mapOf(children to listOf(TITLE, BUTTON)),
+                        ),
+                    ).with(Node(id = TITLE, type = ComponentType("m3.Text"), props = mapOf(TEXT to HELLO)))
+                    .with(
+                        Node(
+                            id = BUTTON,
+                            type = ComponentType("m3.Button"),
+                            slots = mapOf(content to listOf(LABEL)),
+                        ),
+                    ).with(Node(id = LABEL, type = ComponentType("m3.Text"), props = mapOf(TEXT to CONTINUE))),
         )
     }
 

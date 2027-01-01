@@ -14,7 +14,6 @@ import kotlin.test.assertTrue
  * business, and what the stack holds afterwards is this file's.
  */
 class EditorRoutesTest {
-
     private fun stack(vararg routes: NavKey): MutableList<NavKey> = routes.toMutableList()
 
     @Test

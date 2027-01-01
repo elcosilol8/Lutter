@@ -2,10 +2,6 @@ package dev.rotalex.lutter.editor.settings
 
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.preferencesOf
-import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -15,6 +11,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * The settings file, and the mapping from its keys to the editor's own values.
@@ -25,7 +25,6 @@ import kotlinx.coroutines.withTimeout
  * the only claim the store actually makes.
  */
 class PreferencesSettingsStoreTest {
-
     @Test
     fun `a file with no keys is the editor's defaults`() {
         assertEquals(EditorSettings.Default, emptyPreferences().toSettings())
@@ -33,11 +32,12 @@ class PreferencesSettingsStoreTest {
 
     @Test
     fun `every stored key is read back`() {
-        val preferences = preferencesOf(
-            PreferencesSettingsStoreKeys.THEME to "Dark",
-            PreferencesSettingsStoreKeys.CODE_SCALE to 1.2f,
-            PreferencesSettingsStoreKeys.AUTOSAVE to false,
-        )
+        val preferences =
+            preferencesOf(
+                PreferencesSettingsStoreKeys.THEME to "Dark",
+                PreferencesSettingsStoreKeys.CODE_SCALE to 1.2f,
+                PreferencesSettingsStoreKeys.AUTOSAVE to false,
+            )
 
         val settings = preferences.toSettings()
 
@@ -47,34 +47,37 @@ class PreferencesSettingsStoreTest {
     }
 
     @Test
-    fun `the mcp token survives the mapping and a restart`() = runBlocking<Unit> {
-        val preferences = preferencesOf(PreferencesSettingsStoreKeys.MCP_TOKEN to "saved-token")
-        assertEquals("saved-token", preferences.toSettings().mcpToken)
+    fun `the mcp token survives the mapping and a restart`() =
+        runBlocking<Unit> {
+            val preferences = preferencesOf(PreferencesSettingsStoreKeys.MCP_TOKEN to "saved-token")
+            assertEquals("saved-token", preferences.toSettings().mcpToken)
 
-        val file: File = File.createTempFile("lutter-token", ".preferences_pb").apply { delete() }
-        file.parentFile?.mkdirs()
+            val file: File = File.createTempFile("lutter-token", ".preferences_pb").apply { delete() }
+            file.parentFile?.mkdirs()
 
-        val firstScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        PreferencesSettingsStore(file.path, firstScope).update { it.copy(mcpToken = "saved-token") }
-        firstScope.coroutineContext.job.cancelAndJoin()
+            val firstScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+            PreferencesSettingsStore(file.path, firstScope).update { it.copy(mcpToken = "saved-token") }
+            firstScope.coroutineContext.job.cancelAndJoin()
 
-        val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        val reopened = PreferencesSettingsStore(file.path, secondScope)
-        val stored = withTimeout(10_000) {
-            reopened.settings.first { it.mcpToken == "saved-token" }
+            val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+            val reopened = PreferencesSettingsStore(file.path, secondScope)
+            val stored =
+                withTimeout(10_000) {
+                    reopened.settings.first { it.mcpToken == "saved-token" }
+                }
+            secondScope.coroutineContext.job.cancelAndJoin()
+
+            assertEquals("saved-token", stored.mcpToken)
+            file.delete()
         }
-        secondScope.coroutineContext.job.cancelAndJoin()
-
-        assertEquals("saved-token", stored.mcpToken)
-        file.delete()
-    }
 
     @Test
     fun `a theme this build does not know falls back without losing the rest`() {
-        val preferences = preferencesOf(
-            PreferencesSettingsStoreKeys.THEME to "Solarized",
-            PreferencesSettingsStoreKeys.CODE_SCALE to 1.3f,
-        )
+        val preferences =
+            preferencesOf(
+                PreferencesSettingsStoreKeys.THEME to "Solarized",
+                PreferencesSettingsStoreKeys.CODE_SCALE to 1.3f,
+            )
 
         val settings = preferences.toSettings()
 
@@ -90,36 +93,37 @@ class PreferencesSettingsStoreTest {
     }
 
     /**
- * The restart: a second store over the same file reads what the first one wrote.
- *
- * The first store's scope is cancelled and joined before the second is created, because
- * DataStore permits one instance per file per process and releases the file when the scope
- * that owns it completes. That is the same order a process restart gets from the operating
- * system, made explicit.
- */
+     * The restart: a second store over the same file reads what the first one wrote.
+     *
+     * The first store's scope is cancelled and joined before the second is created, because
+     * DataStore permits one instance per file per process and releases the file when the scope
+     * that owns it completes. That is the same order a process restart gets from the operating
+     * system, made explicit.
+     */
     @Test
+    fun `the settings survive a restart`() =
+        runBlocking<Unit> {
+            val file: File = File.createTempFile("lutter-settings", ".preferences_pb").apply { delete() }
+            file.parentFile?.mkdirs()
 
-    fun `the settings survive a restart`() = runBlocking<Unit> {
-        val file: File = File.createTempFile("lutter-settings", ".preferences_pb").apply { delete() }
-        file.parentFile?.mkdirs()
+            val firstScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+            PreferencesSettingsStore(file.path, firstScope).update {
+                it.copy(theme = ThemeChoice.Dark, codeTextScale = 1.2f, autosave = false)
+            }
+            firstScope.coroutineContext.job.cancelAndJoin()
 
-        val firstScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        PreferencesSettingsStore(file.path, firstScope).update {
-            it.copy(theme = ThemeChoice.Dark, codeTextScale = 1.2f, autosave = false)
+            assertTrue(file.isFile, "the write reported success and left no file behind")
+
+            val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+            val reopened = PreferencesSettingsStore(file.path, secondScope)
+            val stored =
+                withTimeout(10_000) {
+                    reopened.settings.first { it.theme == ThemeChoice.Dark }
+                }
+            secondScope.coroutineContext.job.cancelAndJoin()
+
+            assertEquals(1.2f, stored.codeTextScale)
+            assertEquals(false, stored.autosave)
+            file.delete()
         }
-        firstScope.coroutineContext.job.cancelAndJoin()
-
-        assertTrue(file.isFile, "the write reported success and left no file behind")
-
-        val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        val reopened = PreferencesSettingsStore(file.path, secondScope)
-        val stored = withTimeout(10_000) {
-            reopened.settings.first { it.theme == ThemeChoice.Dark }
-        }
-        secondScope.coroutineContext.job.cancelAndJoin()
-
-        assertEquals(1.2f, stored.codeTextScale)
-        assertEquals(false, stored.autosave)
-        file.delete()
-    }
 }

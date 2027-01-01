@@ -16,20 +16,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.model.doc.UiDocument
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.combine
+import kotlin.coroutines.cancellation.CancellationException
 
 /** What the editor last did with the document, which is a thing the person editing has to know. */
 public sealed interface SaveState {
-
     /** Nothing has been written yet in this session's life; only true for the first frame. */
     public data object Idle : SaveState
 
     /** The document on disk is the document on screen, as of [at]. */
-    public data class Saved(public val at: String) : SaveState
+    public data class Saved(
+        public val at: String,
+    ) : SaveState
 
     /** The document on screen is **not** on disk, and [reason] is why. */
-    public data class Failed(public val at: String, public val reason: String) : SaveState
+    public data class Failed(
+        public val at: String,
+        public val reason: String,
+    ) : SaveState
 }
 
 /**
@@ -63,29 +67,33 @@ public class WorkspaceSaver(
     private val workspace: EditorWorkspace,
     private val now: () -> String,
 ) {
-
     public var state: SaveState by mutableStateOf(SaveState.Idle)
         private set
 
     /** Writes [document] and where [selection] points, then reports how that went. */
-    public suspend fun save(document: UiDocument, selection: EditorSelection): Unit {
-        state = try {
-            workspace.save(
-                document = document,
-                record = EditorSessionRecord(
-                    documentLocation = workspace.documentLocation,
-                    selection = selection.toRecord(),
-                ),
-            )
-            SaveState.Saved(at = now())
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (failure: Exception) {
-            SaveState.Failed(
-                at = now(),
-                reason = failure.message ?: (failure::class.simpleName ?: "unknown failure"),
-            )
-        }
+    public suspend fun save(
+        document: UiDocument,
+        selection: EditorSelection,
+    ) {
+        state =
+            try {
+                workspace.save(
+                    document = document,
+                    record =
+                        EditorSessionRecord(
+                            documentLocation = workspace.documentLocation,
+                            selection = selection.toRecord(),
+                        ),
+                )
+                SaveState.Saved(at = now())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                SaveState.Failed(
+                    at = now(),
+                    reason = failure.message ?: (failure::class.simpleName ?: "unknown failure"),
+                )
+            }
     }
 }
 
@@ -97,7 +105,10 @@ public class WorkspaceSaver(
  * would save the document without the cursor.
  */
 @Composable
-public fun Autosave(session: EditorSession, saver: WorkspaceSaver) {
+public fun Autosave(
+    session: EditorSession,
+    saver: WorkspaceSaver,
+) {
     LaunchedEffect(session, saver) {
         combine(session.controller.state, session.selection) { controllerState, selection ->
             controllerState.document to selection
@@ -124,13 +135,18 @@ internal fun documentLabel(location: String): String {
  * Three states and three sentences: the file name is the only part of the location shown, and a
  * failure says why, because "not saved" without a reason sends the reader to the wrong place.
  */
-internal fun saveStatusText(location: String, state: SaveState, notice: String?): String {
+internal fun saveStatusText(
+    location: String,
+    state: SaveState,
+    notice: String?,
+): String {
     val label: String = documentLabel(location)
-    val text: String = when (state) {
-        SaveState.Idle -> "Not saved yet · $label"
-        is SaveState.Saved -> "Saved ${state.at} · $label"
-        is SaveState.Failed -> "NOT SAVED ${state.at}: ${state.reason}"
-    }
+    val text: String =
+        when (state) {
+            SaveState.Idle -> "Not saved yet · $label"
+            is SaveState.Saved -> "Saved ${state.at} · $label"
+            is SaveState.Failed -> "NOT SAVED ${state.at}: ${state.reason}"
+        }
     return notice?.let { "$it  ·  $text" } ?: text
 }
 
@@ -143,17 +159,22 @@ internal fun saveStatusText(location: String, state: SaveState, notice: String?)
  * colour is a line somebody will misread.
  */
 @Composable
-public fun SaveStatusBar(location: String, state: SaveState, notice: String?) {
+public fun SaveStatusBar(
+    location: String,
+    state: SaveState,
+    notice: String?,
+) {
     val theme = MaterialTheme.colorScheme
     val failed: Boolean = state is SaveState.Failed
     val text: String = saveStatusText(location, state, notice)
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(if (failed) theme.errorContainer else theme.surfaceVariant)
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-            .testTag("save-status"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(if (failed) theme.errorContainer else theme.surfaceVariant)
+                .padding(horizontal = 12.dp, vertical = 6.dp)
+                .testTag("save-status"),
     ) {
         Text(
             text = text,

@@ -11,7 +11,6 @@ import kotlin.test.assertTrue
  * is about a delta the canvas would convert to dp and commit.
  */
 class AlignmentTest {
-
     @Test
     fun `aligning to the start moves every node to the leftmost edge`() {
         val deltas = Aligner.deltas(listOf(A, B, C), boxes(), AlignAxis.Horizontal, AlignEdge.Start)
@@ -63,7 +62,6 @@ class AlignmentTest {
 
     @Test
     fun `distributing leaves equal gaps and the outer nodes where they are`() {
-
         val deltas = Aligner.spread(listOf(A, B, C), boxes(), SpreadAxis.Horizontal)
 
         assertTrue(A !in deltas, "the first node keeps its place")
@@ -85,11 +83,12 @@ class AlignmentTest {
         assertTrue(Aligner.spread(listOf(A, B), boxes(), SpreadAxis.Horizontal).isEmpty())
     }
 
-    private fun boxes(): Map<NodeId, CanvasBox> = mapOf(
-        A to CanvasBox(10f, 0f, 50f, 40f),
-        B to CanvasBox(100f, 20f, 140f, 60f),
-        C to CanvasBox(300f, 60f, 320f, 100f),
-    )
+    private fun boxes(): Map<NodeId, CanvasBox> =
+        mapOf(
+            A to CanvasBox(10f, 0f, 50f, 40f),
+            B to CanvasBox(100f, 20f, 140f, 60f),
+            C to CanvasBox(300f, 60f, 320f, 100f),
+        )
 
     private companion object {
         val A: NodeId = NodeId("n_a")

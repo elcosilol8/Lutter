@@ -10,26 +10,26 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
 import dev.rotalex.lutter.editor.settings.EditorSettings
 import dev.rotalex.lutter.editor.settings.ThemeChoice
 import dev.rotalex.lutter.editor.ui.theme.LutterSpacing
@@ -54,18 +54,18 @@ public fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = LutterSpacing.lg, vertical = LutterSpacing.md)
-            .testTag("settings"),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = LutterSpacing.lg, vertical = LutterSpacing.md)
+                .testTag("settings"),
         verticalArrangement = Arrangement.spacedBy(LutterSpacing.xs),
     ) {
         SectionTitle("Appearance")
         ThemeChoice.entries.forEach { choice ->
             SettingChoice(
                 label = choice.label,
-
                 detail = choice.detail,
                 selected = settings.theme == choice,
                 tag = "settings:theme:${choice.name}",
@@ -85,13 +85,13 @@ public fun SettingsScreen(
             value = settings.codeTextScale,
             onValueChange = { scale -> onChange(settings.copy(codeTextScale = scale)) },
             valueRange = EditorSettings.CODE_SCALE_RANGE,
-
             steps = 5,
             modifier = Modifier.fillMaxWidth().padding(horizontal = LutterSpacing.xs).testTag("settings:code-scale"),
         )
         Text(
-            text = "The generated Kotlin is long by nature; this is the size that makes it " +
-                "readable on the screen you have.",
+            text =
+                "The generated Kotlin is long by nature; this is the size that makes it " +
+                    "readable on the screen you have.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = LutterSpacing.xs),
@@ -102,11 +102,12 @@ public fun SettingsScreen(
         SectionTitle("Saving")
         SettingToggle(
             label = "Autosave",
-            detail = if (settings.autosave) {
-                "Every change is written as you make it."
-            } else {
-                "Nothing is written until you press Save, which the frame shows while this is off."
-            },
+            detail =
+                if (settings.autosave) {
+                    "Every change is written as you make it."
+                } else {
+                    "Nothing is written until you press Save, which the frame shows while this is off."
+                },
             checked = settings.autosave,
             tag = "settings:autosave",
             onToggle = { on -> onChange(settings.copy(autosave = on)) },
@@ -117,11 +118,12 @@ public fun SettingsScreen(
         SectionTitle("Agent access")
         SettingToggle(
             label = "MCP over HTTP",
-            detail = if (settings.mcpHttp) {
-                "This editor answers MCP requests on the local network port. Requests need the token below."
-            } else {
-                "No agent surface is listening. Turn on to serve the document tools over HTTP."
-            },
+            detail =
+                if (settings.mcpHttp) {
+                    "This editor answers MCP requests on the local network port. Requests need the token below."
+                } else {
+                    "No agent surface is listening. Turn on to serve the document tools over HTTP."
+                },
             checked = settings.mcpHttp,
             tag = "settings:mcp-http",
             onToggle = { on -> onChange(settings.copy(mcpHttp = on)) },
@@ -162,11 +164,12 @@ private fun SettingChoice(
     onSelect: () -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-            .padding(vertical = LutterSpacing.xs)
-            .testTag(tag),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+                .padding(vertical = LutterSpacing.xs)
+                .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(LutterSpacing.sm),
     ) {
@@ -185,11 +188,12 @@ private fun SettingToggle(
     onToggle: (Boolean) -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onToggle)
-            .padding(vertical = LutterSpacing.xs)
-            .testTag(tag),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onToggle)
+                .padding(vertical = LutterSpacing.xs)
+                .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(LutterSpacing.sm),
     ) {
@@ -201,7 +205,11 @@ private fun SettingToggle(
 
 /** A row's two lines: the name of the setting and what it does. */
 @Composable
-private fun LabelAndDetail(label: String, detail: String, modifier: Modifier = Modifier) {
+private fun LabelAndDetail(
+    label: String,
+    detail: String,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier) {
         Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
@@ -214,18 +222,20 @@ private fun LabelAndDetail(label: String, detail: String, modifier: Modifier = M
 
 /** What the theme choices are called, and the one line each needs. */
 private val ThemeChoice.label: String
-    get() = when (this) {
-        ThemeChoice.System -> "System"
-        ThemeChoice.Light -> "Light"
-        ThemeChoice.Dark -> "Dark"
-    }
+    get() =
+        when (this) {
+            ThemeChoice.System -> "System"
+            ThemeChoice.Light -> "Light"
+            ThemeChoice.Dark -> "Dark"
+        }
 
 private val ThemeChoice.detail: String
-    get() = when (this) {
-        ThemeChoice.System -> "Follows the device setting."
-        ThemeChoice.Light -> "Always light, whatever the device does."
-        ThemeChoice.Dark -> "Always dark, whatever the device does."
-    }
+    get() =
+        when (this) {
+            ThemeChoice.System -> "Follows the device setting."
+            ThemeChoice.Light -> "Always light, whatever the device does."
+            ThemeChoice.Dark -> "Always dark, whatever the device does."
+        }
 
 /**
  * `×1.0`, `×1.2`: one decimal, because two would print the slider's own floating point noise and
@@ -236,11 +246,13 @@ internal fun codeScaleLabel(scale: Float): String {
     return "×${tenths / 10}.${tenths % 10}"
 }
 
-
 /** The MCP bearer token: shown so it can be copied, regenerated only behind a confirmation. */
 @Suppress("DEPRECATION")
 @Composable
-private fun McpTokenSection(token: String, onGenerate: () -> Unit) {
+private fun McpTokenSection(
+    token: String,
+    onGenerate: () -> Unit,
+) {
     val clipboard = LocalClipboardManager.current
     var confirmRegenerate: Boolean by remember { mutableStateOf(false) }
 

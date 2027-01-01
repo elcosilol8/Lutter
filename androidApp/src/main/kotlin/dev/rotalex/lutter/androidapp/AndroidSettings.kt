@@ -15,7 +15,6 @@ import java.io.File
  * permission, no shared location, removed with the app.
  */
 internal object AndroidSettings {
-
     @Volatile
     private var created: PreferencesSettingsStore? = null
 

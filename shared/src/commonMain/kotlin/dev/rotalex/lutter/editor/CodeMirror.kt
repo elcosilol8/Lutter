@@ -30,20 +30,17 @@ import dev.rotalex.lutter.model.ids.NodeId
 internal data class CodeMirror(
     /** The generated file these lines are, as the generator named it: `screens/HomeScreen.kt`. */
     val path: String,
-
     /** The file's lines, in order, without the trailing empty line a final newline would add. */
     val lines: List<String>,
-
     /** The lines the selected node occupies, or null when nothing is selected or nothing traced. */
     val highlight: IntRange?,
 ) {
-
     /**
- * Where the pane anchors: the line it scrolls to the top.
- *
- * Two lines above the range when the file has them, so the call is read in context — a
- * highlighted line pinned to the very top edge reads as if the function began there.
- */
+     * Where the pane anchors: the line it scrolls to the top.
+     *
+     * Two lines above the range when the file has them, so the call is read in context — a
+     * highlighted line pinned to the very top edge reads as if the function began there.
+     */
     val anchor: Int get() = maxOf(0, (highlight?.first ?: 0) - CONTEXT_LINES)
 
     private companion object {
@@ -67,11 +64,15 @@ internal data class CodeMirror(
  * 3. **Null only when nothing was generated.** A refused document has no files, which is a fact the
  * pane says in words rather than an empty list it draws as a blank.
  */
-internal fun codeMirror(traces: List<TracedFile>, selected: NodeId?): CodeMirror? {
+internal fun codeMirror(
+    traces: List<TracedFile>,
+    selected: NodeId?,
+): CodeMirror? {
     if (traces.isEmpty()) return null
-    val chosen: TracedFile = selected
-        ?.let { node -> traces.firstOrNull { it.spanOf(node) != null } }
-        ?: traces.first()
+    val chosen: TracedFile =
+        selected
+            ?.let { node -> traces.firstOrNull { it.spanOf(node) != null } }
+            ?: traces.first()
     val span: EmitSpan? = selected?.let { chosen.spanOf(it) }
     return CodeMirror(
         path = chosen.path,
@@ -84,7 +85,10 @@ internal fun codeMirror(traces: List<TracedFile>, selected: NodeId?): CodeMirror
 private fun linesOf(text: String): List<String> = text.removeSuffix("\n").split("\n")
 
 /** The zero-based, inclusive lines [span] covers — a call that wraps covers more than one. */
-private fun lineRange(text: String, span: EmitSpan): IntRange {
+private fun lineRange(
+    text: String,
+    span: EmitSpan,
+): IntRange {
     val first: Int = lineIndexOf(text, span.start)
 
     val last: Int = lineIndexOf(text, (span.end - 1).coerceAtLeast(span.start))
@@ -92,7 +96,10 @@ private fun lineRange(text: String, span: EmitSpan): IntRange {
 }
 
 /** The zero-based line [offset] falls on. */
-private fun lineIndexOf(text: String, offset: Int): Int {
+private fun lineIndexOf(
+    text: String,
+    offset: Int,
+): Int {
     var line: Int = 0
     for (index in 0 until minOf(offset, text.length)) {
         if (text[index] == '\n') line++

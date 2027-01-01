@@ -15,7 +15,6 @@ import kotlin.test.assertTrue
  * states is what tore a focused field and a dialog's state down mid-animation.
  */
 class SheetDismissalTest {
-
     @Test
     fun a_finished_hide_leaves_the_sheet_off_screen() {
         assertTrue(removesHostAfter(cause = null, visible = false))

@@ -22,7 +22,6 @@ internal enum class Direction { Left, Right, Up, Down }
  * caller hands to `EditorSession.moveBy` without a second sign to get wrong.
  */
 internal object Keyboard {
-
     /** One arrow press, in dp. */
     const val STEP_DP: Float = 1f
 
@@ -30,7 +29,10 @@ internal object Keyboard {
     const val COARSE_STEP_DP: Float = 8f
 
     /** The dp delta for [direction], coarse or fine. */
-    fun delta(direction: Direction, coarse: Boolean = false): Pair<Float, Float> {
+    fun delta(
+        direction: Direction,
+        coarse: Boolean = false,
+    ): Pair<Float, Float> {
         val step: Float = if (coarse) COARSE_STEP_DP else STEP_DP
         return when (direction) {
             Direction.Left -> -step to 0f

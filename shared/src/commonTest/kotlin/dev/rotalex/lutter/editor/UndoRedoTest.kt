@@ -16,7 +16,6 @@ import kotlin.test.assertTrue
  * nothing to do, and the step that brings a deleted subtree back.
  */
 class UndoRedoTest {
-
     @Test
     fun undo_takes_back_an_insert_and_drops_the_selection_that_named_it() {
         val session = session()
@@ -66,7 +65,12 @@ class UndoRedoTest {
         assertTrue(session.undo())
 
         assertNotNull(session.document.nodes[LEAF])
-        assertEquals(HELLO, session.document.nodes.require(LEAF).props[TEXT])
+        assertEquals(
+            HELLO,
+            session.document.nodes
+                .require(LEAF)
+                .props[TEXT],
+        )
 
         assertEquals(EditorSelection.None, session.selection.value)
     }

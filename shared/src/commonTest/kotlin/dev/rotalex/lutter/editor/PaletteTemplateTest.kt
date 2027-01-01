@@ -41,20 +41,23 @@ import kotlin.test.assertTrue
  * a component.
  */
 class PaletteTemplateTest {
-
     private val schema: Schema<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> =
         BuiltinEngine.schema()
 
     /** One page whose root is a column: the container every palette entry has a slot in. */
-    private fun columnDocument(): UiDocument = UiDocument(
-        meta = DocumentMeta("Palette"),
-        app = AppSpec("com.example.palette", HOME),
-        pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
-        components = emptyMap(),
-        nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("core.Column"))),
-    )
+    private fun columnDocument(): UiDocument =
+        UiDocument(
+            meta = DocumentMeta("Palette"),
+            app = AppSpec("com.example.palette", HOME),
+            pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
+            components = emptyMap(),
+            nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("core.Column"))),
+        )
 
-    private fun insertedOnto(session: EditorSession, type: ComponentType): Node {
+    private fun insertedOnto(
+        session: EditorSession,
+        type: ComponentType,
+    ): Node {
         val target = DropTarget(parent = ROOT, slot = CHILDREN, index = 0)
         assertIs<CommandResult.Ok>(session.insert(type, target), "the insert must be accepted")
         val selection = assertIs<EditorSelection.Node>(session.selection.value)
@@ -95,7 +98,12 @@ class PaletteTemplateTest {
 
         val children = assertNotNull(column.slots[CHILDREN])
         assertEquals(1, children.size)
-        assertEquals(ComponentType("m3.Text"), session.document.nodes.require(children.single()).type)
+        assertEquals(
+            ComponentType("m3.Text"),
+            session.document.nodes
+                .require(children.single())
+                .type,
+        )
     }
 
     @Test
@@ -133,7 +141,12 @@ class PaletteTemplateTest {
     @Test
     fun `the palette offers only what the editor can fill`() {
         val session = EditorSession.open(columnDocument(), schema)
-        val offered = session.palette().flatMap { it.entries }.map { it.type }.toSet()
+        val offered =
+            session
+                .palette()
+                .flatMap { it.entries }
+                .map { it.type }
+                .toSet()
 
         assertEquals(false, IMAGE in offered, "an image with no resource package is a wall")
         assertEquals(false, SLOT_OUTLET in offered, "a slot outlet has nothing to point at on a page")

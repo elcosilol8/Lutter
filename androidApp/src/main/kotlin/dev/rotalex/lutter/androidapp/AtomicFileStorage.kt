@@ -19,14 +19,16 @@ import java.io.File
  * explain in a bug report.
  */
 internal class AtomicFileStorage : DocumentStorage {
-
     override suspend fun read(location: String): ByteArray {
         val file = File(location)
         if (!file.isFile) throw IllegalStateException("no document at '$location'")
         return file.readBytes()
     }
 
-    override suspend fun write(location: String, bytes: ByteArray) {
+    override suspend fun write(
+        location: String,
+        bytes: ByteArray,
+    ) {
         val target = File(location)
         target.parentFile?.mkdirs()
 

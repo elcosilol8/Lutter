@@ -8,9 +8,6 @@ import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.PropertyKey
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.serialization.JsonDocumentCodec
-import java.io.File
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -18,6 +15,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.LooperMode
+import java.io.File
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * The activity's own wiring: its private workspace, and what a recreated activity reads.
@@ -36,7 +36,6 @@ import org.robolectric.annotation.LooperMode
 @RunWith(RobolectricTestRunner::class)
 @LooperMode(LooperMode.Mode.PAUSED)
 class MainActivityWorkspaceTest {
-
     @Suppress("DEPRECATION")
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
@@ -67,12 +66,12 @@ class MainActivityWorkspaceTest {
     }
 
     /**
- * Waits for the first save and returns the working copy.
- *
- * The wait is on the **status bar**, not on the file, because the file appears before the
- * first autosave and a test that raced it would rewrite the document a moment later. "Saved"
- * on screen means the write finished, which is exactly the moment the disk is ours to change.
- */
+     * Waits for the first save and returns the working copy.
+     *
+     * The wait is on the **status bar**, not on the file, because the file appears before the
+     * first autosave and a test that raced it would rewrite the document a moment later. "Saved"
+     * on screen means the write finished, which is exactly the moment the disk is ours to change.
+     */
     private fun awaitFirstSave(): File {
         compose.waitUntil(TIMEOUT_MS) {
             compose.onAllNodes(hasText("Saved", substring = true)).fetchSemanticsNodes().isNotEmpty()
@@ -81,17 +80,25 @@ class MainActivityWorkspaceTest {
     }
 
     /** Rewrites the first `m3.Text` leaf's text, on disk, to [text]. */
-    private fun markTheLeafText(document: File, text: String) {
+    private fun markTheLeafText(
+        document: File,
+        text: String,
+    ) {
         val decoded: UiDocument = JsonDocumentCodec.decode(document.readBytes()).document
-        val leaf: NodeId? = decoded.nodes.ids().firstOrNull {
-            decoded.nodes.require(it).type.value == "m3.Text"
-        }
+        val leaf: NodeId? =
+            decoded.nodes.ids().firstOrNull {
+                decoded.nodes
+                    .require(it)
+                    .type.value == "m3.Text"
+            }
         val node = decoded.nodes.require(assertNotNull(leaf, "the fixture has no 'm3.Text' leaf"))
-        val marked = decoded.copy(
-            nodes = decoded.nodes.with(
-                node.copy(props = node.props + (TEXT to PropertyValue.Const(Value.Str(text)))),
-            ),
-        )
+        val marked =
+            decoded.copy(
+                nodes =
+                    decoded.nodes.with(
+                        node.copy(props = node.props + (TEXT to PropertyValue.Const(Value.Str(text)))),
+                    ),
+            )
 
         runBlocking { AtomicFileStorage().write(document.path, JsonDocumentCodec.encode(marked)) }
     }

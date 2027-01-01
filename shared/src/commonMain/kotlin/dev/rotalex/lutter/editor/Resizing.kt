@@ -60,7 +60,6 @@ internal data class Resize(
  * size the document would store and no renderer could show.
  */
 internal object Resizing {
-
     /** The smallest side a resize may produce, in dp. */
     const val MINIMUM = 8f
 
@@ -95,14 +94,17 @@ internal object Resizing {
                         w = h * ratio
                     }
                 }
+
                 fromWidth -> {
                     w = max(w, minimum)
                     h = w / ratio
                 }
+
                 fromHeight -> {
                     h = max(h, minimum)
                     w = h * ratio
                 }
+
                 else -> {
                     w = max(w, minimum)
                     h = max(h, minimum)

@@ -13,7 +13,6 @@ import kotlin.test.assertTrue
  * fails if the modifier is renamed, moved, or loses an axis.
  */
 class PlacementTest {
-
     @Test
     fun `the installed schema declares the offset the canvas writes`() {
         val spec = BuiltinEngine.schema().modifiers[Placement.offset]

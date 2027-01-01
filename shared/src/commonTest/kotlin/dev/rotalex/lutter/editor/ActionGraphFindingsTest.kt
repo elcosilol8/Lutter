@@ -20,7 +20,6 @@ import kotlin.test.assertTrue
  * the two filters, and all three are list arithmetic; the host tests prove the line is drawn.
  */
 class ActionGraphFindingsTest {
-
     @Test
     fun `a finding that names a step exactly highlights that step`() {
         val graph = actionGraph(handler, conditional())
@@ -49,7 +48,10 @@ class ActionGraphFindingsTest {
 
         val found = graph.findings(listOf(first, second), handlerNode)
 
-        assertEquals(listOf("requires branch then", "requires argument cond"), found.getValue("step0").map { it.message })
+        assertEquals(
+            listOf("requires branch then", "requires argument cond"),
+            found.getValue("step0").map { it.message },
+        )
     }
 
     @Test
@@ -67,10 +69,11 @@ class ActionGraphFindingsTest {
     fun `a path with no step of this handler is dropped, and one inside a step belongs to it`() {
         val graph = actionGraph(handler, conditional())
 
-        val outside = graph.findings(
-            listOf(finding(listOf("step9")), finding(emptyList())),
-            handlerNode,
-        )
+        val outside =
+            graph.findings(
+                listOf(finding(listOf("step9")), finding(emptyList())),
+                handlerNode,
+            )
 
         val inside = graph.findings(listOf(finding(listOf("step0", "then", "step7"))), handlerNode)
 
@@ -95,9 +98,10 @@ private fun finding(
     event: EventKey = handler,
     severity: Severity = Severity.Error,
     message: String = "problem at ${path.joinToString(".")}",
-): Diagnostic = Diagnostic(
-    severity = severity,
-    code = DiagnosticCode("test.finding"),
-    location = DiagnosticLocation(nodeId = node, event = event, path = path),
-    message = message,
-)
+): Diagnostic =
+    Diagnostic(
+        severity = severity,
+        code = DiagnosticCode("test.finding"),
+        location = DiagnosticLocation(nodeId = node, event = event, path = path),
+        message = message,
+    )

@@ -19,19 +19,14 @@ import kotlinx.coroutines.flow.asStateFlow
 public class EditorTab(
     /** Where the document lives, in [dev.rotalex.lutter.serialization.storage.DocumentStorage]'s spelling. */
     public val location: String,
-
     /** Where this document saves, and where its session record lives. */
     public val workspace: EditorWorkspace,
-
     /** This document's session: controller, selection and history, inseparable by construction. */
     public val session: EditorSession,
-
     /** This document's preview, following this document's session. */
     public val preview: EditorPreview,
-
     /** This document's saver; its [SaveState] is this document's "did that save". */
     public val saver: WorkspaceSaver,
-
     /** What opening this document had to tell the person, if anything (a kept corrupt copy). */
     public val notice: String? = null,
 )
@@ -48,8 +43,9 @@ public class EditorTab(
  * workspace model has exactly one answer to "where does this save" at any moment — zero
  * answers is the one state with no safe write behind it.
  */
-public class EditorTabs(initial: EditorTab) {
-
+public class EditorTabs(
+    initial: EditorTab,
+) {
     private val tabsFlow: MutableStateFlow<List<EditorTab>> = MutableStateFlow(listOf(initial))
 
     private val activeFlow: MutableStateFlow<EditorTab> = MutableStateFlow(initial)
@@ -61,10 +57,10 @@ public class EditorTabs(initial: EditorTab) {
     public val active: StateFlow<EditorTab> = activeFlow.asStateFlow()
 
     /**
- * Opens [tab] and makes it active — or activates the tab already open at its location
- * and returns that one, discarding the duplicate. A location is one document with one
- * history; two tabs onto it would be two undo stacks claiming the same file.
- */
+     * Opens [tab] and makes it active — or activates the tab already open at its location
+     * and returns that one, discarding the duplicate. A location is one document with one
+     * history; two tabs onto it would be two undo stacks claiming the same file.
+     */
     public fun open(tab: EditorTab): EditorTab {
         val existing: EditorTab? = tabsFlow.value.firstOrNull { it.location == tab.location }
         if (existing != null) {
@@ -84,10 +80,10 @@ public class EditorTabs(initial: EditorTab) {
     }
 
     /**
- * Closes the tab at [location]. False when it is the only tab open (see the class note)
- * or no such tab exists. Closing the active tab activates its neighbour at the same
- * index, clamped to the end.
- */
+     * Closes the tab at [location]. False when it is the only tab open (see the class note)
+     * or no such tab exists. Closing the active tab activates its neighbour at the same
+     * index, clamped to the end.
+     */
     public fun close(location: String): Boolean {
         val current: List<EditorTab> = tabsFlow.value
         val index: Int = current.indexOfFirst { it.location == location }

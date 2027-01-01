@@ -28,29 +28,29 @@ import kotlin.test.assertIs
  * the editor's own contract, and every one of them crosses the parse/print boundary twice.
  */
 class PropertyTextRoundTripTest {
-
-    private val expressions: List<String> = listOf(
-        "\"Alpha\"",
-        "42",
-        "true",
-        "null",
-        "1 + 2 * 3",
-        "(1 + 2) * 3",
-        "1 < 2",
-        "state.s_a && state.s_b",
-        "!state.s_flag",
-        "\"a\" + \"b\"",
-        "[1, 2, 3]",
-        "state.s_user.name",
-        "state.s_user?.name",
-        "param.title",
-        "event.value",
-        "core.now()",
-        "core.coalesce(state.s_a, param.title)",
-        "list.isNotEmpty(state.s_items)",
-        "if (state.s_c) then state.s_t else state.s_o",
-        "\"\${\"Hi \"}\${state.s_user.name}\"",
-    )
+    private val expressions: List<String> =
+        listOf(
+            "\"Alpha\"",
+            "42",
+            "true",
+            "null",
+            "1 + 2 * 3",
+            "(1 + 2) * 3",
+            "1 < 2",
+            "state.s_a && state.s_b",
+            "!state.s_flag",
+            "\"a\" + \"b\"",
+            "[1, 2, 3]",
+            "state.s_user.name",
+            "state.s_user?.name",
+            "param.title",
+            "event.value",
+            "core.now()",
+            "core.coalesce(state.s_a, param.title)",
+            "list.isNotEmpty(state.s_items)",
+            "if (state.s_c) then state.s_t else state.s_o",
+            "\"\${\"Hi \"}\${state.s_user.name}\"",
+        )
 
     @Test
     fun the_canonical_text_parses_back_to_the_same_expression() {
@@ -64,15 +64,17 @@ class PropertyTextRoundTripTest {
     @Test
     fun committing_the_text_the_field_shows_returns_the_same_value() {
         expressions.forEach { text ->
-            val first = assertIs<PropertyEdit.Value>(
-                PropertyText.apply(text),
-                "'$text' must be a committable value",
-            )
+            val first =
+                assertIs<PropertyEdit.Value>(
+                    PropertyText.apply(text),
+                    "'$text' must be a committable value",
+                )
             val shown: String = PropertyText.of(first.value)
-            val again = assertIs<PropertyEdit.Value>(
-                PropertyText.apply(shown),
-                "the canonical text of '$text' must commit again",
-            )
+            val again =
+                assertIs<PropertyEdit.Value>(
+                    PropertyText.apply(shown),
+                    "the canonical text of '$text' must commit again",
+                )
             assertEquals(first.value, again.value, "round trip changed the value for '$text'")
             assertEquals(shown, PropertyText.of(again.value), "the canonical text must be stable for '$text'")
         }
@@ -80,7 +82,6 @@ class PropertyTextRoundTripTest {
 
     @Test
     fun a_commit_keeps_a_literal_a_literal_and_an_expression_an_expression() {
-
         val literal = assertIs<PropertyEdit.Value>(PropertyText.apply("\"Alpha\""))
         assertEquals(PropertyValue.Const(Value.Str("Alpha")), literal.value)
 

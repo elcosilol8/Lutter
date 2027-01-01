@@ -7,13 +7,13 @@ import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.serialization.DocumentCodec
 import dev.rotalex.lutter.serialization.JsonDocumentCodec
 import dev.rotalex.lutter.serialization.storage.DocumentStorage
-import kotlin.coroutines.cancellation.CancellationException
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * What the preview is showing, or why it is showing something older.
@@ -24,18 +24,17 @@ import kotlinx.coroutines.flow.asStateFlow
  * eventually disagree with what is drawn.
  */
 public sealed interface PreviewState {
-
     /** Nothing has been resolved yet. */
     public data object Empty : PreviewState
 
     /**
- * [document] as it was read, and the form analysis lowered from it.
- *
- * [diagnostics] are the findings that did not stop the document from resolving — warnings,
- * and any error a later wave decides is not fatal. They are kept rather than dropped because
- * a screen that resolved is still a screen a pane may have something to say about, and the
- * actions pane draws them on the steps they name (T6).
- */
+     * [document] as it was read, and the form analysis lowered from it.
+     *
+     * [diagnostics] are the findings that did not stop the document from resolving — warnings,
+     * and any error a later wave decides is not fatal. They are kept rather than dropped because
+     * a screen that resolved is still a screen a pane may have something to say about, and the
+     * actions pane draws them on the steps they name (T6).
+     */
     public data class Rendered(
         public val document: UiDocument,
         public val resolved: ResolvedDocument,
@@ -46,9 +45,9 @@ public sealed interface PreviewState {
     ) : PreviewState
 
     /**
- * [origin]'s document did not resolve. [lastRendered] stays on screen, or nothing does when
- * there never was a good render.
- */
+     * [origin]'s document did not resolve. [lastRendered] stays on screen, or nothing does when
+     * there never was a good render.
+     */
     public data class Refused(
         public val origin: PreviewOrigin,
         public val diagnostics: List<Diagnostic>,
@@ -65,11 +64,12 @@ public sealed interface PreviewState {
  * document the panes are editing, so its diagnostics are not offered: an address is positional,
  * and a finding from another document would highlight a step of this one.
  */
-internal fun PreviewState.findings(): List<Diagnostic> = when (this) {
-    PreviewState.Empty -> emptyList()
-    is PreviewState.Rendered -> if (origin == PreviewOrigin.Session) diagnostics else emptyList()
-    is PreviewState.Refused -> if (origin == PreviewOrigin.Session) diagnostics else emptyList()
-}
+internal fun PreviewState.findings(): List<Diagnostic> =
+    when (this) {
+        PreviewState.Empty -> emptyList()
+        is PreviewState.Rendered -> if (origin == PreviewOrigin.Session) diagnostics else emptyList()
+        is PreviewState.Refused -> if (origin == PreviewOrigin.Session) diagnostics else emptyList()
+    }
 
 /** Where the document on screen came from. */
 public enum class PreviewOrigin {
@@ -116,24 +116,23 @@ public class EditorPreview(
     private val analyze: (UiDocument) -> AnalysisResult,
     private val codec: DocumentCodec = JsonDocumentCodec,
 ) {
-
     private val stateFlow: MutableStateFlow<PreviewState> = MutableStateFlow(PreviewState.Empty)
 
     /** What the preview currently shows. Written by [refresh], [follow] and [watch]. */
     public val state: StateFlow<PreviewState> = stateFlow.asStateFlow()
 
     /**
- * The revision the last successful session render was built from, or null when the session has
- * not rendered yet. A refused revision is deliberately not recorded.
- */
+     * The revision the last successful session render was built from, or null when the session has
+     * not rendered yet. A refused revision is deliberately not recorded.
+     */
     private var renderedRevision: Long? = null
 
     /**
- * Re-resolves the session's document when its revision moved, and returns what is shown.
- *
- * Cheap to call on every announcement: an unchanged revision returns the current state
- * untouched, which is what keeps a renderer from being woken for a revision it already drew.
- */
+     * Re-resolves the session's document when its revision moved, and returns what is shown.
+     *
+     * Cheap to call on every announcement: an unchanged revision returns the current state
+     * untouched, which is what keeps a renderer from being woken for a revision it already drew.
+     */
     public fun refresh(): PreviewState {
         val revision: Long = session.controller.state.value.revision
         val current: PreviewState = stateFlow.value
@@ -142,11 +141,11 @@ public class EditorPreview(
     }
 
     /**
- * Re-resolves on every controller revision until cancelled.
- *
- * Suspends for the lifetime of the collector; a host runs it in a scope tied to its window.
- * Cancellation is rethrown: it means the window is gone.
- */
+     * Re-resolves on every controller revision until cancelled.
+     *
+     * Suspends for the lifetime of the collector; a host runs it in a scope tied to its window.
+     * Cancellation is rethrown: it means the window is gone.
+     */
     public suspend fun follow(): Nothing {
         refresh()
         try {
@@ -159,19 +158,19 @@ public class EditorPreview(
     }
 
     /**
- * Re-resolves [location]'s bytes whenever they change, keeping the last good render on a
- * refusal, until cancelled.
- *
- * The comparison is on bytes, not on a modification time: a `touch` and a `git checkout` that
- * restores the bytes already on screen are not edits, and a coarse timestamp cannot separate
- * two saves inside its own resolution. The same bytes that were refused are not decoded twice,
- * so a half-written file costs one failure rather than one per tick.
- *
- * @param storage where the bytes come from — the only thing this path knows about a filesystem.
- * @param location the document to watch, as [DocumentStorage] spells it.
- * @param interval how long between reads. A quarter of a second: under the threshold where a
- * reload reads as instant and over the one where a save reads as several reloads.
- */
+     * Re-resolves [location]'s bytes whenever they change, keeping the last good render on a
+     * refusal, until cancelled.
+     *
+     * The comparison is on bytes, not on a modification time: a `touch` and a `git checkout` that
+     * restores the bytes already on screen are not edits, and a coarse timestamp cannot separate
+     * two saves inside its own resolution. The same bytes that were refused are not decoded twice,
+     * so a half-written file costs one failure rather than one per tick.
+     *
+     * @param storage where the bytes come from — the only thing this path knows about a filesystem.
+     * @param location the document to watch, as [DocumentStorage] spells it.
+     * @param interval how long between reads. A quarter of a second: under the threshold where a
+     * reload reads as instant and over the one where a save reads as several reloads.
+     */
     public suspend fun watch(
         storage: DocumentStorage,
         location: String,
@@ -186,7 +185,6 @@ public class EditorPreview(
                 val onScreen: ByteArray? = settled
                 when {
                     onScreen != null && onScreen.contentEquals(bytes) -> {
-
                         refused = null
                         if (lastExternal != null && stateFlow.value !== lastExternal) {
                             stateFlow.value = lastExternal
@@ -194,7 +192,6 @@ public class EditorPreview(
                     }
 
                     refused != null && refused.contentEquals(bytes) -> {
-
                     }
 
                     else -> {
@@ -213,32 +210,36 @@ public class EditorPreview(
     }
 
     /** [location]'s bytes, or null after leaving the last good render in place. */
-    private suspend fun readOrKeep(storage: DocumentStorage, location: String): ByteArray? =
+    private suspend fun readOrKeep(
+        storage: DocumentStorage,
+        location: String,
+    ): ByteArray? =
         try {
             storage.read(location)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (unreadable: Exception) {
-
-            stateFlow.value = PreviewState.Refused(
-                origin = PreviewOrigin.External,
-                diagnostics = emptyList(),
-                lastRendered = lastRendered(),
-                reason = describe(unreadable),
-            )
+            stateFlow.value =
+                PreviewState.Refused(
+                    origin = PreviewOrigin.External,
+                    diagnostics = emptyList(),
+                    lastRendered = lastRendered(),
+                    reason = describe(unreadable),
+                )
             null
         }
 
     /** [bytes] decoded and resolved, or null after publishing the refusal. */
     private fun renderExternal(bytes: ByteArray): PreviewState.Rendered? {
-        val decoded: UiDocument = try {
-            codec.decode(bytes).document
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (rejected: Exception) {
-            refuse(PreviewOrigin.External, describe(rejected))
-            return null
-        }
+        val decoded: UiDocument =
+            try {
+                codec.decode(bytes).document
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (rejected: Exception) {
+                refuse(PreviewOrigin.External, describe(rejected))
+                return null
+            }
         return renderExternalDocument(decoded)
     }
 
@@ -246,53 +247,63 @@ public class EditorPreview(
         val result: AnalysisResult = analyze(document)
         val resolved: ResolvedDocument? = result.resolved
         if (resolved == null) {
-            stateFlow.value = PreviewState.Refused(
-                origin = PreviewOrigin.External,
-                diagnostics = result.diagnostics,
-                lastRendered = lastRendered(),
-            )
+            stateFlow.value =
+                PreviewState.Refused(
+                    origin = PreviewOrigin.External,
+                    diagnostics = result.diagnostics,
+                    lastRendered = lastRendered(),
+                )
             return null
         }
-        val rendered = PreviewState.Rendered(
-            document = document,
-            resolved = resolved,
-            origin = PreviewOrigin.External,
-            revision = null,
-        )
+        val rendered =
+            PreviewState.Rendered(
+                document = document,
+                resolved = resolved,
+                origin = PreviewOrigin.External,
+                revision = null,
+            )
         stateFlow.value = rendered
         return rendered
     }
 
-    private fun renderSession(revision: Long, document: UiDocument): PreviewState {
+    private fun renderSession(
+        revision: Long,
+        document: UiDocument,
+    ): PreviewState {
         val result: AnalysisResult = analyze(document)
         val resolved: ResolvedDocument? = result.resolved
-        val next: PreviewState = if (resolved == null) {
-            PreviewState.Refused(
-                origin = PreviewOrigin.Session,
-                diagnostics = result.diagnostics,
-                lastRendered = lastRendered(),
-            )
-        } else {
-            renderedRevision = revision
-            PreviewState.Rendered(
-                document = document,
-                resolved = resolved,
-                origin = PreviewOrigin.Session,
-                revision = revision,
-                diagnostics = result.diagnostics,
-            )
-        }
+        val next: PreviewState =
+            if (resolved == null) {
+                PreviewState.Refused(
+                    origin = PreviewOrigin.Session,
+                    diagnostics = result.diagnostics,
+                    lastRendered = lastRendered(),
+                )
+            } else {
+                renderedRevision = revision
+                PreviewState.Rendered(
+                    document = document,
+                    resolved = resolved,
+                    origin = PreviewOrigin.Session,
+                    revision = revision,
+                    diagnostics = result.diagnostics,
+                )
+            }
         stateFlow.value = next
         return next
     }
 
-    private fun refuse(origin: PreviewOrigin, reason: String): Unit {
-        stateFlow.value = PreviewState.Refused(
-            origin = origin,
-            diagnostics = emptyList(),
-            lastRendered = lastRendered(),
-            reason = reason,
-        )
+    private fun refuse(
+        origin: PreviewOrigin,
+        reason: String,
+    ) {
+        stateFlow.value =
+            PreviewState.Refused(
+                origin = origin,
+                diagnostics = emptyList(),
+                lastRendered = lastRendered(),
+                reason = reason,
+            )
     }
 
     private fun lastRendered(): PreviewState.Rendered? = stateFlow.value as? PreviewState.Rendered

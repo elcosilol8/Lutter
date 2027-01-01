@@ -75,47 +75,58 @@ internal fun CodePane(
 ) {
     val theme = MaterialTheme.colorScheme
     val body = MaterialTheme.typography.bodySmall
-    val style: TextStyle = body.copy(
-        fontSize = body.fontSize * textScale,
-        lineHeight = body.lineHeight * textScale,
-    )
+    val style: TextStyle =
+        body.copy(
+            fontSize = body.fontSize * textScale,
+            lineHeight = body.lineHeight * textScale,
+        )
     val state: PreviewState by preview.state.collectAsState()
 
     Column(modifier.fillMaxSize().background(theme.surfaceVariant).padding(LutterSpacing.sm)) {
         Text("Generated Kotlin", style = MaterialTheme.typography.titleSmall)
         when (val current = state) {
-            PreviewState.Empty -> Text(
-                text = "Nothing resolved yet.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = theme.onSurfaceVariant,
-                modifier = Modifier.padding(top = LutterSpacing.xs),
-            )
+            PreviewState.Empty -> {
+                Text(
+                    text = "Nothing resolved yet.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = LutterSpacing.xs),
+                )
+            }
 
-            is PreviewState.Refused -> Text(
-                text = current.reason
-                    ?: current.diagnostics.joinToString("\n") { "${it.code.value}: ${it.message}" },
-                style = MaterialTheme.typography.bodySmall,
-                color = theme.error,
-                modifier = Modifier.padding(top = LutterSpacing.xs).testTag("code-pane-refused"),
-            )
+            is PreviewState.Refused -> {
+                Text(
+                    text =
+                        current.reason
+                            ?: current.diagnostics.joinToString("\n") { "${it.code.value}: ${it.message}" },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = theme.error,
+                    modifier = Modifier.padding(top = LutterSpacing.xs).testTag("code-pane-refused"),
+                )
+            }
 
             is PreviewState.Rendered -> {
                 val packageName: String = current.document.app.packageName
-                val view: CodeView = remember(current.resolved, packageName) {
-                    generatedCode(session.schema, current.resolved, packageName)
-                }
-                val mirror: CodeMirror? = remember(view, selected) {
-                    codeMirror(view.traces, selected)
-                }
+                val view: CodeView =
+                    remember(current.resolved, packageName) {
+                        generatedCode(session.schema, current.resolved, packageName)
+                    }
+                val mirror: CodeMirror? =
+                    remember(view, selected) {
+                        codeMirror(view.traces, selected)
+                    }
                 Text(
-                    text = when (mirror) {
-                        null -> "The generator emitted no file to read."
-                        else -> "${mirror.path} · read-only"
-                    },
+                    text =
+                        when (mirror) {
+                            null -> "The generator emitted no file to read."
+                            else -> "${mirror.path} · read-only"
+                        },
                     style = MaterialTheme.typography.labelSmall,
                     color = theme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp, bottom = LutterSpacing.xs)
-                        .testTag("code-pane-path"),
+                    modifier =
+                        Modifier
+                            .padding(top = 2.dp, bottom = LutterSpacing.xs)
+                            .testTag("code-pane-path"),
                 )
                 if (mirror != null) CodeLines(mirror = mirror, style = style)
             }
@@ -125,7 +136,10 @@ internal fun CodePane(
 
 /** The file's lines, numbered, with the selection's range tinted and scrolled into view. */
 @Composable
-private fun CodeLines(mirror: CodeMirror, style: TextStyle) {
+private fun CodeLines(
+    mirror: CodeMirror,
+    style: TextStyle,
+) {
     val list = rememberLazyListState()
     var size: IntSize by remember { mutableStateOf(IntSize.Zero) }
     val theme = MaterialTheme.colorScheme
@@ -136,19 +150,21 @@ private fun CodeLines(mirror: CodeMirror, style: TextStyle) {
 
     LazyColumn(
         state = list,
-        modifier = Modifier
-            .fillMaxSize()
-            .onSizeChanged { measured -> size = measured }
-            .testTag("code-pane"),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .onSizeChanged { measured -> size = measured }
+                .testTag("code-pane"),
     ) {
         itemsIndexed(mirror.lines, key = { index, _ -> index }) { index, line ->
             val highlighted: Boolean = mirror.highlight?.contains(index) == true
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(if (highlighted) theme.primaryContainer else Color.Transparent)
-                    .padding(horizontal = LutterSpacing.xs, vertical = 1.dp)
-                    .testTag("code-line:${index + 1}"),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .background(if (highlighted) theme.primaryContainer else Color.Transparent)
+                        .padding(horizontal = LutterSpacing.xs, vertical = 1.dp)
+                        .testTag("code-line:${index + 1}"),
                 horizontalArrangement = Arrangement.spacedBy(LutterSpacing.xs),
             ) {
                 Text(

@@ -14,7 +14,6 @@ import kotlin.test.assertTrue
  * these on both hosts at once, which is the reason they are functions of time.
  */
 class PhysicsTest {
-
     private val tolerance: Float = 0.001f
 
     @Test

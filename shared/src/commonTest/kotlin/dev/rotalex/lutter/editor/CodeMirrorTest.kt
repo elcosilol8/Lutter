@@ -15,7 +15,6 @@ import kotlin.test.assertNull
  * pane scrolls to what this returns; this proves the value it scrolls to.
  */
 class CodeMirrorTest {
-
     @Test
     fun `the selected node chooses the file its span lives in`() {
         val home = file("screens/HomeScreen.kt", text = "Column(\n    Text()\n)\n", "n_text" to "Text()")
@@ -87,7 +86,11 @@ class CodeMirrorTest {
         assertNull(codeMirror(emptyList(), NodeId("n_box")))
     }
 
-    private fun file(path: String, text: String, span: Pair<String, String>): TracedFile {
+    private fun file(
+        path: String,
+        text: String,
+        span: Pair<String, String>,
+    ): TracedFile {
         val (node, written) = span
         val start = text.indexOf(written)
         return TracedFile(

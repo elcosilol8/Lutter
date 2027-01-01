@@ -79,11 +79,12 @@ private fun DiagnosticRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val dotColor = when (diagnostic.severity) {
-        Severity.Error -> MaterialTheme.colorScheme.error
-        Severity.Warning -> MaterialTheme.colorScheme.tertiary
-        Severity.Info -> MaterialTheme.colorScheme.outline
-    }
+    val dotColor =
+        when (diagnostic.severity) {
+            Severity.Error -> MaterialTheme.colorScheme.error
+            Severity.Warning -> MaterialTheme.colorScheme.tertiary
+            Severity.Info -> MaterialTheme.colorScheme.outline
+        }
     Column(
         modifier
             .fillMaxWidth()
@@ -129,12 +130,13 @@ private fun DiagnosticRow(
  */
 internal fun diagnosticLocationCaption(diagnostic: Diagnostic): String {
     val location: dev.rotalex.lutter.model.diagnostic.DiagnosticLocation = diagnostic.location
-    val head: String = when {
-        location.nodeId != null -> location.nodeId.toString()
-        location.pageId != null -> "page ${location.pageId}"
-        location.componentDeclId != null -> "component ${location.componentDeclId}"
-        else -> "document"
-    }
+    val head: String =
+        when {
+            location.nodeId != null -> location.nodeId.toString()
+            location.pageId != null -> "page ${location.pageId}"
+            location.componentDeclId != null -> "component ${location.componentDeclId}"
+            else -> "document"
+        }
     val property: String? = location.property?.value
     val tail: List<String> = location.path + listOfNotNull(property)
     return if (tail.isEmpty()) head else head + " · " + tail.joinToString(" / ")

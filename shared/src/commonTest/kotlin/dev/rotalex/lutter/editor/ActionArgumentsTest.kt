@@ -28,15 +28,16 @@ import kotlin.test.assertTrue
  * schema can be inserted and has an argument editor", expressed where it can actually fail.
  */
 class ActionArgumentsTest {
-
     @Test
     fun `a typed parameter becomes a literal field carrying the step's value`() {
-        val spec = spec(
-            params = listOf(
-                PropertySpec<Nothing>(key = COND, type = TypeRef.Bool, required = true),
-                PropertySpec<Nothing>(key = LABEL, type = TypeRef.Str),
-            ),
-        )
+        val spec =
+            spec(
+                params =
+                    listOf(
+                        PropertySpec<Nothing>(key = COND, type = TypeRef.Bool, required = true),
+                        PropertySpec<Nothing>(key = LABEL, type = TypeRef.Str),
+                    ),
+            )
         val step = ActionStep(spec.id, args = mapOf(LABEL to ALPHA))
 
         val fields = argFields(spec, step.args)
@@ -51,14 +52,16 @@ class ActionArgumentsTest {
 
     @Test
     fun `each rule shape becomes the control that can write it`() {
-        val spec = spec(
-            rules = listOf(
-                ArgRule(TARGET, ArgShape.StateRef, required = true),
-                ArgRule(VALUE, ArgShape.TargetValue),
-                ArgRule(ELEMENT, ArgShape.ElementValue),
-                ArgRule(ARGS, ArgShape.Positional(CALLEE)),
-            ),
-        )
+        val spec =
+            spec(
+                rules =
+                    listOf(
+                        ArgRule(TARGET, ArgShape.StateRef, required = true),
+                        ArgRule(VALUE, ArgShape.TargetValue),
+                        ArgRule(ELEMENT, ArgShape.ElementValue),
+                        ArgRule(ARGS, ArgShape.Positional(CALLEE)),
+                    ),
+            )
 
         val fields = argFields(spec, emptyMap())
 
@@ -71,10 +74,11 @@ class ActionArgumentsTest {
 
     @Test
     fun `parameters come before rules and a key declared twice appears once`() {
-        val spec = spec(
-            params = listOf(PropertySpec<Nothing>(key = VALUE, type = TypeRef.Int32)),
-            rules = listOf(ArgRule(TARGET, ArgShape.StateRef), ArgRule(VALUE, ArgShape.TargetValue)),
-        )
+        val spec =
+            spec(
+                params = listOf(PropertySpec<Nothing>(key = VALUE, type = TypeRef.Int32)),
+                rules = listOf(ArgRule(TARGET, ArgShape.StateRef), ArgRule(VALUE, ArgShape.TargetValue)),
+            )
 
         val fields = argFields(spec, emptyMap())
 
@@ -126,13 +130,14 @@ class ActionArgumentsTest {
     private fun spec(
         params: List<PropertySpec<*>> = emptyList(),
         rules: List<ArgRule> = emptyList(),
-    ): ActionSpec = ActionSpec(
-        id = ActionId("test.action"),
-        metadata = ActionMetadata("Test"),
-        params = params,
-        argRules = rules,
-        emit = ActionEmit.Intrinsic,
-    )
+    ): ActionSpec =
+        ActionSpec(
+            id = ActionId("test.action"),
+            metadata = ActionMetadata("Test"),
+            params = params,
+            argRules = rules,
+            emit = ActionEmit.Intrinsic,
+        )
 
     private companion object {
         val COND: PropertyKey = PropertyKey("cond")

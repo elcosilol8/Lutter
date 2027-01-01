@@ -1,18 +1,18 @@
 package dev.rotalex.lutter.desktopapp
 
-import androidx.compose.material3.Surface
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyShortcut
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
@@ -21,36 +21,36 @@ import dev.rotalex.lutter.builtins.compose.BuiltinEngine
 import dev.rotalex.lutter.builtins.compose.DesktopPlatformHost
 import dev.rotalex.lutter.builtins.compose.DirectoryBundleRoot
 import dev.rotalex.lutter.builtins.compose.DocumentResources
-import dev.rotalex.lutter.serialization.storage.FileDocumentStorage
-import dev.rotalex.lutter.editor.EditorTabs
-import dev.rotalex.lutter.editor.EditorTab
 import dev.rotalex.lutter.editor.EditorPreview
-import dev.rotalex.lutter.editor.EditorSession
-import dev.rotalex.lutter.editor.ui.CrashReportScreen
-import dev.rotalex.lutter.editor.ui.EditorShell
-import dev.rotalex.lutter.editor.ui.EditorShellSave
-import dev.rotalex.lutter.editor.ui.theme.LutterTheme
 import dev.rotalex.lutter.editor.EditorRecentsRecord
+import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.EditorSessionRecord
 import dev.rotalex.lutter.editor.EditorSessionStore
+import dev.rotalex.lutter.editor.EditorTab
+import dev.rotalex.lutter.editor.EditorTabs
 import dev.rotalex.lutter.editor.EditorWorkspace
 import dev.rotalex.lutter.editor.Opened
 import dev.rotalex.lutter.editor.WorkspaceSaver
 import dev.rotalex.lutter.editor.open
 import dev.rotalex.lutter.editor.settings.EditorSettings
-import dev.rotalex.lutter.editor.settings.ThemeChoice
 import dev.rotalex.lutter.editor.settings.PreferencesSettingsStore
-import dev.rotalex.lutter.model.doc.UiDocument
+import dev.rotalex.lutter.editor.settings.ThemeChoice
+import dev.rotalex.lutter.editor.ui.CrashReportScreen
+import dev.rotalex.lutter.editor.ui.EditorShell
+import dev.rotalex.lutter.editor.ui.EditorShellSave
+import dev.rotalex.lutter.editor.ui.theme.LutterTheme
 import dev.rotalex.lutter.model.doc.Qualifier
+import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.serialization.JsonDocumentCodec
-import java.io.File
-import java.time.LocalTime
+import dev.rotalex.lutter.serialization.storage.FileDocumentStorage
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.openFilePicker
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import java.io.File
+import java.time.LocalTime
 import kotlin.math.roundToInt
 
 /**
@@ -122,181 +122,196 @@ public fun readDocument(path: String): UiDocument {
  * write is synchronous: at that instant the process has nothing better to do than finish one
  * small file, and losing the work would be a worse use of the last ten milliseconds.
  */
-public fun main(args: Array<String>): Unit {
+public fun main(args: Array<String>) {
     FileKit.init(appId = "dev.rotalex.lutter.editor")
     application {
-
-    val namedLocations: List<String> = args.map { arg ->
-        val file = File(arg)
-        if (!file.isFile) {
-            error(
-                "No document at '${file.absolutePath}'. Pass existing files, or no " +
-                    "argument at all to open the starter document.",
-            )
-        }
-        file.absolutePath
-    }
-
-    val schema = BuiltinEngine.schema()
-    val runtime = BuiltinEngine.runtime(schema)
-
-    val directory: File = workspaceDirectory()
-    val recentsStore = EditorSessionStore(FileDocumentStorage())
-    val recentsState = MutableStateFlow(
-        runBlocking {
-            (recentsStore.loadRecents(File(directory, RECENTS_FILE).path)
-                ?: EditorRecentsRecord()).locations
-        },
-    )
-    val recentsLocation: String = File(directory, RECENTS_FILE).path
-
-    val locations: List<String> =
-        namedLocations.ifEmpty { listOf(File(directory, WORKING_COPY).path) }
-    val location: String = locations.first()
-
-    fun openTab(tabLocation: String, primary: Boolean): EditorTab = runBlocking {
-        val seedLocation: String =
-            if (tabLocation in namedLocations) tabLocation else DEFAULT_DOCUMENT
-        val seed: UiDocument = readDocument(seedLocation)
-        val recordLocation: String = if (primary) {
-            File(directory, SESSION_FILE).path
-        } else {
-            val hash: String = tabLocation.hashCode().toUInt().toString(16)
-            File(directory, "session-$hash.json").path
-        }
-        val opened: Opened = EditorWorkspace.open(
-            documentLocation = tabLocation,
-            recordLocation = recordLocation,
-            seed = seed,
-            storage = FileDocumentStorage(),
-        )
-        val recents = recentsStore.loadRecents(recentsLocation) ?: EditorRecentsRecord()
-        val updated = recents.withOpened(tabLocation)
-        recentsStore.saveRecents(recentsLocation, updated)
-        recentsState.value = updated.locations
-        val tabSession: EditorSession = EditorSession.open(
-            document = opened.document,
-            schema = schema,
-            record = opened.record ?: EditorSessionRecord(documentLocation = tabLocation),
-        )
-        EditorTab(
-            location = tabLocation,
-            workspace = opened.workspace,
-            session = tabSession,
-            preview = EditorPreview(
-                session = tabSession,
-                analyze = { BuiltinEngine.analyze(schema, it) },
-            ),
-            saver = WorkspaceSaver(opened.workspace) { LocalTime.now().withNano(0).toString() },
-            notice = opened.notice,
-        )
-    }
-    val tabs: EditorTabs = EditorTabs(openTab(locations.first(), primary = true)).also { holder ->
-        for (extra in locations.drop(1)) holder.open(openTab(extra, primary = false))
-    }
-    val session: EditorSession = tabs.active.value.session
-    val preview: EditorPreview = tabs.active.value.preview
-    val saver: WorkspaceSaver = tabs.active.value.saver
-
-    val crashLog = File(directory, CRASH_FILE)
-    installCrashLog(crashLog)
-
-    Window(
-        onCloseRequest = {
-
-            runBlocking {
-                for (tab in tabs.tabs.value) {
-                    tab.saver.save(tab.session.document, tab.session.selection.value)
-                }
-            }
-            exitApplication()
-        },
-        title = DesktopPlatformHost.window.title ?: "Lutter Editor — ${File(location).name}",
-        state = rememberWindowState(size = DpSize(1_280.dp, 800.dp)),
-    ) {
-        MenuBar {
-            for (menu in DesktopPlatformHost.menus) {
-                Menu(menu.title) {
-                    for (item in menu.items) {
-                        Item(
-                            text = item.label,
-                            shortcut = item.shortcut?.let(::parseShortcut),
-                        ) {
-                            item.onSelect()
-                        }
-                    }
-                }
-            }
-        }
-
-        val hostScope = rememberCoroutineScope()
-        val preferences: EditorSettings by Settings.settings.collectAsState()
-        var crash: String? by remember { mutableStateOf(readCrashLog(crashLog)) }
-        LutterTheme(theme = preferences.theme) {
-            val trace: String? = crash
-            if (trace != null) {
-                CrashReportScreen(
-                    trace = trace,
-                    onContinue = {
-                        clearCrashLog(crashLog)
-                        crash = null
-                    },
-                )
-            } else {
-                val densityDpi: Int = (LocalDensity.current.density * 160).roundToInt()
-                val dark: Boolean = when (preferences.theme) {
-                    ThemeChoice.System -> isSystemInDarkTheme()
-                    ThemeChoice.Light -> false
-                    ThemeChoice.Dark -> true
-                }
-                val qualifiers: Set<Qualifier> =
-                    setOf(Qualifier.Density(densityDpi), Qualifier.Theme(if (dark) "dark" else "light"))
-                val documentDir: File = File(location).absoluteFile.parentFile
-                Surface {
-
-                    val openLocation: (String) -> Unit = { path ->
-                        hostScope.launch {
-                            val tab = openTab(path, primary = false)
-                            tabs.open(tab)
-                            tabs.activate(path)
-                        }
-                    }
-                    EditorShell(
-                        onOpenDocument = {
-                            hostScope.launch {
-                                val picked = FileKit.openFilePicker(type = FileKitType.File("json"))
-                                    ?: return@launch
-                                openLocation(picked.file.absolutePath)
-                            }
-                        },
-                        documentRecents = recentsState.collectAsState().value,
-                        onOpenLocation = openLocation,
-                        session = session,
-                        preview = preview,
-                        runtime = runtime,
-                        save = EditorShellSave(
-                            saver = saver,
-                            location = tabs.active.value.location,
-                            notice = tabs.active.value.notice,
-                        ),
-                        settings = Settings,
-                        platform = DesktopPlatformHost,
-                        tabs = tabs,
-                        locale = java.util.Locale.getDefault().toLanguageTag(),
-                        resources = { document ->
-                            DocumentResources(
-                                document.resources,
-                                root = DirectoryBundleRoot(documentDir),
-                                environmentQualifiers = qualifiers,
-                            )
-                        },
+        val namedLocations: List<String> =
+            args.map { arg ->
+                val file = File(arg)
+                if (!file.isFile) {
+                    error(
+                        "No document at '${file.absolutePath}'. Pass existing files, or no " +
+                            "argument at all to open the starter document.",
                     )
                 }
+                file.absolutePath
+            }
+
+        val schema = BuiltinEngine.schema()
+        val runtime = BuiltinEngine.runtime(schema)
+
+        val directory: File = workspaceDirectory()
+        val recentsStore = EditorSessionStore(FileDocumentStorage())
+        val recentsState =
+            MutableStateFlow(
+                runBlocking {
+                    (
+                        recentsStore.loadRecents(File(directory, RECENTS_FILE).path)
+                            ?: EditorRecentsRecord()
+                    ).locations
+                },
+            )
+        val recentsLocation: String = File(directory, RECENTS_FILE).path
+
+        val locations: List<String> =
+            namedLocations.ifEmpty { listOf(File(directory, WORKING_COPY).path) }
+        val location: String = locations.first()
+
+        fun openTab(
+            tabLocation: String,
+            primary: Boolean,
+        ): EditorTab =
+            runBlocking {
+                val seedLocation: String =
+                    if (tabLocation in namedLocations) tabLocation else DEFAULT_DOCUMENT
+                val seed: UiDocument = readDocument(seedLocation)
+                val recordLocation: String =
+                    if (primary) {
+                        File(directory, SESSION_FILE).path
+                    } else {
+                        val hash: String = tabLocation.hashCode().toUInt().toString(16)
+                        File(directory, "session-$hash.json").path
+                    }
+                val opened: Opened =
+                    EditorWorkspace.open(
+                        documentLocation = tabLocation,
+                        recordLocation = recordLocation,
+                        seed = seed,
+                        storage = FileDocumentStorage(),
+                    )
+                val recents = recentsStore.loadRecents(recentsLocation) ?: EditorRecentsRecord()
+                val updated = recents.withOpened(tabLocation)
+                recentsStore.saveRecents(recentsLocation, updated)
+                recentsState.value = updated.locations
+                val tabSession: EditorSession =
+                    EditorSession.open(
+                        document = opened.document,
+                        schema = schema,
+                        record = opened.record ?: EditorSessionRecord(documentLocation = tabLocation),
+                    )
+                EditorTab(
+                    location = tabLocation,
+                    workspace = opened.workspace,
+                    session = tabSession,
+                    preview =
+                        EditorPreview(
+                            session = tabSession,
+                            analyze = { BuiltinEngine.analyze(schema, it) },
+                        ),
+                    saver = WorkspaceSaver(opened.workspace) { LocalTime.now().withNano(0).toString() },
+                    notice = opened.notice,
+                )
+            }
+        val tabs: EditorTabs =
+            EditorTabs(openTab(locations.first(), primary = true)).also { holder ->
+                for (extra in locations.drop(1)) holder.open(openTab(extra, primary = false))
+            }
+        val session: EditorSession = tabs.active.value.session
+        val preview: EditorPreview = tabs.active.value.preview
+        val saver: WorkspaceSaver = tabs.active.value.saver
+
+        val crashLog = File(directory, CRASH_FILE)
+        installCrashLog(crashLog)
+
+        Window(
+            onCloseRequest = {
+                runBlocking {
+                    for (tab in tabs.tabs.value) {
+                        tab.saver.save(tab.session.document, tab.session.selection.value)
+                    }
+                }
+                exitApplication()
+            },
+            title = DesktopPlatformHost.window.title ?: "Lutter Editor — ${File(location).name}",
+            state = rememberWindowState(size = DpSize(1_280.dp, 800.dp)),
+        ) {
+            MenuBar {
+                for (menu in DesktopPlatformHost.menus) {
+                    Menu(menu.title) {
+                        for (item in menu.items) {
+                            Item(
+                                text = item.label,
+                                shortcut = item.shortcut?.let(::parseShortcut),
+                            ) {
+                                item.onSelect()
+                            }
+                        }
+                    }
+                }
+            }
+
+            val hostScope = rememberCoroutineScope()
+            val preferences: EditorSettings by Settings.settings.collectAsState()
+            var crash: String? by remember { mutableStateOf(readCrashLog(crashLog)) }
+            LutterTheme(theme = preferences.theme) {
+                val trace: String? = crash
+                if (trace != null) {
+                    CrashReportScreen(
+                        trace = trace,
+                        onContinue = {
+                            clearCrashLog(crashLog)
+                            crash = null
+                        },
+                    )
+                } else {
+                    val densityDpi: Int = (LocalDensity.current.density * 160).roundToInt()
+                    val dark: Boolean =
+                        when (preferences.theme) {
+                            ThemeChoice.System -> isSystemInDarkTheme()
+                            ThemeChoice.Light -> false
+                            ThemeChoice.Dark -> true
+                        }
+                    val qualifiers: Set<Qualifier> =
+                        setOf(Qualifier.Density(densityDpi), Qualifier.Theme(if (dark) "dark" else "light"))
+                    val documentDir: File = File(location).absoluteFile.parentFile
+                    Surface {
+                        val openLocation: (String) -> Unit = { path ->
+                            hostScope.launch {
+                                val tab = openTab(path, primary = false)
+                                tabs.open(tab)
+                                tabs.activate(path)
+                            }
+                        }
+                        EditorShell(
+                            onOpenDocument = {
+                                hostScope.launch {
+                                    val picked =
+                                        FileKit.openFilePicker(type = FileKitType.File("json"))
+                                            ?: return@launch
+                                    openLocation(picked.file.absolutePath)
+                                }
+                            },
+                            documentRecents = recentsState.collectAsState().value,
+                            onOpenLocation = openLocation,
+                            session = session,
+                            preview = preview,
+                            runtime = runtime,
+                            save =
+                                EditorShellSave(
+                                    saver = saver,
+                                    location = tabs.active.value.location,
+                                    notice = tabs.active.value.notice,
+                                ),
+                            settings = Settings,
+                            platform = DesktopPlatformHost,
+                            tabs = tabs,
+                            locale =
+                                java.util.Locale
+                                    .getDefault()
+                                    .toLanguageTag(),
+                            resources = { document ->
+                                DocumentResources(
+                                    document.resources,
+                                    root = DirectoryBundleRoot(documentDir),
+                                    environmentQualifiers = qualifiers,
+                                )
+                            },
+                        )
+                    }
+                }
             }
         }
     }
-}
-
 }
 
 /**
@@ -330,45 +345,46 @@ private fun parseShortcut(text: String): KeyShortcut? {
     val parts: List<String> = text.lowercase().split('+').map { it.trim() }
     val keyName: String = parts.lastOrNull() ?: return null
     if (keyName.length != 1) return null
-    val key: Key = when (keyName[0].uppercaseChar()) {
-        'A' -> Key.A
-        'B' -> Key.B
-        'C' -> Key.C
-        'D' -> Key.D
-        'E' -> Key.E
-        'F' -> Key.F
-        'G' -> Key.G
-        'H' -> Key.H
-        'I' -> Key.I
-        'J' -> Key.J
-        'K' -> Key.K
-        'L' -> Key.L
-        'M' -> Key.M
-        'N' -> Key.N
-        'O' -> Key.O
-        'P' -> Key.P
-        'Q' -> Key.Q
-        'R' -> Key.R
-        'S' -> Key.S
-        'T' -> Key.T
-        'U' -> Key.U
-        'V' -> Key.V
-        'W' -> Key.W
-        'X' -> Key.X
-        'Y' -> Key.Y
-        'Z' -> Key.Z
-        '0' -> Key.Zero
-        '1' -> Key.One
-        '2' -> Key.Two
-        '3' -> Key.Three
-        '4' -> Key.Four
-        '5' -> Key.Five
-        '6' -> Key.Six
-        '7' -> Key.Seven
-        '8' -> Key.Eight
-        '9' -> Key.Nine
-        else -> return null
-    }
+    val key: Key =
+        when (keyName[0].uppercaseChar()) {
+            'A' -> Key.A
+            'B' -> Key.B
+            'C' -> Key.C
+            'D' -> Key.D
+            'E' -> Key.E
+            'F' -> Key.F
+            'G' -> Key.G
+            'H' -> Key.H
+            'I' -> Key.I
+            'J' -> Key.J
+            'K' -> Key.K
+            'L' -> Key.L
+            'M' -> Key.M
+            'N' -> Key.N
+            'O' -> Key.O
+            'P' -> Key.P
+            'Q' -> Key.Q
+            'R' -> Key.R
+            'S' -> Key.S
+            'T' -> Key.T
+            'U' -> Key.U
+            'V' -> Key.V
+            'W' -> Key.W
+            'X' -> Key.X
+            'Y' -> Key.Y
+            'Z' -> Key.Z
+            '0' -> Key.Zero
+            '1' -> Key.One
+            '2' -> Key.Two
+            '3' -> Key.Three
+            '4' -> Key.Four
+            '5' -> Key.Five
+            '6' -> Key.Six
+            '7' -> Key.Seven
+            '8' -> Key.Eight
+            '9' -> Key.Nine
+            else -> return null
+        }
     return KeyShortcut(
         key = key,
         ctrl = "ctrl" in parts || "control" in parts,

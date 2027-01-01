@@ -11,7 +11,6 @@ import kotlin.test.assertEquals
  * chosen by the platform cannot disagree.
  */
 class EditorWindowClassTest {
-
     @Test
     fun `a phone width is compact`() {
         assertEquals(EditorWindowClass.Compact, EditorWindowClass.of(320))

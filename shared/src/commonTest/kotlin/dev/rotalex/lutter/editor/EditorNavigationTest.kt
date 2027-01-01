@@ -25,7 +25,6 @@ import kotlin.test.assertTrue
  * inline would only be provable on a host with a keyboard.
  */
 class EditorNavigationTest {
-
     @Test
     fun `an arrow press moves the selection by one dp and shift by eight`() {
         assertEquals(-1f to 0f, Keyboard.delta(Direction.Left))
@@ -136,10 +135,11 @@ class EditorNavigationTest {
     @Test
     fun `aligning a pair through the session lands both on the same edge`() {
         val session = session(nested())
-        val boxes = mapOf(
-            FIRST to CanvasBox(0f, 0f, 40f, 20f),
-            LAST to CanvasBox(100f, 0f, 140f, 20f),
-        )
+        val boxes =
+            mapOf(
+                FIRST to CanvasBox(0f, 0f, 40f, 20f),
+                LAST to CanvasBox(100f, 0f, 140f, 20f),
+            )
 
         val deltas = Aligner.deltas(listOf(FIRST, LAST), boxes, AlignAxis.Horizontal, AlignEdge.Start)
         assertIs<CommandResult.Ok>(session.moveEach(deltas))
@@ -150,16 +150,24 @@ class EditorNavigationTest {
         assertNull(offsetX(session, LAST))
     }
 
-    private fun offsetX(session: EditorSession, id: NodeId): Float? =
-        session.document.nodes[id]?.modifiers
+    private fun offsetX(
+        session: EditorSession,
+        id: NodeId,
+    ): Float? =
+        session.document.nodes[id]
+            ?.modifiers
             ?.firstOrNull { it.type == Placement.offset }
             ?.args
             ?.get(Placement.x)
             ?.let { (it as? PropertyValue.Const)?.value as? Value.Dp }
             ?.v
 
-    private fun offsetY(session: EditorSession, id: NodeId): Float? =
-        session.document.nodes[id]?.modifiers
+    private fun offsetY(
+        session: EditorSession,
+        id: NodeId,
+    ): Float? =
+        session.document.nodes[id]
+            ?.modifiers
             ?.firstOrNull { it.type == Placement.offset }
             ?.args
             ?.get(Placement.y)
@@ -167,18 +175,19 @@ class EditorNavigationTest {
             ?.v
 
     /**
- * A root panel with three children, one of which is itself a panel holding a label.
- *
- * Three children and a nested container, because that is the smallest document in which Tab
- * has somewhere to walk, Escape has somewhere to climb and Enter has something to drill into.
- */
+     * A root panel with three children, one of which is itself a panel holding a label.
+     *
+     * Three children and a nested container, because that is the smallest document in which Tab
+     * has somewhere to walk, Escape has somewhere to climb and Enter has something to drill into.
+     */
     private fun nested(): UiDocument {
-        val table: NodeTable = NodeTable.EMPTY
-            .with(Node(id = ROOT, type = PANEL, slots = mapOf(CHILDREN to listOf(FIRST, INNER, LAST))))
-            .with(Node(id = FIRST, type = LABEL, props = mapOf(TEXT to HELLO)))
-            .with(Node(id = INNER, type = PANEL, slots = mapOf(CHILDREN to listOf(DEEP))))
-            .with(Node(id = DEEP, type = LABEL, props = mapOf(TEXT to HELLO)))
-            .with(Node(id = LAST, type = LABEL, props = mapOf(TEXT to HELLO)))
+        val table: NodeTable =
+            NodeTable.EMPTY
+                .with(Node(id = ROOT, type = PANEL, slots = mapOf(CHILDREN to listOf(FIRST, INNER, LAST))))
+                .with(Node(id = FIRST, type = LABEL, props = mapOf(TEXT to HELLO)))
+                .with(Node(id = INNER, type = PANEL, slots = mapOf(CHILDREN to listOf(DEEP))))
+                .with(Node(id = DEEP, type = LABEL, props = mapOf(TEXT to HELLO)))
+                .with(Node(id = LAST, type = LABEL, props = mapOf(TEXT to HELLO)))
         return UiDocument(
             meta = DocumentMeta("Navigation"),
             app = AppSpec("com.example.navigation", HOME),

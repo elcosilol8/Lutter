@@ -12,7 +12,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class EditorPreviewTest {
-
     private val schema = editorSchema()
 
     /** The fixture document lowered once, so a stub can hand the same good render back. */
@@ -35,13 +34,14 @@ class EditorPreviewTest {
     @Test
     fun `an unchanged revision is analyzed once`() {
         var calls = 0
-        val preview = EditorPreview(
-            session = session(),
-            analyze = {
-                calls += 1
-                AnalysisResult(emptyList(), resolved)
-            },
-        )
+        val preview =
+            EditorPreview(
+                session = session(),
+                analyze = {
+                    calls += 1
+                    AnalysisResult(emptyList(), resolved)
+                },
+            )
 
         preview.refresh()
         preview.refresh()
@@ -54,13 +54,14 @@ class EditorPreviewTest {
     fun `an edit re-resolves at the new revision`() {
         var analyzed: UiDocument? = null
         val session = session()
-        val preview = EditorPreview(
-            session = session,
-            analyze = { document ->
-                analyzed = document
-                AnalysisResult(emptyList(), resolved)
-            },
-        )
+        val preview =
+            EditorPreview(
+                session = session,
+                analyze = { document ->
+                    analyzed = document
+                    AnalysisResult(emptyList(), resolved)
+                },
+            )
         preview.refresh()
 
         assertIs<PropertyWrite.Applied>(session.setProperty(LEAF, TEXT, "\"Bye\""))
@@ -75,13 +76,14 @@ class EditorPreviewTest {
         var refusing = false
         var calls = 0
         val session = session()
-        val preview = EditorPreview(
-            session = session,
-            analyze = {
-                calls += 1
-                if (refusing) AnalysisResult(emptyList(), null) else AnalysisResult(emptyList(), resolved)
-            },
-        )
+        val preview =
+            EditorPreview(
+                session = session,
+                analyze = {
+                    calls += 1
+                    if (refusing) AnalysisResult(emptyList(), null) else AnalysisResult(emptyList(), resolved)
+                },
+            )
         val good = assertIs<PreviewState.Rendered>(preview.refresh())
 
         session.dispatch(Command.RemoveNode(LEAF))

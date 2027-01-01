@@ -23,7 +23,6 @@ import dev.rotalex.lutter.model.ids.PropertyKey
  * document say the same thing a drag says.
  */
 internal object Placement {
-
     /** The modifier type a drag writes. */
     val offset: ModifierType = ModifierType("layout.offset")
 

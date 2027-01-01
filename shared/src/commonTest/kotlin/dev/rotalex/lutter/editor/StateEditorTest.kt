@@ -20,15 +20,15 @@ import kotlin.test.assertTrue
  * `DocumentIndex`'s answer and this is the layer that must not re-derive it.
  */
 class StateEditorTest {
-
     @Test
     fun `a row prints the declaration's type and opening value`() {
-        val rows = StateEditor.rows(
-            listOf(
-                StateDecl(id = StateId("s_count"), name = "count", type = TypeRef.Int32, initial = Value.Int32(3)),
-                StateDecl(id = StateId("s_derived"), name = "total", type = TypeRef.Int32),
-            ),
-        )
+        val rows =
+            StateEditor.rows(
+                listOf(
+                    StateDecl(id = StateId("s_count"), name = "count", type = TypeRef.Int32, initial = Value.Int32(3)),
+                    StateDecl(id = StateId("s_derived"), name = "total", type = TypeRef.Int32),
+                ),
+            )
 
         assertEquals(listOf("count", "total"), rows.map { it.decl.name })
         assertEquals(listOf("i32", "i32"), rows.map { it.typeLabel })
@@ -46,7 +46,6 @@ class StateEditorTest {
 
     @Test
     fun `a computed opening value is refused rather than written as a literal`() {
-
         val parsed = assertIs<InitialEdit.Unparseable>(initialEdit("state.count"))
 
         assertTrue(parsed.message.contains("derived"), parsed.message)
@@ -96,7 +95,13 @@ class StateEditorTest {
         val second = StateDecl(id = StateId("s_other"), name = "count", type = TypeRef.Bool)
         val refused = assertIs<PropertyWrite.Refused>(session.putState(HOME, second))
 
-        assertTrue(refused.reasons.single().message.contains("count"), refused.reasons.single().message)
+        assertTrue(
+            refused.reasons
+                .single()
+                .message
+                .contains("count"),
+            refused.reasons.single().message,
+        )
     }
 
     @Test
@@ -112,5 +117,7 @@ class StateEditorTest {
     }
 
     private fun pageState(session: EditorSession): List<StateDecl> =
-        session.document.pages.getValue(HOME).state
+        session.document.pages
+            .getValue(HOME)
+            .state
 }

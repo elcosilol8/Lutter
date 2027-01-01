@@ -65,7 +65,6 @@ import kotlin.test.assertTrue
  * the resolved tree is the content, and the content is what has to match.
  */
 class AcceptanceTest {
-
     private val codec = JsonDocumentCodec
     private val schema = BuiltinEngine.schema()
 
@@ -116,20 +115,26 @@ class AcceptanceTest {
     }
 
     /**
- * The document every assertion compares, authored the way a person authors one.
- *
- * A `dropTargets` answer is the palette's own answer, `insert` is what a drag lands as, and
- * `setProperty` is what the inspector's field commits. Both commits are asserted applied: a
- * refused write would leave the document unchanged and make the three comparisons pass over
- * a document nothing edited.
- */
+     * The document every assertion compares, authored the way a person authors one.
+     *
+     * A `dropTargets` answer is the palette's own answer, `insert` is what a drag lands as, and
+     * `setProperty` is what the inspector's field commits. Both commits are asserted applied: a
+     * refused write would leave the document unchanged and make the three comparisons pass over
+     * a document nothing edited.
+     */
     private fun authorThroughTheSession(): UiDocument {
         val session = EditorSession.open(baseline(), schema)
-        val before: Set<NodeId> = session.document.nodes.ids().toSet()
+        val before: Set<NodeId> =
+            session.document.nodes
+                .ids()
+                .toSet()
 
         val target = session.dropTargets(TEXT_TYPE).first()
         session.insert(TEXT_TYPE, target)
-        val inserted: NodeId = session.document.nodes.ids().first { it !in before }
+        val inserted: NodeId =
+            session.document.nodes
+                .ids()
+                .first { it !in before }
 
         assertIs<PropertyWrite.Applied>(
             session.setProperty(inserted, TEXT_KEY, "\"Authored\""),
@@ -150,23 +155,24 @@ class AcceptanceTest {
     }
 
     /**
- * The baseline: one page whose root is a column holding one text.
- *
- * Hand-built for the reason the module's other fixtures are: a generated document would make
- * each assertion a statement about the generator. The types are the shipped ones, so the
- * generator has bindings for both, and the text property is required, so the only edit that
- * changes content is the one the test makes.
- */
+     * The baseline: one page whose root is a column holding one text.
+     *
+     * Hand-built for the reason the module's other fixtures are: a generated document would make
+     * each assertion a statement about the generator. The types are the shipped ones, so the
+     * generator has bindings for both, and the text property is required, so the only edit that
+     * changes content is the one the test makes.
+     */
     private fun baseline(): UiDocument {
-        val nodes: NodeTable = NodeTable.EMPTY
-            .with(Node(id = ROOT, type = COLUMN, slots = mapOf(CHILDREN to listOf(GREETING))))
-            .with(
-                Node(
-                    id = GREETING,
-                    type = TEXT_TYPE,
-                    props = mapOf(TEXT_KEY to PropertyValue.Const(Value.Str("Hello"))),
-                ),
-            )
+        val nodes: NodeTable =
+            NodeTable.EMPTY
+                .with(Node(id = ROOT, type = COLUMN, slots = mapOf(CHILDREN to listOf(GREETING))))
+                .with(
+                    Node(
+                        id = GREETING,
+                        type = TEXT_TYPE,
+                        props = mapOf(TEXT_KEY to PropertyValue.Const(Value.Str("Hello"))),
+                    ),
+                )
         return UiDocument(
             meta = DocumentMeta("Acceptance"),
             app = AppSpec("com.example.acceptance", HOME),

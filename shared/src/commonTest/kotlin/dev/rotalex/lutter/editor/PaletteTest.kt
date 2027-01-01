@@ -14,7 +14,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class PaletteTest {
-
     @Test
     fun `sections follow the category declaration order, not the registration order`() {
         val sections = Palette.of(editorSchema())
@@ -41,16 +40,22 @@ class PaletteTest {
 
     @Test
     fun `a blank display name falls back to the type spelling`() {
-        val schema = Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
-            component(
-                componentSpec(MYSTERY, 1) {
-                    metadata("", Category.Input)
-                    intrinsic()
-                },
-            )
-        }
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                component(
+                    componentSpec(MYSTERY, 1) {
+                        metadata("", Category.Input)
+                        intrinsic()
+                    },
+                )
+            }
 
-        val entry = Palette.of(schema).single().entries.single()
+        val entry =
+            Palette
+                .of(schema)
+                .single()
+                .entries
+                .single()
 
         assertEquals(MYSTERY.value, entry.displayName)
     }

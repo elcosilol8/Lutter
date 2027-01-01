@@ -20,7 +20,6 @@ import dev.rotalex.lutter.schema.action.ArgShape
  * `core/schema`.
  */
 internal enum class ArgKind {
-
     /** A text field: the value is written as an expression and parsed back. */
     Literal,
 
@@ -81,29 +80,32 @@ internal fun argFields(
     val seen = mutableSetOf<PropertyKey>()
     for (param in spec.params) {
         if (!seen.add(param.key)) continue
-        fields += ArgField(
-            key = param.key,
-            kind = ArgKind.Literal,
-            required = param.required,
-            doc = param.doc,
-            value = args[param.key],
-            type = param.type,
-        )
+        fields +=
+            ArgField(
+                key = param.key,
+                kind = ArgKind.Literal,
+                required = param.required,
+                doc = param.doc,
+                value = args[param.key],
+                type = param.type,
+            )
     }
     for (rule in spec.argRules) {
         if (!seen.add(rule.key)) continue
-        fields += ArgField(
-            key = rule.key,
-            kind = when (rule.shape) {
-                ArgShape.StateRef -> ArgKind.State
-                ArgShape.TargetValue, ArgShape.ElementValue -> ArgKind.Literal
-                is ArgShape.Positional -> ArgKind.Positional
-            },
-            required = rule.required,
-            doc = rule.doc,
-            value = args[rule.key],
-            callee = (rule.shape as? ArgShape.Positional)?.callee,
-        )
+        fields +=
+            ArgField(
+                key = rule.key,
+                kind =
+                    when (rule.shape) {
+                        ArgShape.StateRef -> ArgKind.State
+                        ArgShape.TargetValue, ArgShape.ElementValue -> ArgKind.Literal
+                        is ArgShape.Positional -> ArgKind.Positional
+                    },
+                required = rule.required,
+                doc = rule.doc,
+                value = args[rule.key],
+                callee = (rule.shape as? ArgShape.Positional)?.callee,
+            )
     }
     return fields
 }
@@ -115,7 +117,10 @@ internal fun argFields(
  * uses to type a `TargetValue` — the two must agree, or the editor would type a field by one
  * declaration while the analysis checked it against another.
  */
-internal fun stateTarget(spec: ActionSpec, args: Map<PropertyKey, PropertyValue>): StateId? {
+internal fun stateTarget(
+    spec: ActionSpec,
+    args: Map<PropertyKey, PropertyValue>,
+): StateId? {
     for (rule in spec.argRules) {
         if (rule.shape != ArgShape.StateRef) continue
         stateNamed(args[rule.key])?.let { return it }
@@ -130,8 +135,7 @@ internal fun stateNamed(value: PropertyValue?): StateId? {
 }
 
 /** The argument text a state picker writes: a reference, which is never the state's value. */
-internal fun stateReference(id: StateId): PropertyValue =
-    PropertyValue.Computed(Expr.Ref(RefTarget.State(id)))
+internal fun stateReference(id: StateId): PropertyValue = PropertyValue.Computed(Expr.Ref(RefTarget.State(id)))
 
 /**
  * The literal items a positional list holds, or null when the argument is not a written list.
@@ -151,8 +155,10 @@ internal fun positionalItems(value: PropertyValue?): List<Value>? =
  * type positions by — the analysis reports the first as a dangling reference and leaves the second
  * alone, and the pane does the same: no fields rather than fields it cannot type.
  */
-internal fun calleeName(args: Map<PropertyKey, PropertyValue>, callee: PropertyKey): String? =
-    ((args[callee] as? PropertyValue.Const)?.value as? Value.Str)?.v
+internal fun calleeName(
+    args: Map<PropertyKey, PropertyValue>,
+    callee: PropertyKey,
+): String? = ((args[callee] as? PropertyValue.Const)?.value as? Value.Str)?.v
 
 /** One literal as the text a field shows. */
 internal fun valueText(value: Value): String = PropertyText.of(PropertyValue.Const(value))
@@ -168,5 +174,4 @@ internal fun literalValue(text: String): Value? =
     ((PropertyText.apply(text) as? PropertyEdit.Value)?.value as? PropertyValue.Const)?.value
 
 /** The list a positional argument writes, from the items its fields hold. */
-internal fun positionalValue(items: List<Value>): PropertyValue =
-    PropertyValue.Const(Value.ListOf(items))
+internal fun positionalValue(items: List<Value>): PropertyValue = PropertyValue.Const(Value.ListOf(items))

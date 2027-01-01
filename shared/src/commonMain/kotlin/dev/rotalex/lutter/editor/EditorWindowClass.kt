@@ -24,7 +24,6 @@ package dev.rotalex.lutter.editor
  * a test can see them. A plain value can be overridden; a class computed by the platform cannot.
  */
 public enum class EditorWindowClass {
-
     /** One pane and a sheet: a phone, or a window that has been dragged narrow. */
     Compact,
 
@@ -32,10 +31,11 @@ public enum class EditorWindowClass {
     Medium,
 
     /** The three panes side by side, the arrangement a desk has room for. */
-    Expanded;
+    Expanded,
+
+    ;
 
     public companion object {
-
         /** The width at which a second pane fits beside the canvas. */
         public const val MEDIUM_WIDTH_DP: Int = 600
 
@@ -43,16 +43,17 @@ public enum class EditorWindowClass {
         public const val EXPANDED_WIDTH_DP: Int = 840
 
         /**
- * The class a window [widthDp] wide gets.
- *
- * Truncated at the call site: a window measured at 599.6dp is [Compact], because the
- * alternative — a fraction of a density-independent pixel flipping the arrangement — is not
- * a decision worth modelling.
- */
-        public fun of(widthDp: Int): EditorWindowClass = when {
-            widthDp >= EXPANDED_WIDTH_DP -> Expanded
-            widthDp >= MEDIUM_WIDTH_DP -> Medium
-            else -> Compact
-        }
+         * The class a window [widthDp] wide gets.
+         *
+         * Truncated at the call site: a window measured at 599.6dp is [Compact], because the
+         * alternative — a fraction of a density-independent pixel flipping the arrangement — is not
+         * a decision worth modelling.
+         */
+        public fun of(widthDp: Int): EditorWindowClass =
+            when {
+                widthDp >= EXPANDED_WIDTH_DP -> Expanded
+                widthDp >= MEDIUM_WIDTH_DP -> Medium
+                else -> Compact
+            }
     }
 }

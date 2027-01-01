@@ -17,7 +17,6 @@ import kotlin.test.assertTrue
  * answer the same question twice.
  */
 class EditorSelectionTest {
-
     private fun secondLeaf(session: EditorSession): NodeId {
         session.insert(LABEL, DropTarget(parent = ROOT, slot = CHILDREN, index = 0))
         return (session.selection.value as EditorSelection.Node).id

@@ -45,38 +45,37 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 public class EditorWorkspace private constructor(
     private val storage: DocumentStorage,
-
     /** Where the document lives, in [DocumentStorage]'s spelling. */
     public val documentLocation: String,
-
     /** Where the session record lives. */
     private val recordLocation: String,
 ) {
-
     private val store: EditorSessionStore = EditorSessionStore(storage)
 
     /**
- * Writes [document], then [record].
- *
- * The order is the point: a record written ahead of the document would describe a shape the
- * file does not have yet, and a selection naming a node that is not there is worse than a stale
- * one that is. Both go through [storage], whose implementations are what make each write
- * indivisible — this class never assumes an atomic filesystem, it only assumes the seam.
- */
-    public suspend fun save(document: UiDocument, record: EditorSessionRecord): Unit {
+     * Writes [document], then [record].
+     *
+     * The order is the point: a record written ahead of the document would describe a shape the
+     * file does not have yet, and a selection naming a node that is not there is worse than a stale
+     * one that is. Both go through [storage], whose implementations are what make each write
+     * indivisible — this class never assumes an atomic filesystem, it only assumes the seam.
+     */
+    public suspend fun save(
+        document: UiDocument,
+        record: EditorSessionRecord,
+    ) {
         storage.write(documentLocation, JsonDocumentCodec.encode(document))
         store.save(recordLocation, record.copy(documentLocation = documentLocation))
     }
 
     public companion object {
-
         /**
- * The workspace holding [documentLocation] and [recordLocation], opened on the document at
- * [documentLocation] when that location holds one and on [seed] when it does not.
- *
- * [seed] is written out immediately when nothing was restored, so the first frame already
- * has a file behind it and the very first edit has somewhere to land.
- */
+         * The workspace holding [documentLocation] and [recordLocation], opened on the document at
+         * [documentLocation] when that location holds one and on [seed] when it does not.
+         *
+         * [seed] is written out immediately when nothing was restored, so the first frame already
+         * has a file behind it and the very first edit has somewhere to land.
+         */
         public suspend fun open(
             documentLocation: String,
             recordLocation: String,
@@ -85,17 +84,17 @@ public class EditorWorkspace private constructor(
         ): Opened {
             val workspace = EditorWorkspace(storage, documentLocation, recordLocation)
             val stored: ByteArray? = readOrNull(storage, documentLocation)
-            val decoded: UiDocument? = stored?.let { bytes ->
-                try {
-                    JsonDocumentCodec.decode(bytes).document
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (refused: Exception) {
-
-                    storage.write(documentLocation + CORRUPT_SUFFIX, bytes)
-                    null
+            val decoded: UiDocument? =
+                stored?.let { bytes ->
+                    try {
+                        JsonDocumentCodec.decode(bytes).document
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (refused: Exception) {
+                        storage.write(documentLocation + CORRUPT_SUFFIX, bytes)
+                        null
+                    }
                 }
-            }
 
             val notice: String? =
                 if (decoded == null && stored != null) {
@@ -117,7 +116,10 @@ public class EditorWorkspace private constructor(
         private const val CORRUPT_SUFFIX: String = ".corrupt"
 
         /** Bytes at [location], or null when nothing is there — a first run is not a failure. */
-        private suspend fun readOrNull(storage: DocumentStorage, location: String): ByteArray? =
+        private suspend fun readOrNull(
+            storage: DocumentStorage,
+            location: String,
+        ): ByteArray? =
             try {
                 storage.read(location)
             } catch (cancelled: CancellationException) {
@@ -132,10 +134,8 @@ public class EditorWorkspace private constructor(
 public class Opened(
     public val workspace: EditorWorkspace,
     public val document: UiDocument,
-
     /** The selection to restore, or null on a first run. */
     public val record: EditorSessionRecord?,
-
     /** Something the user should be told about the state the document was found in. */
     public val notice: String?,
 )

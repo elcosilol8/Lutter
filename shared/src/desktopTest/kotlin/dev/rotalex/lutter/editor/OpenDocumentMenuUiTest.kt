@@ -11,46 +11,47 @@ import kotlin.test.assertEquals
 
 @OptIn(ExperimentalTestApi::class)
 class OpenDocumentMenuUiTest {
-
     @Test
-    fun `a recent entry opens its location`() = runComposeUiTest {
-        var opened: String? = null
-        var picked = false
+    fun `a recent entry opens its location`() =
+        runComposeUiTest {
+            var opened: String? = null
+            var picked = false
 
-        setContent {
-            MaterialTheme {
-                OpenDocumentMenu(
-                    recents = listOf("/docs/a.json", "/docs/b.json"),
-                    onOpenPicker = { picked = true },
-                    onOpenLocation = { opened = it },
-                )
+            setContent {
+                MaterialTheme {
+                    OpenDocumentMenu(
+                        recents = listOf("/docs/a.json", "/docs/b.json"),
+                        onOpenPicker = { picked = true },
+                        onOpenLocation = { opened = it },
+                    )
+                }
             }
+
+            onNodeWithTag("open-document").performClick()
+            onNodeWithTag("recent:/docs/b.json").performClick()
+
+            assertEquals("/docs/b.json", opened)
+            assertEquals(false, picked)
         }
 
-        onNodeWithTag("open-document").performClick()
-        onNodeWithTag("recent:/docs/b.json").performClick()
-
-        assertEquals("/docs/b.json", opened)
-        assertEquals(false, picked)
-    }
-
     @Test
-    fun `the open item asks the host for its picker`() = runComposeUiTest {
-        var picked = false
+    fun `the open item asks the host for its picker`() =
+        runComposeUiTest {
+            var picked = false
 
-        setContent {
-            MaterialTheme {
-                OpenDocumentMenu(
-                    recents = emptyList(),
-                    onOpenPicker = { picked = true },
-                    onOpenLocation = {},
-                )
+            setContent {
+                MaterialTheme {
+                    OpenDocumentMenu(
+                        recents = emptyList(),
+                        onOpenPicker = { picked = true },
+                        onOpenLocation = {},
+                    )
+                }
             }
+
+            onNodeWithTag("open-document").performClick()
+            onNodeWithTag("open-document-item").performClick()
+
+            assertEquals(true, picked)
         }
-
-        onNodeWithTag("open-document").performClick()
-        onNodeWithTag("open-document-item").performClick()
-
-        assertEquals(true, picked)
-    }
 }

@@ -37,12 +37,12 @@ import kotlin.test.assertTrue
  * instead of relocating would satisfy the destination half alone.
  */
 class EditorSessionEditsTest {
-
     private fun twoPanels(): UiDocument {
-        val table: NodeTable = NodeTable.EMPTY
-            .with(Node(id = ROOT, type = PANEL, slots = mapOf(CHILDREN to listOf(LEAF, TRAY))))
-            .with(Node(id = LEAF, type = LABEL, props = mapOf(TEXT to HELLO)))
-            .with(Node(id = TRAY, type = PANEL))
+        val table: NodeTable =
+            NodeTable.EMPTY
+                .with(Node(id = ROOT, type = PANEL, slots = mapOf(CHILDREN to listOf(LEAF, TRAY))))
+                .with(Node(id = LEAF, type = LABEL, props = mapOf(TEXT to HELLO)))
+                .with(Node(id = TRAY, type = PANEL))
         return UiDocument(
             meta = DocumentMeta("Edits"),
             app = AppSpec("com.example.editor", HOME),
@@ -59,10 +59,19 @@ class EditorSessionEditsTest {
 
         assertIs<CommandResult.Ok>(session.insert(LABEL, target))
 
-        val siblings = session.document.nodes.require(ROOT).slots.getValue(CHILDREN)
+        val siblings =
+            session.document.nodes
+                .require(ROOT)
+                .slots
+                .getValue(CHILDREN)
         assertEquals(2, siblings.size)
         val inserted = siblings.last()
-        assertEquals(LABEL, session.document.nodes.require(inserted).type)
+        assertEquals(
+            LABEL,
+            session.document.nodes
+                .require(inserted)
+                .type,
+        )
         assertEquals(EditorSelection.Node(inserted), session.selection.value)
         assertNotNull(session.inspector())
     }
@@ -82,34 +91,36 @@ class EditorSessionEditsTest {
 
     @Test
     fun `a slot that is already full is not offered`() {
-
         val card = ComponentType("test.Card")
         val content = SlotName("content")
-        val schema = Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
-            component(
-                componentSpec(card, 1) {
-                    metadata("Card", Category.Layout)
-                    slot(SlotSpec(content, Cardinality.ExactlyOne))
-                    intrinsic()
-                },
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                component(
+                    componentSpec(card, 1) {
+                        metadata("Card", Category.Layout)
+                        slot(SlotSpec(content, Cardinality.ExactlyOne))
+                        intrinsic()
+                    },
+                )
+                component(
+                    componentSpec(LABEL, 1) {
+                        metadata("Label", Category.Basic)
+                        intrinsic()
+                    },
+                )
+            }
+        val table =
+            NodeTable.EMPTY
+                .with(Node(id = ROOT, type = card, slots = mapOf(content to listOf(LEAF))))
+                .with(Node(id = LEAF, type = LABEL))
+        val document =
+            UiDocument(
+                meta = DocumentMeta("Full"),
+                app = AppSpec("com.example.editor", HOME),
+                pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
+                components = emptyMap(),
+                nodes = table,
             )
-            component(
-                componentSpec(LABEL, 1) {
-                    metadata("Label", Category.Basic)
-                    intrinsic()
-                },
-            )
-        }
-        val table = NodeTable.EMPTY
-            .with(Node(id = ROOT, type = card, slots = mapOf(content to listOf(LEAF))))
-            .with(Node(id = LEAF, type = LABEL))
-        val document = UiDocument(
-            meta = DocumentMeta("Full"),
-            app = AppSpec("com.example.editor", HOME),
-            pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
-            components = emptyMap(),
-            nodes = table,
-        )
 
         val targets = session(document, schema).dropTargets(LABEL)
 
@@ -122,9 +133,14 @@ class EditorSessionEditsTest {
 
         assertIs<CommandResult.Ok>(session.duplicate(LEAF))
 
-        val labels = session.document.nodes.ids().filter {
-            session.document.nodes.require(it).type == LABEL
-        }.toList()
+        val labels =
+            session.document.nodes
+                .ids()
+                .filter {
+                    session.document.nodes
+                        .require(it)
+                        .type == LABEL
+                }.toList()
         assertEquals(2, labels.size)
         assertTrue(LEAF in labels)
         val copy = session.selection.value as? EditorSelection.Node
@@ -141,8 +157,20 @@ class EditorSessionEditsTest {
             session.move(LEAF, DropTarget(parent = TRAY, slot = CHILDREN, index = 0)),
         )
 
-        assertEquals(listOf(TRAY), session.document.nodes.require(ROOT).slots.getValue(CHILDREN))
-        assertEquals(listOf(LEAF), session.document.nodes.require(TRAY).slots.getValue(CHILDREN))
+        assertEquals(
+            listOf(TRAY),
+            session.document.nodes
+                .require(ROOT)
+                .slots
+                .getValue(CHILDREN),
+        )
+        assertEquals(
+            listOf(LEAF),
+            session.document.nodes
+                .require(TRAY)
+                .slots
+                .getValue(CHILDREN),
+        )
         assertEquals(EditorSelection.Node(LEAF), session.selection.value)
     }
 

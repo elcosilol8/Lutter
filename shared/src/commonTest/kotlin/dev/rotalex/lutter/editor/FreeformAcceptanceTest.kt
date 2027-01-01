@@ -36,7 +36,6 @@ import kotlin.test.assertNull
  * single transaction, so stepping back once takes back the whole gesture and not one node of it.
  */
 class FreeformAcceptanceTest {
-
     private val schema = BuiltinEngine.schema()
 
     @Test
@@ -88,34 +87,46 @@ class FreeformAcceptanceTest {
         assertEquals(40f, dp(offsetOf(session, SECOND), Placement.x))
     }
 
-    private fun offsetOf(document: UiDocument, node: NodeId): ModifierEntry? =
-        document.nodes[node]?.modifiers?.firstOrNull { it.type == Placement.offset }
+    private fun offsetOf(
+        document: UiDocument,
+        node: NodeId,
+    ): ModifierEntry? = document.nodes[node]?.modifiers?.firstOrNull { it.type == Placement.offset }
 
-    private fun offsetOf(session: EditorSession, node: NodeId): ModifierEntry? =
-        offsetOf(session.document, node)
+    private fun offsetOf(
+        session: EditorSession,
+        node: NodeId,
+    ): ModifierEntry? = offsetOf(session.document, node)
 
-    private fun sizeOf(document: UiDocument, node: NodeId): ModifierEntry? =
-        document.nodes[node]?.modifiers?.firstOrNull { it.type == Placement.size }
+    private fun sizeOf(
+        document: UiDocument,
+        node: NodeId,
+    ): ModifierEntry? = document.nodes[node]?.modifiers?.firstOrNull { it.type == Placement.size }
 
-    private fun sizeOf(session: EditorSession, node: NodeId): ModifierEntry? =
-        sizeOf(session.document, node)
+    private fun sizeOf(
+        session: EditorSession,
+        node: NodeId,
+    ): ModifierEntry? = sizeOf(session.document, node)
 
-    private fun dp(entry: ModifierEntry?, key: PropertyKey): Float? =
+    private fun dp(
+        entry: ModifierEntry?,
+        key: PropertyKey,
+    ): Float? =
         (entry?.args?.get(key) as? PropertyValue.Const)?.value?.let { value ->
             (value as? Value.Dp)?.v
         }
 
     /**
- * A column with two labels, which is the smallest page a freeform gesture can act on.
- *
- * Written here rather than taken from the bundled document so the acceptance has no host: the
- * fixtures this phase's gestures need are one container that admits children and two leaves.
- */
+     * A column with two labels, which is the smallest page a freeform gesture can act on.
+     *
+     * Written here rather than taken from the bundled document so the acceptance has no host: the
+     * fixtures this phase's gestures need are one container that admits children and two leaves.
+     */
     private fun freeformPage(): UiDocument {
-        val table: NodeTable = NodeTable.EMPTY
-            .with(Node(id = ROOT, type = COLUMN, slots = mapOf(CHILDREN to listOf(FIRST, SECOND))))
-            .with(Node(id = FIRST, type = TEXT, props = mapOf(TEXT_KEY to TEXT_VALUE)))
-            .with(Node(id = SECOND, type = TEXT, props = mapOf(TEXT_KEY to TEXT_VALUE)))
+        val table: NodeTable =
+            NodeTable.EMPTY
+                .with(Node(id = ROOT, type = COLUMN, slots = mapOf(CHILDREN to listOf(FIRST, SECOND))))
+                .with(Node(id = FIRST, type = TEXT, props = mapOf(TEXT_KEY to TEXT_VALUE)))
+                .with(Node(id = SECOND, type = TEXT, props = mapOf(TEXT_KEY to TEXT_VALUE)))
         return UiDocument(
             meta = DocumentMeta("Freeform"),
             app = AppSpec("com.example.freeform", PAGE),

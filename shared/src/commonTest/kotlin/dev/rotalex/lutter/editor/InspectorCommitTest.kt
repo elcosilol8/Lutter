@@ -12,7 +12,6 @@ import kotlin.test.assertTrue
  * behaviour that can be stated without a screen is stated here: what counts as an edit.
  */
 class InspectorCommitTest {
-
     @Test
     fun a_field_that_keeps_its_text_is_not_an_edit() {
         assertFalse(isNewEdit(sent = "\"Hello\"", draft = "\"Hello\""))
@@ -30,7 +29,6 @@ class InspectorCommitTest {
 
     @Test
     fun whitespace_is_a_difference_the_engine_decides_not_the_field() {
-
         assertTrue(isNewEdit(sent = "\"Hello\"", draft = " \"Hello\" "))
     }
 }

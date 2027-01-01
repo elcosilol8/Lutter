@@ -12,8 +12,10 @@ import kotlin.test.assertTrue
  * took from the size, the minimum is a floor, and a locked corner keeps its ratio.
  */
 class ResizingTest {
-
-    private fun delta(x: Float = 0f, y: Float = 0f) = ViewPoint(x, y)
+    private fun delta(
+        x: Float = 0f,
+        y: Float = 0f,
+    ) = ViewPoint(x, y)
 
     @Test
     fun `the right edge grows the width and leaves the origin alone`() {
@@ -46,12 +48,13 @@ class ResizingTest {
 
     @Test
     fun `a corner moves both edges it owns`() {
-        val resize = Resizing.apply(
-            width = 100f,
-            height = 40f,
-            handle = Handle.BottomLeft,
-            delta = delta(x = -15f, y = 25f),
-        )
+        val resize =
+            Resizing.apply(
+                width = 100f,
+                height = 40f,
+                handle = Handle.BottomLeft,
+                delta = delta(x = -15f, y = 25f),
+            )
 
         assertEquals(115f, resize.width)
         assertEquals(65f, resize.height)
@@ -61,12 +64,13 @@ class ResizingTest {
 
     @Test
     fun `the minimum is a floor and the origin stops with it`() {
-        val resize = Resizing.apply(
-            width = 100f,
-            height = 40f,
-            handle = Handle.Left,
-            delta = delta(x = 500f),
-        )
+        val resize =
+            Resizing.apply(
+                width = 100f,
+                height = 40f,
+                handle = Handle.Left,
+                delta = delta(x = 500f),
+            )
 
         assertEquals(Resizing.MINIMUM, resize.width)
         assertEquals(100f - Resizing.MINIMUM, resize.shiftX)
@@ -74,13 +78,14 @@ class ResizingTest {
 
     @Test
     fun `a locked corner keeps the ratio of the axis that moved more`() {
-        val resize = Resizing.apply(
-            width = 200f,
-            height = 100f,
-            handle = Handle.BottomRight,
-            delta = delta(x = 100f, y = 1f),
-            aspectLock = true,
-        )
+        val resize =
+            Resizing.apply(
+                width = 200f,
+                height = 100f,
+                handle = Handle.BottomRight,
+                delta = delta(x = 100f, y = 1f),
+                aspectLock = true,
+            )
 
         assertEquals(300f, resize.width)
         assertEquals(150f, resize.height)
@@ -88,13 +93,14 @@ class ResizingTest {
 
     @Test
     fun `a locked edge grip derives the other dimension`() {
-        val resize = Resizing.apply(
-            width = 200f,
-            height = 100f,
-            handle = Handle.Right,
-            delta = delta(x = 100f),
-            aspectLock = true,
-        )
+        val resize =
+            Resizing.apply(
+                width = 200f,
+                height = 100f,
+                handle = Handle.Right,
+                delta = delta(x = 100f),
+                aspectLock = true,
+            )
 
         assertEquals(300f, resize.width)
         assertEquals(150f, resize.height)
@@ -102,12 +108,13 @@ class ResizingTest {
 
     @Test
     fun `an unlocked edge grip leaves the other dimension alone`() {
-        val resize = Resizing.apply(
-            width = 200f,
-            height = 100f,
-            handle = Handle.Right,
-            delta = delta(x = 100f),
-        )
+        val resize =
+            Resizing.apply(
+                width = 200f,
+                height = 100f,
+                handle = Handle.Right,
+                delta = delta(x = 100f),
+            )
 
         assertEquals(300f, resize.width)
         assertEquals(100f, resize.height)

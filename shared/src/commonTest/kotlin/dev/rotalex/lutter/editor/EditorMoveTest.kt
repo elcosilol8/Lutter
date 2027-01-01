@@ -19,9 +19,10 @@ import kotlin.test.assertTrue
  * its own state and commit it once on release.
  */
 class EditorMoveTest {
-
     private fun offsetOf(session: EditorSession): ModifierEntry? =
-        session.document.nodes[LEAF]?.modifiers?.firstOrNull { it.type == Placement.offset }
+        session.document.nodes[LEAF]
+            ?.modifiers
+            ?.firstOrNull { it.type == Placement.offset }
 
     @Test
     fun `a move writes both axes on a node that had no offset`() {
@@ -30,7 +31,12 @@ class EditorMoveTest {
         assertIs<CommandResult.Ok>(session.moveBy(LEAF, 40f, -12f))
 
         val entry = offsetOf(session)
-        assertEquals(listOf(Placement.offset), session.document.nodes[LEAF]?.modifiers?.map { it.type })
+        assertEquals(
+            listOf(Placement.offset),
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.map { it.type },
+        )
         assertEquals(PropertyValue.Const(Value.Dp(40f)), entry?.args?.get(Placement.x))
         assertEquals(PropertyValue.Const(Value.Dp(-12f)), entry?.args?.get(Placement.y))
     }
@@ -45,7 +51,12 @@ class EditorMoveTest {
         val entry = offsetOf(session)
         assertEquals(PropertyValue.Const(Value.Dp(30f)), entry?.args?.get(Placement.x))
         assertEquals(PropertyValue.Const(Value.Dp(30f)), entry?.args?.get(Placement.y))
-        assertEquals(1, session.document.nodes[LEAF]?.modifiers?.count { it.type == Placement.offset })
+        assertEquals(
+            1,
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.count { it.type == Placement.offset },
+        )
     }
 
     @Test
@@ -56,7 +67,11 @@ class EditorMoveTest {
         assertTrue(session.undo())
 
         assertEquals(null, offsetOf(session))
-        assertTrue(session.document.nodes[LEAF]?.modifiers?.isEmpty() == true)
+        assertTrue(
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.isEmpty() == true,
+        )
     }
 
     @Test
@@ -82,8 +97,14 @@ class EditorMoveTest {
 
         assertIs<CommandResult.Ok>(session.moveBy(setOf(LEAF, second), 8f, 4f))
 
-        val first: ModifierEntry? = session.document.nodes[LEAF]?.modifiers?.firstOrNull { it.type == Placement.offset }
-        val other: ModifierEntry? = session.document.nodes[second]?.modifiers?.firstOrNull { it.type == Placement.offset }
+        val first: ModifierEntry? =
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.firstOrNull { it.type == Placement.offset }
+        val other: ModifierEntry? =
+            session.document.nodes[second]
+                ?.modifiers
+                ?.firstOrNull { it.type == Placement.offset }
         assertEquals(PropertyValue.Const(Value.Dp(8f)), first?.args?.get(Placement.x))
         assertEquals(PropertyValue.Const(Value.Dp(4f)), first?.args?.get(Placement.y))
         assertEquals(PropertyValue.Const(Value.Dp(8f)), other?.args?.get(Placement.x))
@@ -98,8 +119,18 @@ class EditorMoveTest {
         session.moveBy(setOf(LEAF, second), 8f, 4f)
         assertTrue(session.undo())
 
-        assertEquals(null, session.document.nodes[LEAF]?.modifiers?.firstOrNull { it.type == Placement.offset })
-        assertEquals(null, session.document.nodes[second]?.modifiers?.firstOrNull { it.type == Placement.offset })
+        assertEquals(
+            null,
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.firstOrNull { it.type == Placement.offset },
+        )
+        assertEquals(
+            null,
+            session.document.nodes[second]
+                ?.modifiers
+                ?.firstOrNull { it.type == Placement.offset },
+        )
     }
 
     @Test
@@ -108,6 +139,11 @@ class EditorMoveTest {
 
         assertIs<CommandResult.Ok>(session.moveBy(setOf(LEAF, ABSENT), 8f, 4f))
 
-        assertEquals(1, session.document.nodes[LEAF]?.modifiers?.count { it.type == Placement.offset })
+        assertEquals(
+            1,
+            session.document.nodes[LEAF]
+                ?.modifiers
+                ?.count { it.type == Placement.offset },
+        )
     }
 }

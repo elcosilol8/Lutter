@@ -14,12 +14,15 @@ import dev.rotalex.lutter.model.expr.PropertyValue
  * because nothing was edited.
  */
 public sealed interface PropertyEdit {
-
     /** The value the text named, ready for `Command.SetProperty`. */
-    public data class Value(public val value: PropertyValue) : PropertyEdit
+    public data class Value(
+        public val value: PropertyValue,
+    ) : PropertyEdit
 
     /** The text is not an expression. Nothing was written. */
-    public data class Unparseable(public val message: String) : PropertyEdit
+    public data class Unparseable(
+        public val message: String,
+    ) : PropertyEdit
 }
 
 /**
@@ -45,29 +48,29 @@ public sealed interface PropertyEdit {
  * neither.
  */
 public object PropertyText {
-
     /** The canonical text of [value]: what the field starts with, and what an undo restores. */
     public fun of(value: PropertyValue): String = ExprPrinter.print(asExpr(value))
 
     /**
- * The value [text] spells.
- *
- * An empty or blank text is [PropertyEdit.Unparseable] rather than a default: "clear this
- * property" is `Command.SetProperty(value = null)`, a different edit with a different
- * meaning, and a field that turned blank into the spec's default would delete a value
- * nobody asked to delete.
- */
+     * The value [text] spells.
+     *
+     * An empty or blank text is [PropertyEdit.Unparseable] rather than a default: "clear this
+     * property" is `Command.SetProperty(value = null)`, a different edit with a different
+     * meaning, and a field that turned blank into the spec's default would delete a value
+     * nobody asked to delete.
+     */
     public fun apply(text: String): PropertyEdit {
         if (text.isBlank()) {
             return PropertyEdit.Unparseable(
                 "a property needs a value; to remove it, clear the property rather than its text",
             )
         }
-        val expr: Expr = try {
-            ExprParser.parse(text)
-        } catch (failure: IllegalArgumentException) {
-            return PropertyEdit.Unparseable(failure.message ?: "not an expression")
-        }
+        val expr: Expr =
+            try {
+                ExprParser.parse(text)
+            } catch (failure: IllegalArgumentException) {
+                return PropertyEdit.Unparseable(failure.message ?: "not an expression")
+            }
         return PropertyEdit.Value(
             when (expr) {
                 is Expr.Const -> PropertyValue.Const(expr.value)
@@ -76,8 +79,9 @@ public object PropertyText {
         )
     }
 
-    private fun asExpr(value: PropertyValue): Expr = when (value) {
-        is PropertyValue.Const -> Expr.Const(value.value)
-        is PropertyValue.Computed -> value.expr
-    }
+    private fun asExpr(value: PropertyValue): Expr =
+        when (value) {
+            is PropertyValue.Const -> Expr.Const(value.value)
+            is PropertyValue.Computed -> value.expr
+        }
 }

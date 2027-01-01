@@ -53,19 +53,21 @@ public fun CrashReportScreen(
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                text = "This is the trace it left. Copy it into a report — it is the only record " +
-                    "of what happened, and the editor kept your document.",
+                text =
+                    "This is the trace it left. Copy it into a report — it is the only record " +
+                        "of what happened, and the editor kept your document.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = theme.onSurfaceVariant,
             )
             SelectionContainer(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .background(theme.surfaceVariant)
-                    .padding(10.dp)
-                    .verticalScroll(rememberScrollState())
-                    .testTag("crash-report"),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .background(theme.surfaceVariant)
+                        .padding(10.dp)
+                        .verticalScroll(rememberScrollState())
+                        .testTag("crash-report"),
             ) {
                 Text(
                     text = trace,

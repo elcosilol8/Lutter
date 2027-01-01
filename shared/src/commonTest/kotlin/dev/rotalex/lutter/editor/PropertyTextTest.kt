@@ -10,17 +10,16 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class PropertyTextTest {
-
     @Test
     fun `a literal prints as its own source and comes back as a literal`() {
-        val values = listOf<PropertyValue>(
-            PropertyValue.Const(Value.Str("Hello")),
-            PropertyValue.Const(Value.Int32(8)),
-            PropertyValue.Const(Value.Bool(true)),
-
-            PropertyValue.Const(Value.Dp(0f)),
-            PropertyValue.Const(Value.Sp(14.5f)),
-        )
+        val values =
+            listOf<PropertyValue>(
+                PropertyValue.Const(Value.Str("Hello")),
+                PropertyValue.Const(Value.Int32(8)),
+                PropertyValue.Const(Value.Bool(true)),
+                PropertyValue.Const(Value.Dp(0f)),
+                PropertyValue.Const(Value.Sp(14.5f)),
+            )
 
         for (value in values) {
             assertEquals(value, (PropertyText.apply(PropertyText.of(value)) as PropertyEdit.Value).value)
@@ -29,13 +28,14 @@ class PropertyTextTest {
 
     @Test
     fun `a non-literal expression survives the round trip`() {
-        val expression = PropertyValue.Computed(
-            Expr.Binary(
-                op = BinaryOp.Add,
-                left = Expr.Const(Value.Int32(1)),
-                right = Expr.Const(Value.Int32(2)),
-            ),
-        )
+        val expression =
+            PropertyValue.Computed(
+                Expr.Binary(
+                    op = BinaryOp.Add,
+                    left = Expr.Const(Value.Int32(1)),
+                    right = Expr.Const(Value.Int32(2)),
+                ),
+            )
 
         val text = PropertyText.of(expression)
         assertEquals(expression, (PropertyText.apply(text) as PropertyEdit.Value).value)

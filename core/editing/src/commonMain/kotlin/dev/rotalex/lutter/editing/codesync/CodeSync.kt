@@ -40,8 +40,7 @@ public class CodeSyncIndex(
     private val ranges: List<CodeNodeRange> = ranges.toList()
 
     /** Range for [nodeId], or null when the node generated no code. */
-    public fun rangeForNode(nodeId: String): CodeNodeRange? =
-        ranges.firstOrNull { it.nodeId == nodeId }
+    public fun rangeForNode(nodeId: String): CodeNodeRange? = ranges.firstOrNull { it.nodeId == nodeId }
 
     /** Innermost node whose generated code covers [offset] in [path]. */
     public fun nodeAt(

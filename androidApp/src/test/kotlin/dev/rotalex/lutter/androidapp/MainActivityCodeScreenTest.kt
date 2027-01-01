@@ -7,12 +7,12 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.LooperMode
+import kotlin.test.assertTrue
 
 /**
  * The second screen, on the host that has one.
@@ -26,14 +26,12 @@ import org.robolectric.annotation.LooperMode
 @RunWith(RobolectricTestRunner::class)
 @LooperMode(LooperMode.Mode.PAUSED)
 class MainActivityCodeScreenTest {
-
     @Suppress("DEPRECATION")
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun the_code_tab_shows_the_generated_kotlin() {
-
         compose.waitUntil(TIMEOUT_MS) {
             compose.onAllNodes(hasText("Code")).fetchSemanticsNodes().isNotEmpty()
         }

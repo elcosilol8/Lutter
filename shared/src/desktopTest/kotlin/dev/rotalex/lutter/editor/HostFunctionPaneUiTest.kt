@@ -13,40 +13,42 @@ import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class HostFunctionPaneUiTest {
-
     @Test
-    fun `declaring from the pane adds the host function to the document`() = runComposeUiTest {
-        val session = session()
-        session.select(EditorSelection.Node(LEAF))
+    fun `declaring from the pane adds the host function to the document`() =
+        runComposeUiTest {
+            val session = session()
+            session.select(EditorSelection.Node(LEAF))
 
-        setContent {
-            MaterialTheme {
-                StatePane(session, LEAF)
+            setContent {
+                MaterialTheme {
+                    StatePane(session, LEAF)
+                }
             }
+
+            onNodeWithTag("hostfunction-new-name").performTextReplacement("fetchAccount")
+            onNodeWithTag("hostfunction-add").performClick()
+
+            assertEquals(listOf("fetchAccount"), session.document.hostFunctions.map { it.name })
         }
 
-        onNodeWithTag("hostfunction-new-name").performTextReplacement("fetchAccount")
-        onNodeWithTag("hostfunction-add").performClick()
-
-        assertEquals(listOf("fetchAccount"), session.document.hostFunctions.map { it.name })
-    }
-
     @Test
-    fun `removing from the pane takes the declaration out`() = runComposeUiTest {
-        val session = session()
-        session.declareHostFunction(
-            dev.rotalex.lutter.model.doc.HostFunctionDecl("ping", emptyList(), null),
-        )
-        session.select(EditorSelection.Node(LEAF))
+    fun `removing from the pane takes the declaration out`() =
+        runComposeUiTest {
+            val session = session()
+            session.declareHostFunction(
+                dev.rotalex.lutter.model.doc
+                    .HostFunctionDecl("ping", emptyList(), null),
+            )
+            session.select(EditorSelection.Node(LEAF))
 
-        setContent {
-            MaterialTheme {
-                StatePane(session, LEAF)
+            setContent {
+                MaterialTheme {
+                    StatePane(session, LEAF)
+                }
             }
+
+            onNodeWithTag("hostfunction-remove:ping").performClick()
+
+            assertTrue(session.document.hostFunctions.isEmpty())
         }
-
-        onNodeWithTag("hostfunction-remove:ping").performClick()
-
-        assertTrue(session.document.hostFunctions.isEmpty())
-    }
 }

@@ -44,17 +44,17 @@ import kotlin.test.assertTrue
  * data, and the synthetic fixture schema deliberately has none.
  */
 class GeneratedCodeTest {
-
     private val schema: Schema<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> =
         BuiltinEngine.schema()
 
-    private fun document(): UiDocument = UiDocument(
-        meta = DocumentMeta("Codegen"),
-        app = AppSpec(PACKAGE, HOME),
-        pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
-        components = emptyMap(),
-        nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("core.Column"))),
-    )
+    private fun document(): UiDocument =
+        UiDocument(
+            meta = DocumentMeta("Codegen"),
+            app = AppSpec(PACKAGE, HOME),
+            pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
+            components = emptyMap(),
+            nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("core.Column"))),
+        )
 
     private fun resolved(document: UiDocument): ResolvedDocument {
         val result = Analyzer(schema).analyze(document)
@@ -80,7 +80,6 @@ class GeneratedCodeTest {
 
     @Test
     fun `what the palette inserted is in the code`() {
-
         val session = EditorSession.open(document(), schema)
         session.insert(ComponentType("m3.Button"), DropTarget(parent = ROOT, slot = CHILDREN, index = 0))
 
@@ -101,16 +100,15 @@ class GeneratedCodeTest {
 
     @Test
     fun `a node the old palette left bare still generates`() {
-
-        val bare = NodeTable.EMPTY
-            .with(
-                Node(
-                    id = ROOT,
-                    type = ComponentType("core.Column"),
-                    slots = mapOf(CHILDREN to listOf(BARE)),
-                ),
-            )
-            .with(Node(id = BARE, type = ComponentType("core.Column")))
+        val bare =
+            NodeTable.EMPTY
+                .with(
+                    Node(
+                        id = ROOT,
+                        type = ComponentType("core.Column"),
+                        slots = mapOf(CHILDREN to listOf(BARE)),
+                    ),
+                ).with(Node(id = BARE, type = ComponentType("core.Column")))
         val document = document().copy(nodes = bare)
 
         val view = generatedCode(schema, resolved(document), PACKAGE)
@@ -121,25 +119,26 @@ class GeneratedCodeTest {
 
     @Test
     fun `a generator bug is reported, not thrown`() {
-
-        val broken = Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
-            component(
-                componentSpec(ComponentType("test.Broken"), 1) {
-                    metadata("Broken", Category.Basic)
-                    slot(SlotSpec(CHILDREN, Cardinality.Many))
-                    intrinsic()
-                },
+        val broken =
+            Schema.build<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> {
+                component(
+                    componentSpec(ComponentType("test.Broken"), 1) {
+                        metadata("Broken", Category.Basic)
+                        slot(SlotSpec(CHILDREN, Cardinality.Many))
+                        intrinsic()
+                    },
+                )
+            }
+        val result =
+            Analyzer(broken).analyze(
+                UiDocument(
+                    meta = DocumentMeta("Broken"),
+                    app = AppSpec(PACKAGE, HOME),
+                    pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
+                    components = emptyMap(),
+                    nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("test.Broken"))),
+                ),
             )
-        }
-        val result = Analyzer(broken).analyze(
-            UiDocument(
-                meta = DocumentMeta("Broken"),
-                app = AppSpec(PACKAGE, HOME),
-                pages = mapOf(HOME to Page(id = HOME, name = "Home", route = "/home", root = ROOT)),
-                components = emptyMap(),
-                nodes = NodeTable.EMPTY.with(Node(id = ROOT, type = ComponentType("test.Broken"))),
-            ),
-        )
         val resolved = assertNotNull(result.resolved, "the document itself is well formed: ${result.diagnostics}")
 
         val view = generatedCode(broken, resolved, PACKAGE)

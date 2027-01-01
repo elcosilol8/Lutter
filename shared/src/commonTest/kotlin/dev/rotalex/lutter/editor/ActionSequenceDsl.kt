@@ -30,8 +30,7 @@ import dev.rotalex.lutter.model.value.Value
 internal annotation class ActionSequenceDsl
 
 /** One handler, written step by step. */
-internal fun sequence(block: SequenceBuilder.() -> Unit): ActionSequence =
-    SequenceBuilder().apply(block).build()
+internal fun sequence(block: SequenceBuilder.() -> Unit): ActionSequence = SequenceBuilder().apply(block).build()
 
 /** The steps of the sequence being declared. */
 @ActionSequenceDsl
@@ -44,11 +43,12 @@ internal class SequenceBuilder internal constructor() {
         args: Map<PropertyKey, PropertyValue> = emptyMap(),
         arms: ArmBuilder.() -> Unit = {},
     ) {
-        steps += ActionStep(
-            action = ActionId(action),
-            args = args,
-            branches = ArmBuilder().apply(arms).build(),
-        )
+        steps +=
+            ActionStep(
+                action = ActionId(action),
+                args = args,
+                branches = ArmBuilder().apply(arms).build(),
+            )
     }
 
     internal fun build(): ActionSequence = ActionSequence(steps.toList())
@@ -60,7 +60,10 @@ internal class ArmBuilder internal constructor() {
     private val arms: MutableMap<BranchName, ActionSequence> = mutableMapOf()
 
     /** Declares one arm; its body is a sequence like any other. */
-    fun branch(name: String, block: SequenceBuilder.() -> Unit) {
+    fun branch(
+        name: String,
+        block: SequenceBuilder.() -> Unit,
+    ) {
         arms[BranchName(name)] = sequence(block)
     }
 
@@ -77,9 +80,10 @@ internal val COND: PropertyKey = PropertyKey("cond")
  * the fixture is also what the argument tests typecheck, and a fixture the analysis would refuse
  * for the wrong reason is a fixture that hides the defect it was written to catch.
  */
-internal fun conditional(): ActionSequence = sequence {
-    step("flow.if", args = mapOf(COND to PropertyValue.Const(Value.Bool(true)))) {
-        branch("then") { step("nav.back") }
-        branch("else") { step("ui.showSnackbar") }
+internal fun conditional(): ActionSequence =
+    sequence {
+        step("flow.if", args = mapOf(COND to PropertyValue.Const(Value.Bool(true)))) {
+            branch("then") { step("nav.back") }
+            branch("else") { step("ui.showSnackbar") }
+        }
     }
-}

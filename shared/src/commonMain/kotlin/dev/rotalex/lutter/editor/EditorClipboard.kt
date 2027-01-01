@@ -24,7 +24,6 @@ import kotlinx.serialization.json.Json
  * refusal, never as a guess.
  */
 public interface EditorClipboard {
-
     /** Replaces the clipboard's content with [text]. */
     public fun writeText(text: String): Unit
 
@@ -38,10 +37,9 @@ public interface EditorClipboard {
  * the platform clipboard exists for, at test scale.
  */
 public class MemoryEditorClipboard : EditorClipboard {
-
     private var text: String? = null
 
-    override fun writeText(text: String): Unit {
+    override fun writeText(text: String) {
         this.text = text
     }
 
@@ -62,33 +60,36 @@ public class MemoryEditorClipboard : EditorClipboard {
  * it to be dangling *into*.
  */
 public object EditorClipboardPayload {
-
     /** The marker line every payload opens with. Bump the number on a format change. */
     public const val PREFIX: String = "lutter-node-template-v1\n"
 
     private val json: Json = Json { ignoreUnknownKeys = true }
 
     @Serializable
-    private data class Payload(val nodes: List<Node>)
+    private data class Payload(
+        val nodes: List<Node>,
+    )
 
     /** [template] as clipboard text. An empty template encodes to an empty list. */
     public fun encode(template: NodeTemplate): String =
         PREFIX + json.encodeToString(Payload.serializer(), Payload(template.nodes))
 
     /**
- * The template [text] carries, or null when it carries none: wrong marker, undecodable
- * rows, an empty list, or rows whose slots name nodes outside the payload.
- */
+     * The template [text] carries, or null when it carries none: wrong marker, undecodable
+     * rows, an empty list, or rows whose slots name nodes outside the payload.
+     */
     public fun decode(text: String?): NodeTemplate? {
         if (text == null || !text.startsWith(PREFIX)) return null
-        val nodes: List<Node> = runCatching {
-            json.decodeFromString(Payload.serializer(), text.removePrefix(PREFIX)).nodes
-        }.getOrNull() ?: return null
+        val nodes: List<Node> =
+            runCatching {
+                json.decodeFromString(Payload.serializer(), text.removePrefix(PREFIX)).nodes
+            }.getOrNull() ?: return null
         if (nodes.isEmpty()) return null
         val ids: Set<dev.rotalex.lutter.model.ids.NodeId> = nodes.map { it.id }.toSet()
-        val closed: Boolean = nodes.all { node ->
-            node.slots.values.all { children -> children.all { it in ids } }
-        }
+        val closed: Boolean =
+            nodes.all { node ->
+                node.slots.values.all { children -> children.all { it in ids } }
+            }
         return if (closed) NodeTemplate(nodes) else null
     }
 }

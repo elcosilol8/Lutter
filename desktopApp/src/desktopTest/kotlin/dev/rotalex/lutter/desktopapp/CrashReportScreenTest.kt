@@ -18,27 +18,28 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalTestApi::class)
 class CrashReportScreenTest {
-
-    private val trace: String = buildString {
-        appendLine("java.lang.IllegalStateException: the sheet was removed mid-animation")
-        appendLine("\tat dev.rotalex.lutter.editor.ui.EditorShellKt.invoke(EditorShell.kt:190)")
-        appendLine("\tat androidx.compose.runtime.Recomposer.applyChanges(Recomposer.kt:1)")
-    }
-
-    @Test
-    fun `the trace is shown and continue reports that it was read`() = runComposeUiTest {
-        var continued = false
-        setContent {
-            LutterTheme {
-                CrashReportScreen(trace = trace, onContinue = { continued = true })
-            }
+    private val trace: String =
+        buildString {
+            appendLine("java.lang.IllegalStateException: the sheet was removed mid-animation")
+            appendLine("\tat dev.rotalex.lutter.editor.ui.EditorShellKt.invoke(EditorShell.kt:190)")
+            appendLine("\tat androidx.compose.runtime.Recomposer.applyChanges(Recomposer.kt:1)")
         }
 
-        onNodeWithTag("crash-report").fetchSemanticsNode()
+    @Test
+    fun `the trace is shown and continue reports that it was read`() =
+        runComposeUiTest {
+            var continued = false
+            setContent {
+                LutterTheme {
+                    CrashReportScreen(trace = trace, onContinue = { continued = true })
+                }
+            }
 
-        onNode(hasText("the sheet was removed mid-animation", substring = true)).fetchSemanticsNode()
+            onNodeWithTag("crash-report").fetchSemanticsNode()
 
-        onNodeWithTag("crash-continue").performClick()
-        assertTrue(continued)
-    }
+            onNode(hasText("the sheet was removed mid-animation", substring = true)).fetchSemanticsNode()
+
+            onNodeWithTag("crash-continue").performClick()
+            assertTrue(continued)
+        }
 }
