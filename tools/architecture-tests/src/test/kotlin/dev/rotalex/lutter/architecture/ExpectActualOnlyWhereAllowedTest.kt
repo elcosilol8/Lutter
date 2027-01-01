@@ -64,6 +64,8 @@ class ExpectActualOnlyWhereAllowedTest {
     private companion object {
 
         const val HARNESS: String = "core/test-support/src"
+        private const val BUILTINS_COMPOSE: String =
+            "core/builtins-compose/src/%s/kotlin/dev/rotalex/lutter/builtins/compose"
         private const val SHARED_SETTINGS: String =
             "shared/src/%s/kotlin/dev/rotalex/lutter/editor/settings"
         private const val PACKAGE: String = "kotlin/dev/rotalex/lutter/testsupport"
@@ -78,12 +80,12 @@ class ExpectActualOnlyWhereAllowedTest {
             "$HARNESS/commonMain/$PACKAGE/ClasspathGoldenSource.kt" to FILESYSTEM_SHIM,
             "$HARNESS/androidMain/$PACKAGE/ClasspathGoldenSource.android.kt" to FILESYSTEM_SHIM,
             "$HARNESS/desktopMain/$PACKAGE/ClasspathGoldenSource.desktop.kt" to FILESYSTEM_SHIM,
-            "core/builtins-compose/src/commonMain/kotlin/dev/rotalex/lutter/builtins/compose/FontDecoding.kt" to FONT_DECODING,
-            "core/builtins-compose/src/androidMain/kotlin/dev/rotalex/lutter/builtins/compose/FontDecoding.android.kt" to FONT_DECODING,
-            "core/builtins-compose/src/desktopMain/kotlin/dev/rotalex/lutter/builtins/compose/FontDecoding.desktop.kt" to FONT_DECODING,
-            "core/builtins-compose/src/commonMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.kt" to HASHING,
-            "core/builtins-compose/src/androidMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.android.kt" to HASHING,
-            "core/builtins-compose/src/desktopMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.desktop.kt" to HASHING,
+            BUILTINS_COMPOSE.format("commonMain") + "/FontDecoding.kt" to FONT_DECODING,
+            BUILTINS_COMPOSE.format("androidMain") + "/FontDecoding.android.kt" to FONT_DECODING,
+            BUILTINS_COMPOSE.format("desktopMain") + "/FontDecoding.desktop.kt" to FONT_DECODING,
+            BUILTINS_COMPOSE.format("commonMain") + "/Hashing.kt" to HASHING,
+            BUILTINS_COMPOSE.format("androidMain") + "/Hashing.android.kt" to HASHING,
+            BUILTINS_COMPOSE.format("desktopMain") + "/Hashing.desktop.kt" to HASHING,
             SHARED_SETTINGS.format("commonMain") + "/SecureToken.kt" to SECURE_RANDOM,
             SHARED_SETTINGS.format("androidMain") + "/SecureToken.android.kt" to SECURE_RANDOM,
             SHARED_SETTINGS.format("desktopMain") + "/SecureToken.desktop.kt" to SECURE_RANDOM,
