@@ -9,11 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -122,35 +122,35 @@ internal fun WrapDialogContent(
                             .heightIn(min = 48.dp)
                             .testTag("structural-wrap-option:${option.wrapper.value}:${option.slot.value}"),
                 ) {
-                Row(
-                    modifier = Modifier.padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        selected = selected == index,
-                        onClick = { if (legal) selected = index },
-                        enabled = legal,
-                    )
-                    Column(modifier = Modifier.padding(start = 8.dp)) {
-                        Text(
-                            text = "${option.wrapper.value} · ${option.slot.value}",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color =
-                                if (legal) {
-                                    MaterialTheme.colorScheme.onSurface
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                },
+                    Row(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = selected == index,
+                            onClick = { if (legal) selected = index },
+                            enabled = legal,
                         )
-                        option.reason?.let { reason ->
+                        Column(modifier = Modifier.padding(start = 8.dp)) {
                             Text(
-                                text = reason,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = "${option.wrapper.value} · ${option.slot.value}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color =
+                                    if (legal) {
+                                        MaterialTheme.colorScheme.onSurface
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                    },
                             )
+                            option.reason?.let { reason ->
+                                Text(
+                                    text = reason,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
-                }
                 }
             }
             RefusalText(refusal, "structural-wrap-refusal")

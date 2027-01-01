@@ -91,38 +91,38 @@ private fun DiagnosticRow(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier.fillMaxWidth(),
     ) {
-    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(9.dp).clip(CircleShape).background(dotColor))
-            Spacer(Modifier.width(10.dp))
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(9.dp).clip(CircleShape).background(dotColor))
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = diagnostic.code.value,
+                    style = MaterialTheme.typography.labelLarge.copy(fontFamily = FontFamily.Monospace),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = diagnostic.severity.name,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(3.dp))
             Text(
-                text = diagnostic.code.value,
-                style = MaterialTheme.typography.labelLarge.copy(fontFamily = FontFamily.Monospace),
+                text = diagnostic.message,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = diagnostic.severity.name,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            val where: String = diagnosticLocationCaption(diagnostic)
+            if (where.isNotEmpty()) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = where,
+                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        Spacer(Modifier.height(3.dp))
-        Text(
-            text = diagnostic.message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        val where: String = diagnosticLocationCaption(diagnostic)
-        if (where.isNotEmpty()) {
-            Spacer(Modifier.height(2.dp))
-            Text(
-                text = where,
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
     }
 }
 

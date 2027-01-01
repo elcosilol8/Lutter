@@ -1682,54 +1682,54 @@ private fun StructureSection(actions: List<StructuralMenuAction>) {
                         .heightIn(min = 48.dp)
                         .testTag(action.sectionTag),
             ) {
-            Row(
-                modifier = Modifier.padding(horizontal = LutterSpacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    action.icon,
-                    contentDescription = null,
-                    tint =
-                        if (action.enabled) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                        },
-                )
-                Column(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .padding(start = LutterSpacing.sm, top = 6.dp, bottom = 6.dp),
+                Row(
+                    modifier = Modifier.padding(horizontal = LutterSpacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = action.label,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color =
+                    Icon(
+                        action.icon,
+                        contentDescription = null,
+                        tint =
                             if (action.enabled) {
                                 MaterialTheme.colorScheme.onSurface
                             } else {
                                 MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                             },
                     )
-                    if (!action.enabled) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .padding(start = LutterSpacing.sm, top = 6.dp, bottom = 6.dp),
+                    ) {
                         Text(
-                            text = action.reason,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag(action.reasonTag),
+                            text = action.label,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color =
+                                if (action.enabled) {
+                                    MaterialTheme.colorScheme.onSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                },
                         )
-                    }
-                    if (action.shortcut.isNotEmpty()) {
-                        Text(
-                            text = action.shortcut,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = FontFamily.Monospace,
-                        )
+                        if (!action.enabled) {
+                            Text(
+                                text = action.reason,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag(action.reasonTag),
+                            )
+                        }
+                        if (action.shortcut.isNotEmpty()) {
+                            Text(
+                                text = action.shortcut,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = FontFamily.Monospace,
+                            )
+                        }
                     }
                 }
-            }
             }
         }
     }

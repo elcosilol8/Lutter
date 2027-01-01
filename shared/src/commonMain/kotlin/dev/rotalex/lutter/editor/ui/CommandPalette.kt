@@ -206,34 +206,34 @@ private fun CommandRow(
                 .fillMaxWidth()
                 .testTag("command-palette:${command.id}"),
     ) {
-    Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = command.title,
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
-                color = tint,
-            )
-            Text(
-                text = command.shortcuts.first().label,
-                style = MaterialTheme.typography.labelMedium,
-                fontFamily = FontFamily.Monospace,
-                color =
-                    if (active) {
-                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            )
+        Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = command.title,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = tint,
+                )
+                Text(
+                    text = command.shortcuts.first().label,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontFamily = FontFamily.Monospace,
+                    color =
+                        if (active) {
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                )
+            }
+            reason?.let { sentence ->
+                Text(
+                    text = sentence,
+                    modifier = Modifier.testTag("command-palette-reason:${command.id}"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        reason?.let { sentence ->
-            Text(
-                text = sentence,
-                modifier = Modifier.testTag("command-palette-reason:${command.id}"),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
     }
 }

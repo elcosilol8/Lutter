@@ -277,28 +277,28 @@ internal fun ComponentEditorContent(
                             .heightIn(min = rowMinHeight)
                             .testTag("component-row:${decl.id.value}"),
                 ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column {
-                        Text(
-                            text = decl.name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color =
-                                if (decl.id == selected?.id) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                        )
-                        Text(
-                            text = "doc.${decl.id.value} · $instances instance(s) · ${decl.params.size} param(s)",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column {
+                            Text(
+                                text = decl.name,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color =
+                                    if (decl.id == selected?.id) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                            )
+                            Text(
+                                text = "doc.${decl.id.value} · $instances instance(s) · ${decl.params.size} param(s)",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
-                }
                 }
             }
 
