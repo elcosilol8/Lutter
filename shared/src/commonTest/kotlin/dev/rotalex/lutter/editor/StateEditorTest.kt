@@ -139,7 +139,9 @@ class StateEditorTest {
                         "c",
                         TypeRef.Int32,
                         initial = Value.Int32(0),
-                        external = dev.rotalex.lutter.model.doc.ExternalStateDecl("ticker"),
+                        external =
+                            dev.rotalex.lutter.model.doc
+                                .ExternalStateDecl("ticker"),
                     ),
                 ),
             )

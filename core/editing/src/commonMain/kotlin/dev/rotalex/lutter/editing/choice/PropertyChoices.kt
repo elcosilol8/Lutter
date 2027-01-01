@@ -26,7 +26,6 @@ import dev.rotalex.lutter.schema.presentation.label
 import dev.rotalex.lutter.schema.types.EnumTypeSpec
 import dev.rotalex.lutter.schema.types.TypeSpec
 
-
 /**
  * The friendly property-editing model, derived from the schema in the core.
  *
@@ -44,7 +43,7 @@ import dev.rotalex.lutter.schema.types.TypeSpec
  * carries the exact [PropertyValue] a commit would write, and the caller dispatches it
  * through the ordinary commands (`SetProperty`, whole-chain `SetModifiers`), so the typed
  * path and the text path produce the same document and the same generated code.
- 
+
  *
  One option a choice control offers: the value a commit writes, and the words it shows. */
 public class ValueOption(
@@ -201,8 +200,9 @@ public class PropertyChoice(
 
     /** Whether resetting to the spec default is allowed, under the same required rule. */
     public val canResetToDefault: Boolean
-        get() = spec.default != null && state !is ChoiceValueState.AbsentDefault &&
-            !(spec.required && state is ChoiceValueState.Absent)
+        get() =
+            spec.default != null && state !is ChoiceValueState.AbsentDefault &&
+                !(spec.required && state is ChoiceValueState.Absent)
 
     /**
      * The value a fresh edit seeds from, shown in the control and written only on commit:
@@ -211,11 +211,12 @@ public class PropertyChoice(
      * picked yet), which is the control's cue to keep Apply disabled.
      */
     public val seed: Value?
-        get() = when (val current: ChoiceValueState = state) {
-            is ChoiceValueState.Literal -> current.value
-            is ChoiceValueState.AbsentDefault -> current.value
-            else -> spec.default ?: seedFor(spec.type, control)
-        }
+        get() =
+            when (val current: ChoiceValueState = state) {
+                is ChoiceValueState.Literal -> current.value
+                is ChoiceValueState.AbsentDefault -> current.value
+                else -> spec.default ?: seedFor(spec.type, control)
+            }
 
     /**
      * The exact value committing [value] writes, or null when the commit is refused: a
@@ -312,9 +313,10 @@ public fun <A : Any, F : Any> modifierChoices(
             label = spec?.label ?: friendlyLabel(entry.type.value.substringAfterLast('.')),
             description = spec?.metadata?.description ?: "",
             index = index,
-            args = spec?.params?.map { param: PropertySpec<*> ->
-                propertyChoice(document, schema, param, entry.args[param.key])
-            } ?: emptyList(),
+            args =
+                spec?.params?.map { param: PropertySpec<*> ->
+                    propertyChoice(document, schema, param, entry.args[param.key])
+                } ?: emptyList(),
             known = spec != null,
         )
     }
@@ -326,22 +328,25 @@ public fun <A : Any, F : Any> modifierOffers(
     schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
 ): List<ModifierOffer> =
     schema.modifiers.all().map { spec: ModifierSpec ->
-        val args: List<PropertyChoice> = spec.params.map { param: PropertySpec<*> ->
-            propertyChoice(document, schema, param, null)
-        }
+        val args: List<PropertyChoice> =
+            spec.params.map { param: PropertySpec<*> ->
+                propertyChoice(document, schema, param, null)
+            }
         ModifierOffer(
             type = spec.type,
             label = spec.label,
             description = spec.metadata.description,
-            group = friendlyLabel(
-                spec.type.value.substringBefore('.', "general"),
-            ),
+            group =
+                friendlyLabel(
+                    spec.type.value.substringBefore('.', "general"),
+                ),
             args = args,
-            summary = if (args.isEmpty()) {
-                "No settings"
-            } else {
-                args.joinToString(", ") { it.label + ": " + it.typeLabel }
-            },
+            summary =
+                if (args.isEmpty()) {
+                    "No settings"
+                } else {
+                    args.joinToString(", ") { it.label + ": " + it.typeLabel }
+                },
         )
     }
 
@@ -366,20 +371,38 @@ public fun <A : Any, F : Any> propertyChoice(
         presentConflicts = presentConflicts,
     )
 
-private fun stateFor(spec: PropertySpec<*>, current: PropertyValue?): ChoiceValueState =
+private fun stateFor(
+    spec: PropertySpec<*>,
+    current: PropertyValue?,
+): ChoiceValueState =
     when (current) {
-        null -> spec.default?.let { ChoiceValueState.AbsentDefault(it) }
-            ?: ChoiceValueState.Absent
-        is PropertyValue.Computed -> ChoiceValueState.Computed(current.expr)
-        is PropertyValue.Const -> when (val value: Value = current.value) {
-            Value.Null -> ChoiceValueState.ExplicitNull
-            is Value.Ref ->
-                if (value.kind == RefKind.Resource) {
-                    ChoiceValueState.ResourceRef(ResourceId(value.id))
-                } else {
+        null -> {
+            spec.default?.let { ChoiceValueState.AbsentDefault(it) }
+                ?: ChoiceValueState.Absent
+        }
+
+        is PropertyValue.Computed -> {
+            ChoiceValueState.Computed(current.expr)
+        }
+
+        is PropertyValue.Const -> {
+            when (val value: Value = current.value) {
+                Value.Null -> {
+                    ChoiceValueState.ExplicitNull
+                }
+
+                is Value.Ref -> {
+                    if (value.kind == RefKind.Resource) {
+                        ChoiceValueState.ResourceRef(ResourceId(value.id))
+                    } else {
+                        ChoiceValueState.Literal(value)
+                    }
+                }
+
+                else -> {
                     ChoiceValueState.Literal(value)
                 }
-            else -> ChoiceValueState.Literal(value)
+            }
         }
     }
 
@@ -390,54 +413,77 @@ private fun <A : Any, F : Any> controlFor(
 ): PropertyControl {
     val type: TypeRef = unwrapNullable(spec.type)
     return when (val hint: EditorHints = spec.editor) {
-        EditorHints.None -> derivedControl(document, schema, spec, type)
-        EditorHints.Toggle ->
+        EditorHints.None -> {
+            derivedControl(document, schema, spec, type)
+        }
+
+        EditorHints.Toggle -> {
             if (type == TypeRef.Bool) PropertyControl.Toggle else mismatch(spec, "an on/off switch")
-        is EditorHints.Choice ->
+        }
+
+        is EditorHints.Choice -> {
             if (type is TypeRef.Enum) {
                 PropertyControl.Choice(enumOptions(document, schema, type), hint.presentation)
             } else {
                 mismatch(spec, "a one-of picker")
             }
-        is EditorHints.Numeric ->
+        }
+
+        is EditorHints.Numeric -> {
             if (isNumeric(type)) PropertyControl.Numeric(hint) else mismatch(spec, "a number field")
-        is EditorHints.Color ->
+        }
+
+        is EditorHints.Color -> {
             if (type == TypeRef.Color) {
                 PropertyControl.Colour(hint.allowAlpha)
             } else {
                 mismatch(spec, "a colour picker")
             }
-        is EditorHints.Text ->
+        }
+
+        is EditorHints.Text -> {
             if (type == TypeRef.Str || type == TypeRef.Url) {
                 PropertyControl.Text(hint.multiline, hint.maxLength)
             } else {
                 mismatch(spec, "a text field")
             }
-        EditorHints.ResourcePicker ->
+        }
+
+        EditorHints.ResourcePicker -> {
             if (spec.resourceKind != null) {
                 PropertyControl.Resource(resourceOptions(document, spec))
             } else {
                 mismatch(spec, "a resource picker")
             }
-        EditorHints.IconPicker ->
+        }
+
+        EditorHints.IconPicker -> {
             if (type is TypeRef.Icon || (type == TypeRef.Str && spec.resourceKind != null)) {
                 PropertyControl.Icon(iconOptions(schema, type))
             } else {
                 mismatch(spec, "an icon picker")
             }
-        EditorHints.TokenPicker ->
+        }
+
+        EditorHints.TokenPicker -> {
             if (type is TypeRef.Token) {
                 PropertyControl.ThemeValue(type.kind, themeOptions(document, type.kind))
             } else {
                 mismatch(spec, "a theme picker")
             }
-        EditorHints.StringList ->
+        }
+
+        EditorHints.StringList -> {
             if (type == TypeRef.ListOf(TypeRef.Str)) {
                 PropertyControl.TextList
             } else {
                 mismatch(spec, "a list of text")
             }
-        EditorHints.Expression -> PropertyControl.Expression()
+        }
+
+        EditorHints.Expression -> {
+            PropertyControl.Expression()
+        }
     }
 }
 
@@ -446,31 +492,61 @@ private fun <A : Any, F : Any> derivedControl(
     schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
     spec: PropertySpec<*>,
     type: TypeRef,
-): PropertyControl = when (type) {
-    TypeRef.Bool -> PropertyControl.Toggle
-    TypeRef.Str, TypeRef.Url -> PropertyControl.Text()
-    TypeRef.Color -> PropertyControl.Colour()
-    is TypeRef.Enum -> PropertyControl.Choice(enumOptions(document, schema, type))
-    is TypeRef.Icon -> PropertyControl.Icon(iconOptions(schema, type))
-    is TypeRef.Token -> PropertyControl.ThemeValue(type.kind, themeOptions(document, type.kind))
-    is TypeRef.Ref ->
-        if (type.kind == RefKind.Resource && spec.resourceKind != null) {
-            PropertyControl.Resource(resourceOptions(document, spec))
-        } else {
-            PropertyControl.Expression("This reference is edited as an expression.")
+): PropertyControl =
+    when (type) {
+        TypeRef.Bool -> {
+            PropertyControl.Toggle
         }
-    TypeRef.ListOf(TypeRef.Str) -> PropertyControl.TextList
-    TypeRef.Dimension ->
-        PropertyControl.Expression("This size kind is not yet supported by a typed control.")
-    else ->
-        if (isNumeric(type)) {
-            PropertyControl.Numeric(EditorHints.Numeric())
-        } else {
-            PropertyControl.Expression("This value is edited as an expression.")
-        }
-}
 
-private fun mismatch(spec: PropertySpec<*>, control: String): PropertyControl =
+        TypeRef.Str, TypeRef.Url -> {
+            PropertyControl.Text()
+        }
+
+        TypeRef.Color -> {
+            PropertyControl.Colour()
+        }
+
+        is TypeRef.Enum -> {
+            PropertyControl.Choice(enumOptions(document, schema, type))
+        }
+
+        is TypeRef.Icon -> {
+            PropertyControl.Icon(iconOptions(schema, type))
+        }
+
+        is TypeRef.Token -> {
+            PropertyControl.ThemeValue(type.kind, themeOptions(document, type.kind))
+        }
+
+        is TypeRef.Ref -> {
+            if (type.kind == RefKind.Resource && spec.resourceKind != null) {
+                PropertyControl.Resource(resourceOptions(document, spec))
+            } else {
+                PropertyControl.Expression("This reference is edited as an expression.")
+            }
+        }
+
+        TypeRef.ListOf(TypeRef.Str) -> {
+            PropertyControl.TextList
+        }
+
+        TypeRef.Dimension -> {
+            PropertyControl.Expression("This size kind is not yet supported by a typed control.")
+        }
+
+        else -> {
+            if (isNumeric(type)) {
+                PropertyControl.Numeric(EditorHints.Numeric())
+            } else {
+                PropertyControl.Expression("This value is edited as an expression.")
+            }
+        }
+    }
+
+private fun mismatch(
+    spec: PropertySpec<*>,
+    control: String,
+): PropertyControl =
     PropertyControl.Expression(
         "The declared editor ($control) cannot edit a ${spec.type.friendlyName.lowercase()} " +
             "value, so it is edited as an expression.",
@@ -488,7 +564,10 @@ private fun <A : Any, F : Any> enumOptions(
     return names.map { name: String -> ValueOption(Value.Enum(name), friendlyLabel(name)) }
 }
 
-private fun resourceOptions(document: UiDocument, spec: PropertySpec<*>): List<ValueOption> =
+private fun resourceOptions(
+    document: UiDocument,
+    spec: PropertySpec<*>,
+): List<ValueOption> =
     document.resources.values
         .filter { it.kind == spec.resourceKind }
         .map { resource ->
@@ -503,7 +582,8 @@ private fun <A : Any, F : Any> iconOptions(
     type: TypeRef,
 ): List<ValueOption> {
     val onlySet: String? = (type as? TypeRef.Icon)?.set
-    return schema.icons.all()
+    return schema.icons
+        .all()
         .filter { onlySet == null || it.name == onlySet }
         .flatMap { set ->
             set.icons.keys.sorted().map { name: String ->
@@ -512,61 +592,108 @@ private fun <A : Any, F : Any> iconOptions(
         }
 }
 
-private fun themeOptions(document: UiDocument, kind: TokenKind): List<ValueOption> {
-    val names: List<Pair<String, String>> = document.themes.values.flatMap { theme ->
-        val declared: List<String> = when (kind) {
-            TokenKind.Color -> theme.colors.keys.map { it.value }
-            TokenKind.Typography -> theme.typography.keys.map { it.value }
-            TokenKind.Shape -> theme.shapes.keys.map { it.value }
-            TokenKind.Dimension -> theme.dimensions.keys.map { it.value }
+private fun themeOptions(
+    document: UiDocument,
+    kind: TokenKind,
+): List<ValueOption> {
+    val names: List<Pair<String, String>> =
+        document.themes.values.flatMap { theme ->
+            val declared: List<String> =
+                when (kind) {
+                    TokenKind.Color -> theme.colors.keys.map { it.value }
+                    TokenKind.Typography -> theme.typography.keys.map { it.value }
+                    TokenKind.Shape -> theme.shapes.keys.map { it.value }
+                    TokenKind.Dimension -> theme.dimensions.keys.map { it.value }
+                }
+            declared.map { it to theme.name } +
+                theme.custom.keys.map { it.value to theme.name }
         }
-        declared.map { it to theme.name } +
-            theme.custom.keys.map { it.value to theme.name }
-    }
     return names.distinctBy { it.first }.map { (name: String, source: String) ->
         ValueOption(Value.Token(kind, name), friendlyLabel(name.substringAfterLast('.')), source)
     }
 }
 
-private fun seedFor(type: TypeRef, control: PropertyControl): Value? =
+private fun seedFor(
+    type: TypeRef,
+    control: PropertyControl,
+): Value? =
     when (val inner: TypeRef = unwrapNullable(type)) {
-        TypeRef.Bool -> Value.Bool(false)
-        TypeRef.Int32 -> Value.Int32(numericSeed(control).toInt())
-        TypeRef.Int64 -> Value.Int64(numericSeed(control).toLong())
-        TypeRef.Float32 -> Value.Float32(numericSeed(control).toFloat())
-        TypeRef.Float64 -> Value.Float64(numericSeed(control))
-        TypeRef.Str -> Value.Str("")
-        TypeRef.Url -> Value.Url("")
-        TypeRef.Color -> Value.Color(ColorArgb(0xFF000000.toInt()))
-        TypeRef.Dp -> Value.Dp(numericSeed(control).toFloat())
-        TypeRef.Sp -> Value.Sp(numericSeed(control).toFloat())
-        is TypeRef.Enum ->
+        TypeRef.Bool -> {
+            Value.Bool(false)
+        }
+
+        TypeRef.Int32 -> {
+            Value.Int32(numericSeed(control).toInt())
+        }
+
+        TypeRef.Int64 -> {
+            Value.Int64(numericSeed(control).toLong())
+        }
+
+        TypeRef.Float32 -> {
+            Value.Float32(numericSeed(control).toFloat())
+        }
+
+        TypeRef.Float64 -> {
+            Value.Float64(numericSeed(control))
+        }
+
+        TypeRef.Str -> {
+            Value.Str("")
+        }
+
+        TypeRef.Url -> {
+            Value.Url("")
+        }
+
+        TypeRef.Color -> {
+            Value.Color(ColorArgb(0xFF000000.toInt()))
+        }
+
+        TypeRef.Dp -> {
+            Value.Dp(numericSeed(control).toFloat())
+        }
+
+        TypeRef.Sp -> {
+            Value.Sp(numericSeed(control).toFloat())
+        }
+
+        is TypeRef.Enum -> {
             (control as? PropertyControl.Choice)?.options?.firstOrNull()?.value
-        TypeRef.ListOf(TypeRef.Str) -> Value.ListOf(emptyList())
-        else -> null
+        }
+
+        TypeRef.ListOf(TypeRef.Str) -> {
+            Value.ListOf(emptyList())
+        }
+
+        else -> {
+            null
+        }
     }
 
-private fun numericSeed(control: PropertyControl): Double =
-    (control as? PropertyControl.Numeric)?.hint?.min ?: 0.0
+private fun numericSeed(control: PropertyControl): Double = (control as? PropertyControl.Numeric)?.hint?.min ?: 0.0
 
-private fun numericAmount(value: Value): Double? = when (value) {
-    is Value.Int32 -> value.v.toDouble()
-    is Value.Int64 -> value.v.toDouble()
-    is Value.Float32 -> value.v.toDouble()
-    is Value.Float64 -> value.v
-    is Value.Dp -> value.v.toDouble()
-    is Value.Sp -> value.v.toDouble()
-    else -> null
-}
+private fun numericAmount(value: Value): Double? =
+    when (value) {
+        is Value.Int32 -> value.v.toDouble()
+        is Value.Int64 -> value.v.toDouble()
+        is Value.Float32 -> value.v.toDouble()
+        is Value.Float64 -> value.v
+        is Value.Dp -> value.v.toDouble()
+        is Value.Sp -> value.v.toDouble()
+        else -> null
+    }
 
 private fun isNumeric(type: TypeRef): Boolean =
     type == TypeRef.Int32 || type == TypeRef.Int64 || type == TypeRef.Float32 ||
         type == TypeRef.Float64 || type == TypeRef.Dp || type == TypeRef.Sp
 
-internal fun unwrapNullable(type: TypeRef): TypeRef =
-    if (type is TypeRef.Nullable) unwrapNullable(type.inner) else type
+internal fun unwrapNullable(type: TypeRef): TypeRef = if (type is TypeRef.Nullable) unwrapNullable(type.inner) else type
 
-internal fun acceptsLiteral(type: TypeRef, value: Value): Boolean =
+internal fun acceptsLiteral(
+    type: TypeRef,
+    value: Value,
+): Boolean =
     try {
         ValueKinds.kindFor(type).accepts(value)
     } catch (_: IllegalArgumentException) {

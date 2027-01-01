@@ -32,7 +32,6 @@ import kotlin.test.assertTrue
  *    neighbouring node.
  */
 class CodeSyncCrossSelectionTest {
-
     @Test
     fun `every fixture round trips canvas selection and code offset through the index`() {
         val ids: List<String> = (FixtureDocuments.ids + NavigatingFixtureDocuments.ids).sorted()
@@ -43,7 +42,12 @@ class CodeSyncCrossSelectionTest {
             val files: List<TracedFile> = tracedFiles(id)
             val index: CodeSyncIndex = files.toCodeSyncIndex()
             val spanCount: Int = files.sumOf { it.spans.size }
-            val distinctNodes: Int = files.flatMap { it.spans }.map { it.nodeId }.distinct().size
+            val distinctNodes: Int =
+                files
+                    .flatMap { it.spans }
+                    .map { it.nodeId }
+                    .distinct()
+                    .size
             assertEquals(
                 spanCount,
                 distinctNodes,
@@ -52,10 +56,11 @@ class CodeSyncCrossSelectionTest {
             for (file in files) {
                 for (span in file.spans) {
                     spansChecked++
-                    val range: CodeNodeRange = assertNotNull(
-                        index.rangeForNode(span.nodeId.value),
-                        "fixture '$id': '${span.nodeId}' has a span but no code range",
-                    )
+                    val range: CodeNodeRange =
+                        assertNotNull(
+                            index.rangeForNode(span.nodeId.value),
+                            "fixture '$id': '${span.nodeId}' has a span but no code range",
+                        )
                     assertEquals(file.path, range.path, "fixture '$id': '${span.nodeId}' file")
                     assertEquals(span.start, range.start, "fixture '$id': '${span.nodeId}' start")
                     assertEquals(span.end, range.end, "fixture '$id': '${span.nodeId}' end")

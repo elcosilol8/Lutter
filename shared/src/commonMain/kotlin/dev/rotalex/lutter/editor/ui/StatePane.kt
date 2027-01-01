@@ -27,8 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.DerivedEdit
+import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.InitialEdit
 import dev.rotalex.lutter.editor.PropertyWrite
 import dev.rotalex.lutter.editor.StateEditor
@@ -40,8 +40,8 @@ import dev.rotalex.lutter.editor.initialEdit
 import dev.rotalex.lutter.editor.stateDeclDraft
 import dev.rotalex.lutter.model.doc.ExternalStateDecl
 import dev.rotalex.lutter.model.doc.HostFunctionDecl
-import dev.rotalex.lutter.model.doc.Persistence
 import dev.rotalex.lutter.model.doc.Page
+import dev.rotalex.lutter.model.doc.Persistence
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.StateId
@@ -195,10 +195,17 @@ internal fun StatePane(
                     Text(
                         text =
                             when (row.source) {
-                                StateSource.Held -> "Held here"
-                                StateSource.Calculated -> "Calculated from other values"
-                                StateSource.FromApp ->
+                                StateSource.Held -> {
+                                    "Held here"
+                                }
+
+                                StateSource.Calculated -> {
+                                    "Calculated from other values"
+                                }
+
+                                StateSource.FromApp -> {
                                     "From the app · adapter " + (row.decl.external?.adapter ?: "")
+                                }
                             },
                         style = MaterialTheme.typography.labelSmall,
                         color = theme.onSurfaceVariant,
@@ -234,7 +241,10 @@ internal fun StatePane(
                                 CommitField(
                                     tag = "state-adapter:${row.decl.id}",
                                     label = "adapter name",
-                                    initial = row.decl.external?.adapter.orEmpty(),
+                                    initial =
+                                        row.decl.external
+                                            ?.adapter
+                                            .orEmpty(),
                                     onCommit = { text ->
                                         val trimmed = text.trim()
                                         if (trimmed.isEmpty()) {

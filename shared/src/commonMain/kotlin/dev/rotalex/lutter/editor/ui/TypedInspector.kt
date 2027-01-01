@@ -681,8 +681,7 @@ private fun AlignmentGridControl(
                             .semantics(mergeDescendants = true) {
                                 contentDescription =
                                     row.enumOptions.firstOrNull { it.name == name }?.label ?: name
-                            }
-                            .testTag("$tagPrefix-control:${row.key.value}"),
+                            }.testTag("$tagPrefix-control:${row.key.value}"),
                         contentAlignment =
                             when {
                                 rowIndex == 0 && colIndex == 0 -> Alignment.TopStart

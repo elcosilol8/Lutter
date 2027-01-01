@@ -27,7 +27,6 @@ import dev.rotalex.lutter.schema.modifier.ModifierSpec
 import dev.rotalex.lutter.schema.presentation.label
 import dev.rotalex.lutter.schema.types.TypeSpec
 
-
 /**
  * Dialog and sheet nodes as friendly show, dismiss and toggle choices.
  *
@@ -51,7 +50,7 @@ import dev.rotalex.lutter.schema.types.TypeSpec
  * [bindWindowCommands] plans the whole link — declare the value, bind the guard, wire the
  * dismissal — as ordinary commands the caller dispatches in one transaction, so one user
  * action stays one undo step.
- 
+
  *
  What one window choice does when its handler runs. */
 public enum class WindowAction {
@@ -116,26 +115,31 @@ public fun <F : Any> windowChoices(
     schema: SchemaView<ComponentSpec, ModifierSpec, ActionSpec, F, TypeSpec>,
 ): List<WindowChoice> {
     val index: DocumentIndex = DocumentIndex(document)
-    return document.nodes.ids().mapNotNull { id: NodeId ->
-        val node: Node = document.nodes[id] ?: return@mapNotNull null
-        val spec: ComponentSpec = schema.components[node.type] ?: return@mapNotNull null
-        val guard: PropertyKey =
-            (spec.codegen as? CodegenBinding.ComposeCall)?.guard ?: return@mapNotNull null
-        val current: PropertyValue? = node.props[guard]
-        val dismissEvent: EventKey? = spec.events
-            .firstOrNull { it.key.value.contains("dismiss", ignoreCase = true) }?.key
-        WindowChoice(
-            node = id,
-            label = node.name?.takeIf { it.isNotBlank() } ?: spec.label,
-            guardKey = guard,
-            boundState = boundStateOf(current),
-            literalShown = (current as? PropertyValue.Const)
-                ?.let { (it.value as? Value.Bool)?.v },
-            dismissEvent = dismissEvent,
-            dismissWired = dismissEvent != null && dismissEvent in node.events,
-            page = (index.ownerOf(id) as? NodeOwner.Page)?.id,
-        )
-    }.toList()
+    return document.nodes
+        .ids()
+        .mapNotNull { id: NodeId ->
+            val node: Node = document.nodes[id] ?: return@mapNotNull null
+            val spec: ComponentSpec = schema.components[node.type] ?: return@mapNotNull null
+            val guard: PropertyKey =
+                (spec.codegen as? CodegenBinding.ComposeCall)?.guard ?: return@mapNotNull null
+            val current: PropertyValue? = node.props[guard]
+            val dismissEvent: EventKey? =
+                spec.events
+                    .firstOrNull { it.key.value.contains("dismiss", ignoreCase = true) }
+                    ?.key
+            WindowChoice(
+                node = id,
+                label = node.name?.takeIf { it.isNotBlank() } ?: spec.label,
+                guardKey = guard,
+                boundState = boundStateOf(current),
+                literalShown =
+                    (current as? PropertyValue.Const)
+                        ?.let { (it.value as? Value.Bool)?.v },
+                dismissEvent = dismissEvent,
+                dismissWired = dismissEvent != null && dismissEvent in node.events,
+                page = (index.ownerOf(id) as? NodeOwner.Page)?.id,
+            )
+        }.toList()
 }
 
 /**
@@ -154,11 +158,12 @@ public fun <F : Any> windowActionChoices(
                 WindowActionChoice(
                     window = window,
                     action = action,
-                    label = when (action) {
-                        WindowAction.Show -> "Show " + window.label.lowercaseFirst()
-                        WindowAction.Dismiss -> "Dismiss " + window.label.lowercaseFirst()
-                        WindowAction.Toggle -> "Show or dismiss " + window.label.lowercaseFirst()
-                    },
+                    label =
+                        when (action) {
+                            WindowAction.Show -> "Show " + window.label.lowercaseFirst()
+                            WindowAction.Dismiss -> "Dismiss " + window.label.lowercaseFirst()
+                            WindowAction.Toggle -> "Show or dismiss " + window.label.lowercaseFirst()
+                        },
                     step = step,
                 )
             }
@@ -183,29 +188,34 @@ public fun <F : Any> windowStep(
         PropertyValue.Computed(Expr.Ref(RefTarget.State(state)))
     return when (action) {
         WindowAction.Show, WindowAction.Dismiss -> {
-            val spec: ActionSpec = schema.actions.all().firstOrNull { candidate: ActionSpec ->
-                candidate.argRules.any { it.shape == ArgShape.StateRef } &&
-                    candidate.argRules.any { it.shape == ArgShape.TargetValue }
-            } ?: return null
+            val spec: ActionSpec =
+                schema.actions.all().firstOrNull { candidate: ActionSpec ->
+                    candidate.argRules.any { it.shape == ArgShape.StateRef } &&
+                        candidate.argRules.any { it.shape == ArgShape.TargetValue }
+                } ?: return null
             val targetKey: PropertyKey =
                 spec.argRules.first { it.shape == ArgShape.StateRef }.key
             val valueKey: PropertyKey =
                 spec.argRules.first { it.shape == ArgShape.TargetValue }.key
             ActionStep(
                 action = spec.id,
-                args = mapOf(
-                    targetKey to reference,
-                    valueKey to PropertyValue.Const(
-                        Value.Bool(action == WindowAction.Show),
+                args =
+                    mapOf(
+                        targetKey to reference,
+                        valueKey to
+                            PropertyValue.Const(
+                                Value.Bool(action == WindowAction.Show),
+                            ),
                     ),
-                ),
             )
         }
+
         WindowAction.Toggle -> {
-            val spec: ActionSpec = schema.actions.all().firstOrNull { candidate: ActionSpec ->
-                candidate.argRules.size == 1 &&
-                    candidate.argRules.single().shape == ArgShape.StateRef
-            } ?: return null
+            val spec: ActionSpec =
+                schema.actions.all().firstOrNull { candidate: ActionSpec ->
+                    candidate.argRules.size == 1 &&
+                        candidate.argRules.single().shape == ArgShape.StateRef
+                } ?: return null
             ActionStep(
                 action = spec.id,
                 args = mapOf(spec.argRules.single().key to reference),
@@ -243,40 +253,44 @@ public fun <F : Any> bindWindowCommands(
         suffix += 1
     }
     val stateId: StateId = StateId("s_" + name)
-    val linked: WindowChoice = WindowChoice(
-        node = window.node,
-        label = window.label,
-        guardKey = window.guardKey,
-        boundState = stateId,
-        literalShown = window.literalShown,
-        dismissEvent = window.dismissEvent,
-        dismissWired = window.dismissWired,
-        page = window.page,
-    )
-    val commands: MutableList<Command> = mutableListOf(
-        Command.PutState(
-            page = pageId,
-            state = StateDecl(
-                id = stateId,
-                name = name,
-                type = TypeRef.Bool,
-                initial = Value.Bool(window.literalShown ?: false),
-            ),
-        ),
-        Command.SetProperty(
+    val linked: WindowChoice =
+        WindowChoice(
             node = window.node,
-            key = window.guardKey,
-            value = PropertyValue.Computed(Expr.Ref(RefTarget.State(stateId))),
-        ),
-    )
+            label = window.label,
+            guardKey = window.guardKey,
+            boundState = stateId,
+            literalShown = window.literalShown,
+            dismissEvent = window.dismissEvent,
+            dismissWired = window.dismissWired,
+            page = window.page,
+        )
+    val commands: MutableList<Command> =
+        mutableListOf(
+            Command.PutState(
+                page = pageId,
+                state =
+                    StateDecl(
+                        id = stateId,
+                        name = name,
+                        type = TypeRef.Bool,
+                        initial = Value.Bool(window.literalShown ?: false),
+                    ),
+            ),
+            Command.SetProperty(
+                node = window.node,
+                key = window.guardKey,
+                value = PropertyValue.Computed(Expr.Ref(RefTarget.State(stateId))),
+            ),
+        )
     val dismissEvent: EventKey? = window.dismissEvent
     if (dismissEvent != null && !window.dismissWired) {
         windowStep(schema, linked, WindowAction.Dismiss)?.let { step: ActionStep ->
-            commands += Command.SetEventHandler(
-                node = window.node,
-                event = dismissEvent,
-                actions = ActionSequence(listOf(step)),
-            )
+            commands +=
+                Command.SetEventHandler(
+                    node = window.node,
+                    event = dismissEvent,
+                    actions = ActionSequence(listOf(step)),
+                )
         }
     }
     return commands
@@ -289,15 +303,20 @@ private fun boundStateOf(current: PropertyValue?): StateId? =
 private fun identifierStem(label: String): String {
     val words: List<String> = label.split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return "window"
-    val stem: String = words.mapIndexed { index: Int, word: String ->
-        if (index == 0) {
-            word.replaceFirstChar { it.lowercaseChar() }
-        } else {
-            word.replaceFirstChar { it.uppercaseChar() }
-        }
-    }.joinToString("")
-    return if (stem.first().isDigit()) "window" + stem.replaceFirstChar { it.uppercaseChar() }
-    else stem
+    val stem: String =
+        words
+            .mapIndexed { index: Int, word: String ->
+                if (index == 0) {
+                    word.replaceFirstChar { it.lowercaseChar() }
+                } else {
+                    word.replaceFirstChar { it.uppercaseChar() }
+                }
+            }.joinToString("")
+    return if (stem.first().isDigit()) {
+        "window" + stem.replaceFirstChar { it.uppercaseChar() }
+    } else {
+        stem
+    }
 }
 
 private fun String.lowercaseFirst(): String = replaceFirstChar { it.lowercaseChar() }

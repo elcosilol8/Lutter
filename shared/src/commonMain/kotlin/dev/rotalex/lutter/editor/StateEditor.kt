@@ -6,8 +6,8 @@ import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.ParamDecl
 import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.UiDocument
-import dev.rotalex.lutter.model.expr.PropertyValue
 import dev.rotalex.lutter.model.expr.Expr
+import dev.rotalex.lutter.model.expr.PropertyValue
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.ParamName
 import dev.rotalex.lutter.model.ids.StateId
@@ -239,13 +239,21 @@ internal sealed interface DerivedEdit {
 internal fun derivedEdit(text: String): DerivedEdit {
     if (text.isBlank()) return DerivedEdit.Unparseable("a calculated value needs an expression")
     return when (val parsed = PropertyText.apply(text)) {
-        is PropertyEdit.Unparseable -> DerivedEdit.Unparseable(parsed.message)
-        is PropertyEdit.Value ->
+        is PropertyEdit.Unparseable -> {
+            DerivedEdit.Unparseable(parsed.message)
+        }
+
+        is PropertyEdit.Value -> {
             when (val value = parsed.value) {
-                is PropertyValue.Computed -> DerivedEdit.Expression(value.expr)
-                is PropertyValue.Const ->
+                is PropertyValue.Computed -> {
+                    DerivedEdit.Expression(value.expr)
+                }
+
+                is PropertyValue.Const -> {
                     DerivedEdit.Unparseable("that is a fixed value; use an opening value instead")
+                }
             }
+        }
     }
 }
 
@@ -272,17 +280,21 @@ internal fun stateDeclDraft(
             is InitialEdit.Unparseable -> return Result.failure(IllegalArgumentException(parsed.message))
         }
     return when (source) {
-        StateSource.Held ->
+        StateSource.Held -> {
             Result.success(StateDecl(id = id, name = name, type = type, initial = opening))
+        }
 
-        StateSource.Calculated ->
+        StateSource.Calculated -> {
             when (val parsed = derivedEdit(derivedText)) {
-                is DerivedEdit.Expression ->
+                is DerivedEdit.Expression -> {
                     Result.success(StateDecl(id = id, name = name, type = type, derived = parsed.expr))
+                }
 
-                is DerivedEdit.Unparseable ->
+                is DerivedEdit.Unparseable -> {
                     Result.failure(IllegalArgumentException(parsed.message))
+                }
             }
+        }
 
         StateSource.FromApp -> {
             val trimmed = adapter.trim()
@@ -329,13 +341,14 @@ internal fun hostFunctionDraft(
                 IllegalArgumentException("inputs read as name:type, for example count:i32, label:str"),
             )
         }
-        val type = StateEditor.types.firstOrNull { it.serialTag == parts[1] }
-            ?: return Result.failure(
-                IllegalArgumentException(
-                    "unknown input type '${parts[1]}'; use one of " +
-                        StateEditor.types.joinToString(", ") { it.serialTag },
-                ),
-            )
+        val type =
+            StateEditor.types.firstOrNull { it.serialTag == parts[1] }
+                ?: return Result.failure(
+                    IllegalArgumentException(
+                        "unknown input type '${parts[1]}'; use one of " +
+                            StateEditor.types.joinToString(", ") { it.serialTag },
+                    ),
+                )
         val paramName =
             runCatching { ParamName(parts[0]) }.getOrNull()
                 ?: return Result.failure(IllegalArgumentException("'${parts[0]}' is not a usable input name"))

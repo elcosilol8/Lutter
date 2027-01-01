@@ -109,14 +109,15 @@ class ChoiceModelTest {
                             "alpha",
                             TypeRef.Float32,
                             default = Value.Float32(1f),
-                            editor = EditorHints.Numeric(
-                                min = 0.0,
-                                max = 1.0,
-                                step = 0.01,
-                                slider = true,
-                                unit = EditorHints.Numeric.Unit.Percent,
-                                hardRange = true,
-                            ),
+                            editor =
+                                EditorHints.Numeric(
+                                    min = 0.0,
+                                    max = 1.0,
+                                    step = 0.01,
+                                    slider = true,
+                                    unit = EditorHints.Numeric.Unit.Percent,
+                                    hardRange = true,
+                                ),
                         ),
                     )
                     property(
@@ -157,19 +158,21 @@ class ChoiceModelTest {
                 ModifierSpec(
                     type = ModifierType("layout.padding"),
                     metadata = ModifierMetadata("Padding", "Inner spacing"),
-                    params = listOf(
-                        prop<Float>(
-                            "all",
-                            TypeRef.Dp,
-                            default = Value.Dp(0f),
-                            editor = EditorHints.Numeric(
-                                min = 0.0,
-                                max = 128.0,
-                                unit = EditorHints.Numeric.Unit.Dp,
-                                hardRange = true,
+                    params =
+                        listOf(
+                            prop<Float>(
+                                "all",
+                                TypeRef.Dp,
+                                default = Value.Dp(0f),
+                                editor =
+                                    EditorHints.Numeric(
+                                        min = 0.0,
+                                        max = 128.0,
+                                        unit = EditorHints.Numeric.Unit.Dp,
+                                        hardRange = true,
+                                    ),
                             ),
                         ),
-                    ),
                     emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "padding")),
                 ),
             )
@@ -179,9 +182,10 @@ class ChoiceModelTest {
                     id = ActionId("state.toggle"),
                     metadata = ActionMetadata("Toggle state"),
                     params = emptyList(),
-                    argRules = listOf(
-                        ArgRule(PropertyKey("target"), ArgShape.StateRef, required = true),
-                    ),
+                    argRules =
+                        listOf(
+                            ArgRule(PropertyKey("target"), ArgShape.StateRef, required = true),
+                        ),
                     emit = ActionEmit.Intrinsic,
                 ),
             )
@@ -189,9 +193,10 @@ class ChoiceModelTest {
                 ActionSpec(
                     id = ActionId("nav.navigate"),
                     metadata = ActionMetadata("Navigate"),
-                    params = listOf(
-                        prop<Nothing>("page", TypeRef.Ref(RefKind.Page), required = true),
-                    ),
+                    params =
+                        listOf(
+                            prop<Nothing>("page", TypeRef.Ref(RefKind.Page), required = true),
+                        ),
                     emit = ActionEmit.Intrinsic,
                 ),
             )
@@ -214,94 +219,106 @@ class ChoiceModelTest {
             )
         }
 
-    private fun stateWrite(): ActionSpec = ActionSpec(
-        id = ActionId("state.set"),
-        metadata = ActionMetadata("Set state"),
-        params = emptyList(),
-        argRules = listOf(
-            ArgRule(PropertyKey("target"), ArgShape.StateRef, required = true),
-            ArgRule(PropertyKey("value"), ArgShape.TargetValue, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private fun stateWrite(): ActionSpec =
+        ActionSpec(
+            id = ActionId("state.set"),
+            metadata = ActionMetadata("Set state"),
+            params = emptyList(),
+            argRules =
+                listOf(
+                    ArgRule(PropertyKey("target"), ArgShape.StateRef, required = true),
+                    ArgRule(PropertyKey("value"), ArgShape.TargetValue, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
     private fun document(bound: Boolean): UiDocument {
         var table: NodeTable = NodeTable.EMPTY
-        table = table.with(
-            Node(
-                id = root,
-                type = ComponentType("core.Column"),
-                slots = mapOf(SlotName("children") to listOf(button, dialog)),
-            ),
-        )
-        table = table.with(
-            Node(
-                id = button,
-                type = ComponentType("m3.Button"),
-                props = mapOf(PropertyKey("text") to PropertyValue.Const(Value.Str("Delete"))),
-                modifiers = listOf(
-                    ModifierEntry(
-                        ModifierType("layout.padding"),
-                        mapOf(PropertyKey("all") to PropertyValue.Const(Value.Dp(16f))),
-                    ),
+        table =
+            table.with(
+                Node(
+                    id = root,
+                    type = ComponentType("core.Column"),
+                    slots = mapOf(SlotName("children") to listOf(button, dialog)),
                 ),
-            ),
-        )
-        table = table.with(
-            Node(
-                id = dialog,
-                type = ComponentType("m3.Dialog"),
-                name = "Delete account",
-                props = mapOf(
-                    PropertyKey("visible") to if (bound) {
-                        PropertyValue.Computed(Expr.Ref(RefTarget.State(shown)))
-                    } else {
-                        PropertyValue.Const(Value.Bool(false))
-                    },
+            )
+        table =
+            table.with(
+                Node(
+                    id = button,
+                    type = ComponentType("m3.Button"),
+                    props = mapOf(PropertyKey("text") to PropertyValue.Const(Value.Str("Delete"))),
+                    modifiers =
+                        listOf(
+                            ModifierEntry(
+                                ModifierType("layout.padding"),
+                                mapOf(PropertyKey("all") to PropertyValue.Const(Value.Dp(16f))),
+                            ),
+                        ),
                 ),
-            ),
-        )
+            )
+        table =
+            table.with(
+                Node(
+                    id = dialog,
+                    type = ComponentType("m3.Dialog"),
+                    name = "Delete account",
+                    props =
+                        mapOf(
+                            PropertyKey("visible") to
+                                if (bound) {
+                                    PropertyValue.Computed(Expr.Ref(RefTarget.State(shown)))
+                                } else {
+                                    PropertyValue.Const(Value.Bool(false))
+                                },
+                        ),
+                ),
+            )
         return UiDocument(
             meta = DocumentMeta("Demo"),
             app = AppSpec("com.example.demo", home),
-            pages = mapOf(
-                home to Page(
-                    id = home,
-                    name = "Home",
-                    route = "/home",
-                    params = listOf(ParamDecl(ParamName("userName"), TypeRef.Str)),
-                    state = if (bound) {
-                        listOf(
-                            StateDecl(shown, "dialogShown", TypeRef.Bool, Value.Bool(false)),
-                            StateDecl(
-                                StateId("s_count"),
-                                "count",
-                                TypeRef.Int32,
-                                Value.Int32(0),
-                            ),
-                            StateDecl(
-                                StateId("s_label"),
-                                "label",
-                                TypeRef.Str,
-                                derived = Expr.Const(Value.Str("Hi")),
-                            ),
-                        )
-                    } else {
-                        emptyList()
-                    },
-                    root = root,
+            pages =
+                mapOf(
+                    home to
+                        Page(
+                            id = home,
+                            name = "Home",
+                            route = "/home",
+                            params = listOf(ParamDecl(ParamName("userName"), TypeRef.Str)),
+                            state =
+                                if (bound) {
+                                    listOf(
+                                        StateDecl(shown, "dialogShown", TypeRef.Bool, Value.Bool(false)),
+                                        StateDecl(
+                                            StateId("s_count"),
+                                            "count",
+                                            TypeRef.Int32,
+                                            Value.Int32(0),
+                                        ),
+                                        StateDecl(
+                                            StateId("s_label"),
+                                            "label",
+                                            TypeRef.Str,
+                                            derived = Expr.Const(Value.Str("Hi")),
+                                        ),
+                                    )
+                                } else {
+                                    emptyList()
+                                },
+                            root = root,
+                        ),
                 ),
-            ),
             components = emptyMap(),
             nodes = table,
-            hostFunctions = listOf(
-                HostFunctionDecl("app.currentUserName", emptyList(), TypeRef.Str),
-                HostFunctionDecl(
-                    "app.save",
-                    listOf(ParamDecl(ParamName("id"), TypeRef.Str)),
-                    null,
+            hostFunctions =
+                listOf(
+                    HostFunctionDecl("app.currentUserName", emptyList(), TypeRef.Str),
+                    HostFunctionDecl(
+                        "app.save",
+                        listOf(ParamDecl(ParamName("id"), TypeRef.Str)),
+                        null,
+                    ),
                 ),
-            ),
         )
     }
 
@@ -364,10 +381,21 @@ class ChoiceModelTest {
         val chain: List<ModifierChoice> = modifierChoices(document, schema(), button)
         assertEquals(1, chain.size)
         assertEquals("Padding", chain.single().label)
-        assertEquals("All", chain.single().args.single().label)
+        assertEquals(
+            "All",
+            chain
+                .single()
+                .args
+                .single()
+                .label,
+        )
         assertEquals(
             ChoiceValueState.Literal(Value.Dp(16f)),
-            chain.single().args.single().state,
+            chain
+                .single()
+                .args
+                .single()
+                .state,
         )
 
         val offer: ModifierOffer = modifierOffers(document, schema()).single()
@@ -505,12 +533,21 @@ class ChoiceModelTest {
         )
         assertEquals(
             listOf("Dialog shown (On / off)", "Count (Whole number)"),
-            set.fields.first().options.map { it.label },
+            set.fields
+                .first()
+                .options
+                .map { it.label },
             "only writable remembered values are offered",
         )
         assertEquals(
             PropertyValue.Computed(Expr.Ref(RefTarget.State(shown))),
-            rememberedValueArg(set.fields.first(), set.fields.first().options.first()),
+            rememberedValueArg(
+                set.fields.first(),
+                set.fields
+                    .first()
+                    .options
+                    .first(),
+            ),
         )
     }
 
@@ -519,25 +556,29 @@ class ChoiceModelTest {
         val document: UiDocument = document(bound = true)
         val json: String = Json.encodeToString(UiDocument.serializer(), document)
         assertEquals(document, Json.decodeFromString(UiDocument.serializer(), json))
-        val withHandler: UiDocument = document.copy(
-            nodes = document.nodes.with(
-                document.nodes.require(button).copy(
-                    events = mapOf(
-                        EventKey("onClick") to ActionSequence(
-                            listOf(
-                                assertNotNull(
-                                    windowStep(
-                                        schema(),
-                                        windowChoices(document, schema()).single(),
-                                        WindowAction.Show,
-                                    ),
+        val withHandler: UiDocument =
+            document.copy(
+                nodes =
+                    document.nodes.with(
+                        document.nodes.require(button).copy(
+                            events =
+                                mapOf(
+                                    EventKey("onClick") to
+                                        ActionSequence(
+                                            listOf(
+                                                assertNotNull(
+                                                    windowStep(
+                                                        schema(),
+                                                        windowChoices(document, schema()).single(),
+                                                        WindowAction.Show,
+                                                    ),
+                                                ),
+                                            ),
+                                        ),
                                 ),
-                            ),
                         ),
                     ),
-                ),
-            ),
-        )
+            )
         val handlerJson: String = Json.encodeToString(UiDocument.serializer(), withHandler)
         assertEquals(withHandler, Json.decodeFromString(UiDocument.serializer(), handlerJson))
     }

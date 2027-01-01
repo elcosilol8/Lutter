@@ -27,8 +27,7 @@ internal fun friendlyLabel(key: String): String {
  * boundaries, so a plugin enum still reads as words. Callers keep the raw name available
  * beside the label where the exact spelling matters.
  */
-internal fun friendlyChoiceLabel(entry: String): String =
-    KNOWN_CHOICE_LABELS[entry] ?: friendlyLabel(entry)
+internal fun friendlyChoiceLabel(entry: String): String = KNOWN_CHOICE_LABELS[entry] ?: friendlyLabel(entry)
 
 private val KNOWN_CHOICE_LABELS: Map<String, String> =
     mapOf(

@@ -10,7 +10,6 @@ import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.modifier.ModifierSpec
 import dev.rotalex.lutter.schema.types.EnumEntrySpec
 
-
 /**
  * Plain-words labels derived from schema spellings, never from a name catalog.
  *
@@ -26,7 +25,7 @@ import dev.rotalex.lutter.schema.types.EnumEntrySpec
  * wins, because its author knew the words. Only a blank or absent display name falls back to
  * deriving one from the id or key. Properties, events, branches and arguments declare no
  * display name at all, so theirs is always derived.
- 
+
  *
 
  * [raw] split into words at camel-case, snake-case, kebab and digit boundaries, with the
@@ -110,34 +109,35 @@ public val ActionSpec.label: String
  * by its own name with no registration step here.
  */
 public val TypeRef.friendlyName: String
-    get() = when (this) {
-        TypeRef.Bool -> "On / off"
-        TypeRef.Int32, TypeRef.Int64 -> "Whole number"
-        TypeRef.Float32, TypeRef.Float64 -> "Decimal number"
-        TypeRef.Str -> "Text"
-        TypeRef.Color -> "Colour"
-        TypeRef.Dp -> "Size"
-        TypeRef.Sp -> "Text size"
-        TypeRef.Url -> "Link"
-        TypeRef.Dimension -> "Size"
-        is TypeRef.Nullable -> inner.friendlyName + ", may be empty"
-        is TypeRef.ListOf -> "List of " + element.friendlyName.lowercaseFirst()
-        is TypeRef.MapOf -> "Named " + value.friendlyName.lowercaseFirst() + " values"
-        is TypeRef.Enum -> friendlyIdLabel(id.value)
-        is TypeRef.Object -> friendlyIdLabel(id.value)
-        is TypeRef.Ref -> friendlyLabel(kind.name) + " reference"
-        is TypeRef.Token -> friendlyLabel(kind.name) + " theme value"
-        is TypeRef.Icon -> set?.let { friendlyLabel(it) + " icon" } ?: "Icon"
-    }
+    get() =
+        when (this) {
+            TypeRef.Bool -> "On / off"
+            TypeRef.Int32, TypeRef.Int64 -> "Whole number"
+            TypeRef.Float32, TypeRef.Float64 -> "Decimal number"
+            TypeRef.Str -> "Text"
+            TypeRef.Color -> "Colour"
+            TypeRef.Dp -> "Size"
+            TypeRef.Sp -> "Text size"
+            TypeRef.Url -> "Link"
+            TypeRef.Dimension -> "Size"
+            is TypeRef.Nullable -> inner.friendlyName + ", may be empty"
+            is TypeRef.ListOf -> "List of " + element.friendlyName.lowercaseFirst()
+            is TypeRef.MapOf -> "Named " + value.friendlyName.lowercaseFirst() + " values"
+            is TypeRef.Enum -> friendlyIdLabel(id.value)
+            is TypeRef.Object -> friendlyIdLabel(id.value)
+            is TypeRef.Ref -> friendlyLabel(kind.name) + " reference"
+            is TypeRef.Token -> friendlyLabel(kind.name) + " theme value"
+            is TypeRef.Icon -> set?.let { friendlyLabel(it) + " icon" } ?: "Icon"
+        }
 
 private fun String.lowercaseFirst(): String = replaceFirstChar { it.lowercaseChar() }
 
-private fun isAcronym(word: String): Boolean =
-    word.length >= 2 && word.all { it.isUpperCase() }
+private fun isAcronym(word: String): Boolean = word.length >= 2 && word.all { it.isUpperCase() }
 
 private fun splitWords(raw: String): List<String> {
     val words: MutableList<String> = mutableListOf()
     val current: StringBuilder = StringBuilder()
+
     fun flush() {
         if (current.isNotEmpty()) {
             words += current.toString()
@@ -147,7 +147,10 @@ private fun splitWords(raw: String): List<String> {
     for (index: Int in raw.indices) {
         val char: Char = raw[index]
         when {
-            char == '_' || char == '-' || char == '.' || char == ' ' -> flush()
+            char == '_' || char == '-' || char == '.' || char == ' ' -> {
+                flush()
+            }
+
             char.isUpperCase() && current.isNotEmpty() -> {
                 val previous: Char = raw[index - 1]
                 val nextIsLower: Boolean =
@@ -155,15 +158,20 @@ private fun splitWords(raw: String): List<String> {
                 if (previous.isLowerCase() || previous.isDigit() || nextIsLower) flush()
                 current.append(char)
             }
+
             char.isDigit() && current.isNotEmpty() && !current.last().isDigit() -> {
                 flush()
                 current.append(char)
             }
+
             !char.isDigit() && current.isNotEmpty() && current.last().isDigit() -> {
                 flush()
                 current.append(char)
             }
-            else -> current.append(char)
+
+            else -> {
+                current.append(char)
+            }
         }
     }
     flush()

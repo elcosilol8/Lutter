@@ -16,7 +16,6 @@ import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.schema.presentation.friendlyLabel
 import dev.rotalex.lutter.schema.presentation.friendlyName
 
-
 /**
  * The state, ViewModel and dependency choices a property can bind to, derived from the
  * document.
@@ -35,7 +34,7 @@ import dev.rotalex.lutter.schema.presentation.friendlyName
  * because a call with arguments is an expression somebody composes, not a pick from a list.
  * Page and component inputs are offered the same way. Nothing here names a dependency
  * framework; how generated code injects the host is a codegen strategy, not a document fact.
- 
+
  *
  Where one remembered value lives, in the words a surface shows. */
 public enum class StateScope {
@@ -120,19 +119,28 @@ public class BindingChoice(
  * Every remembered value in scope for [node]: the app's, then its owner's — the page's or
  * the component's — each in declaration order. A node no root reaches still sees the app's.
  */
-public fun stateChoices(document: UiDocument, node: NodeId): List<StateChoice> {
+public fun stateChoices(
+    document: UiDocument,
+    node: NodeId,
+): List<StateChoice> {
     val choices: MutableList<StateChoice> = mutableListOf()
     choices += document.appState.map { stateChoice(it, StateScope.App) }
     when (val owner: NodeOwner? = DocumentIndex(document).ownerOf(node)) {
-        is NodeOwner.Page ->
+        is NodeOwner.Page -> {
             document.pages[owner.id]?.state?.let { states: List<StateDecl> ->
                 choices += states.map { stateChoice(it, StateScope.Page) }
             }
-        is NodeOwner.Component ->
+        }
+
+        is NodeOwner.Component -> {
             document.components[owner.id]?.state?.let { states: List<StateDecl> ->
                 choices += states.map { stateChoice(it, StateScope.Component) }
             }
-        null -> Unit
+        }
+
+        null -> {
+            Unit
+        }
     }
     return choices
 }
@@ -149,57 +157,71 @@ public fun bindingChoices(
     type: TypeRef,
 ): List<BindingChoice> {
     val choices: MutableList<BindingChoice> = mutableListOf()
-    choices += stateChoices(document, node)
-        .filter { isAssignable(type, it.decl.type) }
-        .map { state: StateChoice ->
-            BindingChoice(
-                label = state.label,
-                source = BindingSource.State,
-                scope = state.scope,
-                typeLabel = state.typeLabel,
-                writable = state.writable,
-                value = state.binding,
-            )
+    choices +=
+        stateChoices(document, node)
+            .filter { isAssignable(type, it.decl.type) }
+            .map { state: StateChoice ->
+                BindingChoice(
+                    label = state.label,
+                    source = BindingSource.State,
+                    scope = state.scope,
+                    typeLabel = state.typeLabel,
+                    writable = state.writable,
+                    value = state.binding,
+                )
+            }
+    val inputs: List<Pair<String, TypeRef>> =
+        when (
+            val owner: NodeOwner? =
+                DocumentIndex(document).ownerOf(node)
+        ) {
+            is NodeOwner.Page -> {
+                document.pages[owner.id]?.params?.map { it.name.value to it.type } ?: emptyList()
+            }
+
+            is NodeOwner.Component -> {
+                document.components[owner.id]?.params?.map { it.name.value to it.type }
+                    ?: emptyList()
+            }
+
+            null -> {
+                emptyList()
+            }
         }
-    val inputs: List<Pair<String, TypeRef>> = when (val owner: NodeOwner? =
-        DocumentIndex(document).ownerOf(node)) {
-        is NodeOwner.Page ->
-            document.pages[owner.id]?.params?.map { it.name.value to it.type } ?: emptyList()
-        is NodeOwner.Component ->
-            document.components[owner.id]?.params?.map { it.name.value to it.type }
-                ?: emptyList()
-        null -> emptyList()
-    }
-    choices += inputs
-        .filter { (_, inputType: TypeRef) -> isAssignable(type, inputType) }
-        .map { (name: String, inputType: TypeRef) ->
-            BindingChoice(
-                label = friendlyLabel(name),
-                source = BindingSource.Input,
-                scope = null,
-                typeLabel = inputType.friendlyName,
-                writable = false,
-                value = PropertyValue.Computed(
-                    Expr.Ref(RefTarget.Param(ParamName(name))),
-                ),
-            )
-        }
-    choices += document.hostFunctions
-        .filter { function: HostFunctionDecl ->
-            function.params.isEmpty() &&
-                function.returns?.let { isAssignable(type, it) } == true
-        }.map { function: HostFunctionDecl ->
-            BindingChoice(
-                label = friendlyLabel(function.name),
-                source = BindingSource.FromApp,
-                scope = null,
-                typeLabel = function.returns?.friendlyName ?: "",
-                writable = false,
-                value = PropertyValue.Computed(
-                    Expr.Call(FunctionId(function.name), emptyList()),
-                ),
-            )
-        }
+    choices +=
+        inputs
+            .filter { (_, inputType: TypeRef) -> isAssignable(type, inputType) }
+            .map { (name: String, inputType: TypeRef) ->
+                BindingChoice(
+                    label = friendlyLabel(name),
+                    source = BindingSource.Input,
+                    scope = null,
+                    typeLabel = inputType.friendlyName,
+                    writable = false,
+                    value =
+                        PropertyValue.Computed(
+                            Expr.Ref(RefTarget.Param(ParamName(name))),
+                        ),
+                )
+            }
+    choices +=
+        document.hostFunctions
+            .filter { function: HostFunctionDecl ->
+                function.params.isEmpty() &&
+                    function.returns?.let { isAssignable(type, it) } == true
+            }.map { function: HostFunctionDecl ->
+                BindingChoice(
+                    label = friendlyLabel(function.name),
+                    source = BindingSource.FromApp,
+                    scope = null,
+                    typeLabel = function.returns?.friendlyName ?: "",
+                    writable = false,
+                    value =
+                        PropertyValue.Computed(
+                            Expr.Call(FunctionId(function.name), emptyList()),
+                        ),
+                )
+            }
     return choices
 }
 
@@ -209,25 +231,45 @@ public fun bindingChoices(
  * values. There is no implicit number conversion, so a whole number never fills a decimal
  * position by being offered here.
  */
-public fun isAssignable(expected: TypeRef, found: TypeRef): Boolean = when {
-    expected == found -> true
-    expected is TypeRef.Nullable -> isAssignable(expected.inner, found)
-    expected is TypeRef.ListOf && found is TypeRef.ListOf ->
-        isAssignable(expected.element, found.element)
-    expected is TypeRef.MapOf && found is TypeRef.MapOf ->
-        isAssignable(expected.value, found.value)
-    else -> false
-}
+public fun isAssignable(
+    expected: TypeRef,
+    found: TypeRef,
+): Boolean =
+    when {
+        expected == found -> {
+            true
+        }
 
-private fun stateChoice(decl: StateDecl, scope: StateScope): StateChoice =
+        expected is TypeRef.Nullable -> {
+            isAssignable(expected.inner, found)
+        }
+
+        expected is TypeRef.ListOf && found is TypeRef.ListOf -> {
+            isAssignable(expected.element, found.element)
+        }
+
+        expected is TypeRef.MapOf && found is TypeRef.MapOf -> {
+            isAssignable(expected.value, found.value)
+        }
+
+        else -> {
+            false
+        }
+    }
+
+private fun stateChoice(
+    decl: StateDecl,
+    scope: StateScope,
+): StateChoice =
     StateChoice(
         decl = decl,
         scope = scope,
-        source = when {
-            decl.external != null -> StateSource.FromApp
-            decl.derived != null -> StateSource.Derived
-            else -> StateSource.Held
-        },
+        source =
+            when {
+                decl.external != null -> StateSource.FromApp
+                decl.derived != null -> StateSource.Derived
+                else -> StateSource.Held
+            },
         label = friendlyLabel(decl.name),
         typeLabel = decl.type.friendlyName,
     )

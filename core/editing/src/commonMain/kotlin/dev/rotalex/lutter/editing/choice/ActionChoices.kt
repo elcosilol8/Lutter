@@ -26,7 +26,6 @@ import dev.rotalex.lutter.schema.presentation.friendlyLabel
 import dev.rotalex.lutter.schema.presentation.label
 import dev.rotalex.lutter.schema.types.TypeSpec
 
-
 /**
  * Every action the schema declares, as a friendly choice with its fields already resolved.
  *
@@ -38,7 +37,7 @@ import dev.rotalex.lutter.schema.types.TypeSpec
  * document's pages by name, and a target value is typed by whichever declaration the
  * sibling state field names. No action id is named here; a plugin action declaring the
  * same shapes gets the same fields.
- 
+
  *
  What one action field asks for. */
 public enum class ActionFieldKind {
@@ -132,23 +131,28 @@ public fun <F : Any> actionChoices(
             label = spec.label,
             description = spec.metadata.description,
             fields = fields,
-            branches = spec.branches.map { branch ->
-                BranchChoice(
-                    name = branch.name,
-                    label = branch.label,
-                    required = branch.required,
-                    doc = branch.doc,
-                )
-            },
-            seedStep = ActionStep(
-                action = spec.id,
-                args = fields.mapNotNull { field: ActionFieldChoice ->
-                    seedArg(field)?.let { field.key to it }
-                }.toMap(),
-                branches = spec.branches
-                    .filter { it.required }
-                    .associate { it.name to ActionSequence(emptyList()) },
-            ),
+            branches =
+                spec.branches.map { branch ->
+                    BranchChoice(
+                        name = branch.name,
+                        label = branch.label,
+                        required = branch.required,
+                        doc = branch.doc,
+                    )
+                },
+            seedStep =
+                ActionStep(
+                    action = spec.id,
+                    args =
+                        fields
+                            .mapNotNull { field: ActionFieldChoice ->
+                                seedArg(field)?.let { field.key to it }
+                            }.toMap(),
+                    branches =
+                        spec.branches
+                            .filter { it.required }
+                            .associate { it.name to ActionSequence(emptyList()) },
+                ),
         )
     }
 }
@@ -167,13 +171,14 @@ private fun <F : Any> paramField(
             required = param.required,
             doc = param.doc,
             property = null,
-            options = document.pages.values.map { page: Page ->
-                ValueOption(
-                    Value.Ref(RefKind.Page, page.id.value),
-                    friendlyLabel(page.name) +
-                        if (page.params.any { it.required }) " (needs extra info)" else "",
-                )
-            },
+            options =
+                document.pages.values.map { page: Page ->
+                    ValueOption(
+                        Value.Ref(RefKind.Page, page.id.value),
+                        friendlyLabel(page.name) +
+                            if (page.params.any { it.required }) " (needs extra info)" else "",
+                    )
+                },
         )
     }
     return ActionFieldChoice(
@@ -187,23 +192,33 @@ private fun <F : Any> paramField(
     )
 }
 
-private fun ruleField(rule: ArgRule, writable: List<StateChoice>): ActionFieldChoice {
-    val kind: ActionFieldKind = when (rule.shape) {
-        ArgShape.StateRef -> ActionFieldKind.RememberedValue
-        ArgShape.TargetValue -> ActionFieldKind.NewValue
-        ArgShape.ElementValue -> ActionFieldKind.ListItem
-        is ArgShape.Positional -> ActionFieldKind.HostArguments
-    }
-    val options: List<ValueOption> = when (rule.shape) {
-        ArgShape.StateRef -> writable.map { state: StateChoice ->
-            ValueOption(
-                value = Value.Str(state.decl.id.value),
-                label = state.label + " (" + state.typeLabel + ")",
-                source = state.scope.name,
-            )
+private fun ruleField(
+    rule: ArgRule,
+    writable: List<StateChoice>,
+): ActionFieldChoice {
+    val kind: ActionFieldKind =
+        when (rule.shape) {
+            ArgShape.StateRef -> ActionFieldKind.RememberedValue
+            ArgShape.TargetValue -> ActionFieldKind.NewValue
+            ArgShape.ElementValue -> ActionFieldKind.ListItem
+            is ArgShape.Positional -> ActionFieldKind.HostArguments
         }
-        else -> emptyList()
-    }
+    val options: List<ValueOption> =
+        when (rule.shape) {
+            ArgShape.StateRef -> {
+                writable.map { state: StateChoice ->
+                    ValueOption(
+                        value = Value.Str(state.decl.id.value),
+                        label = state.label + " (" + state.typeLabel + ")",
+                        source = state.scope.name,
+                    )
+                }
+            }
+
+            else -> {
+                emptyList()
+            }
+        }
     return ActionFieldChoice(
         key = rule.key,
         label = rule.label,
@@ -215,15 +230,26 @@ private fun ruleField(rule: ArgRule, writable: List<StateChoice>): ActionFieldCh
     )
 }
 
-private fun seedArg(field: ActionFieldChoice): PropertyValue? = when (field.kind) {
-    ActionFieldKind.Value ->
-        field.property?.seed?.takeIf { field.required }
-            ?.let { PropertyValue.Const(it) }
-    ActionFieldKind.Page ->
-        field.options.firstOrNull()?.takeIf { field.required }
-            ?.let { PropertyValue.Const(it.value) }
-    else -> null
-}
+private fun seedArg(field: ActionFieldChoice): PropertyValue? =
+    when (field.kind) {
+        ActionFieldKind.Value -> {
+            field.property
+                ?.seed
+                ?.takeIf { field.required }
+                ?.let { PropertyValue.Const(it) }
+        }
+
+        ActionFieldKind.Page -> {
+            field.options
+                .firstOrNull()
+                ?.takeIf { field.required }
+                ?.let { PropertyValue.Const(it.value) }
+        }
+
+        else -> {
+            null
+        }
+    }
 
 /**
  * The exact argument value picking [option] for a remembered-value [field] writes: a
