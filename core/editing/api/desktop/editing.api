@@ -46,6 +46,377 @@ public abstract interface class dev/rotalex/lutter/editing/TransactionScope {
 	public abstract fun dispatch (Ldev/rotalex/lutter/editing/command/Command;)Ldev/rotalex/lutter/editing/command/CommandResult;
 }
 
+public final class dev/rotalex/lutter/editing/choice/ActionChoice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ldev/rotalex/lutter/model/action/ActionStep;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBranches ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getId-uFxBWMg ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSeedStep ()Ldev/rotalex/lutter/model/action/ActionStep;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ActionChoicesKt {
+	public static final fun actionChoices-Wyu-AzA (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ljava/lang/String;)Ljava/util/List;
+	public static final fun rememberedValueArg (Ldev/rotalex/lutter/editing/choice/ActionFieldChoice;Ldev/rotalex/lutter/editing/choice/ValueOption;)Ldev/rotalex/lutter/model/expr/PropertyValue;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ActionFieldChoice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/editing/choice/ActionFieldKind;ZLjava/lang/String;Ldev/rotalex/lutter/editing/choice/PropertyChoice;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getKey-ciGozWU ()Ljava/lang/String;
+	public final fun getKind ()Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getProperty ()Ldev/rotalex/lutter/editing/choice/PropertyChoice;
+	public final fun getRequired ()Z
+}
+
+public final class dev/rotalex/lutter/editing/choice/ActionFieldKind : java/lang/Enum {
+	public static final field HostArguments Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static final field ListItem Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static final field NewValue Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static final field Page Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static final field RememberedValue Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static final field Value Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+	public static fun values ()[Ldev/rotalex/lutter/editing/choice/ActionFieldKind;
+}
+
+public final class dev/rotalex/lutter/editing/choice/BindingChoice {
+	public fun <init> (Ljava/lang/String;Ldev/rotalex/lutter/editing/choice/BindingSource;Ldev/rotalex/lutter/editing/choice/StateScope;Ljava/lang/String;ZLdev/rotalex/lutter/model/expr/PropertyValue;)V
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getScope ()Ldev/rotalex/lutter/editing/choice/StateScope;
+	public final fun getSource ()Ldev/rotalex/lutter/editing/choice/BindingSource;
+	public final fun getTypeLabel ()Ljava/lang/String;
+	public final fun getValue ()Ldev/rotalex/lutter/model/expr/PropertyValue;
+	public final fun getWritable ()Z
+}
+
+public final class dev/rotalex/lutter/editing/choice/BindingChoicesKt {
+	public static final fun bindingChoices-z5d-frk (Ldev/rotalex/lutter/model/doc/UiDocument;Ljava/lang/String;Ldev/rotalex/lutter/model/type/TypeRef;)Ljava/util/List;
+	public static final fun isAssignable (Ldev/rotalex/lutter/model/type/TypeRef;Ldev/rotalex/lutter/model/type/TypeRef;)Z
+	public static final fun stateChoices-XscHqj4 (Ldev/rotalex/lutter/model/doc/UiDocument;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class dev/rotalex/lutter/editing/choice/BindingSource : java/lang/Enum {
+	public static final field FromApp Ldev/rotalex/lutter/editing/choice/BindingSource;
+	public static final field Input Ldev/rotalex/lutter/editing/choice/BindingSource;
+	public static final field State Ldev/rotalex/lutter/editing/choice/BindingSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/BindingSource;
+	public static fun values ()[Ldev/rotalex/lutter/editing/choice/BindingSource;
+}
+
+public final class dev/rotalex/lutter/editing/choice/BranchChoice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getName-a1-M-Y0 ()Ljava/lang/String;
+	public final fun getRequired ()Z
+}
+
+public abstract interface class dev/rotalex/lutter/editing/choice/ChoiceValueState {
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$Absent : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public static final field INSTANCE Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Absent;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$AbsentDefault : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public fun <init> (Ldev/rotalex/lutter/model/value/Value;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/value/Value;
+	public final fun copy (Ldev/rotalex/lutter/model/value/Value;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$AbsentDefault;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/ChoiceValueState$AbsentDefault;Ldev/rotalex/lutter/model/value/Value;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$AbsentDefault;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ldev/rotalex/lutter/model/value/Value;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$Computed : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public fun <init> (Ldev/rotalex/lutter/model/expr/Expr;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/expr/Expr;
+	public final fun copy (Ldev/rotalex/lutter/model/expr/Expr;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Computed;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Computed;Ldev/rotalex/lutter/model/expr/Expr;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Computed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpr ()Ldev/rotalex/lutter/model/expr/Expr;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$ExplicitNull : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public static final field INSTANCE Ldev/rotalex/lutter/editing/choice/ChoiceValueState$ExplicitNull;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$Literal : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public fun <init> (Ldev/rotalex/lutter/model/value/Value;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/value/Value;
+	public final fun copy (Ldev/rotalex/lutter/model/value/Value;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Literal;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Literal;Ldev/rotalex/lutter/model/value/Value;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$Literal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ldev/rotalex/lutter/model/value/Value;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ChoiceValueState$ResourceRef : dev/rotalex/lutter/editing/choice/ChoiceValueState {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-XjdEN7s ()Ljava/lang/String;
+	public final fun copy-wqpkics (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$ResourceRef;
+	public static synthetic fun copy-wqpkics$default (Ldev/rotalex/lutter/editing/choice/ChoiceValueState$ResourceRef;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/ChoiceValueState$ResourceRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId-XjdEN7s ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ModifierChoice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getArgs ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getIndex ()I
+	public final fun getKnown ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getType-7JALVuA ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ModifierOffer {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getArgs ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getType-7JALVuA ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyChoice {
+	public fun <init> (Ldev/rotalex/lutter/schema/component/PropertySpec;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/editing/choice/PropertyControl;Ldev/rotalex/lutter/editing/choice/ChoiceValueState;Ljava/util/List;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/schema/component/PropertySpec;Ljava/lang/String;Ljava/lang/String;Ldev/rotalex/lutter/editing/choice/PropertyControl;Ldev/rotalex/lutter/editing/choice/ChoiceValueState;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun commitValue (Ldev/rotalex/lutter/model/value/Value;)Ldev/rotalex/lutter/model/expr/PropertyValue;
+	public final fun getBindable ()Z
+	public final fun getCanClear ()Z
+	public final fun getCanResetToDefault ()Z
+	public final fun getControl ()Ldev/rotalex/lutter/editing/choice/PropertyControl;
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPresentConflicts ()Ljava/util/List;
+	public final fun getRequired ()Z
+	public final fun getSeed ()Ldev/rotalex/lutter/model/value/Value;
+	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/PropertySpec;
+	public final fun getState ()Ldev/rotalex/lutter/editing/choice/ChoiceValueState;
+	public final fun getTypeLabel ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyChoicesKt {
+	public static final fun modifierChoices-Wyu-AzA (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ljava/lang/String;)Ljava/util/List;
+	public static final fun modifierOffers (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;)Ljava/util/List;
+	public static final fun propertyChoice (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ldev/rotalex/lutter/schema/component/PropertySpec;Ldev/rotalex/lutter/model/expr/PropertyValue;Ljava/util/List;)Ldev/rotalex/lutter/editing/choice/PropertyChoice;
+	public static synthetic fun propertyChoice$default (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ldev/rotalex/lutter/schema/component/PropertySpec;Ldev/rotalex/lutter/model/expr/PropertyValue;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyChoice;
+	public static final fun propertyChoices-Wyu-AzA (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract interface class dev/rotalex/lutter/editing/choice/PropertyControl {
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Choice : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> (Ljava/util/List;Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;)V
+	public synthetic fun <init> (Ljava/util/List;Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;
+	public final fun copy (Ljava/util/List;Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Choice;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Choice;Ljava/util/List;Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Choice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getPresentation ()Ldev/rotalex/lutter/schema/component/EditorHints$Choice$Presentation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Colour : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Ldev/rotalex/lutter/editing/choice/PropertyControl$Colour;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Colour;ZILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Colour;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowAlpha ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Expression : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Expression;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Expression;Ljava/lang/String;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Expression;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNote ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Icon : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Icon;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Icon;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Icon;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Numeric : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> (Ldev/rotalex/lutter/schema/component/EditorHints$Numeric;)V
+	public final fun component1 ()Ldev/rotalex/lutter/schema/component/EditorHints$Numeric;
+	public final fun copy (Ldev/rotalex/lutter/schema/component/EditorHints$Numeric;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Numeric;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Numeric;Ldev/rotalex/lutter/schema/component/EditorHints$Numeric;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Numeric;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHint ()Ldev/rotalex/lutter/schema/component/EditorHints$Numeric;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Resource : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Resource;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Resource;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Resource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Text : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/Integer;)V
+	public synthetic fun <init> (ZLjava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (ZLjava/lang/Integer;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Text;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$Text;ZLjava/lang/Integer;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxLength ()Ljava/lang/Integer;
+	public final fun getMultiline ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$TextList : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public static final field INSTANCE Ldev/rotalex/lutter/editing/choice/PropertyControl$TextList;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$ThemeValue : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public fun <init> (Ldev/rotalex/lutter/model/type/TokenKind;Ljava/util/List;)V
+	public final fun component1 ()Ldev/rotalex/lutter/model/type/TokenKind;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ldev/rotalex/lutter/model/type/TokenKind;Ljava/util/List;)Ldev/rotalex/lutter/editing/choice/PropertyControl$ThemeValue;
+	public static synthetic fun copy$default (Ldev/rotalex/lutter/editing/choice/PropertyControl$ThemeValue;Ldev/rotalex/lutter/model/type/TokenKind;Ljava/util/List;ILjava/lang/Object;)Ldev/rotalex/lutter/editing/choice/PropertyControl$ThemeValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ldev/rotalex/lutter/model/type/TokenKind;
+	public final fun getOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/PropertyControl$Toggle : dev/rotalex/lutter/editing/choice/PropertyControl {
+	public static final field INSTANCE Ldev/rotalex/lutter/editing/choice/PropertyControl$Toggle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/StateChoice {
+	public fun <init> (Ldev/rotalex/lutter/model/doc/StateDecl;Ldev/rotalex/lutter/editing/choice/StateScope;Ldev/rotalex/lutter/editing/choice/StateSource;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getBinding ()Ldev/rotalex/lutter/model/expr/PropertyValue;
+	public final fun getDecl ()Ldev/rotalex/lutter/model/doc/StateDecl;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getScope ()Ldev/rotalex/lutter/editing/choice/StateScope;
+	public final fun getSource ()Ldev/rotalex/lutter/editing/choice/StateSource;
+	public final fun getSurvivesRotation ()Z
+	public final fun getTypeLabel ()Ljava/lang/String;
+	public final fun getWritable ()Z
+}
+
+public final class dev/rotalex/lutter/editing/choice/StateScope : java/lang/Enum {
+	public static final field App Ldev/rotalex/lutter/editing/choice/StateScope;
+	public static final field Component Ldev/rotalex/lutter/editing/choice/StateScope;
+	public static final field Page Ldev/rotalex/lutter/editing/choice/StateScope;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/StateScope;
+	public static fun values ()[Ldev/rotalex/lutter/editing/choice/StateScope;
+}
+
+public final class dev/rotalex/lutter/editing/choice/StateSource : java/lang/Enum {
+	public static final field Derived Ldev/rotalex/lutter/editing/choice/StateSource;
+	public static final field FromApp Ldev/rotalex/lutter/editing/choice/StateSource;
+	public static final field Held Ldev/rotalex/lutter/editing/choice/StateSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/StateSource;
+	public static fun values ()[Ldev/rotalex/lutter/editing/choice/StateSource;
+}
+
+public final class dev/rotalex/lutter/editing/choice/ValueOption {
+	public fun <init> (Ldev/rotalex/lutter/model/value/Value;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/rotalex/lutter/model/value/Value;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getValue ()Ldev/rotalex/lutter/model/value/Value;
+}
+
+public final class dev/rotalex/lutter/editing/choice/WindowAction : java/lang/Enum {
+	public static final field Dismiss Ldev/rotalex/lutter/editing/choice/WindowAction;
+	public static final field Show Ldev/rotalex/lutter/editing/choice/WindowAction;
+	public static final field Toggle Ldev/rotalex/lutter/editing/choice/WindowAction;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editing/choice/WindowAction;
+	public static fun values ()[Ldev/rotalex/lutter/editing/choice/WindowAction;
+}
+
+public final class dev/rotalex/lutter/editing/choice/WindowActionChoice {
+	public fun <init> (Ldev/rotalex/lutter/editing/choice/WindowChoice;Ldev/rotalex/lutter/editing/choice/WindowAction;Ljava/lang/String;Ldev/rotalex/lutter/model/action/ActionStep;)V
+	public final fun getAction ()Ldev/rotalex/lutter/editing/choice/WindowAction;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getStep ()Ldev/rotalex/lutter/model/action/ActionStep;
+	public final fun getWindow ()Ldev/rotalex/lutter/editing/choice/WindowChoice;
+}
+
+public final class dev/rotalex/lutter/editing/choice/WindowChoice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBoundState-XrIwnWA ()Ljava/lang/String;
+	public final fun getDismissEvent-wGiQZ7k ()Ljava/lang/String;
+	public final fun getDismissWired ()Z
+	public final fun getGuardKey-ciGozWU ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLinked ()Z
+	public final fun getLiteralShown ()Ljava/lang/Boolean;
+	public final fun getNode-qw1I0Vk ()Ljava/lang/String;
+	public final fun getPage-3crtHuc ()Ljava/lang/String;
+}
+
+public final class dev/rotalex/lutter/editing/choice/WindowChoicesKt {
+	public static final fun bindWindowCommands (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;Ldev/rotalex/lutter/editing/choice/WindowChoice;)Ljava/util/List;
+	public static final fun windowActionChoices (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;)Ljava/util/List;
+	public static final fun windowChoices (Ldev/rotalex/lutter/model/doc/UiDocument;Ldev/rotalex/lutter/schema/SchemaView;)Ljava/util/List;
+	public static final fun windowStep (Ldev/rotalex/lutter/schema/SchemaView;Ldev/rotalex/lutter/editing/choice/WindowChoice;Ldev/rotalex/lutter/editing/choice/WindowAction;)Ldev/rotalex/lutter/model/action/ActionStep;
+}
+
 public final class dev/rotalex/lutter/editing/codesync/CodeNodeRange {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;II)V
 	public final fun component1 ()Ljava/lang/String;
