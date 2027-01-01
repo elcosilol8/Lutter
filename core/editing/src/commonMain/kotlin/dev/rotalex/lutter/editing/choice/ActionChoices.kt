@@ -1,15 +1,3 @@
-/**
- * Every action the schema declares, as a friendly choice with its fields already resolved.
- *
- * A handler picker answers "what should happen when this is tapped" in plain words, then
- * asks only the questions that action actually has: which page, which remembered value,
- * what words. Those questions are facts about the [ActionSpec] and the document, so they
- * are resolved here: typed parameters reuse the property-choice derivation, a state
- * reference offers the writable remembered values in scope, a page reference offers the
- * document's pages by name, and a target value is typed by whichever declaration the
- * sibling state field names. No action id is named here; a plugin action declaring the
- * same shapes gets the same fields.
- */
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.action.ActionSequence
@@ -39,7 +27,20 @@ import dev.rotalex.lutter.schema.presentation.label
 import dev.rotalex.lutter.schema.types.TypeSpec
 
 
-/** What one action field asks for. */
+/**
+ * Every action the schema declares, as a friendly choice with its fields already resolved.
+ *
+ * A handler picker answers "what should happen when this is tapped" in plain words, then
+ * asks only the questions that action actually has: which page, which remembered value,
+ * what words. Those questions are facts about the [ActionSpec] and the document, so they
+ * are resolved here: typed parameters reuse the property-choice derivation, a state
+ * reference offers the writable remembered values in scope, a page reference offers the
+ * document's pages by name, and a target value is typed by whichever declaration the
+ * sibling state field names. No action id is named here; a plugin action declaring the
+ * same shapes gets the same fields.
+ 
+ *
+ What one action field asks for. */
 public enum class ActionFieldKind {
     /** A typed value, edited through its property choice. */
     Value,

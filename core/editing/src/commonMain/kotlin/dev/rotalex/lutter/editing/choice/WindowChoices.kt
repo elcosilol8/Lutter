@@ -1,27 +1,3 @@
-/**
- * Dialog and sheet nodes as friendly show, dismiss and toggle choices.
- *
- * A declarative window — a dialog, a bottom sheet — is an ordinary node whose whole call
- * renders behind a guard property: it shows while that property holds. Editing what is
- * inside it is ordinary node editing. What was missing is the link a person actually wants
- * to make: this button shows that dialog, and tapping outside dismisses it. Spelled by
- * hand that link is a remembered on/off value, a binding on the guard, a state write in
- * the button's handler and another in the window's dismissal handler — four facts in three
- * places, none of them saying "dialog".
- *
- * This file derives the link from the schema instead of naming any component. A window is
- * any node whose component spec declares a guard; its dismissal event is the declared
- * event whose key says dismiss; the steps are built from whichever registered actions
- * declare the state-writing argument shapes, with the argument keys read from those
- * actions' own rules. No new action id and no new document field appear: showing a dialog
- * writes the same state-write step a person could have written by hand, so the JSON stays
- * the source of truth and preview and generated code keep meaning the same thing.
- *
- * A window whose guard is not yet bound to a remembered value is not a dead end:
- * [bindWindowCommands] plans the whole link — declare the value, bind the guard, wire the
- * dismissal — as ordinary commands the caller dispatches in one transaction, so one user
- * action stays one undo step.
- */
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.editing.command.Command
@@ -52,7 +28,32 @@ import dev.rotalex.lutter.schema.presentation.label
 import dev.rotalex.lutter.schema.types.TypeSpec
 
 
-/** What one window choice does when its handler runs. */
+/**
+ * Dialog and sheet nodes as friendly show, dismiss and toggle choices.
+ *
+ * A declarative window — a dialog, a bottom sheet — is an ordinary node whose whole call
+ * renders behind a guard property: it shows while that property holds. Editing what is
+ * inside it is ordinary node editing. What was missing is the link a person actually wants
+ * to make: this button shows that dialog, and tapping outside dismisses it. Spelled by
+ * hand that link is a remembered on/off value, a binding on the guard, a state write in
+ * the button's handler and another in the window's dismissal handler — four facts in three
+ * places, none of them saying "dialog".
+ *
+ * This file derives the link from the schema instead of naming any component. A window is
+ * any node whose component spec declares a guard; its dismissal event is the declared
+ * event whose key says dismiss; the steps are built from whichever registered actions
+ * declare the state-writing argument shapes, with the argument keys read from those
+ * actions' own rules. No new action id and no new document field appear: showing a dialog
+ * writes the same state-write step a person could have written by hand, so the JSON stays
+ * the source of truth and preview and generated code keep meaning the same thing.
+ *
+ * A window whose guard is not yet bound to a remembered value is not a dead end:
+ * [bindWindowCommands] plans the whole link — declare the value, bind the guard, wire the
+ * dismissal — as ordinary commands the caller dispatches in one transaction, so one user
+ * action stays one undo step.
+ 
+ *
+ What one window choice does when its handler runs. */
 public enum class WindowAction {
     /** Show the window. */
     Show,

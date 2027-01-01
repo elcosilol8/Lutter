@@ -1,22 +1,3 @@
-/**
- * The state, ViewModel and dependency choices a property can bind to, derived from the
- * document.
- *
- * A document remembers values at three scopes — the app, the page a node sits on, and the
- * document component that owns it — and a page's remembered values are exactly what
- * generated code holds in that page's state holder or ViewModel. The editor's question is
- * never "which ViewModel class" but "which remembered value may this property read, and may
- * an action write it back". That is answered here from the declarations themselves: scope
- * from the node's owner, writability from how the declaration gets its value (held values
- * are writable; derived and host-supplied ones are read-only, because two producers for one
- * value is a document that has not decided), and type fit from the declared types.
- *
- * Host functions are the document's dependencies: values the embedding application supplies.
- * They are offered as bindings only when they take no arguments and return a fitting type,
- * because a call with arguments is an expression somebody composes, not a pick from a list.
- * Page and component inputs are offered the same way. Nothing here names a dependency
- * framework; how generated code injects the host is a codegen strategy, not a document fact.
- */
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.doc.HostFunctionDecl
@@ -36,7 +17,27 @@ import dev.rotalex.lutter.schema.presentation.friendlyLabel
 import dev.rotalex.lutter.schema.presentation.friendlyName
 
 
-/** Where one remembered value lives, in the words a surface shows. */
+/**
+ * The state, ViewModel and dependency choices a property can bind to, derived from the
+ * document.
+ *
+ * A document remembers values at three scopes — the app, the page a node sits on, and the
+ * document component that owns it — and a page's remembered values are exactly what
+ * generated code holds in that page's state holder or ViewModel. The editor's question is
+ * never "which ViewModel class" but "which remembered value may this property read, and may
+ * an action write it back". That is answered here from the declarations themselves: scope
+ * from the node's owner, writability from how the declaration gets its value (held values
+ * are writable; derived and host-supplied ones are read-only, because two producers for one
+ * value is a document that has not decided), and type fit from the declared types.
+ *
+ * Host functions are the document's dependencies: values the embedding application supplies.
+ * They are offered as bindings only when they take no arguments and return a fitting type,
+ * because a call with arguments is an expression somebody composes, not a pick from a list.
+ * Page and component inputs are offered the same way. Nothing here names a dependency
+ * framework; how generated code injects the host is a codegen strategy, not a document fact.
+ 
+ *
+ Where one remembered value lives, in the words a surface shows. */
 public enum class StateScope {
     /** Remembered for the whole app. */
     App,

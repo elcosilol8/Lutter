@@ -1,3 +1,16 @@
+package dev.rotalex.lutter.schema.presentation
+
+import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.schema.action.ActionSpec
+import dev.rotalex.lutter.schema.action.ArgRule
+import dev.rotalex.lutter.schema.action.BranchSpec
+import dev.rotalex.lutter.schema.component.ComponentSpec
+import dev.rotalex.lutter.schema.component.EventSpec
+import dev.rotalex.lutter.schema.component.PropertySpec
+import dev.rotalex.lutter.schema.modifier.ModifierSpec
+import dev.rotalex.lutter.schema.types.EnumEntrySpec
+
+
 /**
  * Plain-words labels derived from schema spellings, never from a name catalog.
  *
@@ -13,21 +26,9 @@
  * wins, because its author knew the words. Only a blank or absent display name falls back to
  * deriving one from the id or key. Properties, events, branches and arguments declare no
  * display name at all, so theirs is always derived.
- */
-package dev.rotalex.lutter.schema.presentation
+ 
+ *
 
-import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.schema.action.ActionSpec
-import dev.rotalex.lutter.schema.action.ArgRule
-import dev.rotalex.lutter.schema.action.BranchSpec
-import dev.rotalex.lutter.schema.component.ComponentSpec
-import dev.rotalex.lutter.schema.component.EventSpec
-import dev.rotalex.lutter.schema.component.PropertySpec
-import dev.rotalex.lutter.schema.modifier.ModifierSpec
-import dev.rotalex.lutter.schema.types.EnumEntrySpec
-
-
-/**
  * [raw] split into words at camel-case, snake-case, kebab and digit boundaries, with the
  * first word capitalised: `contentDescription` reads `Content description`,
  * `fillMaxWidth` reads `Fill max width`, `maxLines2` reads `Max lines 2`.

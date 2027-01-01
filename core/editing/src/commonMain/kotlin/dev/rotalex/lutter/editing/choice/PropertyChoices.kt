@@ -1,21 +1,3 @@
-/**
- * The friendly property-editing model, derived from the schema in the core.
- *
- * A surface that edits a property needs the same answers everywhere: what the property is
- * called in plain words, which control edits it, which options that control offers, what
- * state the document currently holds for it, what a fresh edit seeds from, and whether
- * clearing is allowed. Those answers are facts about the [PropertySpec], the schema
- * registries and the document — not about any one pane — so they are resolved here, once,
- * and a composable only draws the result. Nothing here is a catalog of known component or
- * property names: labels derive from spellings, options derive from the type registry, the
- * document's own declarations and the installed icon sets, and the control derives from the
- * declared hint checked against the declared type.
- *
- * The JSON document stays the source of truth. A choice writes nothing; [PropertyChoice]
- * carries the exact [PropertyValue] a commit would write, and the caller dispatches it
- * through the ordinary commands (`SetProperty`, whole-chain `SetModifiers`), so the typed
- * path and the text path produce the same document and the same generated code.
- */
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.doc.Node
@@ -45,7 +27,26 @@ import dev.rotalex.lutter.schema.types.EnumTypeSpec
 import dev.rotalex.lutter.schema.types.TypeSpec
 
 
-/** One option a choice control offers: the value a commit writes, and the words it shows. */
+/**
+ * The friendly property-editing model, derived from the schema in the core.
+ *
+ * A surface that edits a property needs the same answers everywhere: what the property is
+ * called in plain words, which control edits it, which options that control offers, what
+ * state the document currently holds for it, what a fresh edit seeds from, and whether
+ * clearing is allowed. Those answers are facts about the [PropertySpec], the schema
+ * registries and the document — not about any one pane — so they are resolved here, once,
+ * and a composable only draws the result. Nothing here is a catalog of known component or
+ * property names: labels derive from spellings, options derive from the type registry, the
+ * document's own declarations and the installed icon sets, and the control derives from the
+ * declared hint checked against the declared type.
+ *
+ * The JSON document stays the source of truth. A choice writes nothing; [PropertyChoice]
+ * carries the exact [PropertyValue] a commit would write, and the caller dispatches it
+ * through the ordinary commands (`SetProperty`, whole-chain `SetModifiers`), so the typed
+ * path and the text path produce the same document and the same generated code.
+ 
+ *
+ One option a choice control offers: the value a commit writes, and the words it shows. */
 public class ValueOption(
     /** The exact literal selecting this option writes; its variant matches the declared type. */
     public val value: Value,
