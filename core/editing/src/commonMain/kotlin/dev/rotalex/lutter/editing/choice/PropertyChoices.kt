@@ -434,7 +434,7 @@ private fun <A : Any, F : Any> controlFor(
         }
 
         is EditorHints.Numeric -> {
-            if (isNumeric(declared)) PropertyControl.Numeric(hint) else mismatch(spec, "a number field")
+            if (isNumeric(type)) PropertyControl.Numeric(hint) else mismatch(spec, "a number field")
         }
 
         is EditorHints.Color -> {
