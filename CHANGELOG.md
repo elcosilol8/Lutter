@@ -7,5 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No user-visible changes are recorded here yet: releases are nightly-only for
-now, and this changelog starts with the first stable release.
+### Changed
+
+- Editor theme now defines the full Material 3 tonal and fixed color roles
+  (light and dark) instead of falling back to the baseline scheme; pane rows
+  are Material 3 surfaces, Settings stays in the app bar overflow menu, and
+  the single-document tab bar and page-chip clutter are removed. Goldens
+  and the ABI baseline were regenerated for the new surfaces.
