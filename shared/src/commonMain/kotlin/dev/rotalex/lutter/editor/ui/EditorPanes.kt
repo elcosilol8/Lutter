@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -29,8 +29,8 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -316,36 +316,36 @@ internal fun CanvasPane(
                                 ),
                         ) {
                             Box(modifier = frameModifier) {
-                            Surface(
-                                modifier =
-                                    if (frame == null) {
-                                        frameModifier.testTag("preview-frame")
-                                    } else {
-                                        Modifier
-                                            .requiredSize(frame.first.dp, frame.second.dp)
-                                            .graphicsLayer {
-                                                scaleX = fit
-                                                scaleY = fit
-                                                transformOrigin = TransformOrigin(0f, 0f)
-                                            }.testTag("preview-frame")
-                                    },
-                                color = theme.surface,
-                                shape = MaterialTheme.shapes.medium,
-                                shadowElevation = 1.dp,
-                            ) {
-                                EditorCanvas(
-                                    session = session,
-                                    runtime = runtime,
-                                    resolved = visibleResolved,
-                                    document = visibleDocument,
-                                    environment = environment,
-                                    bounds = bounds.measured,
-                                    onMeasured = onMeasured,
-                                    pageId = activePage.id,
-                                    running = running,
-                                    onExitRun = onExitRun,
-                                )
-                            }
+                                Surface(
+                                    modifier =
+                                        if (frame == null) {
+                                            frameModifier.testTag("preview-frame")
+                                        } else {
+                                            Modifier
+                                                .requiredSize(frame.first.dp, frame.second.dp)
+                                                .graphicsLayer {
+                                                    scaleX = fit
+                                                    scaleY = fit
+                                                    transformOrigin = TransformOrigin(0f, 0f)
+                                                }.testTag("preview-frame")
+                                        },
+                                    color = theme.surface,
+                                    shape = MaterialTheme.shapes.medium,
+                                    shadowElevation = 1.dp,
+                                ) {
+                                    EditorCanvas(
+                                        session = session,
+                                        runtime = runtime,
+                                        resolved = visibleResolved,
+                                        document = visibleDocument,
+                                        environment = environment,
+                                        bounds = bounds.measured,
+                                        onMeasured = onMeasured,
+                                        pageId = activePage.id,
+                                        running = running,
+                                        onExitRun = onExitRun,
+                                    )
+                                }
                             }
                         }
                     }

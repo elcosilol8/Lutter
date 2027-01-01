@@ -35,14 +35,20 @@ import kotlin.test.assertTrue
 class ThemeResourceRunUiTest {
     private object PanelRenderer : ComponentRenderer {
         @Composable
-        override fun Render(node: ResolvedNode, scope: RenderScope) {
+        override fun Render(
+            node: ResolvedNode,
+            scope: RenderScope,
+        ) {
             Column { scope.RenderSlot(node, CHILDREN) }
         }
     }
 
     private object LabelRenderer : ComponentRenderer {
         @Composable
-        override fun Render(node: ResolvedNode, scope: RenderScope) {
+        override fun Render(
+            node: ResolvedNode,
+            scope: RenderScope,
+        ) {
             Text(scope.props(node)[TextProp] ?: "")
         }
     }
@@ -63,7 +69,7 @@ class ThemeResourceRunUiTest {
                 dev.rotalex.lutter.schema.action.ActionSpec,
                 dev.rotalex.lutter.schema.function.FunctionSpec,
                 dev.rotalex.lutter.schema.types.TypeSpec,
-                >,
+            >,
         )
 
     @Test
@@ -124,8 +130,9 @@ class ThemeResourceRunUiTest {
             val schema = editorSchema()
             val document = editorDocument()
             val session = session(document, schema)
-            val resolved = Analyzer(schema).analyze(document).resolved
-                ?: error("fixture must resolve")
+            val resolved =
+                Analyzer(schema).analyze(document).resolved
+                    ?: error("fixture must resolve")
             val state = PreviewState.Rendered(document, resolved, PreviewOrigin.Session)
             setContent {
                 LutterTheme {

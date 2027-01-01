@@ -25,8 +25,8 @@ import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -62,7 +62,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.rotalex.lutter.ui.OverflowMenuButton
 import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editing.policy.DropTarget
 import dev.rotalex.lutter.editor.EditorSelection
@@ -76,6 +75,7 @@ import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.PropertyKey
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.value.Value
+import dev.rotalex.lutter.ui.OverflowMenuButton
 
 /** One flattened row of the layers tree: a node, its depth, and whether it can collapse. */
 internal data class TreeRow(
@@ -398,7 +398,9 @@ internal fun TreePane(
             placeholder = { Text("Search layers") },
             singleLine = true,
             modifier =
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
                     .testTag("tree-search"),
         )
         refusal?.let { message ->
@@ -641,12 +643,16 @@ internal fun TreePane(
                                 onClick = {
                                     close()
                                     when (val result = session.remove(setOf(row.id))) {
-                                        is CommandResult.Ok -> refusal = null
-                                        is CommandResult.Rejected ->
+                                        is CommandResult.Ok -> {
+                                            refusal = null
+                                        }
+
+                                        is CommandResult.Rejected -> {
                                             refuse(
                                                 result.reasons.firstOrNull()?.message
                                                     ?: "This node cannot be deleted.",
                                             )
+                                        }
                                     }
                                 },
                                 modifier = Modifier.testTag("tree-delete:${row.id.value}"),

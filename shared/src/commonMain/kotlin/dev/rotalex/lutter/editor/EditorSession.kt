@@ -19,8 +19,8 @@ import dev.rotalex.lutter.model.doc.HostFunctionDecl
 import dev.rotalex.lutter.model.doc.ModifierEntry
 import dev.rotalex.lutter.model.doc.Node
 import dev.rotalex.lutter.model.doc.Page
-import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.ResourceDecl
+import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.ThemeDecl
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -35,8 +35,8 @@ import dev.rotalex.lutter.model.ids.PropertyKey
 import dev.rotalex.lutter.model.ids.ResourceId
 import dev.rotalex.lutter.model.ids.SequentialIdGenerator
 import dev.rotalex.lutter.model.ids.SlotName
-import dev.rotalex.lutter.model.ids.ThemeId
 import dev.rotalex.lutter.model.ids.StateId
+import dev.rotalex.lutter.model.ids.ThemeId
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.index.NodeOwner
 import dev.rotalex.lutter.model.index.ParentRef
@@ -464,7 +464,10 @@ public class EditorSession(
      * edit enters the same history as every other command. A no-op writes
      * nothing and spends no undo step.
      */
-    public fun applyDocumentEdit(next: UiDocument, label: String): Boolean {
+    public fun applyDocumentEdit(
+        next: UiDocument,
+        label: String,
+    ): Boolean {
         if (next == document) return false
         val patch = DocumentDiff.compute(document, next)
         if (patch.ops.isEmpty()) return false
@@ -482,8 +485,7 @@ public class EditorSession(
     }
 
     /** The document theme selection set to [id] (null is the explicit none). */
-    public fun selectTheme(id: ThemeId?): Boolean =
-        applyDocumentEdit(document.copy(theme = id), "Select theme")
+    public fun selectTheme(id: ThemeId?): Boolean = applyDocumentEdit(document.copy(theme = id), "Select theme")
 
     /** [resource] created or replaced, as one undo step. */
     public fun putResource(resource: ResourceDecl): Boolean {

@@ -57,16 +57,19 @@ internal fun ResourcePane(
     var kindFilter by remember { mutableStateOf<ResourceKind?>(null) }
     var editingId by remember { mutableStateOf<ResourceId?>(null) }
     val editing: ResourceDecl? = editingId?.let { document.resources[it] }
-    val visible = document.resources.values
-        .filter { kindFilter == null || it.kind == kindFilter }
-        .filter {
-            query.isBlank() || it.name.contains(query, ignoreCase = true) ||
-                it.id.value.contains(query, ignoreCase = true)
-        }
-        .sortedBy { it.name }
+    val visible =
+        document.resources.values
+            .filter { kindFilter == null || it.kind == kindFilter }
+            .filter {
+                query.isBlank() || it.name.contains(query, ignoreCase = true) ||
+                    it.id.value.contains(query, ignoreCase = true)
+            }.sortedBy { it.name }
 
     Column(
-        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp)
             .testTag("resource-pane"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -152,14 +155,16 @@ internal fun ResourcePane(
                 onClick = {
                     var index = document.resources.size + 1
                     while (ResourceId("resource_$index") in document.resources) index++
-                    val decl = ResourceDecl(
-                        id = ResourceId("resource_$index"),
-                        name = "Resource $index",
-                        kind = ResourceKind.String,
-                        variants = listOf(
-                            ResourceVariant(emptySet(), ResourceSource.Text("")),
-                        ),
-                    )
+                    val decl =
+                        ResourceDecl(
+                            id = ResourceId("resource_$index"),
+                            name = "Resource $index",
+                            kind = ResourceKind.String,
+                            variants =
+                                listOf(
+                                    ResourceVariant(emptySet(), ResourceSource.Text("")),
+                                ),
+                        )
                     session.putResource(decl)
                     editingId = decl.id
                 },
@@ -170,18 +175,20 @@ internal fun ResourcePane(
                 onClick = {
                     var index = document.resources.size + 1
                     while (ResourceId("plural_$index") in document.resources) index++
-                    val decl = ResourceDecl(
-                        id = ResourceId("plural_$index"),
-                        name = "Plural $index",
-                        kind = ResourceKind.Plural,
-                        variants = listOf(
-                            ResourceVariant(
-                                emptySet(),
-                                ResourceSource.Text(""),
-                                mapOf(PluralCategory.Other to ""),
-                            ),
-                        ),
-                    )
+                    val decl =
+                        ResourceDecl(
+                            id = ResourceId("plural_$index"),
+                            name = "Plural $index",
+                            kind = ResourceKind.Plural,
+                            variants =
+                                listOf(
+                                    ResourceVariant(
+                                        emptySet(),
+                                        ResourceSource.Text(""),
+                                        mapOf(PluralCategory.Other to ""),
+                                    ),
+                                ),
+                        )
                     session.putResource(decl)
                     editingId = decl.id
                 },
@@ -196,7 +203,11 @@ internal fun ResourcePane(
 }
 
 @Composable
-private fun ResourceEditor(session: EditorSession, resource: ResourceDecl, enabled: Boolean) {
+private fun ResourceEditor(
+    session: EditorSession,
+    resource: ResourceDecl,
+    enabled: Boolean,
+) {
     var name by remember(resource.id, resource.name) { mutableStateOf(resource.name) }
     var locale by remember(resource.id) { mutableStateOf("") }
     var text by remember(resource.id) { mutableStateOf("") }
@@ -271,33 +282,38 @@ private fun ResourceEditor(session: EditorSession, resource: ResourceDecl, enabl
             )
             Button(
                 onClick = {
-                    val variant = ResourceVariant(
-                        qualifiers = setOf(Qualifier.Locale(locale.trim())),
-                        source = ResourceSource.Text(text),
-                        plurals = if (resource.kind == ResourceKind.Plural) {
-                            mapOf(PluralCategory.Other to text)
-                        } else {
-                            emptyMap()
-                        },
-                    )
+                    val variant =
+                        ResourceVariant(
+                            qualifiers = setOf(Qualifier.Locale(locale.trim())),
+                            source = ResourceSource.Text(text),
+                            plurals =
+                                if (resource.kind == ResourceKind.Plural) {
+                                    mapOf(PluralCategory.Other to text)
+                                } else {
+                                    emptyMap()
+                                },
+                        )
                     session.putResource(resource.copy(variants = resource.variants + variant))
                     locale = ""
                     text = ""
                 },
-                enabled = enabled && ThemeResourceEditing.localeError(locale) == null &&
-                    resource.variants.none { variant ->
-                        variant.qualifiers.any {
-                            it is Qualifier.Locale && it.tag.equals(locale.trim(), ignoreCase = true)
-                        }
-                    },
+                enabled =
+                    enabled && ThemeResourceEditing.localeError(locale) == null &&
+                        resource.variants.none { variant ->
+                            variant.qualifiers.any {
+                                it is Qualifier.Locale && it.tag.equals(locale.trim(), ignoreCase = true)
+                            }
+                        },
                 modifier = Modifier.testTag("resource-variant-add"),
             ) { Text("Add") }
         }
-        val duplicateLocale = locale.isNotBlank() && resource.variants.any { variant ->
-            variant.qualifiers.any {
-                it is Qualifier.Locale && it.tag.equals(locale.trim(), ignoreCase = true)
-            }
-        }
+        val duplicateLocale =
+            locale.isNotBlank() &&
+                resource.variants.any { variant ->
+                    variant.qualifiers.any {
+                        it is Qualifier.Locale && it.tag.equals(locale.trim(), ignoreCase = true)
+                    }
+                }
         if (duplicateLocale) {
             Text(
                 "Duplicate locale variant",
@@ -316,17 +332,18 @@ private fun VariantRow(
     variant: ResourceVariant,
     enabled: Boolean,
 ) {
-    val qualifierText = if (variant.qualifiers.isEmpty()) {
-        "default"
-    } else {
-        variant.qualifiers.joinToString(", ") { qualifier ->
-            when (qualifier) {
-                is Qualifier.Locale -> "locale ${qualifier.tag}"
-                is Qualifier.Density -> "${qualifier.dpi} dpi"
-                is Qualifier.Theme -> "theme ${qualifier.variant}"
+    val qualifierText =
+        if (variant.qualifiers.isEmpty()) {
+            "default"
+        } else {
+            variant.qualifiers.joinToString(", ") { qualifier ->
+                when (qualifier) {
+                    is Qualifier.Locale -> "locale ${qualifier.tag}"
+                    is Qualifier.Density -> "${qualifier.dpi} dpi"
+                    is Qualifier.Theme -> "theme ${qualifier.variant}"
+                }
             }
         }
-    }
     var draft by remember(resource.id, index, variant) {
         mutableStateOf(
             when (val source = variant.source) {
@@ -347,12 +364,14 @@ private fun VariantRow(
                     modifier = Modifier.testTag("resource-variant-embedded-$index"),
                 )
             }
+
             else -> {
-                val sourceError = when (source) {
-                    is ResourceSource.Bundled -> ThemeResourceEditing.bundledPathError(draft)
-                    is ResourceSource.Remote -> ThemeResourceEditing.remoteUrlError(draft)
-                    else -> null
-                }
+                val sourceError =
+                    when (source) {
+                        is ResourceSource.Bundled -> ThemeResourceEditing.bundledPathError(draft)
+                        is ResourceSource.Remote -> ThemeResourceEditing.remoteUrlError(draft)
+                        else -> null
+                    }
                 OutlinedTextField(
                     value = draft,
                     onValueChange = { draft = it },
@@ -375,12 +394,13 @@ private fun VariantRow(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = {
-                            val nextSource = when (source) {
-                                is ResourceSource.Text -> ResourceSource.Text(draft)
-                                is ResourceSource.Bundled -> ResourceSource.Bundled(draft.trim())
-                                is ResourceSource.Remote -> ResourceSource.Remote(draft.trim())
-                                is ResourceSource.Embedded -> source
-                            }
+                            val nextSource =
+                                when (source) {
+                                    is ResourceSource.Text -> ResourceSource.Text(draft)
+                                    is ResourceSource.Bundled -> ResourceSource.Bundled(draft.trim())
+                                    is ResourceSource.Remote -> ResourceSource.Remote(draft.trim())
+                                    is ResourceSource.Embedded -> source
+                                }
                             val variants = resource.variants.toMutableList()
                             variants[index] = variant.copy(source = nextSource)
                             session.putResource(resource.copy(variants = variants))
@@ -422,15 +442,18 @@ private fun VariantRow(
                                 Text("Plural variant needs an 'other' form")
                             }
                         },
-                        modifier = Modifier.weight(1f)
-                            .testTag("resource-plural-$index-${category.name}"),
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .testTag("resource-plural-$index-${category.name}"),
                     )
                     Button(
                         onClick = {
                             val variants = resource.variants.toMutableList()
-                            variants[index] = variant.copy(
-                                plurals = variant.plurals + (category to form),
-                            )
+                            variants[index] =
+                                variant.copy(
+                                    plurals = variant.plurals + (category to form),
+                                )
                             session.putResource(resource.copy(variants = variants))
                         },
                         enabled = enabled && !(category == PluralCategory.Other && form.isBlank()),

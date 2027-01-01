@@ -62,12 +62,17 @@ internal fun ThemePane(
     val document = state.document
     var editingId by remember { mutableStateOf<ThemeId?>(null) }
     var darkPreview by remember { mutableStateOf(false) }
-    val editing: ThemeDecl? = editingId?.let { document.themes[it] }
-        ?: document.theme?.let { document.themes[it] }
-        ?: document.themes.values.firstOrNull()
+    val editing: ThemeDecl? =
+        editingId?.let { document.themes[it] }
+            ?: document.theme?.let { document.themes[it] }
+            ?: document.themes.values.firstOrNull()
 
     Column(
-        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp).testTag("theme-pane"),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp)
+            .testTag("theme-pane"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SectionHeader(title = "Themes") {}
@@ -81,10 +86,17 @@ internal fun ThemePane(
                 supportingContent = {
                     Text(
                         when {
-                            selected -> "Selected for this document"
-                            document.theme == null && document.themes.size == 1 ->
+                            selected -> {
+                                "Selected for this document"
+                            }
+
+                            document.theme == null && document.themes.size == 1 -> {
                                 "Selected implicitly (only theme)"
-                            else -> "Not selected"
+                            }
+
+                            else -> {
+                                "Not selected"
+                            }
                         },
                     )
                 },
@@ -250,8 +262,10 @@ private fun ThemeEditor(
     }
 
     SectionHeader(title = "Colour roles") {}
-    val unknownRoles = theme.colors.keys.map { it.value }
-        .filter { it !in ThemeResourceEditing.COLOR_ROLES }
+    val unknownRoles =
+        theme.colors.keys
+            .map { it.value }
+            .filter { it !in ThemeResourceEditing.COLOR_ROLES }
     ThemeResourceEditing.COLOR_ROLES.forEach { role ->
         ColorRoleRow(session, theme, role, darkPreview, enabled, unknown = false)
     }
@@ -281,7 +295,11 @@ private fun ThemeEditor(
     TokenRows(session, theme, enabled)
 }
 
-private fun resolved(theme: ThemeDecl, role: String, dark: Boolean): ColorArgb? {
+private fun resolved(
+    theme: ThemeDecl,
+    role: String,
+    dark: Boolean,
+): ColorArgb? {
     val spec = theme.colors[ColorRole(role)] ?: return null
     return if (dark) spec.dark ?: spec.light else spec.light
 }
@@ -365,8 +383,9 @@ private fun ColorRoleRow(
                         theme.copy(colors = theme.colors + (ColorRole(role) to ColorSpec(light, dark))),
                     )
                 },
-                enabled = enabled && ThemeResourceEditing.parseHex(lightText) != null &&
-                    (darkText.isBlank() || ThemeResourceEditing.parseHex(darkText) != null),
+                enabled =
+                    enabled && ThemeResourceEditing.parseHex(lightText) != null &&
+                        (darkText.isBlank() || ThemeResourceEditing.parseHex(darkText) != null),
                 modifier = Modifier.testTag("role-apply-$role"),
             ) { Text("Apply") }
         }
@@ -374,7 +393,11 @@ private fun ColorRoleRow(
 }
 
 @Composable
-private fun TokenRows(session: EditorSession, theme: ThemeDecl, enabled: Boolean) {
+private fun TokenRows(
+    session: EditorSession,
+    theme: ThemeDecl,
+    enabled: Boolean,
+) {
     var dimensionName by remember(theme.id) { mutableStateOf("") }
     var dimensionValue by remember(theme.id) { mutableStateOf("") }
     var customName by remember(theme.id) { mutableStateOf("") }
@@ -427,9 +450,10 @@ private fun TokenRows(session: EditorSession, theme: ThemeDecl, enabled: Boolean
                 dimensionName = ""
                 dimensionValue = ""
             },
-            enabled = enabled && dimensionName.isNotBlank() &&
-                TokenName(dimensionName.trim()) !in theme.dimensions &&
-                dimensionValue.toFloatOrNull() != null,
+            enabled =
+                enabled && dimensionName.isNotBlank() &&
+                    TokenName(dimensionName.trim()) !in theme.dimensions &&
+                    dimensionValue.toFloatOrNull() != null,
             modifier = Modifier.testTag("dimension-add"),
         ) { Text("Add") }
     }
@@ -470,8 +494,9 @@ private fun TokenRows(session: EditorSession, theme: ThemeDecl, enabled: Boolean
                 customName = ""
                 customValue = ""
             },
-            enabled = enabled && customName.isNotBlank() &&
-                TokenName(customName.trim()) !in theme.custom,
+            enabled =
+                enabled && customName.isNotBlank() &&
+                    TokenName(customName.trim()) !in theme.custom,
             modifier = Modifier.testTag("custom-add"),
         ) { Text("Add") }
     }
@@ -482,8 +507,12 @@ private fun TokenRows(session: EditorSession, theme: ThemeDecl, enabled: Boolean
     )
     if (theme.typography.isNotEmpty() || theme.shapes.isNotEmpty()) {
         SectionHeader(title = "Typography and shapes") {}
-        theme.typography.keys.sortedBy { it.value }.forEach { Text("Typography: ${it.value}") }
-        theme.shapes.keys.sortedBy { it.value }.forEach { Text("Shape: ${it.value}") }
+        theme.typography.keys
+            .sortedBy { it.value }
+            .forEach { Text("Typography: ${it.value}") }
+        theme.shapes.keys
+            .sortedBy { it.value }
+            .forEach { Text("Shape: ${it.value}") }
         Text("Declared roles are preserved on every edit in this pane.")
     }
 }

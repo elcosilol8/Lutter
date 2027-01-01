@@ -74,6 +74,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -83,10 +84,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
@@ -481,11 +481,17 @@ public fun EditorShell(
                                                 device = PreviewConfiguration.forWindowClass(pinned),
                                                 customWidthDp =
                                                     when (pinned) {
-                                                        EditorWindowClass.Compact -> 390
-                                                        EditorWindowClass.Medium ->
+                                                        EditorWindowClass.Compact -> {
+                                                            390
+                                                        }
+
+                                                        EditorWindowClass.Medium -> {
                                                             EditorWindowClass.MEDIUM_WIDTH_DP
-                                                        EditorWindowClass.Expanded ->
+                                                        }
+
+                                                        EditorWindowClass.Expanded -> {
                                                             EditorWindowClass.EXPANDED_WIDTH_DP
+                                                        }
                                                     },
                                                 customHeightDp =
                                                     when (pinned) {
@@ -1148,7 +1154,11 @@ private fun EditorTopBar(
                 IconButton(onClick = onCode, enabled = editingEnabled, modifier = Modifier.testTag("code-toggle")) {
                     Icon(Icons.Filled.Code, contentDescription = "Code")
                 }
-                IconButton(onClick = onActions, enabled = editingEnabled, modifier = Modifier.testTag("actions-toggle")) {
+                IconButton(
+                    onClick = onActions,
+                    enabled = editingEnabled,
+                    modifier = Modifier.testTag("actions-toggle"),
+                ) {
                     Icon(Icons.Filled.Edit, contentDescription = "Actions")
                 }
                 IconButton(onClick = onStates, enabled = editingEnabled, modifier = Modifier.testTag("states-toggle")) {
@@ -1157,13 +1167,21 @@ private fun EditorTopBar(
             }
 
             if (!compact) {
-                IconButton(onClick = onDiagnostics, enabled = editingEnabled, modifier = Modifier.testTag("diagnostics-toggle")) {
+                IconButton(
+                    onClick = onDiagnostics,
+                    enabled = editingEnabled,
+                    modifier = Modifier.testTag("diagnostics-toggle"),
+                ) {
                     Icon(Icons.Filled.Warning, contentDescription = "Diagnostics")
                 }
                 IconButton(onClick = onTheme, enabled = editingEnabled, modifier = Modifier.testTag("theme-toggle")) {
                     Icon(Icons.Filled.Palette, contentDescription = "Theme")
                 }
-                IconButton(onClick = onResources, enabled = editingEnabled, modifier = Modifier.testTag("resources-toggle")) {
+                IconButton(
+                    onClick = onResources,
+                    enabled = editingEnabled,
+                    modifier = Modifier.testTag("resources-toggle"),
+                ) {
                     Icon(Icons.Filled.FolderOpen, contentDescription = "Resources")
                 }
             }
@@ -1417,7 +1435,6 @@ private fun MoreOptions(
     }
 }
 
-
 /**
  * Editing surfaces while running: visible, dimmed, and unreachable.
  *
@@ -1479,50 +1496,50 @@ private fun ExpandedEditor(
     val previewState by preview.state.collectAsState()
     Row(Modifier.fillMaxSize()) {
         EditingGate(editingEnabled = !running, modifier = Modifier.width(paletteWidth).fillMaxHeight()) {
-        Column(Modifier.fillMaxSize()) {
-            PalettePane(
-                sections = session.palette(),
-                onInsert = { entry ->
-                    val target = session.dropTargets(entry.type).firstOrNull()
-                    if (target != null) session.insert(entry.type, target)
-                },
-                onDrop = { entry, point ->
+            Column(Modifier.fillMaxSize()) {
+                PalettePane(
+                    sections = session.palette(),
+                    onInsert = { entry ->
+                        val target = session.dropTargets(entry.type).firstOrNull()
+                        if (target != null) session.insert(entry.type, target)
+                    },
+                    onDrop = { entry, point ->
 
-                    val local: Offset = point - canvasOrigin
-                    val hit: NodeId? =
-                        measuredBoxes.entries
-                            .filter { (_, box) -> local.x in box.left..box.right && local.y in box.top..box.bottom }
-                            .minByOrNull { (_, box) -> box.width * box.height }
-                            ?.key
-                    val targets: List<DropTarget> = session.dropTargets(entry.type)
-                    val target: DropTarget? =
-                        targets.firstOrNull { it.parent == hit } ?: targets.firstOrNull()
-                    if (target != null) session.insert(entry.type, target)
-                },
-                modifier = Modifier.weight(1f).fillMaxWidth().testTag("palette"),
-                state = paletteState,
-                recents = paletteRecents,
-                favorites = paletteFavorites,
-                onRecentsChange = onPaletteRecentsChange,
-                onFavoritesChange = onPaletteFavoritesChange,
-                previewContent = { entry ->
-                    PaletteEntryPreview(
-                        session = session,
-                        runtime = runtime,
-                        resources = resources,
-                        platform = platform,
-                        locale = locale,
-                        entry = entry,
-                    )
-                },
-            )
-            HorizontalDivider()
-            TreePane(
-                session = session,
-                diagnostics = previewState.findings(),
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            )
-        }
+                        val local: Offset = point - canvasOrigin
+                        val hit: NodeId? =
+                            measuredBoxes.entries
+                                .filter { (_, box) -> local.x in box.left..box.right && local.y in box.top..box.bottom }
+                                .minByOrNull { (_, box) -> box.width * box.height }
+                                ?.key
+                        val targets: List<DropTarget> = session.dropTargets(entry.type)
+                        val target: DropTarget? =
+                            targets.firstOrNull { it.parent == hit } ?: targets.firstOrNull()
+                        if (target != null) session.insert(entry.type, target)
+                    },
+                    modifier = Modifier.weight(1f).fillMaxWidth().testTag("palette"),
+                    state = paletteState,
+                    recents = paletteRecents,
+                    favorites = paletteFavorites,
+                    onRecentsChange = onPaletteRecentsChange,
+                    onFavoritesChange = onPaletteFavoritesChange,
+                    previewContent = { entry ->
+                        PaletteEntryPreview(
+                            session = session,
+                            runtime = runtime,
+                            resources = resources,
+                            platform = platform,
+                            locale = locale,
+                            entry = entry,
+                        )
+                    },
+                )
+                HorizontalDivider()
+                TreePane(
+                    session = session,
+                    diagnostics = previewState.findings(),
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+            }
         }
         VerticalDivider()
         CanvasArea(

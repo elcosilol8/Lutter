@@ -10,13 +10,14 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CodeSyncTest {
-    private val index = CodeSyncIndex(
-        listOf(
-            CodeNodeRange("root", "Home.kt", 0, 200),
-            CodeNodeRange("leaf", "Home.kt", 40, 90),
-            CodeNodeRange("other", "Settings.kt", 0, 50),
-        ),
-    )
+    private val index =
+        CodeSyncIndex(
+            listOf(
+                CodeNodeRange("root", "Home.kt", 0, 200),
+                CodeNodeRange("leaf", "Home.kt", 40, 90),
+                CodeNodeRange("other", "Settings.kt", 0, 50),
+            ),
+        )
 
     @Test
     fun `range for node finds the declared range`() {

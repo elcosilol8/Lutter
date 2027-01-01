@@ -23,10 +23,11 @@ import kotlin.test.assertTrue
 class ThemeResourceEditingTest {
     @Test
     fun `contrast black on white is 21 to 1`() {
-        val ratio = ThemeResourceEditing.contrastRatio(
-            ColorArgb(0xFF000000.toInt()),
-            ColorArgb(0xFFFFFFFF.toInt()),
-        )
+        val ratio =
+            ThemeResourceEditing.contrastRatio(
+                ColorArgb(0xFF000000.toInt()),
+                ColorArgb(0xFFFFFFFF.toInt()),
+            )
         assertTrue(ratio > 20.9 && ratio < 21.1, "ratio was $ratio")
         assertEquals(
             1.0,
@@ -87,21 +88,35 @@ class ThemeResourceEditingTest {
     @Test
     fun `component defaults survive a colour edit`() {
         val session = session()
-        val theme = ThemeDecl(
-            id = ThemeId("brand"),
-            name = "Brand",
-            colors = mapOf(ColorRole("primary") to ColorSpec(ColorArgb(0xFF000000.toInt()))),
-            custom = mapOf(
-                dev.rotalex.lutter.model.doc.TokenName("brand.gap") to Value.Dp(8f),
-            ),
-        )
+        val theme =
+            ThemeDecl(
+                id = ThemeId("brand"),
+                name = "Brand",
+                colors = mapOf(ColorRole("primary") to ColorSpec(ColorArgb(0xFF000000.toInt()))),
+                custom =
+                    mapOf(
+                        dev.rotalex.lutter.model.doc
+                            .TokenName("brand.gap") to Value.Dp(8f),
+                    ),
+            )
         assertTrue(session.putTheme(theme))
-        val edited = theme.copy(
-            colors = theme.colors + (ColorRole("onPrimary") to ColorSpec(ColorArgb(0xFFFFFFFF.toInt()))),
-        )
+        val edited =
+            theme.copy(
+                colors = theme.colors + (ColorRole("onPrimary") to ColorSpec(ColorArgb(0xFFFFFFFF.toInt()))),
+            )
         assertTrue(session.putTheme(edited))
-        assertEquals(theme.custom, session.document.themes.getValue(theme.id).custom)
-        assertEquals(theme.componentDefaults, session.document.themes.getValue(theme.id).componentDefaults)
+        assertEquals(
+            theme.custom,
+            session.document.themes
+                .getValue(theme.id)
+                .custom,
+        )
+        assertEquals(
+            theme.componentDefaults,
+            session.document.themes
+                .getValue(theme.id)
+                .componentDefaults,
+        )
     }
 
     @Test
@@ -112,46 +127,59 @@ class ThemeResourceEditingTest {
         assertNotNull(ThemeResourceEditing.remoteUrlError("ftp://example.com/a.png"))
         assertNull(ThemeResourceEditing.remoteUrlError("https://example.com/a.png"))
 
-        val duplicateLocale = ResourceDecl(
-            ResourceId("hello"),
-            "Hello",
-            ResourceKind.String,
-            listOf(
-                ResourceVariant(setOf(Qualifier.Locale("es")), ResourceSource.Text("Hola")),
-                ResourceVariant(setOf(Qualifier.Locale("ES")), ResourceSource.Text("Hola")),
-            ),
-        )
+        val duplicateLocale =
+            ResourceDecl(
+                ResourceId("hello"),
+                "Hello",
+                ResourceKind.String,
+                listOf(
+                    ResourceVariant(setOf(Qualifier.Locale("es")), ResourceSource.Text("Hola")),
+                    ResourceVariant(setOf(Qualifier.Locale("ES")), ResourceSource.Text("Hola")),
+                ),
+            )
         assertNotNull(ThemeResourceEditing.resourceError(duplicateLocale))
 
-        val plural = ResourceDecl(
-            ResourceId("items"),
-            "Items",
-            ResourceKind.Plural,
-            listOf(
-                ResourceVariant(
-                    emptySet(),
-                    ResourceSource.Text(""),
-                    mapOf(PluralCategory.One to "one item"),
+        val plural =
+            ResourceDecl(
+                ResourceId("items"),
+                "Items",
+                ResourceKind.Plural,
+                listOf(
+                    ResourceVariant(
+                        emptySet(),
+                        ResourceSource.Text(""),
+                        mapOf(PluralCategory.One to "one item"),
+                    ),
                 ),
-            ),
-        )
+            )
         assertNotNull(ThemeResourceEditing.resourceError(plural))
     }
 
     @Test
     fun `resource create rename keeps id and undo restores`() {
         val session = session()
-        val decl = ResourceDecl(
-            ResourceId("hello"),
-            "Hello",
-            ResourceKind.String,
-            listOf(ResourceVariant(emptySet(), ResourceSource.Text("Hello"))),
-        )
+        val decl =
+            ResourceDecl(
+                ResourceId("hello"),
+                "Hello",
+                ResourceKind.String,
+                listOf(ResourceVariant(emptySet(), ResourceSource.Text("Hello"))),
+            )
         assertTrue(session.putResource(decl))
         assertTrue(session.putResource(decl.copy(name = "Greeting")))
-        assertEquals("Greeting", session.document.resources.getValue(decl.id).name)
+        assertEquals(
+            "Greeting",
+            session.document.resources
+                .getValue(decl.id)
+                .name,
+        )
         assertTrue(session.undo())
-        assertEquals("Hello", session.document.resources.getValue(decl.id).name)
+        assertEquals(
+            "Hello",
+            session.document.resources
+                .getValue(decl.id)
+                .name,
+        )
         assertTrue(session.removeResource(decl.id))
         assertTrue(session.document.resources.isEmpty())
     }
