@@ -82,9 +82,9 @@ class ExpectActualOnlyWhereAllowedTest {
             "core/builtins-compose/src/commonMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.kt" to HASHING,
             "core/builtins-compose/src/androidMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.android.kt" to HASHING,
             "core/builtins-compose/src/desktopMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.desktop.kt" to HASHING,
-            "apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.kt" to SECURE_RANDOM,
-            "apps/editor/src/androidMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.android.kt" to SECURE_RANDOM,
-            "apps/editor/src/desktopMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.desktop.kt" to SECURE_RANDOM,
+            "shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.kt" to SECURE_RANDOM,
+            "shared/src/androidMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.android.kt" to SECURE_RANDOM,
+            "shared/src/desktopMain/kotlin/dev/rotalex/lutter/editor/settings/SecureToken.desktop.kt" to SECURE_RANDOM,
         )
 
         const val FONT_DECODING: String =

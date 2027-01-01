@@ -85,7 +85,7 @@ public sealed interface PropertyWrite {
  * is the palette" or "which properties does the thing I selected have". Those are editor
  * questions — tabulates them as *editor needs → engine API* and gives each one an engine
  * call, not an engine type — and this class is the one place they are answered, so the hosts
- * (`apps/desktop/`, `apps/android/`) hold no logic that could disagree with each other.
+ * (`desktopApp/`, `androidApp/`) hold no logic that could disagree with each other.
  *
  * ### The selection is the session's only state
  *

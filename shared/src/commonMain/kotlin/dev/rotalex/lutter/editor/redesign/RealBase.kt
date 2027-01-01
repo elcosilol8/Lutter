@@ -36,7 +36,7 @@ public object RdRealBase {
 
     /** Theme file, relative to the repository root. */
     public const val THEME_FILE: String =
-        "apps/editor/src/commonMain/kotlin/dev/rotalex/lutter/editor/ui/theme/LutterTheme.kt"
+        "shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/ui/theme/LutterTheme.kt"
 
     /** Real Material 3 roles, light and dark, with redesign token names. */
     public val roles: List<RdRealRole> =
