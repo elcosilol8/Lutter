@@ -295,9 +295,9 @@ class ChoiceModelTest {
             components = emptyMap(),
             nodes = table,
             hostFunctions = listOf(
-                HostFunctionDecl("currentUserName", emptyList(), TypeRef.Str),
+                HostFunctionDecl("app.currentUserName", emptyList(), TypeRef.Str),
                 HostFunctionDecl(
-                    "save",
+                    "app.save",
                     listOf(ParamDecl(ParamName("id"), TypeRef.Str)),
                     null,
                 ),
@@ -489,7 +489,7 @@ class ChoiceModelTest {
         val navigate: ActionChoice = byId.getValue("nav.navigate")
         val pageField: ActionFieldChoice = navigate.fields.single()
         assertEquals(ActionFieldKind.Page, pageField.kind)
-        assertEquals(listOf("Home"), pageField.options.map { it.label })
+        assertEquals(listOf("Home (needs extra info)"), pageField.options.map { it.label })
         assertEquals(
             mapOf(
                 PropertyKey("page") to
