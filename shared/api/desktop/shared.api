@@ -370,10 +370,10 @@ public final class dev/rotalex/lutter/editor/EditorTabs {
 public final class dev/rotalex/lutter/editor/EditorWindowClass : java/lang/Enum {
 	public static final field Compact Ldev/rotalex/lutter/editor/EditorWindowClass;
 	public static final field Companion Ldev/rotalex/lutter/editor/EditorWindowClass$Companion;
+	public static final field EXPANDED_WIDTH_DP I
 	public static final field Expanded Ldev/rotalex/lutter/editor/EditorWindowClass;
-	public static final field ExpandedWidthDp I
+	public static final field MEDIUM_WIDTH_DP I
 	public static final field Medium Ldev/rotalex/lutter/editor/EditorWindowClass;
-	public static final field MediumWidthDp I
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Ldev/rotalex/lutter/editor/EditorWindowClass;
 	public static fun values ()[Ldev/rotalex/lutter/editor/EditorWindowClass;
