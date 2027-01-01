@@ -355,14 +355,6 @@ internal fun CanvasPane(
     }
 }
 
-/** The width a pinned class previews at: its Material threshold, the width its row answers for. */
-private fun EditorWindowClass.previewWidthDp(): Int =
-    when (this) {
-        EditorWindowClass.Compact -> 0
-        EditorWindowClass.Medium -> EditorWindowClass.MEDIUM_WIDTH_DP
-        EditorWindowClass.Expanded -> EditorWindowClass.EXPANDED_WIDTH_DP
-    }
-
 /**
  * The page, plus the two things an editor owes it: a selection you can see and a drag that moves.
  *

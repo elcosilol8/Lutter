@@ -19,6 +19,71 @@ internal fun friendlyLabel(key: String): String {
         }.joinToString(" ")
 }
 
+/**
+ * Plain-words label for one choice entry (`FillBounds`, `SpaceBetween`, `TopStart`).
+ *
+ * The entry name is what the document writes and never changes; this is only what a person
+ * reads while picking. Known entries say what they do, unknown ones split at camel-case
+ * boundaries, so a plugin enum still reads as words. Callers keep the raw name available
+ * beside the label where the exact spelling matters.
+ */
+internal fun friendlyChoiceLabel(entry: String): String =
+    KNOWN_CHOICE_LABELS[entry] ?: friendlyLabel(entry)
+
+private val KNOWN_CHOICE_LABELS: Map<String, String> =
+    mapOf(
+        "Crop" to "Crop to fill",
+        "Fit" to "Fit inside",
+        "FillBounds" to "Stretch to fill",
+        "FillWidth" to "Fill the width",
+        "FillHeight" to "Fill the height",
+        "Inside" to "Inside, never larger",
+        "None" to "None",
+        "Start" to "Start",
+        "End" to "End",
+        "Center" to "Center",
+        "Top" to "Top",
+        "Bottom" to "Bottom",
+        "TopStart" to "Top start",
+        "TopCenter" to "Top center",
+        "TopEnd" to "Top end",
+        "CenterStart" to "Center start",
+        "CenterEnd" to "Center end",
+        "BottomStart" to "Bottom start",
+        "BottomCenter" to "Bottom center",
+        "BottomEnd" to "Bottom end",
+        "SpaceBetween" to "Space between",
+        "SpaceAround" to "Space around",
+        "SpaceEvenly" to "Space evenly",
+        "SpaceBetweenOrCenter" to "Space between or center",
+        "Justify" to "Justified",
+        "Left" to "Left",
+        "Right" to "Right",
+        "Thin" to "Thin",
+        "ExtraLight" to "Extra light",
+        "Light" to "Light",
+        "Normal" to "Normal",
+        "Medium" to "Medium",
+        "SemiBold" to "Semi bold",
+        "Bold" to "Bold",
+        "ExtraBold" to "Extra bold",
+        "Black" to "Black",
+        "Text" to "Text",
+        "Number" to "Number",
+        "Decimal" to "Decimal number",
+        "Phone" to "Phone",
+        "Email" to "Email",
+        "Password" to "Password",
+        "Uri" to "Link",
+        "Unspecified" to "Not specified",
+        "Ellipsis" to "Cut with …",
+        "Clip" to "Cut off",
+        "Visible" to "Shown",
+        "Hidden" to "Hidden",
+        "Wrap" to "Wrap",
+        "NoWrap" to "Do not wrap",
+    )
+
 /** Plain-words name for a document type tag; the tag itself stays the JSON spelling. */
 internal fun friendlyTypeLabel(serialTag: String): String =
     when (serialTag) {

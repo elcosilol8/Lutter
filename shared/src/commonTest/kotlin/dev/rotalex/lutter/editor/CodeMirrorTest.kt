@@ -86,6 +86,23 @@ class CodeMirrorTest {
         assertNull(codeMirror(emptyList(), NodeId("n_box")))
     }
 
+    @Test
+    fun `a picked tab shows that file without moving the selection`() {
+        val home = file("screens/HomeScreen.kt", text = "Column(\n    Text()\n)\n", "n_text" to "Text()")
+        val settings = file("screens/SettingsScreen.kt", text = "Column(\n)\n", "n_settings" to "Column(")
+
+        val sibling = codeMirrorFor(listOf(home, settings), "screens/SettingsScreen.kt", NodeId("n_text"))
+        assertEquals("screens/SettingsScreen.kt", sibling?.path)
+        assertNull(sibling?.highlight)
+
+        val back = codeMirrorFor(listOf(home, settings), "screens/HomeScreen.kt", NodeId("n_text"))
+        assertEquals(1..1, back?.highlight)
+
+        val retired = codeMirrorFor(listOf(home, settings), "screens/Gone.kt", NodeId("n_text"))
+        assertEquals("screens/HomeScreen.kt", retired?.path)
+        assertEquals(1..1, retired?.highlight)
+    }
+
     private fun file(
         path: String,
         text: String,

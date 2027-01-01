@@ -8,6 +8,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -120,4 +121,89 @@ class StateEditorTest {
         session.document.pages
             .getValue(HOME)
             .state
+
+    @Test
+    fun `a row names its source and only calculated rows carry expression text`() {
+        val rows =
+            StateEditor.rows(
+                listOf(
+                    StateDecl(StateId("s_a"), "a", TypeRef.Int32, initial = Value.Int32(1)),
+                    StateDecl(
+                        StateId("s_b"),
+                        "b",
+                        TypeRef.Int32,
+                        derived = assertIs<DerivedEdit.Expression>(derivedEdit("a * 2")).expr,
+                    ),
+                    StateDecl(
+                        StateId("s_c"),
+                        "c",
+                        TypeRef.Int32,
+                        initial = Value.Int32(0),
+                        external = dev.rotalex.lutter.model.doc.ExternalStateDecl("ticker"),
+                    ),
+                ),
+            )
+
+        assertEquals(
+            listOf(StateSource.Held, StateSource.Calculated, StateSource.FromApp),
+            rows.map { it.source },
+        )
+        assertEquals("", rows[0].derivedText)
+        assertTrue(rows[1].derivedText.contains("a"), rows[1].derivedText)
+        assertEquals("", rows[2].derivedText)
+    }
+
+    @Test
+    fun `a draft writes exactly one producer per source`() {
+        val held =
+            stateDeclDraft(StateId("s_a"), "a", TypeRef.Int32, StateSource.Held, "3", "", "")
+                .getOrThrow()
+        assertEquals(Value.Int32(3), held.initial)
+        assertNull(held.derived)
+        assertNull(held.external)
+
+        val calculated =
+            stateDeclDraft(StateId("s_b"), "b", TypeRef.Int32, StateSource.Calculated, "3", "a * 2", "")
+                .getOrThrow()
+        assertNull(calculated.initial)
+        assertTrue(calculated.derived != null)
+        assertNull(calculated.external)
+
+        val fromApp =
+            stateDeclDraft(StateId("s_c"), "c", TypeRef.Int32, StateSource.FromApp, "0", "", " ticker ")
+                .getOrThrow()
+        assertEquals(Value.Int32(0), fromApp.initial)
+        assertEquals("ticker", fromApp.external?.adapter)
+        assertNull(fromApp.derived)
+
+        assertTrue(
+            stateDeclDraft(StateId("s_d"), "d", TypeRef.Int32, StateSource.FromApp, "0", "", " ")
+                .isFailure,
+        )
+        assertTrue(
+            stateDeclDraft(StateId("s_e"), "e", TypeRef.Int32, StateSource.Calculated, "", "3", "")
+                .isFailure,
+        )
+    }
+
+    @Test
+    fun `a host function draft carries inputs, return type and suspend`() {
+        val decl =
+            hostFunctionDraft("load", "count:i32, label:str", TypeRef.Bool, suspend = true)
+                .getOrThrow()
+        assertEquals("load", decl.name)
+        assertEquals(listOf("count", "label"), decl.params.map { it.name.value })
+        assertEquals(listOf(TypeRef.Int32, TypeRef.Str), decl.params.map { it.type })
+        assertEquals(TypeRef.Bool, decl.returns)
+        assertTrue(decl.suspend)
+
+        assertTrue(hostFunctionDraft("load", "count:nope", null, false).isFailure)
+        assertTrue(hostFunctionDraft("load", "count", null, false).isFailure)
+        assertTrue(hostFunctionDraft("load", "count:i32, count:str", null, false).isFailure)
+        assertTrue(hostFunctionDraft(" ", "", null, false).isFailure)
+        assertEquals(
+            emptyList(),
+            hostFunctionDraft("ping", "", null, false).getOrThrow().params,
+        )
+    }
 }

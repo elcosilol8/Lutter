@@ -20,8 +20,9 @@ public data class CodeNodeRange(
 ) {
     init {
         require(nodeId.isNotBlank()) { "nodeId must not be blank" }
+        require(path.isNotBlank()) { "path must not be blank" }
         require(start >= 0) { "start must not be negative" }
-        require(end >= start) { "end must not precede start" }
+        require(end > start) { "end must follow start" }
     }
 
     /** Whether [offset] lies inside this range. */

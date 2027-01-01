@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.editor.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +37,7 @@ import dev.rotalex.lutter.model.doc.ResourceKind
 import dev.rotalex.lutter.model.doc.ResourceSource
 import dev.rotalex.lutter.model.doc.ResourceVariant
 import dev.rotalex.lutter.model.ids.ResourceId
+import dev.rotalex.lutter.ui.OverflowMenuButton
 import dev.rotalex.lutter.ui.SectionHeader
 
 /**
@@ -120,20 +123,34 @@ internal fun ResourcePane(
                     )
                 },
                 trailingContent = {
-                    Row {
-                        TextButton(
-                            onClick = { editingId = resource.id },
+                    OverflowMenuButton(
+                        tag = "resource-actions-${resource.id.value}",
+                        description = "Actions for ${resource.name}",
+                    ) { close ->
+                        DropdownMenuItem(
+                            text = { Text("Edit") },
                             enabled = enabled,
+                            onClick = {
+                                close()
+                                editingId = resource.id
+                            },
                             modifier = Modifier.testTag("resource-edit-${resource.id.value}"),
-                        ) { Text("Edit") }
-                        TextButton(
-                            onClick = { session.removeResource(resource.id) },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Delete") },
                             enabled = enabled && referrers.isEmpty(),
+                            onClick = {
+                                close()
+                                session.removeResource(resource.id)
+                            },
                             modifier = Modifier.testTag("resource-delete-${resource.id.value}"),
-                        ) { Text("Delete") }
+                        )
                     }
                 },
-                modifier = Modifier.testTag("resource-row-${resource.id.value}"),
+                modifier =
+                    Modifier
+                        .clickable(enabled = enabled) { editingId = resource.id }
+                        .testTag("resource-row-${resource.id.value}"),
             )
             if (referrers.isNotEmpty()) {
                 Text(

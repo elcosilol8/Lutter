@@ -106,3 +106,26 @@ private fun lineIndexOf(
     }
     return line
 }
+
+/**
+ * The file at [path], with the selection's range when the node was emitted there.
+ *
+ * The pane's tabs offer every generated file, not only the selection's: reading a sibling
+ * file must not move the selection, and returning to the selection's file must find its
+ * range tinted again. An unknown [path] falls back to [codeMirror]'s choice rather than
+ * to nothing, because regeneration can retire the file a tab named.
+ */
+internal fun codeMirrorFor(
+    traces: List<TracedFile>,
+    path: String?,
+    selected: NodeId?,
+): CodeMirror? {
+    val chosen: TracedFile =
+        traces.firstOrNull { it.path == path } ?: return codeMirror(traces, selected)
+    val span: EmitSpan? = selected?.let { chosen.spanOf(it) }
+    return CodeMirror(
+        path = chosen.path,
+        lines = linesOf(chosen.text),
+        highlight = span?.let { lineRange(chosen.text, it) },
+    )
+}

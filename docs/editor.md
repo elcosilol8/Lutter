@@ -526,6 +526,19 @@ Read-only, for the Code screen's reason: the document is the source and a two-wa
 a parser back into `Node`s, which this phase deliberately does not build. A document the generator
 refuses shows its diagnostics in the pane instead of an empty column.
 
+Cross-selection runs in one direction today. Selecting a node on the canvas highlights its
+generated call in the pane (`codeMirror` over the traced spans); clicking or selecting code does
+not select the canvas node, and there is no diff-on-edit or navigate-to-line from the code side.
+The reverse lookup exists as a value — `CodeSyncIndex` in `:core:editing` resolves a code offset
+to the innermost node and a node to its range — and the read-only editor seam exists as
+`CodeEditorSurface`/`CodeDocument`/`CodeRange`/`CodeFramework` in `:core:ui`, prepared for the
+project's own SweetEditor library (Compose only today, no third-party editor wrapper). Neither is
+wired into the shell yet: no implementation of the surface ships, and the session never receives a
+selection from code. The contract the wiring must keep is pinned by
+`CodeSyncCrossSelectionTest` in `:integration:generated-compile`, which round-trips every traced
+fixture through the index in both directions. Until that wiring lands, code synchronization
+(Phase 63) stays Pending in `PLAN.md`, however green the pane's one direction is.
+
 ## The session
 
 `EditorSession` holds a `DocumentController` and a selection, and nothing else (an

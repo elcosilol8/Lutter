@@ -74,7 +74,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -86,7 +85,6 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
@@ -131,6 +129,7 @@ import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.runtime.PlatformHost
 import dev.rotalex.lutter.runtime.ResourceProvider
 import dev.rotalex.lutter.runtime.UiRuntime
+import dev.rotalex.lutter.ui.EditingGate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -1448,34 +1447,6 @@ private fun MoreOptions(
                     modifier = Modifier.testTag(action.tag),
                 )
             }
-        }
-    }
-}
-
-/**
- * Editing surfaces while running: visible, dimmed, and unreachable.
- *
- * The overlay consumes every pointer event so no palette, tree or inspector
- * affordance can dispatch a command in run mode; the banner states why.
- */
-@Composable
-private fun EditingGate(
-    editingEnabled: Boolean,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Box(modifier) {
-        Box(Modifier.fillMaxSize().alpha(if (editingEnabled) 1f else 0.45f)) { content() }
-        if (!editingEnabled) {
-            Box(
-                Modifier.fillMaxSize().testTag("editing-disabled-overlay").pointerInput(Unit) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            awaitPointerEvent().changes.forEach { it.consume() }
-                        }
-                    }
-                },
-            )
         }
     }
 }

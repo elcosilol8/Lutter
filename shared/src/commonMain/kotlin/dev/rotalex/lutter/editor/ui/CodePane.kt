@@ -12,6 +12,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,7 +36,9 @@ import dev.rotalex.lutter.editor.CodeView
 import dev.rotalex.lutter.editor.EditorPreview
 import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.PreviewState
+import dev.rotalex.lutter.editor.codeFileShortName
 import dev.rotalex.lutter.editor.codeMirror
+import dev.rotalex.lutter.editor.codeMirrorFor
 import dev.rotalex.lutter.editor.generatedCode
 import dev.rotalex.lutter.editor.ui.theme.LutterSpacing
 import dev.rotalex.lutter.model.ids.NodeId
@@ -111,9 +115,14 @@ internal fun CodePane(
                     remember(current.resolved, packageName) {
                         generatedCode(session.schema, current.resolved, packageName)
                     }
-                val mirror: CodeMirror? =
+                var pickedPath: String? by remember { mutableStateOf(null) }
+                val followed: CodeMirror? =
                     remember(view, selected) {
                         codeMirror(view.traces, selected)
+                    }
+                val mirror: CodeMirror? =
+                    remember(view, selected, pickedPath) {
+                        codeMirrorFor(view.traces, pickedPath, selected)
                     }
                 Text(
                     text =
@@ -128,6 +137,33 @@ internal fun CodePane(
                             .padding(top = 2.dp, bottom = LutterSpacing.xs)
                             .testTag("code-pane-path"),
                 )
+                if (view.traces.size > 1 && mirror != null) {
+                    PrimaryScrollableTabRow(
+                        selectedTabIndex =
+                            view.traces.indexOfFirst { it.path == mirror.path }.coerceAtLeast(0),
+                        modifier = Modifier.testTag("code-pane-tabs"),
+                        containerColor = theme.surfaceVariant,
+                        edgePadding = 0.dp,
+                    ) {
+                        view.traces.forEach { file ->
+                            Tab(
+                                selected = file.path == mirror.path,
+                                onClick = {
+                                    pickedPath =
+                                        if (file.path == followed?.path) null else file.path
+                                },
+                                modifier = Modifier.testTag("code-pane-tab:${file.path}"),
+                                text = {
+                                    Text(
+                                        text = codeFileShortName(file.path),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        maxLines = 1,
+                                    )
+                                },
+                            )
+                        }
+                    }
+                }
                 if (mirror != null) CodeLines(mirror = mirror, style = style)
             }
         }

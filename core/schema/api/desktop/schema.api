@@ -1341,6 +1341,20 @@ public abstract interface class dev/rotalex/lutter/schema/plugin/SchemaContribut
 	public abstract fun getDescriptor ()Ldev/rotalex/lutter/schema/plugin/PluginDescriptor;
 }
 
+public final class dev/rotalex/lutter/schema/presentation/FriendlyLabelsKt {
+	public static final fun friendlyIdLabel (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun friendlyLabel (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getFriendlyName (Ldev/rotalex/lutter/model/type/TypeRef;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/action/ActionSpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/action/ArgRule;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/action/BranchSpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/component/ComponentSpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/component/EventSpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/component/PropertySpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/modifier/ModifierSpec;)Ljava/lang/String;
+	public static final fun getLabel (Ldev/rotalex/lutter/schema/types/EnumEntrySpec;)Ljava/lang/String;
+}
+
 public final class dev/rotalex/lutter/schema/registry/DuplicateKeyException : java/lang/IllegalArgumentException {
 	public fun <init> (Ljava/lang/String;)V
 }

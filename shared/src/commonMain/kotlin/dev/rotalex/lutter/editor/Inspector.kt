@@ -118,7 +118,7 @@ public sealed interface PropertyRowState {
 public class EnumOption(
     /** The entry name, as documents write it. */
     public val name: String,
-    /** The label the control shows; the entry name today. */
+    /** The label the control shows: plain words for an enum entry, the name itself for a slot or icon set. */
     public val label: String,
 )
 
@@ -762,7 +762,7 @@ public object Inspector {
             inner is TypeRef.Enum -> {
                 (schema.types[inner.id] as? EnumTypeSpec)
                     ?.entries
-                    ?.map { EnumOption(it.name, it.name) }
+                    ?.map { EnumOption(it.name, friendlyChoiceLabel(it.name)) }
                     .orEmpty()
             }
 

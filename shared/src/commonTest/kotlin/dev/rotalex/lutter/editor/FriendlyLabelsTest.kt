@@ -25,6 +25,15 @@ class FriendlyLabelsTest {
     }
 
     @Test
+    fun `choice entries read in plain words and unknown ones split`() {
+        assertEquals("Stretch to fill", friendlyChoiceLabel("FillBounds"))
+        assertEquals("Space between", friendlyChoiceLabel("SpaceBetween"))
+        assertEquals("Top start", friendlyChoiceLabel("TopStart"))
+        assertEquals("Semi bold", friendlyChoiceLabel("SemiBold"))
+        assertEquals("Custom entry", friendlyChoiceLabel("CustomEntry"))
+    }
+
+    @Test
     fun `separators and single words survive`() {
         assertEquals("Start padding", friendlyLabel("start_padding"))
         assertEquals("Opacity", friendlyLabel("opacity"))

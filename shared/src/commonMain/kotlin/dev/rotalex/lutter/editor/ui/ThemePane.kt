@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.editor.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -42,6 +43,7 @@ import dev.rotalex.lutter.model.doc.TokenName
 import dev.rotalex.lutter.model.ids.ThemeId
 import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.model.value.Value
+import dev.rotalex.lutter.ui.OverflowMenuButton
 import dev.rotalex.lutter.ui.SectionHeader
 
 /**
@@ -101,20 +103,34 @@ internal fun ThemePane(
                     )
                 },
                 trailingContent = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TextButton(
-                            onClick = { editingId = theme.id },
+                    OverflowMenuButton(
+                        tag = "theme-actions-${theme.id.value}",
+                        description = "Actions for ${theme.name}",
+                    ) { close ->
+                        DropdownMenuItem(
+                            text = { Text("Edit") },
                             enabled = enabled,
+                            onClick = {
+                                close()
+                                editingId = theme.id
+                            },
                             modifier = Modifier.testTag("theme-edit-${theme.id.value}"),
-                        ) { Text("Edit") }
-                        TextButton(
-                            onClick = { session.selectTheme(theme.id) },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Select for this document") },
                             enabled = enabled && !selected,
+                            onClick = {
+                                close()
+                                session.selectTheme(theme.id)
+                            },
                             modifier = Modifier.testTag("theme-select-${theme.id.value}"),
-                        ) { Text("Select") }
+                        )
                     }
                 },
-                modifier = Modifier.testTag("theme-row-${theme.id.value}"),
+                modifier =
+                    Modifier
+                        .clickable(enabled = enabled) { editingId = theme.id }
+                        .testTag("theme-row-${theme.id.value}"),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

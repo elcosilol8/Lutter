@@ -614,12 +614,23 @@ private fun ChoiceDropdownControl(
                     .heightIn(min = 48.dp)
                     .testTag("$tagPrefix-control:${row.key.value}"),
         ) {
-            Text(current ?: "Choose…")
+            Text(row.enumOptions.firstOrNull { it.name == current }?.label ?: current ?: "Choose…")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             row.enumOptions.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.label) },
+                    text = {
+                        Column {
+                            Text(option.label)
+                            if (option.label != option.name) {
+                                Text(
+                                    option.name,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    },
                     trailingIcon = {
                         if (option.name == current) Icon(Icons.Filled.Check, contentDescription = "Selected")
                     },
@@ -667,7 +678,10 @@ private fun AlignmentGridControl(
                                 if (selected) theme.primaryContainer else theme.surface,
                                 RoundedCornerShape(8.dp),
                             ).clickable { onCommit(choiceValue(row, name)) }
-                            .semantics(mergeDescendants = true) { contentDescription = name }
+                            .semantics(mergeDescendants = true) {
+                                contentDescription =
+                                    row.enumOptions.firstOrNull { it.name == name }?.label ?: name
+                            }
                             .testTag("$tagPrefix-control:${row.key.value}"),
                         contentAlignment =
                             when {
@@ -1508,7 +1522,7 @@ private fun SwatchRow(
                     .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
                     .background(color.argb.toCompose(), RoundedCornerShape(8.dp))
                     .clickable { onPick(color) }
-                    .semantics { contentDescription = name },
+                    .semantics { contentDescription = row.enumOptions.firstOrNull { it.name == name }?.label ?: name },
             )
         }
     }

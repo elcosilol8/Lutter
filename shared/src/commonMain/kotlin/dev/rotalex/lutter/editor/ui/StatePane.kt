@@ -10,13 +10,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,19 +28,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.editor.EditorSession
+import dev.rotalex.lutter.editor.DerivedEdit
 import dev.rotalex.lutter.editor.InitialEdit
 import dev.rotalex.lutter.editor.PropertyWrite
 import dev.rotalex.lutter.editor.StateEditor
+import dev.rotalex.lutter.editor.StateSource
+import dev.rotalex.lutter.editor.derivedEdit
 import dev.rotalex.lutter.editor.friendlyTypeLabel
+import dev.rotalex.lutter.editor.hostFunctionDraft
 import dev.rotalex.lutter.editor.initialEdit
+import dev.rotalex.lutter.editor.stateDeclDraft
+import dev.rotalex.lutter.model.doc.ExternalStateDecl
 import dev.rotalex.lutter.model.doc.HostFunctionDecl
+import dev.rotalex.lutter.model.doc.Persistence
 import dev.rotalex.lutter.model.doc.Page
-import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.StateId
 import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.model.value.Value
+import dev.rotalex.lutter.ui.SwitchRow
 
 /**
  * The page's state declarations, with the opening value edited by the inspector's own literal
@@ -50,10 +56,11 @@ import dev.rotalex.lutter.model.value.Value
  *
  * state is the thing an action reads and writes, so a document whose handlers set a
  * value that nothing declares is a document nobody can run. This panel is where the declaration
- * is made: a name, a type from [StateEditor.types], and an opening value. A *derived* value and
- * an `external` adapter are two more ways a declaration gets its value, and neither is here —
- * both need an expression editor and a host-function picker of their own, which is a work unit
- * this panel does not pretend to be.
+ * is made: a name, a type from [StateEditor.types], and where its value comes from — held
+ * here from an opening value, calculated by an expression, or supplied by the app through a
+ * named adapter. The source is picked once in the add form and each row then edits only the
+ * field its source owns, so a calculated declaration never shows an opening-value field
+ * whose commit would give it a second producer.
  *
  * ### The page is the selection's, and the panel says so
  *
@@ -93,6 +100,12 @@ internal fun StatePane(
     val fromSelection: Boolean = StateEditor.ownsSelection(document, selected, page)
     var name by remember(page.id) { mutableStateOf("") }
     var hostName by remember { mutableStateOf("") }
+    var hostParams by remember { mutableStateOf("") }
+    var hostReturns by remember { mutableStateOf<TypeRef?>(null) }
+    var hostSuspend by remember { mutableStateOf(false) }
+    var source by remember(page.id) { mutableStateOf(StateSource.Held) }
+    var derived by remember(page.id) { mutableStateOf("") }
+    var adapter by remember(page.id) { mutableStateOf("") }
     var initial by remember(page.id) { mutableStateOf("") }
     var type by remember(page.id) { mutableStateOf<TypeRef>(TypeRef.Int32) }
     var failure by remember(page.id) { mutableStateOf<String?>(null) }
@@ -111,26 +124,28 @@ internal fun StatePane(
             failure = "a declaration needs a name"
             return
         }
-        val opening: Value? =
-            when (val parsed = initialEdit(initial)) {
-                is InitialEdit.Literal -> {
-                    parsed.value
-                }
-
-                InitialEdit.Absent -> {
-                    null
-                }
-
-                is InitialEdit.Unparseable -> {
-                    failure = parsed.message
-                    return
-                }
-            }
         val taken: List<StateId> = page.state.map { it.id } + document.appState.map { it.id }
         val id: StateId = StateEditor.freshId(trimmed, taken)
-        report(session.putState(page.id, StateDecl(id = id, name = trimmed, type = type, initial = opening)))
-        name = ""
-        initial = ""
+        val draft =
+            stateDeclDraft(
+                id = id,
+                name = trimmed,
+                type = type,
+                source = source,
+                initialText = initial,
+                derivedText = derived,
+                adapter = adapter,
+            )
+        draft.fold(
+            onSuccess = { decl ->
+                report(session.putState(page.id, decl))
+                name = ""
+                initial = ""
+                derived = ""
+                adapter = ""
+            },
+            onFailure = { failure = it.message },
+        )
     }
 
     Column(
@@ -177,26 +192,101 @@ internal fun StatePane(
                         style = MaterialTheme.typography.labelSmall,
                         color = theme.onSurfaceVariant,
                     )
-                    CommitField(
-                        tag = "state-initial:${row.decl.id}",
-                        label = "opening value",
-                        initial = row.initialText,
-                        onCommit = { text ->
-                            val parsed: InitialEdit = initialEdit(text)
-                            when (parsed) {
-                                is InitialEdit.Literal -> {
-                                    report(session.putState(page.id, row.decl.copy(initial = parsed.value)))
-                                }
+                    Text(
+                        text =
+                            when (row.source) {
+                                StateSource.Held -> "Held here"
+                                StateSource.Calculated -> "Calculated from other values"
+                                StateSource.FromApp ->
+                                    "From the app · adapter " + (row.decl.external?.adapter ?: "")
+                            },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = theme.onSurfaceVariant,
+                        modifier = Modifier.testTag("state-source:${row.decl.id}"),
+                    )
+                    when (row.source) {
+                        StateSource.Calculated -> {
+                            CommitField(
+                                tag = "state-derived:${row.decl.id}",
+                                label = "calculated from",
+                                initial = row.derivedText,
+                                onCommit = { text ->
+                                    when (val parsed = derivedEdit(text)) {
+                                        is DerivedEdit.Expression -> {
+                                            report(
+                                                session.putState(
+                                                    page.id,
+                                                    row.decl.copy(initial = null, derived = parsed.expr),
+                                                ),
+                                            )
+                                        }
 
-                                InitialEdit.Absent -> {
-                                    report(session.putState(page.id, row.decl.copy(initial = null)))
-                                }
+                                        is DerivedEdit.Unparseable -> {
+                                            failure = parsed.message
+                                        }
+                                    }
+                                },
+                            )
+                        }
 
-                                is InitialEdit.Unparseable -> {
-                                    failure = parsed.message
-                                }
+                        StateSource.Held, StateSource.FromApp -> {
+                            if (row.source == StateSource.FromApp) {
+                                CommitField(
+                                    tag = "state-adapter:${row.decl.id}",
+                                    label = "adapter name",
+                                    initial = row.decl.external?.adapter.orEmpty(),
+                                    onCommit = { text ->
+                                        val trimmed = text.trim()
+                                        if (trimmed.isEmpty()) {
+                                            failure = "a value from the app needs the adapter name"
+                                        } else {
+                                            report(
+                                                session.putState(
+                                                    page.id,
+                                                    row.decl.copy(external = ExternalStateDecl(trimmed)),
+                                                ),
+                                            )
+                                        }
+                                    },
+                                )
                             }
+                            CommitField(
+                                tag = "state-initial:${row.decl.id}",
+                                label = "opening value",
+                                initial = row.initialText,
+                                onCommit = { text ->
+                                    when (val parsed = initialEdit(text)) {
+                                        is InitialEdit.Literal -> {
+                                            report(session.putState(page.id, row.decl.copy(initial = parsed.value)))
+                                        }
+
+                                        InitialEdit.Absent -> {
+                                            report(session.putState(page.id, row.decl.copy(initial = null)))
+                                        }
+
+                                        is InitialEdit.Unparseable -> {
+                                            failure = parsed.message
+                                        }
+                                    }
+                                },
+                            )
+                        }
+                    }
+                    SwitchRow(
+                        label = "Keep after rotation",
+                        consequence = "The value survives the screen being recreated.",
+                        checked = row.decl.persistence == Persistence.Saveable,
+                        onCheckedChange = { keep ->
+                            report(
+                                session.putState(
+                                    page.id,
+                                    row.decl.copy(
+                                        persistence = if (keep) Persistence.Saveable else Persistence.None,
+                                    ),
+                                ),
+                            )
                         },
+                        switchTag = "state-saveable:${row.decl.id}",
                     )
                 }
                 IconButton(
@@ -226,14 +316,51 @@ internal fun StatePane(
                 )
             }
         }
-        OutlinedTextField(
-            value = initial,
-            onValueChange = { initial = it },
-            label = { Text("opening value (optional)") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("state-new-initial"),
-        )
-        TextButton(onClick = { add() }, modifier = Modifier.testTag("state-add")) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+            listOf(
+                StateSource.Held to "Held here",
+                StateSource.Calculated to "Calculated",
+                StateSource.FromApp to "From the app",
+            ).forEach { (candidate, label) ->
+                FilterChip(
+                    selected = candidate == source,
+                    onClick = { source = candidate },
+                    label = { Text(label) },
+                    modifier = Modifier.testTag("state-source-new:${candidate.name}"),
+                )
+            }
+        }
+        when (source) {
+            StateSource.Calculated -> {
+                OutlinedTextField(
+                    value = derived,
+                    onValueChange = { derived = it },
+                    label = { Text("calculated from, e.g. count * 2") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("state-new-derived"),
+                )
+            }
+
+            StateSource.Held, StateSource.FromApp -> {
+                if (source == StateSource.FromApp) {
+                    OutlinedTextField(
+                        value = adapter,
+                        onValueChange = { adapter = it },
+                        label = { Text("adapter name the app provides") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("state-new-adapter"),
+                    )
+                }
+                OutlinedTextField(
+                    value = initial,
+                    onValueChange = { initial = it },
+                    label = { Text("opening value (optional)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("state-new-initial"),
+                )
+            }
+        }
+        Button(onClick = { add() }, modifier = Modifier.testTag("state-add")) {
             Text("Add")
         }
 
@@ -280,15 +407,47 @@ internal fun StatePane(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("hostfunction-new-name"),
         )
-        TextButton(
+        OutlinedTextField(
+            value = hostParams,
+            onValueChange = { hostParams = it },
+            label = { Text("inputs, e.g. count:i32, label:str") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("hostfunction-new-params"),
+        )
+        Text("Returns", style = MaterialTheme.typography.labelMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+            FilterChip(
+                selected = hostReturns == null,
+                onClick = { hostReturns = null },
+                label = { Text("Nothing") },
+                modifier = Modifier.testTag("hostfunction-returns:none"),
+            )
+            StateEditor.types.forEach { candidate ->
+                FilterChip(
+                    selected = candidate == hostReturns,
+                    onClick = { hostReturns = candidate },
+                    label = { Text(friendlyTypeLabel(candidate.serialTag)) },
+                    modifier = Modifier.testTag("hostfunction-returns:${candidate.serialTag}"),
+                )
+            }
+        }
+        SwitchRow(
+            label = "Waits for the app",
+            consequence = "The supplied function suspends while it works.",
+            checked = hostSuspend,
+            onCheckedChange = { hostSuspend = it },
+            switchTag = "hostfunction-suspend",
+        )
+        Button(
             onClick = {
-                val trimmed = hostName.trim()
-                if (trimmed.isEmpty()) {
-                    failure = "a host function needs a name"
-                    return@TextButton
-                }
-                report(session.declareHostFunction(HostFunctionDecl(trimmed, emptyList(), null)))
-                hostName = ""
+                hostFunctionDraft(hostName, hostParams, hostReturns, hostSuspend).fold(
+                    onSuccess = { decl ->
+                        report(session.declareHostFunction(decl))
+                        hostName = ""
+                        hostParams = ""
+                    },
+                    onFailure = { failure = it.message },
+                )
             },
             modifier = Modifier.testTag("hostfunction-add"),
         ) {

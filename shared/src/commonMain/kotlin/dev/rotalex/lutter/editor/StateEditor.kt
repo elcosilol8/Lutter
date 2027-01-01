@@ -1,10 +1,15 @@
 package dev.rotalex.lutter.editor
 
+import dev.rotalex.lutter.model.doc.ExternalStateDecl
+import dev.rotalex.lutter.model.doc.HostFunctionDecl
 import dev.rotalex.lutter.model.doc.Page
+import dev.rotalex.lutter.model.doc.ParamDecl
 import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
+import dev.rotalex.lutter.model.expr.Expr
 import dev.rotalex.lutter.model.ids.NodeId
+import dev.rotalex.lutter.model.ids.ParamName
 import dev.rotalex.lutter.model.ids.StateId
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.index.NodeOwner
@@ -62,6 +67,10 @@ internal object StateEditor {
         val typeLabel: String,
         /** The opening value as the field shows it; empty when the declaration has none. */
         val initialText: String,
+        /** Where the value comes from; decides which field the row edits. */
+        val source: StateSource,
+        /** The derived expression as the field shows it; empty unless [source] is calculated. */
+        val derivedText: String,
     )
 
     /** [states] as rows, in declaration order — the order the generated properties keep. */
@@ -71,6 +80,8 @@ internal object StateEditor {
                 decl = decl,
                 typeLabel = decl.type.serialTag,
                 initialText = decl.initial?.let { text(it) }.orEmpty(),
+                source = sourceOf(decl),
+                derivedText = decl.derived?.let { PropertyText.of(PropertyValue.Computed(it)) }.orEmpty(),
             )
         }
 
@@ -186,4 +197,152 @@ internal fun initialEdit(text: String): InitialEdit {
             }
         }
     }
+}
+
+/** Where a declaration's value comes from, in the words the panel offers. */
+internal enum class StateSource {
+    /** Held here, starting from an opening value. */
+    Held,
+
+    /** Calculated from other values by an expression. */
+    Calculated,
+
+    /** Supplied by the app through a named adapter stream. */
+    FromApp,
+}
+
+/** [decl]'s source: an adapter wins, then a derived expression, else it is held. */
+internal fun sourceOf(decl: StateDecl): StateSource =
+    when {
+        decl.external != null -> StateSource.FromApp
+        decl.derived != null -> StateSource.Calculated
+        else -> StateSource.Held
+    }
+
+/** What a commit from a calculated declaration's expression field means. */
+internal sealed interface DerivedEdit {
+    /** An expression to write into `derived`. */
+    data class Expression(
+        val expr: Expr,
+    ) : DerivedEdit
+
+    /** The text is blank or not an expression; nothing is written. */
+    data class Unparseable(
+        val message: String,
+    ) : DerivedEdit
+}
+
+/**
+ * [text] as a derived expression. A bare literal is refused: a constant is an opening
+ * value, and storing it as derived would make the declaration read-only for no reason.
+ */
+internal fun derivedEdit(text: String): DerivedEdit {
+    if (text.isBlank()) return DerivedEdit.Unparseable("a calculated value needs an expression")
+    return when (val parsed = PropertyText.apply(text)) {
+        is PropertyEdit.Unparseable -> DerivedEdit.Unparseable(parsed.message)
+        is PropertyEdit.Value ->
+            when (val value = parsed.value) {
+                is PropertyValue.Computed -> DerivedEdit.Expression(value.expr)
+                is PropertyValue.Const ->
+                    DerivedEdit.Unparseable("that is a fixed value; use an opening value instead")
+            }
+    }
+}
+
+/**
+ * A new declaration from the add form, or the reason it cannot be made.
+ *
+ * Exactly one producer is written: held and from-app carry the opening value (an adapter
+ * stream needs one before its first emission), calculated carries the expression and no
+ * opening value, so the panel can never mint the two-producer document the model refuses.
+ */
+internal fun stateDeclDraft(
+    id: StateId,
+    name: String,
+    type: TypeRef,
+    source: StateSource,
+    initialText: String,
+    derivedText: String,
+    adapter: String,
+): Result<StateDecl> {
+    val opening: Value? =
+        when (val parsed = initialEdit(initialText)) {
+            is InitialEdit.Literal -> parsed.value
+            InitialEdit.Absent -> null
+            is InitialEdit.Unparseable -> return Result.failure(IllegalArgumentException(parsed.message))
+        }
+    return when (source) {
+        StateSource.Held ->
+            Result.success(StateDecl(id = id, name = name, type = type, initial = opening))
+
+        StateSource.Calculated ->
+            when (val parsed = derivedEdit(derivedText)) {
+                is DerivedEdit.Expression ->
+                    Result.success(StateDecl(id = id, name = name, type = type, derived = parsed.expr))
+
+                is DerivedEdit.Unparseable ->
+                    Result.failure(IllegalArgumentException(parsed.message))
+            }
+
+        StateSource.FromApp -> {
+            val trimmed = adapter.trim()
+            if (trimmed.isEmpty()) {
+                Result.failure(IllegalArgumentException("a value from the app needs the adapter name"))
+            } else {
+                Result.success(
+                    StateDecl(
+                        id = id,
+                        name = name,
+                        type = type,
+                        initial = opening,
+                        external = ExternalStateDecl(trimmed),
+                    ),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * A host-function declaration from the dependency form, or the reason it cannot be made.
+ *
+ * [paramsText] is `name:type` pairs separated by commas, the type spelled as the panel's
+ * type picker spells it (`i32`, `str`, `bool`, …); blank means no inputs. Parsing lives
+ * here, not in the pane, so a bad pair is a message beside the form and never a half-made
+ * declaration dispatched to the document.
+ */
+internal fun hostFunctionDraft(
+    name: String,
+    paramsText: String,
+    returns: TypeRef?,
+    suspend: Boolean,
+): Result<HostFunctionDecl> {
+    val trimmed = name.trim()
+    if (trimmed.isEmpty()) {
+        return Result.failure(IllegalArgumentException("a host function needs a name"))
+    }
+    val params = mutableListOf<ParamDecl>()
+    for (pair in paramsText.split(',').map { it.trim() }.filter { it.isNotEmpty() }) {
+        val parts = pair.split(':').map { it.trim() }
+        if (parts.size != 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
+            return Result.failure(
+                IllegalArgumentException("inputs read as name:type, for example count:i32, label:str"),
+            )
+        }
+        val type = StateEditor.types.firstOrNull { it.serialTag == parts[1] }
+            ?: return Result.failure(
+                IllegalArgumentException(
+                    "unknown input type '${parts[1]}'; use one of " +
+                        StateEditor.types.joinToString(", ") { it.serialTag },
+                ),
+            )
+        val paramName =
+            runCatching { ParamName(parts[0]) }.getOrNull()
+                ?: return Result.failure(IllegalArgumentException("'${parts[0]}' is not a usable input name"))
+        if (params.any { it.name == paramName }) {
+            return Result.failure(IllegalArgumentException("input '${parts[0]}' is listed twice"))
+        }
+        params += ParamDecl(paramName, type)
+    }
+    return Result.success(HostFunctionDecl(trimmed, params, returns, suspend))
 }
