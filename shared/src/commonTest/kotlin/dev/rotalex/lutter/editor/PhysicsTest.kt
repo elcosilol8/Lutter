@@ -24,7 +24,7 @@ class PhysicsTest {
 
     @Test
     fun `decay approaches the distance the friction allows and never passes it`() {
-        val limit: Float = 900f / Physics.Friction
+        val limit: Float = 900f / Physics.FRICTION
 
         val far: Float = Physics.decay(velocity = 900f, seconds = 2f)
 
@@ -34,8 +34,8 @@ class PhysicsTest {
 
     @Test
     fun `decay covers half the distance at one half-life`() {
-        val halfLife: Float = ln(2f) / Physics.Friction
-        val limit: Float = 900f / Physics.Friction
+        val halfLife: Float = ln(2f) / Physics.FRICTION
+        val limit: Float = 900f / Physics.FRICTION
 
         assertEquals(limit / 2f, Physics.decay(velocity = 900f, seconds = halfLife), 0.01f)
     }
@@ -51,7 +51,7 @@ class PhysicsTest {
     @Test
     fun `decay duration is the time to cover all but the remainder`() {
         val seconds: Float = Physics.decayDuration(remaining = 0.01f)
-        val limit: Float = 900f / Physics.Friction
+        val limit: Float = 900f / Physics.FRICTION
 
         assertEquals(limit * 0.99f, Physics.decay(velocity = 900f, seconds = seconds), 0.02f)
     }

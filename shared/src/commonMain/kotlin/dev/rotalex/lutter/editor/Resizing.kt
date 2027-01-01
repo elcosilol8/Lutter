@@ -62,7 +62,7 @@ internal data class Resize(
 internal object Resizing {
 
     /** The smallest side a resize may produce, in dp. */
-    const val Minimum = 8f
+    const val MINIMUM = 8f
 
     fun apply(
         width: Float,
@@ -70,7 +70,7 @@ internal object Resizing {
         handle: Handle,
         delta: ViewPoint,
         aspectLock: Boolean = false,
-        minimum: Float = Minimum,
+        minimum: Float = MINIMUM,
     ): Resize {
         val ratio: Float = if (height > 0f) width / height else 1f
 

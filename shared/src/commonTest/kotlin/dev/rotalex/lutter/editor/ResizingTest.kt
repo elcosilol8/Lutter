@@ -68,8 +68,8 @@ class ResizingTest {
             delta = delta(x = 500f),
         )
 
-        assertEquals(Resizing.Minimum, resize.width)
-        assertEquals(100f - Resizing.Minimum, resize.shiftX)
+        assertEquals(Resizing.MINIMUM, resize.width)
+        assertEquals(100f - Resizing.MINIMUM, resize.shiftX)
     }
 
     @Test

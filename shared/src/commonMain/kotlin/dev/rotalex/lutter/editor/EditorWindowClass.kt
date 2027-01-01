@@ -37,10 +37,10 @@ public enum class EditorWindowClass {
     public companion object {
 
         /** The width at which a second pane fits beside the canvas. */
-        public const val MediumWidthDp: Int = 600
+        public const val MEDIUM_WIDTH_DP: Int = 600
 
         /** The width at which a third pane fits as well. */
-        public const val ExpandedWidthDp: Int = 840
+        public const val EXPANDED_WIDTH_DP: Int = 840
 
         /**
  * The class a window [widthDp] wide gets.
@@ -50,8 +50,8 @@ public enum class EditorWindowClass {
  * a decision worth modelling.
  */
         public fun of(widthDp: Int): EditorWindowClass = when {
-            widthDp >= ExpandedWidthDp -> Expanded
-            widthDp >= MediumWidthDp -> Medium
+            widthDp >= EXPANDED_WIDTH_DP -> Expanded
+            widthDp >= MEDIUM_WIDTH_DP -> Medium
             else -> Compact
         }
     }

@@ -245,8 +245,8 @@ internal fun CanvasPane(
                                 customWidthDp =
                                     when (pinned) {
                                         EditorWindowClass.Compact -> 390
-                                        EditorWindowClass.Medium -> EditorWindowClass.MediumWidthDp
-                                        EditorWindowClass.Expanded -> EditorWindowClass.ExpandedWidthDp
+                                        EditorWindowClass.Medium -> EditorWindowClass.MEDIUM_WIDTH_DP
+                                        EditorWindowClass.Expanded -> EditorWindowClass.EXPANDED_WIDTH_DP
                                     },
                                 customHeightDp =
                                     when (pinned) {
@@ -351,8 +351,8 @@ internal fun CanvasPane(
 private fun EditorWindowClass.previewWidthDp(): Int =
     when (this) {
         EditorWindowClass.Compact -> 0
-        EditorWindowClass.Medium -> EditorWindowClass.MediumWidthDp
-        EditorWindowClass.Expanded -> EditorWindowClass.ExpandedWidthDp
+        EditorWindowClass.Medium -> EditorWindowClass.MEDIUM_WIDTH_DP
+        EditorWindowClass.Expanded -> EditorWindowClass.EXPANDED_WIDTH_DP
     }
 
 /**
@@ -443,7 +443,7 @@ private fun EditorCanvas(
     ) {
         cancelMotion()
         val from: Float = viewport.scale
-        val target: Float = (from * factor).coerceIn(EditorViewport.MinScale, EditorViewport.MaxScale)
+        val target: Float = (from * factor).coerceIn(EditorViewport.MIN_SCALE, EditorViewport.MAX_SCALE)
         if (target == from) return
         motion =
             scope.launch {

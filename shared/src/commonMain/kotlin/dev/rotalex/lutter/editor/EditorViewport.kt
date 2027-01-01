@@ -33,7 +33,7 @@ internal data class EditorViewport(
 ) {
 
     init {
-        require(scale in MinScale..MaxScale) { "scale $scale is outside $MinScale..$MaxScale" }
+        require(scale in MIN_SCALE..MAX_SCALE) { "scale $scale is outside $MIN_SCALE..$MAX_SCALE" }
     }
 
     /** The canvas point [point] lands on, in screen units. */
@@ -64,7 +64,7 @@ internal data class EditorViewport(
  * one jump to the final scale would, and the anchor never drifts during the settle.
  */
     fun scaledTo(anchor: ViewPoint, scale: Float): EditorViewport {
-        val target = scale.coerceIn(MinScale, MaxScale)
+        val target = scale.coerceIn(MIN_SCALE, MAX_SCALE)
         if (target == this.scale) return this
         val fixed = screenToCanvas(anchor)
         return EditorViewport(
@@ -76,12 +76,12 @@ internal data class EditorViewport(
 
     companion object {
         /** A quarter size, far enough out to see a whole page on a phone. */
-        const val MinScale = 0.25f
+        const val MIN_SCALE = 0.25f
 
         /** Four times, enough to place a spacer to the pixel. */
-        const val MaxScale = 4f
+        const val MAX_SCALE = 4f
 
         /** One wheel notch, about ten percent. */
-        const val Step = 1.1f
+        const val STEP = 1.1f
     }
 }

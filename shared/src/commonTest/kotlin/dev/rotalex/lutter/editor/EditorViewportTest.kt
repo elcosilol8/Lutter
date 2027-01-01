@@ -64,18 +64,18 @@ class EditorViewportTest {
 
     @Test
     fun `a zoom past a limit keeps the viewport unchanged`() {
-        val atMaximum = EditorViewport(scale = EditorViewport.MaxScale)
+        val atMaximum = EditorViewport(scale = EditorViewport.MAX_SCALE)
         assertSame(atMaximum, atMaximum.zoomedAt(ViewPoint(10f, 10f), EditorViewport.Step))
 
-        val atMinimum = EditorViewport(scale = EditorViewport.MinScale)
+        val atMinimum = EditorViewport(scale = EditorViewport.MIN_SCALE)
         assertSame(atMinimum, atMinimum.zoomedAt(ViewPoint(10f, 10f), 0.5f))
     }
 
     @Test
     fun `a zoom that reaches a limit stops exactly there`() {
-        val viewport = EditorViewport(scale = EditorViewport.MaxScale / 1.5f)
+        val viewport = EditorViewport(scale = EditorViewport.MAX_SCALE / 1.5f)
         val zoomed = viewport.zoomedAt(ViewPoint(0f, 0f), 2f)
-        assertEquals(EditorViewport.MaxScale, zoomed.scale)
+        assertEquals(EditorViewport.MAX_SCALE, zoomed.scale)
     }
 
     @Test

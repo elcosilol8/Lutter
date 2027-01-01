@@ -86,10 +86,10 @@ internal data class Snap(
 internal object Snapping {
 
     /** How close, in screen pixels, an anchor has to come before it snaps. */
-    const val Threshold = 8f
+    const val THRESHOLD = 8f
 
     /** The default grid step, in screen pixels, used when a grid is asked for. */
-    const val Grid = 8f
+    const val GRID = 8f
 
     /**
  * The drag [delta] for [moving], corrected to the nearest alignment.
@@ -101,7 +101,7 @@ internal object Snapping {
         moving: CanvasBox,
         others: List<CanvasBox>,
         delta: ViewPoint,
-        threshold: Float = Threshold,
+        threshold: Float = THRESHOLD,
         grid: Float? = null,
     ): Snap {
         val dragged = moving.movedBy(delta.x, delta.y)

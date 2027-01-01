@@ -31,10 +31,10 @@ import kotlin.math.sqrt
 internal object Physics {
 
     /** How quickly a fling loses speed, in reciprocal seconds. */
-    const val Friction = 6f
+    const val FRICTION = 6f
 
     /** The spring's stiffness, in reciprocal seconds squared. */
-    const val Stiffness = 220f
+    const val STIFFNESS = 220f
 
     /**
  * How far a fling has travelled [seconds] after release, from an initial [velocity].
@@ -42,7 +42,7 @@ internal object Physics {
  * The integral of `v(t) = v₀e^(−ft)`: the distance grows towards `v₀/f` and never past it, so
  * a hard fling goes further and takes longer to look stopped, and a gentle one stops soon.
  */
-    fun decay(velocity: Float, seconds: Float, friction: Float = Friction): Float {
+    fun decay(velocity: Float, seconds: Float, friction: Float = FRICTION): Float {
         if (friction <= 0f) return velocity * seconds
         return velocity / friction * (1f - exp(-friction * seconds))
     }
@@ -61,7 +61,7 @@ internal object Physics {
         to: Float,
         velocity: Float,
         seconds: Float,
-        stiffness: Float = Stiffness,
+        stiffness: Float = STIFFNESS,
     ): Float {
         val omega: Float = sqrt(stiffness)
         val offset: Float = from - to
@@ -76,7 +76,7 @@ internal object Physics {
  * `ln(1/remaining)/f` — a duration the UI can hand to a frame loop instead of watching for a
  * speed threshold that would depend on the frame rate.
  */
-    fun decayDuration(remaining: Float = 0.01f, friction: Float = Friction): Float {
+    fun decayDuration(remaining: Float = 0.01f, friction: Float = FRICTION): Float {
         if (friction <= 0f) return 0f
         return ln(1f / remaining.coerceIn(0.0001f, 1f)) / friction
     }
@@ -96,7 +96,7 @@ internal object Physics {
         to: Float,
         velocity: Float,
         tolerance: Float = 0.01f,
-        stiffness: Float = Stiffness,
+        stiffness: Float = STIFFNESS,
         limit: Float = 2f,
     ): Float {
         if (abs(to - from) <= tolerance && abs(velocity) <= tolerance) return 0f

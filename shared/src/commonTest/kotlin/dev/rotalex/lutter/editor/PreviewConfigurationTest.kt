@@ -67,7 +67,7 @@ class PreviewConfigurationTest {
             PreviewConfiguration.DEFAULT
                 .copy(
                     device = PreviewConfiguration.forWindowClass(EditorWindowClass.Medium),
-                    customWidthDp = EditorWindowClass.MediumWidthDp,
+                    customWidthDp = EditorWindowClass.MEDIUM_WIDTH_DP,
                 ).forcedWidthDp(),
         )
         assertEquals(
@@ -75,7 +75,7 @@ class PreviewConfigurationTest {
             PreviewConfiguration.DEFAULT
                 .copy(
                     device = PreviewConfiguration.forWindowClass(EditorWindowClass.Expanded),
-                    customWidthDp = EditorWindowClass.ExpandedWidthDp,
+                    customWidthDp = EditorWindowClass.EXPANDED_WIDTH_DP,
                 ).forcedWidthDp(),
         )
     }
