@@ -138,9 +138,7 @@ public fun stateChoices(
             }
         }
 
-        null -> {
-            Unit
-        }
+        null -> {}
     }
     return choices
 }
