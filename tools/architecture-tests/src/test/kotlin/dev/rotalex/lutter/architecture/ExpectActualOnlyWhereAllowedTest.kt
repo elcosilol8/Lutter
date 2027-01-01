@@ -64,6 +64,8 @@ class ExpectActualOnlyWhereAllowedTest {
     private companion object {
 
         const val HARNESS: String = "core/test-support/src"
+        private const val SHARED_SETTINGS: String =
+            "shared/src/%s/kotlin/dev/rotalex/lutter/editor/settings"
         private const val PACKAGE: String = "kotlin/dev/rotalex/lutter/testsupport"
 
         /**
@@ -82,12 +84,9 @@ class ExpectActualOnlyWhereAllowedTest {
             "core/builtins-compose/src/commonMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.kt" to HASHING,
             "core/builtins-compose/src/androidMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.android.kt" to HASHING,
             "core/builtins-compose/src/desktopMain/kotlin/dev/rotalex/lutter/builtins/compose/Hashing.desktop.kt" to HASHING,
-            "shared/src/commonMain/kotlin/dev/rotalex/lutter/editor/settings/" +
-                "SecureToken.kt" to SECURE_RANDOM,
-            "shared/src/androidMain/kotlin/dev/rotalex/lutter/editor/settings/" +
-                "SecureToken.android.kt" to SECURE_RANDOM,
-            "shared/src/desktopMain/kotlin/dev/rotalex/lutter/editor/settings/" +
-                "SecureToken.desktop.kt" to SECURE_RANDOM,
+            SHARED_SETTINGS.format("commonMain") + "/SecureToken.kt" to SECURE_RANDOM,
+            SHARED_SETTINGS.format("androidMain") + "/SecureToken.android.kt" to SECURE_RANDOM,
+            SHARED_SETTINGS.format("desktopMain") + "/SecureToken.desktop.kt" to SECURE_RANDOM,
         )
 
         const val FONT_DECODING: String =
