@@ -14,7 +14,6 @@
  * deriving one from the id or key. Properties, events, branches and arguments declare no
  * display name at all, so theirs is always derived.
  */
-
 package dev.rotalex.lutter.schema.presentation
 
 import dev.rotalex.lutter.model.type.TypeRef

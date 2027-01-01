@@ -10,7 +10,6 @@
  * sibling state field names. No action id is named here; a plugin action declaring the
  * same shapes gets the same fields.
  */
-
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.action.ActionSequence

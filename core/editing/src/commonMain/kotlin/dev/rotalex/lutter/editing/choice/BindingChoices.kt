@@ -17,7 +17,6 @@
  * Page and component inputs are offered the same way. Nothing here names a dependency
  * framework; how generated code injects the host is a codegen strategy, not a document fact.
  */
-
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.doc.HostFunctionDecl

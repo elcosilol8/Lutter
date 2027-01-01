@@ -16,7 +16,6 @@
  * through the ordinary commands (`SetProperty`, whole-chain `SetModifiers`), so the typed
  * path and the text path produce the same document and the same generated code.
  */
-
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.model.doc.Node

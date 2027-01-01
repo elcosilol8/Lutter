@@ -22,7 +22,6 @@
  * dismissal — as ordinary commands the caller dispatches in one transaction, so one user
  * action stays one undo step.
  */
-
 package dev.rotalex.lutter.editing.choice
 
 import dev.rotalex.lutter.editing.command.Command
