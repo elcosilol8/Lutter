@@ -14,7 +14,7 @@ screen, because "did that save?" is a question the Code screen raises too.
 
 This page describes the editor as it exists in the code — what each pane asks the engine,
 what the session persists, and what the preview guarantees. Behaviour here is pinned by the
-tests in `apps/editor`, `apps/desktop` and `apps/android`, so if this page and the editor ever
+tests in `shared`, `desktopApp` and `androidApp`, so if this page and the editor ever
 disagree, that is a reportable bug.
 
 ## Running it
@@ -22,11 +22,11 @@ disagree, that is a reportable bug.
 From the repository root:
 
 ```
-./gradlew :apps:desktop:run
+./gradlew :desktopApp:run
 ```
 
 The window opens on the starter document,
-`apps/desktop/src/commonMain/resources/default-document.json`: an About screen built from the
+`desktopApp/src/commonMain/resources/default-document.json`: an About screen built from the
 palette — a surface, a header row with an icon and a headline, a tagline, a divider, three
 label/value rows and a button — plus a second page the button navigates to. It is a preset, so it
 shows what the components do without pretending to be an app, and it is the only document in the
@@ -36,7 +36,7 @@ also resolves it with the engine so a schema change that invalidates it fails th
 Pass one or more documents as arguments and each opens in its own tab:
 
 ```
-./gradlew :apps:desktop:run --args="path/to/document.json other.json"
+./gradlew :desktopApp:run --args="path/to/document.json other.json"
 ```
 
 Tabs are the editor's multi-document shape (Phase 27): every open document carries its own
@@ -45,7 +45,7 @@ them, and each tab autosaves on its own subscription. The last open tab cannot c
 workspace model always has exactly one answer to "where does this save" — and opening a
 location that is already open activates its tab instead of doubling its history.
 
-The Android host is `:apps:android`, a single activity. It packages that same starter file as an
+The Android host is `:androidApp`, a single activity. It packages that same starter file as an
 asset — the desktop module's resources directory is one of its asset roots, so the phone opens on
 the screen the desktop opens on, and there is no second copy to fall behind.
 
@@ -54,7 +54,7 @@ the screen the desktop opens on, and there is no second copy to fall behind.
 A packaged build has no repository around it: the working directory belongs to whoever
 double-clicked the launcher, and `DEFAULT_DOCUMENT` — module-relative — resolves to nothing.
 `readDocument` therefore falls back to the same file read out of the jar. There is no second
-copy to drift: `DEFAULT_DOCUMENT` **is** the resource, so `./gradlew :apps:desktop:run` reads it from disk and a
+copy to drift: `DEFAULT_DOCUMENT` **is** the resource, so `./gradlew :desktopApp:run` reads it from disk and a
 packaged launcher reads the identical bytes from the classpath. What the fallback needs is a
 document the engine accepts, and `BundledDocumentTest` resolves the bundled copy with the same
 `BuiltinEngine` the window builds — a present but unrunnable default would otherwise be found by
@@ -89,7 +89,7 @@ not been able to make.
 
 ## The frame
 
-`EditorShell` — in `:apps:editor`, drawn by both hosts — owns everything between the window and
+`EditorShell` — in `:shared`, drawn by both hosts — owns everything between the window and
 the panes: the app bar, the primary navigation, the destination the back stack is showing, and
 the save line. Each host now only opens a window, a theme and a session: the arrangement is not
 implemented twice, which is also why the Android activity and the desktop window stopped
@@ -588,7 +588,7 @@ in a DataStore Preferences file (`settings.preferences_pb`) inside the host's pr
 | Code text size | `1.0×` | The size of the generated Kotlin on the Code screen |
 | Autosave | on | With it off, the frame offers a `Save` action and writes only when it is pressed |
 
-`SettingsStore` is the seam: `apps/editor` owns the interface and an in-memory implementation, and
+`SettingsStore` is the seam: `shared` owns the interface and an in-memory implementation, and
 each host owns the one instance per process, because DataStore refuses a second instance over the
 same file and an activity is rebuilt on every rotation. The `-core` artifact carries no Android
 dependency, so the desktop window and the activity read the same file format.
@@ -625,7 +625,7 @@ owns one document at one location, chosen once when it opens. `WorkspaceSaver` c
 nothing) with `selection` and writes the pair; the desktop window's close handler then performs one
 final synchronous write, because a coroutine would be cancelled by `exitApplication()` first.
 
-The rule lives in `:apps:editor` (`EditorWorkspace`, `WorkspaceSaver`, `Autosave`, `SaveStatusBar`)
+The rule lives in `:shared` (`EditorWorkspace`, `WorkspaceSaver`, `Autosave`, `SaveStatusBar`)
 and both hosts use it. A host decides only **where** the two locations point, through the
 `DocumentStorage` seam.
 
@@ -709,7 +709,7 @@ what was being looked at and starts a fresh history.
 
 ## What is proven
 
-`apps/editor`'s acceptance test authors a document through the session and only the session —
+`shared`'s acceptance test authors a document through the session and only the session —
 one `dropTargets` answer, one insert, two property commits — then compares it with its own
 JSON form three ways:
 
