@@ -228,8 +228,10 @@ public class PropertyChoice(
         val numeric: EditorHints.Numeric? = (control as? PropertyControl.Numeric)?.hint
         if (numeric != null && numeric.hardRange) {
             val amount: Double = numericAmount(value) ?: return null
-            if (numeric.min != null && amount < numeric.min) return null
-            if (numeric.max != null && amount > numeric.max) return null
+            val min: Double? = numeric.min
+            val max: Double? = numeric.max
+            if (min != null && amount < min) return null
+            if (max != null && amount > max) return null
         }
         return PropertyValue.Const(value)
     }
