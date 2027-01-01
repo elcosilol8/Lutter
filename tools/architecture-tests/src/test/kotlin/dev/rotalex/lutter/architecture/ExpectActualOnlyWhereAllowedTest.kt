@@ -35,11 +35,11 @@ import org.junit.jupiter.api.Test
  * stops matching is worse than no list: it reads as permission.
  */
 class ExpectActualOnlyWhereAllowedTest {
-
-    private val declaring = RepositoryRoot
-        .kotlinFilesIn(RepositoryRoot.path)
-        .filter { DECLARATION.containsMatchIn(it.text) }
-        .associate { it.relativePath to Unit }
+    private val declaring =
+        RepositoryRoot
+            .kotlinFilesIn(RepositoryRoot.path)
+            .filter { DECLARATION.containsMatchIn(it.text) }
+            .associate { it.relativePath to Unit }
 
     @Test
     fun `no expect or actual declaration sits outside an allowed file`() {
@@ -62,7 +62,6 @@ class ExpectActualOnlyWhereAllowedTest {
     }
 
     private companion object {
-
         const val HARNESS: String = "core/test-support/src"
         private const val BUILTINS_COMPOSE: String =
             "core/builtins-compose/src/%s/kotlin/dev/rotalex/lutter/builtins/compose"
@@ -71,25 +70,26 @@ class ExpectActualOnlyWhereAllowedTest {
         private const val PACKAGE: String = "kotlin/dev/rotalex/lutter/testsupport"
 
         /**
- * Every `actual`/`expect` file this repository has, and why each one is here.
- *
- * An `expect` and its `actual`s are one decision, so they share the reason: a reader
- * sees one permission rather than separate exemptions.
- */
-        val ALLOWED_BY_PURPOSE = mapOf(
-            "$HARNESS/commonMain/$PACKAGE/ClasspathGoldenSource.kt" to FILESYSTEM_SHIM,
-            "$HARNESS/androidMain/$PACKAGE/ClasspathGoldenSource.android.kt" to FILESYSTEM_SHIM,
-            "$HARNESS/desktopMain/$PACKAGE/ClasspathGoldenSource.desktop.kt" to FILESYSTEM_SHIM,
-            BUILTINS_COMPOSE.format("commonMain") + "/FontDecoding.kt" to FONT_DECODING,
-            BUILTINS_COMPOSE.format("androidMain") + "/FontDecoding.android.kt" to FONT_DECODING,
-            BUILTINS_COMPOSE.format("desktopMain") + "/FontDecoding.desktop.kt" to FONT_DECODING,
-            BUILTINS_COMPOSE.format("commonMain") + "/Hashing.kt" to HASHING,
-            BUILTINS_COMPOSE.format("androidMain") + "/Hashing.android.kt" to HASHING,
-            BUILTINS_COMPOSE.format("desktopMain") + "/Hashing.desktop.kt" to HASHING,
-            SHARED_SETTINGS.format("commonMain") + "/SecureToken.kt" to SECURE_RANDOM,
-            SHARED_SETTINGS.format("androidMain") + "/SecureToken.android.kt" to SECURE_RANDOM,
-            SHARED_SETTINGS.format("desktopMain") + "/SecureToken.desktop.kt" to SECURE_RANDOM,
-        )
+         * Every `actual`/`expect` file this repository has, and why each one is here.
+         *
+         * An `expect` and its `actual`s are one decision, so they share the reason: a reader
+         * sees one permission rather than separate exemptions.
+         */
+        val ALLOWED_BY_PURPOSE =
+            mapOf(
+                "$HARNESS/commonMain/$PACKAGE/ClasspathGoldenSource.kt" to FILESYSTEM_SHIM,
+                "$HARNESS/androidMain/$PACKAGE/ClasspathGoldenSource.android.kt" to FILESYSTEM_SHIM,
+                "$HARNESS/desktopMain/$PACKAGE/ClasspathGoldenSource.desktop.kt" to FILESYSTEM_SHIM,
+                BUILTINS_COMPOSE.format("commonMain") + "/FontDecoding.kt" to FONT_DECODING,
+                BUILTINS_COMPOSE.format("androidMain") + "/FontDecoding.android.kt" to FONT_DECODING,
+                BUILTINS_COMPOSE.format("desktopMain") + "/FontDecoding.desktop.kt" to FONT_DECODING,
+                BUILTINS_COMPOSE.format("commonMain") + "/Hashing.kt" to HASHING,
+                BUILTINS_COMPOSE.format("androidMain") + "/Hashing.android.kt" to HASHING,
+                BUILTINS_COMPOSE.format("desktopMain") + "/Hashing.desktop.kt" to HASHING,
+                SHARED_SETTINGS.format("commonMain") + "/SecureToken.kt" to SECURE_RANDOM,
+                SHARED_SETTINGS.format("androidMain") + "/SecureToken.android.kt" to SECURE_RANDOM,
+                SHARED_SETTINGS.format("desktopMain") + "/SecureToken.desktop.kt" to SECURE_RANDOM,
+            )
 
         const val FONT_DECODING: String =
             "§21.3 default font resolution — bytes to a family, in builtins-compose (D44)"
@@ -104,15 +104,16 @@ class ExpectActualOnlyWhereAllowedTest {
             "§21.3 nonWebMain filesystem shim — a classpath read, in the test harness"
 
         /**
- * A declaration, and not the bare word.
- *
- * The keyword after `expect`/`actual` is what keeps a comment or a raw string out, and the
- * optional-modifier run is what lets `public expect fun` match.
- */
-        val DECLARATION = Regex(
-            """^[ \t]*(?:\w+[ \t]+)*(?:expect|actual)[ \t]+""" +
-                """(?:fun|val|var|class|object|interface|typealias)[ \t*\n]""",
-            RegexOption.MULTILINE,
-        )
+         * A declaration, and not the bare word.
+         *
+         * The keyword after `expect`/`actual` is what keeps a comment or a raw string out, and the
+         * optional-modifier run is what lets `public expect fun` match.
+         */
+        val DECLARATION =
+            Regex(
+                """^[ \t]*(?:\w+[ \t]+)*(?:expect|actual)[ \t]+""" +
+                    """(?:fun|val|var|class|object|interface|typealias)[ \t*\n]""",
+                RegexOption.MULTILINE,
+            )
     }
 }
