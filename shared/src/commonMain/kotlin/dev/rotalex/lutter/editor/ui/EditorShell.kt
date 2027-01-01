@@ -865,7 +865,7 @@ public fun EditorShell(
             ) {
                 ThemePane(
                     session = session,
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).testTag("theme-pane-sheet"),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
                 )
             }
         }
@@ -878,7 +878,7 @@ public fun EditorShell(
             ) {
                 ResourcePane(
                     session = session,
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).testTag("resource-pane-sheet"),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
                 )
             }
         }
@@ -1329,6 +1329,15 @@ private fun MoreOptions(
             Icon(Icons.Filled.MoreVert, contentDescription = "More options")
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text("Settings") },
+                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+                onClick = {
+                    open = false
+                    onSettings()
+                },
+                modifier = Modifier.testTag("settings-menu-item"),
+            )
             if (onCode != null) {
                 DropdownMenuItem(
                     text = { Text("Code") },
@@ -1439,16 +1448,6 @@ private fun MoreOptions(
                     modifier = Modifier.testTag(action.tag),
                 )
             }
-            HorizontalDivider()
-            DropdownMenuItem(
-                text = { Text("Settings") },
-                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                onClick = {
-                    open = false
-                    onSettings()
-                },
-                modifier = Modifier.testTag("settings-menu-item"),
-            )
         }
     }
 }
@@ -1612,13 +1611,13 @@ private fun RightPane(
 ) {
     when (column) {
         RightColumn.Theme -> {
-            ThemePane(session = session, modifier = modifier.testTag("theme-pane-column"), enabled = editingEnabled)
+            ThemePane(session = session, modifier = modifier, enabled = editingEnabled)
         }
 
         RightColumn.Resources -> {
             ResourcePane(
                 session = session,
-                modifier = modifier.testTag("resource-pane-column"),
+                modifier = modifier,
                 enabled = editingEnabled,
             )
         }
