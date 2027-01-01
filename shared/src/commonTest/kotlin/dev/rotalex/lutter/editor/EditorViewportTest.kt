@@ -48,10 +48,10 @@ class EditorViewportTest {
         val anchor = ViewPoint(220f, 180f)
         val before = viewport.screenToCanvas(anchor)
 
-        val zoomed = viewport.zoomedAt(anchor, EditorViewport.Step)
+        val zoomed = viewport.zoomedAt(anchor, EditorViewport.STEP)
 
         assertPoint(before, zoomed.screenToCanvas(anchor))
-        assertEquals(1.5f * EditorViewport.Step, zoomed.scale, 1e-4f)
+        assertEquals(1.5f * EditorViewport.STEP, zoomed.scale, 1e-4f)
     }
 
     @Test
@@ -60,7 +60,7 @@ class EditorViewportTest {
         val anchor = ViewPoint(96f, 512f)
         val before = viewport.screenToCanvas(anchor)
 
-        val zoomed = viewport.zoomedAt(anchor, 1f / EditorViewport.Step)
+        val zoomed = viewport.zoomedAt(anchor, 1f / EditorViewport.STEP)
 
         assertPoint(before, zoomed.screenToCanvas(anchor))
     }
@@ -68,7 +68,7 @@ class EditorViewportTest {
     @Test
     fun `a zoom past a limit keeps the viewport unchanged`() {
         val atMaximum = EditorViewport(scale = EditorViewport.MAX_SCALE)
-        assertSame(atMaximum, atMaximum.zoomedAt(ViewPoint(10f, 10f), EditorViewport.Step))
+        assertSame(atMaximum, atMaximum.zoomedAt(ViewPoint(10f, 10f), EditorViewport.STEP))
 
         val atMinimum = EditorViewport(scale = EditorViewport.MIN_SCALE)
         assertSame(atMinimum, atMinimum.zoomedAt(ViewPoint(10f, 10f), 0.5f))

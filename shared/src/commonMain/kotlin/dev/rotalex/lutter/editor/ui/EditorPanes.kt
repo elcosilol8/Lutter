@@ -680,9 +680,9 @@ private fun EditorCanvas(
                                         anchor = ViewPoint(change.position.x, change.position.y),
                                         factor =
                                             if (scroll.y < 0f) {
-                                                EditorViewport.Step
+                                                EditorViewport.STEP
                                             } else {
-                                                1f / EditorViewport.Step
+                                                1f / EditorViewport.STEP
                                             },
                                     )
                                 }
