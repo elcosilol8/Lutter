@@ -136,7 +136,7 @@ class CodeSyncCrossSelectionTest {
             } else {
                 FixtureDocuments::json
             }
-        val analysis = ConformanceHarness.analyze(schema, id, documents(id))
+        val analysis = ConformanceHarness.analyze(schema, id, documents)
         assertTrue(analysis.diagnostics.isEmpty(), "fixture '$id': ${analysis.diagnostics}")
         val resolved = assertNotNull(analysis.resolved, "fixture '$id' resolved nothing")
         val generator =
