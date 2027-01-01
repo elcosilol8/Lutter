@@ -7472,209 +7472,209 @@ public final class dev/rotalex/lutter/editor/ui/CodeScreenKt {
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$ActionPaneKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$ActionPaneKt;
 	public fun <init> ()V
-	public final fun getLambda$-1114232827$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-165236761$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1576431631$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$260213830$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$8181192$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1114232827$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-165236761$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1576431631$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$260213830$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$8181192$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$CodeScreenKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$CodeScreenKt;
 	public fun <init> ()V
-	public final fun getLambda$-1026671659$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-306030673$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1674696172$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1026671659$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-306030673$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1674696172$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$CommandPaletteKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$CommandPaletteKt;
 	public fun <init> ()V
-	public final fun getLambda$677083999$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$677083999$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$ComponentEditorDialogKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$ComponentEditorDialogKt;
 	public fun <init> ()V
-	public final fun getLambda$-1263665408$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1389021994$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1931818040$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1967601254$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-234728887$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-242191969$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-734903643$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1076780213$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1215814399$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1376685134$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1780391730$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1944657357$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$667104470$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$771145684$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$840097556$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1263665408$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1389021994$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1931818040$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1967601254$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-234728887$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-242191969$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-734903643$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1076780213$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1215814399$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1376685134$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1780391730$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1944657357$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$667104470$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$771145684$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$840097556$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$CrashReportKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$CrashReportKt;
 	public fun <init> ()V
-	public final fun getLambda$-1271994340$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1271994340$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$EditorPanesKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$EditorPanesKt;
 	public fun <init> ()V
-	public final fun getLambda$-1192472285$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1384063041$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1837922058$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-828751983$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1732248808$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1192472285$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1384063041$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1837922058$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-828751983$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1732248808$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$EditorShellKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$EditorShellKt;
 	public fun <init> ()V
-	public final fun getLambda$-1069360681$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1394390240$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1615753322$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1700544123$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1744355989$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1756667638$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1764047959$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1778808601$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1806341092$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-2084840356$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-2100299193$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-2104417147$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-2111797468$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-250673695$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-564897491$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-76950005$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1117341658$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1265379118$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1647518446$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1885457691$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1924049695$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$2101453046$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$23424601$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$570949017$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$588904169$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$64098058$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$850321348$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$952024546$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1069360681$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1394390240$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1615753322$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1700544123$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1744355989$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1756667638$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1764047959$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1778808601$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1806341092$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2084840356$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2100299193$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2104417147$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2111797468$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-250673695$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-564897491$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-76950005$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1117341658$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1265379118$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1647518446$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1885457691$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1924049695$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2101453046$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$23424601$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$570949017$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$588904169$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$64098058$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$850321348$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$952024546$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$ModifierCatalogKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$ModifierCatalogKt;
 	public fun <init> ()V
-	public final fun getLambda$-1134288627$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1503678901$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1516095368$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1923990105$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-503199802$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-770875577$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-823645665$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1698973730$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1990759007$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$391940611$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$929375423$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$950186888$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1134288627$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1503678901$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1516095368$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1923990105$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-503199802$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-770875577$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-823645665$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1698973730$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1990759007$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$391940611$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$929375423$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$950186888$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$PalettePaneKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$PalettePaneKt;
 	public fun <init> ()V
-	public final fun getLambda$-119402794$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1357140615$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-174502349$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-39154817$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1876780171$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$627690402$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$835998136$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$841489227$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-119402794$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1357140615$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-174502349$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-39154817$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1876780171$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$627690402$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$835998136$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$841489227$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$PreviewBarKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$PreviewBarKt;
 	public fun <init> ()V
-	public final fun getLambda$-126801467$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1944201804$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-577900478$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1541711197$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1917744011$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$626819233$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-126801467$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1944201804$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-577900478$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1541711197$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1917744011$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$626819233$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$SettingsScreenKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$SettingsScreenKt;
 	public fun <init> ()V
-	public final fun getLambda$-1999072097$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-262109652$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1449501352$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$14695282$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$204298463$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$30276173$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$599466932$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1999072097$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-262109652$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1449501352$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$14695282$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$204298463$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$30276173$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$599466932$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$StatePaneKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$StatePaneKt;
 	public fun <init> ()V
-	public final fun getLambda$-1718145505$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-176238040$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-941902965$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1212236482$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1874225952$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1718145505$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-176238040$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-941902965$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1212236482$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1874225952$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$StructuralDialogsKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$StructuralDialogsKt;
 	public fun <init> ()V
-	public final fun getLambda$-1113062539$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1209613086$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1458803748$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-437902413$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1088550590$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1622355370$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1838298350$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$272245799$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$539091265$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$543678016$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$55353053$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$857017449$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$87861365$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$920377123$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1113062539$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1209613086$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1458803748$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-437902413$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1088550590$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1622355370$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1838298350$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$272245799$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$539091265$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$543678016$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$55353053$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$857017449$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$87861365$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$920377123$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$TreePaneKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$TreePaneKt;
 	public fun <init> ()V
-	public final fun getLambda$1027100383$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1027100383$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$TypedInspectorKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$TypedInspectorKt;
 	public fun <init> ()V
-	public final fun getLambda$-1056873378$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1149635063$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1538955550$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1770574276$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-2084990634$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-251708254$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-578910179$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-722756136$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-854530134$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-944659015$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1171565724$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1261192614$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1351590479$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1510068894$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1988145101$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$203417697$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$2115798105$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$349771982$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$463011925$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$483416456$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$9032811$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$951930701$dev_rotalex_lutter_editor ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1056873378$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1149635063$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1538955550$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1770574276$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2084990634$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-251708254$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-578910179$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-722756136$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-854530134$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-944659015$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1171565724$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1261192614$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1351590479$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1510068894$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1988145101$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$203417697$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2115798105$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$349771982$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$463011925$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$483416456$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$9032811$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$951930701$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/editor/ui/CrashReportKt {
