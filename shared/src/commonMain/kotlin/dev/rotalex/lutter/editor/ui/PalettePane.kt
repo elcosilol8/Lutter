@@ -356,7 +356,7 @@ public fun PalettePane(
                 modifier =
                     Modifier.fillMaxWidth().focusRequester(searchField).testTag("palette-search"),
                 singleLine = true,
-                placeholder = { Text("Search components") },
+                placeholder = { Text("Search components", maxLines = 1) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search components") },
                 trailingIcon = {
                     if (state.query.isNotEmpty()) {

@@ -35,7 +35,9 @@ import androidx.compose.material.icons.filled.DataObject
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FindInPage
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -81,7 +83,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -361,7 +365,7 @@ public fun EditorShell(
             .onPreviewKeyEvent { event ->
                 val opens =
                     event.key == Key.K && (event.isCtrlPressed || event.isMetaPressed)
-                if (event.type == KeyEventType.KeyDown && opens) {
+                if (event.type == KeyEventType.KeyDown && opens && !running) {
                     commandsOpen = true
                     true
                 } else {
@@ -444,6 +448,23 @@ public fun EditorShell(
                                             RightColumn.Diagnostics
                                         }
                                 },
+                                onTheme = {
+                                    column =
+                                        if (column == RightColumn.Theme) {
+                                            RightColumn.Inspector
+                                        } else {
+                                            RightColumn.Theme
+                                        }
+                                },
+                                onResources = {
+                                    column =
+                                        if (column == RightColumn.Resources) {
+                                            RightColumn.Inspector
+                                        } else {
+                                            RightColumn.Resources
+                                        }
+                                },
+                                editingEnabled = !running,
                                 onOpenDocument = onOpenDocument,
                                 documentRecents = documentRecents,
                                 onOpenLocation = onOpenLocation,
@@ -452,7 +473,29 @@ public fun EditorShell(
                                 onFindSubmit = { query -> session.findNext(query) },
                                 compact = compact,
                                 windowClass = pinnedWindowClass,
-                                onWindowClass = { pinnedWindowClass = it },
+                                onWindowClass = { pinned ->
+                                    pinnedWindowClass = pinned
+                                    if (pinned != null) {
+                                        previewConfig =
+                                            previewConfig.copy(
+                                                device = PreviewConfiguration.forWindowClass(pinned),
+                                                customWidthDp =
+                                                    when (pinned) {
+                                                        EditorWindowClass.Compact -> 390
+                                                        EditorWindowClass.Medium ->
+                                                            EditorWindowClass.MEDIUM_WIDTH_DP
+                                                        EditorWindowClass.Expanded ->
+                                                            EditorWindowClass.EXPANDED_WIDTH_DP
+                                                    },
+                                                customHeightDp =
+                                                    when (pinned) {
+                                                        EditorWindowClass.Compact -> 844
+                                                        EditorWindowClass.Medium -> 800
+                                                        EditorWindowClass.Expanded -> 800
+                                                    },
+                                            )
+                                    }
+                                },
                                 structural = structuralActions(commandState),
                             )
                         }
@@ -471,7 +514,7 @@ public fun EditorShell(
                 },
                 bottomBar = {
                     Column {
-                        if (compact && onEditor && selected != null) {
+                        if (compact && onEditor && selected != null && !running) {
                             SelectionActions(
                                 displayName = selected.displayName,
                                 typeValue = selected.type.value,
@@ -497,7 +540,7 @@ public fun EditorShell(
                     }
                 },
                 floatingActionButton = {
-                    if (windowClass != EditorWindowClass.Expanded && onEditor) {
+                    if (windowClass != EditorWindowClass.Expanded && onEditor && !running) {
                         FloatingActionButton(
                             onClick = { paletteOpen = true },
                             modifier = Modifier.testTag("palette-open"),
@@ -521,6 +564,7 @@ public fun EditorShell(
                                     null
                                 },
                             compact = compact,
+                            enabled = !running,
                         ) {
                             PreviewBar(
                                 document = session.document,
@@ -530,6 +574,19 @@ public fun EditorShell(
                                 running = running,
                                 onRunningChange = onRunningChange,
                                 compact = compact,
+                            )
+                        }
+                    }
+                    if (running && onEditor) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.fillMaxWidth().testTag("run-banner"),
+                        ) {
+                            Text(
+                                text = "Running — editing is disabled. Press Esc or Stop to edit again.",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             )
                         }
                     }
@@ -793,6 +850,32 @@ public fun EditorShell(
             }
         }
 
+        if (column == RightColumn.Theme && compact && !running) {
+            ModalBottomSheet(
+                onDismissRequest = { column = RightColumn.Inspector },
+                sheetState = diagnosticsSheet,
+                dragHandle = null,
+            ) {
+                ThemePane(
+                    session = session,
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).testTag("theme-pane-sheet"),
+                )
+            }
+        }
+
+        if (column == RightColumn.Resources && compact && !running) {
+            ModalBottomSheet(
+                onDismissRequest = { column = RightColumn.Inspector },
+                sheetState = diagnosticsSheet,
+                dragHandle = null,
+            ) {
+                ResourcePane(
+                    session = session,
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).testTag("resource-pane-sheet"),
+                )
+            }
+        }
+
         if (column == RightColumn.Code && compact) {
             ModalBottomSheet(
                 onDismissRequest = { dismiss(codeSheet, scope) { column = RightColumn.Inspector } },
@@ -1001,7 +1084,7 @@ private fun saveNowAction(
     }
 
 /** Which pane owns the right edge: the properties, the Kotlin, the actions, or the state. */
-private enum class RightColumn { Inspector, Code, Actions, States, Diagnostics }
+private enum class RightColumn { Inspector, Code, Actions, States, Diagnostics, Theme, Resources }
 
 /** The editor's bar: what is open, the history, the deferred write and the menu. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1020,6 +1103,9 @@ private fun EditorTopBar(
     onActions: () -> Unit,
     onStates: () -> Unit,
     onDiagnostics: () -> Unit,
+    onTheme: () -> Unit = {},
+    onResources: () -> Unit = {},
+    editingEnabled: Boolean = true,
     compact: Boolean,
     windowClass: EditorWindowClass?,
     onWindowClass: (EditorWindowClass?) -> Unit,
@@ -1051,28 +1137,34 @@ private fun EditorTopBar(
             }
         },
         actions = {
-            IconButton(onClick = onUndo, enabled = canUndo) {
+            IconButton(onClick = onUndo, enabled = canUndo && editingEnabled) {
                 Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Undo")
             }
-            IconButton(onClick = onRedo, enabled = canRedo) {
+            IconButton(onClick = onRedo, enabled = canRedo && editingEnabled) {
                 Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = "Redo")
             }
 
             if (!compact) {
-                IconButton(onClick = onCode, modifier = Modifier.testTag("code-toggle")) {
+                IconButton(onClick = onCode, enabled = editingEnabled, modifier = Modifier.testTag("code-toggle")) {
                     Icon(Icons.Filled.Code, contentDescription = "Code")
                 }
-                IconButton(onClick = onActions, modifier = Modifier.testTag("actions-toggle")) {
+                IconButton(onClick = onActions, enabled = editingEnabled, modifier = Modifier.testTag("actions-toggle")) {
                     Icon(Icons.Filled.Edit, contentDescription = "Actions")
                 }
-                IconButton(onClick = onStates, modifier = Modifier.testTag("states-toggle")) {
+                IconButton(onClick = onStates, enabled = editingEnabled, modifier = Modifier.testTag("states-toggle")) {
                     Icon(Icons.Filled.DataObject, contentDescription = "State")
                 }
             }
 
             if (!compact) {
-                IconButton(onClick = onDiagnostics, modifier = Modifier.testTag("diagnostics-toggle")) {
+                IconButton(onClick = onDiagnostics, enabled = editingEnabled, modifier = Modifier.testTag("diagnostics-toggle")) {
                     Icon(Icons.Filled.Warning, contentDescription = "Diagnostics")
+                }
+                IconButton(onClick = onTheme, enabled = editingEnabled, modifier = Modifier.testTag("theme-toggle")) {
+                    Icon(Icons.Filled.Palette, contentDescription = "Theme")
+                }
+                IconButton(onClick = onResources, enabled = editingEnabled, modifier = Modifier.testTag("resources-toggle")) {
+                    Icon(Icons.Filled.FolderOpen, contentDescription = "Resources")
                 }
             }
 
@@ -1104,11 +1196,11 @@ private fun EditorTopBar(
                     onOpenLocation = onOpenLocation,
                 )
             }
-            IconButton(onClick = onCommands, modifier = Modifier.testTag("commands-open")) {
+            IconButton(onClick = onCommands, enabled = editingEnabled, modifier = Modifier.testTag("commands-open")) {
                 Icon(Icons.Filled.Search, contentDescription = "Commands")
             }
             if (onSave != null) {
-                IconButton(onClick = onSave, modifier = Modifier.testTag("save-now")) {
+                IconButton(onClick = onSave, enabled = editingEnabled, modifier = Modifier.testTag("save-now")) {
                     Icon(Icons.Filled.Save, contentDescription = "Save now")
                 }
             }
@@ -1117,6 +1209,8 @@ private fun EditorTopBar(
                 windowClass = windowClass,
                 onWindowClass = onWindowClass,
                 onDiagnostics = if (compact) onDiagnostics else null,
+                onTheme = if (compact) onTheme else null,
+                onResources = if (compact) onResources else null,
                 onCode = if (compact) onCode else null,
                 onActions = if (compact) onActions else null,
                 onStates = if (compact) onStates else null,
@@ -1184,6 +1278,8 @@ private fun MoreOptions(
     onWindowClass: (EditorWindowClass?) -> Unit = {},
     showWindowClass: Boolean = true,
     onDiagnostics: (() -> Unit)? = null,
+    onTheme: (() -> Unit)? = null,
+    onResources: (() -> Unit)? = null,
     onCode: (() -> Unit)? = null,
     onActions: (() -> Unit)? = null,
     onStates: (() -> Unit)? = null,
@@ -1263,6 +1359,28 @@ private fun MoreOptions(
                     modifier = Modifier.testTag("diagnostics-menu-item"),
                 )
             }
+            if (onTheme != null) {
+                DropdownMenuItem(
+                    text = { Text("Theme") },
+                    leadingIcon = { Icon(Icons.Filled.Palette, contentDescription = null) },
+                    onClick = {
+                        open = false
+                        onTheme()
+                    },
+                    modifier = Modifier.testTag("theme-menu-item"),
+                )
+            }
+            if (onResources != null) {
+                DropdownMenuItem(
+                    text = { Text("Resources") },
+                    leadingIcon = { Icon(Icons.Filled.FolderOpen, contentDescription = null) },
+                    onClick = {
+                        open = false
+                        onResources()
+                    },
+                    modifier = Modifier.testTag("resources-menu-item"),
+                )
+            }
             DropdownMenuItem(
                 text = { Text("Settings") },
                 leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
@@ -1299,6 +1417,35 @@ private fun MoreOptions(
     }
 }
 
+
+/**
+ * Editing surfaces while running: visible, dimmed, and unreachable.
+ *
+ * The overlay consumes every pointer event so no palette, tree or inspector
+ * affordance can dispatch a command in run mode; the banner states why.
+ */
+@Composable
+private fun EditingGate(
+    editingEnabled: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier) {
+        Box(Modifier.fillMaxSize().alpha(if (editingEnabled) 1f else 0.45f)) { content() }
+        if (!editingEnabled) {
+            Box(
+                Modifier.fillMaxSize().testTag("editing-disabled-overlay").pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            awaitPointerEvent().changes.forEach { it.consume() }
+                        }
+                    }
+                },
+            )
+        }
+    }
+}
+
 /** The three panes side by side: what a window with a desk under it shows. */
 @Composable
 private fun ExpandedEditor(
@@ -1331,7 +1478,8 @@ private fun ExpandedEditor(
     var canvasOrigin: Offset by remember { mutableStateOf(Offset.Zero) }
     val previewState by preview.state.collectAsState()
     Row(Modifier.fillMaxSize()) {
-        Column(Modifier.width(paletteWidth).fillMaxHeight()) {
+        EditingGate(editingEnabled = !running, modifier = Modifier.width(paletteWidth).fillMaxHeight()) {
+        Column(Modifier.fillMaxSize()) {
             PalettePane(
                 sections = session.palette(),
                 onInsert = { entry ->
@@ -1375,6 +1523,7 @@ private fun ExpandedEditor(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
         }
+        }
         VerticalDivider()
         CanvasArea(
             session = session,
@@ -1407,6 +1556,7 @@ private fun ExpandedEditor(
             onDiagnosticSelect = onDiagnosticSelect,
             commandState = commandState,
             modifier = Modifier.width(inspectorWidth).fillMaxHeight(),
+            editingEnabled = !running,
         )
     }
 }
@@ -1423,8 +1573,21 @@ private fun RightPane(
     onDiagnosticSelect: (Diagnostic) -> Unit,
     commandState: EditorCommandState,
     modifier: Modifier = Modifier,
+    editingEnabled: Boolean = true,
 ) {
     when (column) {
+        RightColumn.Theme -> {
+            ThemePane(session = session, modifier = modifier.testTag("theme-pane-column"), enabled = editingEnabled)
+        }
+
+        RightColumn.Resources -> {
+            ResourcePane(
+                session = session,
+                modifier = modifier.testTag("resource-pane-column"),
+                enabled = editingEnabled,
+            )
+        }
+
         RightColumn.Code -> {
             CodePane(
                 session = session,
@@ -1528,6 +1691,7 @@ private fun MediumEditor(
             onDiagnosticSelect = onDiagnosticSelect,
             commandState = commandState,
             modifier = Modifier.width(inspectorWidth).fillMaxHeight(),
+            editingEnabled = !running,
         )
     }
 }
@@ -1658,7 +1822,7 @@ private fun StructureSection(actions: List<StructuralMenuAction>) {
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 48.dp)
+                        .heightIn(min = 40.dp)
                         .clickable(enabled = action.enabled, onClick = action.run)
                         .testTag(action.sectionTag),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1681,7 +1845,7 @@ private fun StructureSection(actions: List<StructuralMenuAction>) {
                 ) {
                     Text(
                         text = action.label,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                         color =
                             if (action.enabled) {
                                 MaterialTheme.colorScheme.onSurface
@@ -1697,7 +1861,7 @@ private fun StructureSection(actions: List<StructuralMenuAction>) {
                             modifier = Modifier.testTag(action.reasonTag),
                         )
                     }
-                    if (action.shortcut.isNotEmpty()) {
+                    if (action.enabled && action.shortcut.isNotEmpty()) {
                         Text(
                             text = action.shortcut,
                             style = MaterialTheme.typography.labelSmall,

@@ -412,6 +412,7 @@ class TreePaneTest {
                 MaterialTheme { TreePane(session = session, diagnostics = emptyList()) }
             }
 
+            onNodeWithTag("tree-overflow:${nodeB.value}").performClick()
             onNodeWithTag("tree-rename:${nodeB.value}").performClick()
             waitForIdle()
             onNodeWithTag("tree-rename-field").performTextReplacement("Bee")
@@ -421,6 +422,7 @@ class TreePaneTest {
             assertTrue(session.undo(), "one undo for the rename commit")
             assertEquals("Old", session.document.nodes[nodeB]?.name)
 
+            onNodeWithTag("tree-overflow:${nodeB.value}").performClick()
             onNodeWithTag("tree-rename:${nodeB.value}").performClick()
             waitForIdle()
             onNodeWithTag("tree-rename-field").performTextReplacement("")
@@ -428,6 +430,7 @@ class TreePaneTest {
             waitForIdle()
             assertEquals(null, session.document.nodes[nodeB]?.name, "empty rename clears the label")
 
+            onNodeWithTag("tree-overflow:${nodeB.value}").performClick()
             onNodeWithTag("tree-rename:${nodeB.value}").performClick()
             waitForIdle()
             onNodeWithTag("tree-rename-field").performImeAction()
@@ -504,6 +507,7 @@ class TreePaneTest {
                     }
                 }
             }
+            onNodeWithTag("tree-overflow:${nodeA.value}").performClick()
             onNodeWithTag("tree-lock:${nodeA.value}").performClick()
             waitForIdle()
             assertEquals(setOf(nodeA), session.lockedNodes.value)
@@ -548,11 +552,13 @@ class TreePaneTest {
             assertTrue(removed is dev.rotalex.lutter.editing.command.CommandResult.Rejected)
             assertEquals(listOf(nodeA, nodeB, nodeC), childrenOf(session, ROOT))
 
+            onNodeWithTag("tree-overflow:${nodeA.value}").performClick()
             onNodeWithTag("tree-delete:${nodeA.value}").performClick()
             waitForIdle()
             onNodeWithTag("tree-refusal").assertIsDisplayed()
             assertEquals(listOf(nodeA, nodeB, nodeC), childrenOf(session, ROOT))
 
+            onNodeWithTag("tree-overflow:${nodeA.value}").performClick()
             onNodeWithTag("tree-lock:${nodeA.value}").performClick()
             waitForIdle()
             assertEquals(emptySet(), session.lockedNodes.value)

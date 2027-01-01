@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -59,7 +60,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.ui.OverflowMenuButton
 import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editing.policy.DropTarget
 import dev.rotalex.lutter.editor.EditorSelection
@@ -392,9 +395,11 @@ internal fun TreePane(
                 query = next
                 activePageId?.let { page -> queryByPage = queryByPage + (page to next) }
             },
-            label = { Text("Search layers") },
+            placeholder = { Text("Search layers") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tree-search"),
+            modifier =
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+                    .testTag("tree-search"),
         )
         refusal?.let { message ->
             Text(
@@ -507,7 +512,7 @@ internal fun TreePane(
                                         collapsedByPage = collapsedByPage + (page to collapsed)
                                     }
                                 },
-                                modifier = Modifier.size(48.dp).testTag("tree-expand:${row.id.value}"),
+                                modifier = Modifier.size(36.dp).testTag("tree-expand:${row.id.value}"),
                             ) {
                                 Icon(
                                     imageVector =
@@ -523,7 +528,7 @@ internal fun TreePane(
                                 )
                             }
                         } else {
-                            Spacer(Modifier.width(48.dp))
+                            Spacer(Modifier.width(36.dp))
                         }
                         if (editingId == row.id) {
                             OutlinedTextField(
@@ -562,6 +567,7 @@ internal fun TreePane(
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     text = treeLabel(node),
+                                    overflow = TextOverflow.Ellipsis,
                                     style = MaterialTheme.typography.bodyMedium,
                                     maxLines = 1,
                                     color =
@@ -589,21 +595,8 @@ internal fun TreePane(
                             )
                         }
                         IconButton(
-                            onClick = {
-                                session.setLocked(row.id, !isLocked)
-                                if (!isLocked) refusal = null
-                            },
-                            modifier = Modifier.size(48.dp).testTag("tree-lock:${row.id.value}"),
-                        ) {
-                            Icon(
-                                imageVector = if (isLocked) Icons.Filled.Lock else Icons.Filled.LockOpen,
-                                contentDescription =
-                                    if (isLocked) "Unlock ${treeLabel(node)}" else "Lock ${treeLabel(node)}",
-                            )
-                        }
-                        IconButton(
                             onClick = { session.setHidden(row.id, !isHidden) },
-                            modifier = Modifier.size(48.dp).testTag("tree-hide:${row.id.value}"),
+                            modifier = Modifier.size(40.dp).testTag("tree-hide:${row.id.value}"),
                         ) {
                             Icon(
                                 imageVector =
@@ -612,38 +605,51 @@ internal fun TreePane(
                                     if (isHidden) "Show ${treeLabel(node)}" else "Hide ${treeLabel(node)}",
                             )
                         }
-                        IconButton(
-                            onClick = {
-                                editingId = row.id
-                                editText = node.name ?: ""
-                            },
-                            modifier = Modifier.size(48.dp).testTag("tree-rename:${row.id.value}"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Edit,
-                                contentDescription = "Rename ${treeLabel(node)}",
+                        OverflowMenuButton(
+                            tag = "tree-overflow:${row.id.value}",
+                            description = "More actions for ${treeLabel(node)}",
+                            touchTarget = 40.dp,
+                        ) { close ->
+                            DropdownMenuItem(
+                                text = { Text(if (isLocked) "Unlock" else "Lock") },
+                                leadingIcon = {
+                                    Icon(
+                                        if (isLocked) Icons.Filled.Lock else Icons.Filled.LockOpen,
+                                        contentDescription = null,
+                                    )
+                                },
+                                onClick = {
+                                    close()
+                                    session.setLocked(row.id, !isLocked)
+                                    if (!isLocked) refusal = null
+                                },
+                                modifier = Modifier.testTag("tree-lock:${row.id.value}"),
                             )
-                        }
-                        IconButton(
-                            onClick = {
-                                when (val result = session.remove(setOf(row.id))) {
-                                    is CommandResult.Ok -> {
-                                        refusal = null
+                            DropdownMenuItem(
+                                text = { Text("Rename") },
+                                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                                onClick = {
+                                    close()
+                                    editingId = row.id
+                                    editText = node.name ?: ""
+                                },
+                                modifier = Modifier.testTag("tree-rename:${row.id.value}"),
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Delete") },
+                                leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                                onClick = {
+                                    close()
+                                    when (val result = session.remove(setOf(row.id))) {
+                                        is CommandResult.Ok -> refusal = null
+                                        is CommandResult.Rejected ->
+                                            refuse(
+                                                result.reasons.firstOrNull()?.message
+                                                    ?: "This node cannot be deleted.",
+                                            )
                                     }
-
-                                    is CommandResult.Rejected -> {
-                                        refuse(
-                                            result.reasons.firstOrNull()?.message
-                                                ?: "This node cannot be deleted.",
-                                        )
-                                    }
-                                }
-                            },
-                            modifier = Modifier.size(48.dp).testTag("tree-delete:${row.id.value}"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Delete,
-                                contentDescription = "Delete ${treeLabel(node)}",
+                                },
+                                modifier = Modifier.testTag("tree-delete:${row.id.value}"),
                             )
                         }
                     }

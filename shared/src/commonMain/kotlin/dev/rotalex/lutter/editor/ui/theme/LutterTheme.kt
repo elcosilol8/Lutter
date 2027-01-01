@@ -111,6 +111,13 @@ private val LightColors =
         inverseSurface = Color(0xFF303038),
         inverseOnSurface = Color(0xFFF3EFF7),
         inversePrimary = Color(0xFFBAC3FF),
+        surfaceDim = Color(0xFFDAD9E2),
+        surfaceBright = Color(0xFFFBF8FF),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFF4F2FA),
+        surfaceContainer = Color(0xFFEEECF4),
+        surfaceContainerHigh = Color(0xFFE8E6F0),
+        surfaceContainerHighest = Color(0xFFE2E0EA),
     )
 
 private val DarkColors =
@@ -143,6 +150,13 @@ private val DarkColors =
         inverseSurface = Color(0xFFE4E1E9),
         inverseOnSurface = Color(0xFF303038),
         inversePrimary = Color(0xFF3F51B5),
+        surfaceDim = Color(0xFF131318),
+        surfaceBright = Color(0xFF393840),
+        surfaceContainerLowest = Color(0xFF0E0E13),
+        surfaceContainerLow = Color(0xFF1B1B21),
+        surfaceContainer = Color(0xFF1F1F26),
+        surfaceContainerHigh = Color(0xFF2A2930),
+        surfaceContainerHighest = Color(0xFF35343B),
     )
 
 /**

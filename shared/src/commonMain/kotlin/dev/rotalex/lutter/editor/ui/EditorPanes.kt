@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,7 +27,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -206,7 +209,7 @@ internal fun CanvasPane(
 ) {
     val theme = MaterialTheme.colorScheme
     val activePageId: dev.rotalex.lutter.model.ids.PageId? by session.activePage.collectAsState()
-    Column(modifier.background(theme.surfaceVariant).padding(12.dp)) {
+    Column(modifier.background(theme.surfaceContainerHighest).padding(16.dp)) {
         when (state) {
             PreviewState.Empty -> {
                 PaneMessage("Nothing resolved yet.", isError = false)
@@ -238,25 +241,10 @@ internal fun CanvasPane(
                 } else {
                     val effectiveLocale: String =
                         if (previewConfig.locale.isBlank()) locale else previewConfig.locale
-                    val legacyPinned: PreviewConfiguration? =
-                        pinnedWindowClass?.let { pinned ->
-                            PreviewConfiguration.DEFAULT.copy(
-                                device = PreviewConfiguration.forWindowClass(pinned),
-                                customWidthDp =
-                                    when (pinned) {
-                                        EditorWindowClass.Compact -> 390
-                                        EditorWindowClass.Medium -> EditorWindowClass.MEDIUM_WIDTH_DP
-                                        EditorWindowClass.Expanded -> EditorWindowClass.EXPANDED_WIDTH_DP
-                                    },
-                                customHeightDp =
-                                    when (pinned) {
-                                        EditorWindowClass.Compact -> 844
-                                        EditorWindowClass.Medium -> 800
-                                        EditorWindowClass.Expanded -> 800
-                                    },
-                            )
-                        }
-                    val effectiveConfig: PreviewConfiguration = legacyPinned ?: previewConfig
+                    // The pin is chrome-only now: PreviewBar owns the preview
+                    // configuration, and pinning writes into it once (shell),
+                    // so later PreviewBar edits always win.
+                    val effectiveConfig: PreviewConfiguration = previewConfig
                     val navigator =
                         remember(document, activePage.id, running) {
                             BackStackNavigator(activePage.id)
@@ -280,7 +268,6 @@ internal fun CanvasPane(
                             navigator,
                             bounds,
                             effectiveConfig,
-                            pinnedWindowClass,
                             platform,
                             effectiveLocale,
                         ) {
@@ -299,19 +286,27 @@ internal fun CanvasPane(
                         contentAlignment = Alignment.Center,
                     ) {
                         val frame = effectiveConfig.frameDp()
+                        // Layout at the frame's real dp; only the drawing is
+                        // scaled to fit. A 1280dp desktop frame lays out at
+                        // 1280dp inside a 900dp canvas, scaled by fit.
+                        val fit: Float =
+                            if (frame == null) {
+                                1f
+                            } else {
+                                minOf(
+                                    maxWidth.value / frame.first.toFloat(),
+                                    maxHeight.value / frame.second.toFloat(),
+                                ).coerceAtMost(1f)
+                            }
                         val frameModifier: Modifier =
                             if (frame == null) {
                                 Modifier.fillMaxSize()
                             } else {
-                                val fit: Float =
-                                    minOf(
-                                        maxWidth.value / frame.first.toFloat(),
-                                        maxHeight.value / frame.second.toFloat(),
+                                Modifier
+                                    .size(
+                                        width = (frame.first * fit).dp,
+                                        height = (frame.second * fit).dp,
                                     )
-                                Modifier.size(
-                                    width = (frame.first * fit).dp,
-                                    height = (frame.second * fit).dp,
-                                )
                             }
                         CompositionLocalProvider(
                             LocalDensity provides
@@ -320,8 +315,20 @@ internal fun CanvasPane(
                                     fontScale = LocalDensity.current.fontScale * effectiveConfig.fontScale,
                                 ),
                         ) {
+                            Box(modifier = frameModifier) {
                             Surface(
-                                modifier = frameModifier.testTag("preview-frame"),
+                                modifier =
+                                    if (frame == null) {
+                                        frameModifier.testTag("preview-frame")
+                                    } else {
+                                        Modifier
+                                            .requiredSize(frame.first.dp, frame.second.dp)
+                                            .graphicsLayer {
+                                                scaleX = fit
+                                                scaleY = fit
+                                                transformOrigin = TransformOrigin(0f, 0f)
+                                            }.testTag("preview-frame")
+                                    },
                                 color = theme.surface,
                                 shape = MaterialTheme.shapes.medium,
                                 shadowElevation = 1.dp,
@@ -338,6 +345,7 @@ internal fun CanvasPane(
                                     running = running,
                                     onExitRun = onExitRun,
                                 )
+                            }
                             }
                         }
                     }
@@ -1858,6 +1866,7 @@ public fun PageBar(
     modifier: Modifier = Modifier,
     onLayersClick: (() -> Unit)? = null,
     compact: Boolean = false,
+    enabled: Boolean = true,
     trailing: @Composable () -> Unit = {},
 ) {
     val documentState by session.controller.state.collectAsState()
@@ -1880,15 +1889,21 @@ public fun PageBar(
             for (page in document.pages.values) {
                 val isActive: Boolean = activePageId == page.id
                 val isSelected: Boolean = isActive
-                Surface(
+                FilterChip(
+                    selected = isSelected,
                     onClick = { session.select(EditorSelection.Page(page.id)) },
-                    shape = RoundedCornerShape(8.dp),
-                    color =
-                        if (isSelected) {
-                            MaterialTheme.colorScheme.secondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        },
+                    enabled = enabled,
+                    label = {
+                        Text(
+                            text =
+                                if (page.id == document.app.startPage) {
+                                    "${page.name} · start · ${page.route}"
+                                } else {
+                                    "${page.name} · ${page.route}"
+                                },
+                            maxLines = 1,
+                        )
+                    },
                     modifier =
                         Modifier.heightIn(min = target).testTag("page:${page.id.value}").semantics {
                             selected = isSelected
@@ -1899,55 +1914,24 @@ public fun PageBar(
                                     "${page.name}, ${page.route}"
                                 }
                         },
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    ) {
-                        Text(
-                            text = page.name,
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                        )
-                        if (page.id == document.app.startPage) {
-                            Text(
-                                text = "start",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(start = 6.dp).testTag("page-start:${page.id.value}"),
-                            )
-                        }
-                        Text(
-                            text = page.route,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 6.dp),
-                        )
-                    }
-                }
+                )
             }
         }
         if (onLayersClick != null) {
             IconButton(
                 onClick = onLayersClick,
+                enabled = enabled,
                 modifier = Modifier.size(if (compact) 48.dp else 40.dp).testTag("page-layers"),
             ) {
                 Icon(Icons.Filled.Layers, contentDescription = "Layers")
             }
         }
-        Surface(
+        AssistChip(
             onClick = { addPageFromBar(session) },
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
+            enabled = enabled,
+            label = { Text("+ Page", maxLines = 1) },
             modifier = Modifier.heightIn(min = target).testTag("page-add"),
-        ) {
-            Text(
-                text = "+ Page",
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-            )
-        }
+        )
         trailing()
     }
 }

@@ -4,6 +4,7 @@ import dev.rotalex.lutter.editing.DocumentController
 import dev.rotalex.lutter.editing.command.Command
 import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editing.command.EditCodes
+import dev.rotalex.lutter.editing.diff.DocumentDiff
 import dev.rotalex.lutter.editing.patch.Patch
 import dev.rotalex.lutter.editing.patch.PatchOp
 import dev.rotalex.lutter.editing.policy.DropTarget
@@ -19,6 +20,8 @@ import dev.rotalex.lutter.model.doc.ModifierEntry
 import dev.rotalex.lutter.model.doc.Node
 import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.StateDecl
+import dev.rotalex.lutter.model.doc.ResourceDecl
+import dev.rotalex.lutter.model.doc.ThemeDecl
 import dev.rotalex.lutter.model.doc.UiDocument
 import dev.rotalex.lutter.model.expr.PropertyValue
 import dev.rotalex.lutter.model.ids.ComponentDeclId
@@ -32,6 +35,7 @@ import dev.rotalex.lutter.model.ids.PropertyKey
 import dev.rotalex.lutter.model.ids.ResourceId
 import dev.rotalex.lutter.model.ids.SequentialIdGenerator
 import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.ids.ThemeId
 import dev.rotalex.lutter.model.ids.StateId
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.index.NodeOwner
@@ -451,6 +455,51 @@ public class EditorSession(
 
     /** The declaration named [id] removed; refused while its instances stand. */
     public fun removeComponent(id: ComponentDeclId): CommandResult = dispatch(Command.RemoveComponent(id))
+
+    /**
+     * One document-level edit as a single undo step, through the diff.
+     *
+     * Theme and resource records have no dedicated command yet; the diff
+     * emits exactly the `PutRecord`/`SetTheme` ops for what changed, so the
+     * edit enters the same history as every other command. A no-op writes
+     * nothing and spends no undo step.
+     */
+    public fun applyDocumentEdit(next: UiDocument, label: String): Boolean {
+        if (next == document) return false
+        val patch = DocumentDiff.compute(document, next)
+        if (patch.ops.isEmpty()) return false
+        return dispatch(Command.ApplyPatch(patch), label) is CommandResult.Ok
+    }
+
+    /** [theme] created or replaced, as one undo step. */
+    public fun putTheme(theme: ThemeDecl): Boolean =
+        applyDocumentEdit(document.copy(themes = document.themes + (theme.id to theme)), "Edit theme")
+
+    /** Theme [id] removed; refused while it is the selected theme. */
+    public fun removeTheme(id: ThemeId): Boolean {
+        if (document.theme == id) return false
+        return applyDocumentEdit(document.copy(themes = document.themes - id), "Remove theme")
+    }
+
+    /** The document theme selection set to [id] (null is the explicit none). */
+    public fun selectTheme(id: ThemeId?): Boolean =
+        applyDocumentEdit(document.copy(theme = id), "Select theme")
+
+    /** [resource] created or replaced, as one undo step. */
+    public fun putResource(resource: ResourceDecl): Boolean {
+        if (ThemeResourceEditing.resourceError(resource) != null) return false
+        return applyDocumentEdit(
+            document.copy(resources = document.resources + (resource.id to resource)),
+            "Edit resource",
+        )
+    }
+
+    /** Resource [id] removed; refused while nodes reference it. */
+    public fun removeResource(id: ResourceId): Boolean {
+        val decl = document.resources[id] ?: return false
+        if (ThemeResourceEditing.resourceReferrers(document, decl).isNotEmpty()) return false
+        return applyDocumentEdit(document.copy(resources = document.resources - id), "Remove resource")
+    }
 
     /** Every instance row of the declaration named [id], in document order. */
     public fun instancesOf(id: ComponentDeclId): List<NodeId> {

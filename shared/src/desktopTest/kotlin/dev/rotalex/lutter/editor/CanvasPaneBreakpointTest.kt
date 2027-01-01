@@ -73,7 +73,7 @@ class CanvasPaneBreakpointTest {
                     Implementations.None,
                     schema,
                 )
-            var pinned by mutableStateOf<EditorWindowClass?>(null)
+            var config by mutableStateOf(PreviewConfiguration.DEFAULT)
 
             setContent {
                 MaterialTheme {
@@ -83,7 +83,7 @@ class CanvasPaneBreakpointTest {
                         state = state,
                         modifier = Modifier.width(300.dp),
                         onMeasured = {},
-                        pinnedWindowClass = pinned,
+                        previewConfig = config,
                     )
                 }
             }
@@ -91,7 +91,14 @@ class CanvasPaneBreakpointTest {
             onNodeWithText("Compact hello").assertExists()
             onNodeWithText("Wide hello").assertDoesNotExist()
 
-            pinned = EditorWindowClass.Expanded
+            // Pinning writes the expanded frame into the PreviewBar configuration
+            // once; the canvas reads only that configuration.
+            config =
+                PreviewConfiguration(
+                    device = PreviewDevice.Custom,
+                    customWidthDp = EditorWindowClass.EXPANDED_WIDTH_DP,
+                    customHeightDp = 800,
+                )
             waitForIdle()
 
             onNodeWithText("Wide hello").assertExists()
