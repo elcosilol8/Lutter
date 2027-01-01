@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package dev.rotalex.lutter.generated.compile.thirdparty
 
 import dev.rotalex.lutter.analysis.AnalysisResult

@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package dev.rotalex.lutter.testsupport.generator
 
 import dev.rotalex.lutter.model.action.ActionSequence
