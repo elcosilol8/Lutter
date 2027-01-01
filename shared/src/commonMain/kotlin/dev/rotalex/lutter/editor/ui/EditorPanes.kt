@@ -24,6 +24,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material3.DropdownMenu
@@ -1909,20 +1910,6 @@ public fun PageBar(
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1,
                         )
-                        if (page.id == document.app.startPage) {
-                            Text(
-                                text = "start",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(start = 6.dp).testTag("page-start:${page.id.value}"),
-                            )
-                        }
-                        Text(
-                            text = page.route,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 6.dp),
-                        )
                     }
                 }
             }
@@ -1935,18 +1922,11 @@ public fun PageBar(
                 Icon(Icons.Filled.Layers, contentDescription = "Layers")
             }
         }
-        Surface(
+        IconButton(
             onClick = { addPageFromBar(session) },
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.heightIn(min = target).testTag("page-add"),
+            modifier = Modifier.size(target).testTag("page-add"),
         ) {
-            Text(
-                text = "+ Page",
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-            )
+            Icon(Icons.Filled.Add, contentDescription = "Add page")
         }
         trailing()
     }

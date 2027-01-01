@@ -889,6 +889,7 @@ internal fun removesHostAfter(
 private fun DocumentTabBar(tabs: EditorTabs) {
     val all: List<EditorTab> by tabs.tabs.collectAsState()
     val active: EditorTab by tabs.active.collectAsState()
+    if (all.size < 2) return
     Row(
         modifier =
             Modifier.fillMaxWidth().testTag("editor-tabs").padding(horizontal = 8.dp, vertical = 4.dp),
