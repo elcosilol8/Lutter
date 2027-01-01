@@ -59,7 +59,15 @@ class ThemeResourceRunUiTest {
         }
     }
 
-    private fun runtime(schema: dev.rotalex.lutter.schema.SchemaView<*, *, *, *, *>): UiRuntime =
+    private fun runtime(
+        schema: dev.rotalex.lutter.schema.SchemaView<
+            dev.rotalex.lutter.schema.component.ComponentSpec,
+            dev.rotalex.lutter.schema.modifier.ModifierSpec,
+            dev.rotalex.lutter.schema.action.ActionSpec,
+            dev.rotalex.lutter.schema.function.FunctionSpec,
+            dev.rotalex.lutter.schema.types.TypeSpec,
+        >,
+    ): UiRuntime =
         UiRuntime(
             RendererRegistryBuilder()
                 .apply {
@@ -68,14 +76,7 @@ class ThemeResourceRunUiTest {
                 }.build(),
             ModifierApplierRegistryBuilder().build(),
             Implementations.None,
-            @Suppress("UNCHECKED_CAST")
-            schema as dev.rotalex.lutter.schema.SchemaView<
-                dev.rotalex.lutter.schema.component.ComponentSpec,
-                dev.rotalex.lutter.schema.modifier.ModifierSpec,
-                dev.rotalex.lutter.schema.action.ActionSpec,
-                dev.rotalex.lutter.schema.function.FunctionSpec,
-                dev.rotalex.lutter.schema.types.TypeSpec,
-            >,
+            schema,
         )
 
     @Test
