@@ -132,7 +132,7 @@ class StateEditorTest {
                         StateId("s_b"),
                         "b",
                         TypeRef.Int32,
-                        derived = assertIs<DerivedEdit.Expression>(derivedEdit("a * 2")).expr,
+                        derived = assertIs<DerivedEdit.Expression>(derivedEdit("state.s_a * 2")).expr,
                     ),
                     StateDecl(
                         StateId("s_c"),
@@ -165,7 +165,7 @@ class StateEditorTest {
         assertNull(held.external)
 
         val calculated =
-            stateDeclDraft(StateId("s_b"), "b", TypeRef.Int32, StateSource.Calculated, "3", "a * 2", "")
+            stateDeclDraft(StateId("s_b"), "b", TypeRef.Int32, StateSource.Calculated, "3", "state.s_a * 2", "")
                 .getOrThrow()
         assertNull(calculated.initial)
         assertTrue(calculated.derived != null)

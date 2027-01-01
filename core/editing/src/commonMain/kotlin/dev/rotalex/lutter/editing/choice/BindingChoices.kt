@@ -13,6 +13,7 @@ import dev.rotalex.lutter.model.ids.ParamName
 import dev.rotalex.lutter.model.index.DocumentIndex
 import dev.rotalex.lutter.model.index.NodeOwner
 import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.schema.presentation.friendlyIdLabel
 import dev.rotalex.lutter.schema.presentation.friendlyLabel
 import dev.rotalex.lutter.schema.presentation.friendlyName
 
@@ -209,7 +210,7 @@ public fun bindingChoices(
                     function.returns?.let { isAssignable(type, it) } == true
             }.map { function: HostFunctionDecl ->
                 BindingChoice(
-                    label = friendlyLabel(function.name),
+                    label = friendlyIdLabel(function.name),
                     source = BindingSource.FromApp,
                     scope = null,
                     typeLabel = function.returns?.friendlyName ?: "",
