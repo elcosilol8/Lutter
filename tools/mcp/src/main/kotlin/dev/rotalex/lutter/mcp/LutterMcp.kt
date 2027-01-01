@@ -95,7 +95,8 @@ public object LutterMcp {
             name = "open",
             description = "Opens a document file (JSON, migrations applied) as the server's current document.",
             inputSchema = ToolSchema(
-                properties = (McpSchemas.pathSchema("Path to the document JSON to open.")["properties"] as? JsonObject),
+                properties =
+                    (McpSchemas.pathSchema("Path to the document JSON to open.")["properties"] as? JsonObject),
                 required = listOf("path"),
             ),
             toolAnnotations = ToolAnnotations(readOnlyHint = true),
