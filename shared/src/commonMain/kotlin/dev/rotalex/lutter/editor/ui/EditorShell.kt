@@ -1,6 +1,5 @@
 package dev.rotalex.lutter.editor.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -62,6 +61,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -401,6 +401,7 @@ public fun EditorShell(
             }
             Scaffold(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     when (current) {
@@ -977,6 +978,7 @@ internal fun removesHostAfter(
 private fun DocumentTabBar(tabs: EditorTabs) {
     val all: List<EditorTab> by tabs.tabs.collectAsState()
     val active: EditorTab by tabs.active.collectAsState()
+    if (all.size < 2) return
     Row(
         modifier =
             Modifier.fillMaxWidth().testTag("editor-tabs").padding(horizontal = 8.dp, vertical = 4.dp),
@@ -1029,7 +1031,10 @@ private fun PrimaryRail(
     current: NavKey,
     onSelect: (NavKey) -> Unit,
 ) {
-    NavigationRail(modifier = Modifier.fillMaxHeight()) {
+    NavigationRail(
+        modifier = Modifier.fillMaxHeight(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
         Spacer(Modifier.height(LutterSpacing.sm))
         PrimaryRoutes.forEach { route ->
             NavigationRailItem(
@@ -1049,7 +1054,7 @@ private fun PrimaryBar(
     current: NavKey,
     onSelect: (NavKey) -> Unit,
 ) {
-    NavigationBar {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         PrimaryRoutes.forEach { route ->
             NavigationBarItem(
                 selected = current == route,
@@ -1124,6 +1129,10 @@ private fun EditorTopBar(
     structural: List<StructuralMenuAction> = emptyList(),
 ) {
     TopAppBar(
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
         windowInsets = WindowInsets(0, 0, 0, 0),
         title = {
             Column {
@@ -1246,6 +1255,10 @@ private fun CodeTopBar(
     onSettings: () -> Unit,
 ) {
     TopAppBar(
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
         windowInsets = WindowInsets(0, 0, 0, 0),
         title = {
             Column {
@@ -1273,6 +1286,10 @@ private fun CodeTopBar(
 @Composable
 private fun SettingsTopBar(onBack: () -> Unit) {
     TopAppBar(
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
         windowInsets = WindowInsets(0, 0, 0, 0),
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("settings-back")) {
@@ -1399,15 +1416,6 @@ private fun MoreOptions(
                     modifier = Modifier.testTag("resources-menu-item"),
                 )
             }
-            DropdownMenuItem(
-                text = { Text("Settings") },
-                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                onClick = {
-                    open = false
-                    onSettings()
-                },
-                modifier = Modifier.testTag("settings-menu-item"),
-            )
             structural.forEach { action ->
                 DropdownMenuItem(
                     leadingIcon = { Icon(action.icon, contentDescription = null) },
@@ -1431,6 +1439,16 @@ private fun MoreOptions(
                     modifier = Modifier.testTag(action.tag),
                 )
             }
+            HorizontalDivider()
+            DropdownMenuItem(
+                text = { Text("Settings") },
+                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+                onClick = {
+                    open = false
+                    onSettings()
+                },
+                modifier = Modifier.testTag("settings-menu-item"),
+            )
         }
     }
 }
@@ -1835,56 +1853,63 @@ private fun StructureSection(actions: List<StructuralMenuAction>) {
             modifier = Modifier.padding(bottom = LutterSpacing.xs),
         )
         for (action in actions) {
-            Row(
+            Surface(
+                onClick = action.run,
+                enabled = action.enabled,
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 40.dp)
-                        .clickable(enabled = action.enabled, onClick = action.run)
+                        .heightIn(min = 48.dp)
                         .testTag(action.sectionTag),
-                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    action.icon,
-                    contentDescription = null,
-                    tint =
-                        if (action.enabled) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                        },
-                )
-                Column(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .padding(start = LutterSpacing.sm, top = 6.dp, bottom = 6.dp),
+                Row(
+                    modifier = Modifier.padding(horizontal = LutterSpacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = action.label,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color =
+                    Icon(
+                        action.icon,
+                        contentDescription = null,
+                        tint =
                             if (action.enabled) {
                                 MaterialTheme.colorScheme.onSurface
                             } else {
                                 MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                             },
                     )
-                    if (!action.enabled) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .padding(start = LutterSpacing.sm, top = 6.dp, bottom = 6.dp),
+                    ) {
                         Text(
-                            text = action.reason,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag(action.reasonTag),
+                            text = action.label,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color =
+                                if (action.enabled) {
+                                    MaterialTheme.colorScheme.onSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                },
                         )
-                    }
-                    if (action.enabled && action.shortcut.isNotEmpty()) {
-                        Text(
-                            text = action.shortcut,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = FontFamily.Monospace,
-                        )
+                        if (!action.enabled) {
+                            Text(
+                                text = action.reason,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag(action.reasonTag),
+                            )
+                        }
+                        if (action.shortcut.isNotEmpty()) {
+                            Text(
+                                text = action.shortcut,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = FontFamily.Monospace,
+                            )
+                        }
                     }
                 }
             }

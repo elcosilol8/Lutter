@@ -123,7 +123,7 @@ internal fun CommandPalette(
             Modifier
                 .fillMaxSize()
                 .testTag("command-palette")
-                .background(Color.Black.copy(alpha = 0.55f))
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f))
                 .clickable(onClick = onDismiss),
         contentAlignment = Alignment.TopCenter,
     ) {
@@ -191,43 +191,49 @@ private fun CommandRow(
             enabled -> MaterialTheme.colorScheme.onSurface
             else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         }
-    Column(
+    Surface(
+        onClick = onRun,
+        enabled = enabled,
+        shape = MaterialTheme.shapes.small,
+        color =
+            if (active) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
         modifier =
             Modifier
                 .fillMaxWidth()
-                .testTag("command-palette:${command.id}")
-                .background(
-                    color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                    shape = RoundedCornerShape(8.dp),
-                ).clickable(enabled = enabled, onClick = onRun)
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .testTag("command-palette:${command.id}"),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = command.title,
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
-                color = tint,
-            )
-            Text(
-                text = command.shortcuts.first().label,
-                style = MaterialTheme.typography.labelMedium,
-                fontFamily = FontFamily.Monospace,
-                color =
-                    if (active) {
-                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            )
-        }
-        reason?.let { sentence ->
-            Text(
-                text = sentence,
-                modifier = Modifier.testTag("command-palette-reason:${command.id}"),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = command.title,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = tint,
+                )
+                Text(
+                    text = command.shortcuts.first().label,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontFamily = FontFamily.Monospace,
+                    color =
+                        if (active) {
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                )
+            }
+            reason?.let { sentence ->
+                Text(
+                    text = sentence,
+                    modifier = Modifier.testTag("command-palette-reason:${command.id}"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

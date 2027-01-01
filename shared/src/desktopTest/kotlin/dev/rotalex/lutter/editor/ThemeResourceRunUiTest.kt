@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -92,18 +93,22 @@ class ThemeResourceRunUiTest {
                     }
                 }
             }
-            onNodeWithTag("theme-toggle").performClick()
-            waitForIdle()
-            onNodeWithTag("theme-pane").assertExists()
-            onNodeWithTag("theme-create").performScrollTo().performClick()
-            waitForIdle()
+            onNodeWithTag("theme-toggle").assertIsDisplayed().performClick()
+            waitUntil(timeoutMillis = 5_000L) {
+                onAllNodesWithTag("theme-create").fetchSemanticsNodes().isNotEmpty()
+            }
+            onNodeWithTag("theme-pane").assertIsDisplayed()
+            onNodeWithTag("theme-create").assertIsDisplayed().performClick()
+            waitUntil(timeoutMillis = 5_000L) { session.document.themes.size == 1 }
             assertEquals(1, session.document.themes.size)
 
-            onNodeWithTag("resources-toggle").performClick()
-            waitForIdle()
-            onNodeWithTag("resource-pane").assertExists()
+            onNodeWithTag("resources-toggle").assertIsDisplayed().performClick()
+            waitUntil(timeoutMillis = 5_000L) {
+                onAllNodesWithTag("resource-create").fetchSemanticsNodes().isNotEmpty()
+            }
+            onNodeWithTag("resource-pane").assertIsDisplayed()
             onNodeWithTag("resource-create").performScrollTo().performClick()
-            waitForIdle()
+            waitUntil(timeoutMillis = 5_000L) { session.document.resources.size == 1 }
             assertEquals(1, session.document.resources.size)
         }
 

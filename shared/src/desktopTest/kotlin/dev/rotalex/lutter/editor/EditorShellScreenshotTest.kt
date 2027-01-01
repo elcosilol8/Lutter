@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.renderComposeScene
 import dev.rotalex.lutter.analysis.Analyzer
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
+import dev.rotalex.lutter.editor.settings.ThemeChoice
 import dev.rotalex.lutter.editor.ui.EditorShell
 import dev.rotalex.lutter.editor.ui.theme.LutterTheme
 import dev.rotalex.lutter.model.type.TypeRef
@@ -80,18 +81,29 @@ class EditorShellScreenshotTest {
                 schema,
             )
 
-        val image: Image =
-            renderComposeScene(width = WIDTH, height = HEIGHT) {
-                LutterTheme {
-                    Surface {
-                        EditorShell(session, preview, runtime, save = null)
+        fun shot(
+            name: String,
+            width: Int,
+            height: Int,
+            theme: ThemeChoice,
+        ) {
+            val image: Image =
+                renderComposeScene(width = width, height = height) {
+                    LutterTheme(theme = theme) {
+                        Surface {
+                            EditorShell(session, preview, runtime, save = null)
+                        }
                     }
                 }
-            }
+            val bytes: ByteArray = image.encodeToData(EncodedImageFormat.PNG)!!.bytes
+            output.resolve(name).writeBytes(bytes)
+            assertTrue(image.width > 0 && image.height > 0, "the shell rendered empty")
+            assertTrue(bytes.isNotEmpty(), "the shell screenshot encoded to nothing")
+        }
 
-        val bytes: ByteArray = image.encodeToData(EncodedImageFormat.PNG)!!.bytes
-        output.resolve("editor-shell.png").writeBytes(bytes)
-        assertTrue(image.width > 0 && image.height > 0, "the shell rendered empty")
-        assertTrue(bytes.isNotEmpty(), "the shell screenshot encoded to nothing")
+        shot("editor-shell.png", WIDTH, HEIGHT, ThemeChoice.Light)
+        shot("editor-shell-dark.png", WIDTH, HEIGHT, ThemeChoice.Dark)
+        shot("editor-shell-compact.png", 412, 915, ThemeChoice.Light)
+        shot("editor-shell-compact-dark.png", 412, 915, ThemeChoice.Dark)
     }
 }

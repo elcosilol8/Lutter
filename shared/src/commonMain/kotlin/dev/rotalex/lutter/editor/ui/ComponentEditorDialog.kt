@@ -262,32 +262,42 @@ internal fun ComponentEditorContent(
             }
             for (decl in declarations) {
                 val instances: Int = session.instancesOf(decl.id).size
-                Row(
+                Surface(
+                    onClick = { selectedId = decl.id },
+                    shape = MaterialTheme.shapes.small,
+                    color =
+                        if (decl.id == selected?.id) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = rowMinHeight)
-                            .clickable { selectedId = decl.id }
-                            .padding(horizontal = 8.dp, vertical = 6.dp)
                             .testTag("component-row:${decl.id.value}"),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column {
-                        Text(
-                            text = decl.name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color =
-                                if (decl.id == selected?.id) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                        )
-                        Text(
-                            text = "doc.${decl.id.value} · $instances instance(s) · ${decl.params.size} param(s)",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column {
+                            Text(
+                                text = decl.name,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color =
+                                    if (decl.id == selected?.id) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                            )
+                            Text(
+                                text = "doc.${decl.id.value} · $instances instance(s) · ${decl.params.size} param(s)",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

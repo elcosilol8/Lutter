@@ -1,7 +1,6 @@
 package dev.rotalex.lutter.editor.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -587,33 +586,37 @@ private fun PaletteSectionHeader(
     collapsed: Boolean,
     onToggle: () -> Unit,
 ) {
-    Row(
+    Surface(
+        onClick = onToggle,
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onToggle)
-                .padding(horizontal = 8.dp, vertical = 8.dp)
                 .testTag("palette-section:${group.key}"),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            if (collapsed) Icons.Filled.ChevronRight else Icons.Filled.ExpandMore,
-            contentDescription = if (collapsed) "Expand ${group.title}" else "Collapse ${group.title}",
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(20.dp),
-        )
-        Text(
-            text = group.title,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f).padding(start = 4.dp),
-        )
-        Text(
-            text = group.entries.size.toString(),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                if (collapsed) Icons.Filled.ChevronRight else Icons.Filled.ExpandMore,
+                contentDescription = if (collapsed) "Expand ${group.title}" else "Collapse ${group.title}",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = group.title,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f).padding(start = 4.dp),
+            )
+            Text(
+                text = group.entries.size.toString(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -646,47 +649,65 @@ private fun PaletteRow(
     // that can honestly fit it.
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val stacked: Boolean = compact || maxWidth < MIN_SINGLE_LINE_WIDTH
-        Row(
+        Surface(
+            onClick = onInsert,
+            shape = MaterialTheme.shapes.small,
+            color = if (active) theme.primaryContainer else theme.surfaceContainerLow,
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = if (compact) 48.dp else 40.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(
-                        color = if (active) theme.primaryContainer else Color.Transparent,
-                        shape = RoundedCornerShape(8.dp),
-                    ).onGloballyPositioned { rowOrigin = it.positionInRoot() }
-                    .onFocusChanged { focus -> if (focus.isFocused) onFocused() }
-                    .clickable(onClick = onInsert)
-                    .pointerInput(entry.type, onDropAvailable) {
-                        if (onDropAvailable) {
-                            detectDragGesturesAfterLongPress(
-                                onDragStart = { down: Offset -> onDragStart(down, rowOrigin) },
-                                onDrag = { change, dragAmount: Offset ->
-                                    change.consume()
-                                    onDrag(dragAmount)
-                                },
-                                onDragEnd = onDragEnd,
-                                onDragCancel = onDragCancel,
-                            )
-                        }
-                    }.padding(horizontal = 8.dp, vertical = 8.dp)
                     .testTag("palette:${entry.type.value}"),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                paletteIcon(entry),
-                contentDescription = null,
-                tint = theme.onSurfaceVariant,
-                modifier = Modifier.size(24.dp),
-            )
-            if (stacked) {
-                Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+            Row(
+                modifier =
+                    Modifier
+                        .onGloballyPositioned { rowOrigin = it.positionInRoot() }
+                        .onFocusChanged { focus -> if (focus.isFocused) onFocused() }
+                        .pointerInput(entry.type, onDropAvailable) {
+                            if (onDropAvailable) {
+                                detectDragGesturesAfterLongPress(
+                                    onDragStart = { down: Offset -> onDragStart(down, rowOrigin) },
+                                    onDrag = { change, dragAmount: Offset ->
+                                        change.consume()
+                                        onDrag(dragAmount)
+                                    },
+                                    onDragEnd = onDragEnd,
+                                    onDragCancel = onDragCancel,
+                                )
+                            }
+                        }.padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    paletteIcon(entry),
+                    contentDescription = null,
+                    tint = theme.onSurfaceVariant,
+                    modifier = Modifier.size(24.dp),
+                )
+                if (stacked) {
+                    Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+                        Text(
+                            text = entry.displayName,
+                            style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = entry.type.value,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = theme.onSurfaceVariant,
+                        )
+                    }
+                } else {
                     Text(
                         text = entry.displayName,
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).padding(start = 8.dp),
                     )
                     Text(
                         text = entry.type.value,
@@ -696,43 +717,28 @@ private fun PaletteRow(
                         color = theme.onSurfaceVariant,
                     )
                 }
-            } else {
-                Text(
-                    text = entry.displayName,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f).padding(start = 8.dp),
-                )
-                Text(
-                    text = entry.type.value,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = theme.onSurfaceVariant,
-                )
-            }
-            OverflowMenuButton(
-                tag = "palette-overflow:${entry.type.value}",
-                description = "More actions for ${entry.displayName}",
-                touchTarget = if (compact) 48.dp else 40.dp,
-            ) { close ->
-                DropdownMenuItem(
-                    text = { Text(if (favorite) "Remove from favorites" else "Add to favorites") },
-                    leadingIcon = { Icon(Icons.Filled.Favorite, contentDescription = null) },
-                    onClick = {
-                        close()
-                        onToggleFavorite()
-                    },
-                )
-                DropdownMenuItem(
-                    text = { Text("Preview") },
-                    leadingIcon = { Icon(Icons.Filled.Visibility, contentDescription = null) },
-                    onClick = {
-                        close()
-                        onPreview()
-                    },
-                )
+                OverflowMenuButton(
+                    tag = "palette-overflow:${entry.type.value}",
+                    description = "More actions for ${entry.displayName}",
+                    touchTarget = if (compact) 48.dp else 40.dp,
+                ) { close ->
+                    DropdownMenuItem(
+                        text = { Text(if (favorite) "Remove from favorites" else "Add to favorites") },
+                        leadingIcon = { Icon(Icons.Filled.Favorite, contentDescription = null) },
+                        onClick = {
+                            close()
+                            onToggleFavorite()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Preview") },
+                        leadingIcon = { Icon(Icons.Filled.Visibility, contentDescription = null) },
+                        onClick = {
+                            close()
+                            onPreview()
+                        },
+                    )
+                }
             }
         }
     }
