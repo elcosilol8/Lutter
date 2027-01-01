@@ -46,7 +46,7 @@ android {
 
     sourceSets.getByName("main") {
 
-        assets.srcDir("../desktop/src/commonMain/resources")
+        assets.srcDir("../desktopApp/src/commonMain/resources")
     }
 }
 
