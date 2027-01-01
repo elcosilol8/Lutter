@@ -158,10 +158,8 @@ public fun main(args: Array<String>): Unit {
         val recordLocation: String = if (primary) {
             File(directory, SESSION_FILE).path
         } else {
-            File(
-                directory,
-                "session-" + tabLocation.hashCode().toUInt().toString(16) + ".json",
-            ).path
+            val hash: String = tabLocation.hashCode().toUInt().toString(16)
+            File(directory, "session-$hash.json").path
         }
         val opened: Opened = EditorWorkspace.open(
             documentLocation = tabLocation,
