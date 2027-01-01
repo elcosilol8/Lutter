@@ -121,7 +121,7 @@ import kotlin.test.assertTrue
  * ### The second property, and why its second document is a session
  *
  * `apply(diff(a, b), a) == b` needs two documents, and the interesting `b` is not a second
- * generated one: `DocumentDiff.diff` refuses any pair that disagrees on `UiDocument.app` or
+ * generated one: `DocumentDiff.compute` refuses any pair that disagrees on `UiDocument.app` or
  * on `meta`'s identity, and two generated documents disagree on both. So `b` is `a` after a
  * scripted editing session, which is also the only `b` that makes the diff do work.
  *
@@ -262,7 +262,7 @@ class PatchInversePropertyTest {
      *
      * One pair per document rather than several, because a session is what produces the rich
      * side of the diff: removals, additions, structural rewrites, field edits and records all
-     * in one patch, in the order `DocumentDiff.diff` documents. A single `RenameNode` would
+     * in one patch, in the order `DocumentDiff.compute` documents. A single `RenameNode` would
      * exercise one group and read as coverage.
      */
     @Test
@@ -291,7 +291,7 @@ class PatchInversePropertyTest {
                 continue
             }
 
-            val replayed = PatchApplier.apply(DocumentDiff.diff(first, current), first)
+            val replayed = PatchApplier.apply(DocumentDiff.compute(first, current), first)
             if (replayed != current) {
                 failed += 1
                 if (failure == null) failure = DiffFailure(seed, current, replayed)
@@ -303,7 +303,7 @@ class PatchInversePropertyTest {
             assertSameDocument(
                 witness.expected,
                 witness.actual,
-                "seed ${witness.seed}: apply(DocumentDiff.diff(a, b), a) is not b.\n" +
+                "seed ${witness.seed}: apply(DocumentDiff.compute(a, b), a) is not b.\n" +
                     "$failed of ${documents - identical} sessions failed; $identical of " +
                     "$documents sessions changed nothing and were skipped as vacuous.\n" +
                     "A pair differing only in `meta`'s identity or in `app` would have been " +

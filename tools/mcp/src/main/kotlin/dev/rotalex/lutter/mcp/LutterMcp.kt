@@ -95,8 +95,7 @@ public object LutterMcp {
             name = "open",
             description = "Opens a document file (JSON, migrations applied) as the server's current document.",
             inputSchema = ToolSchema(
-                properties =
-                    (McpSchemas.pathSchema("Path to the document JSON to open.")["properties"] as? JsonObject),
+                properties = (McpSchemas.pathSchema("Path to the document JSON to open.")["properties"] as? JsonObject),
                 required = listOf("path"),
             ),
             toolAnnotations = ToolAnnotations(readOnlyHint = true),
@@ -268,7 +267,7 @@ public object LutterMcp {
                 val from = state.load(request.requireString("from"))
                 val to = state.load(request.requireString("to"))
                 val patch: Patch = try {
-                    DocumentDiff.diff(from, to)
+                    DocumentDiff.compute(from, to)
                 } catch (failure: IllegalArgumentException) {
                     return@runTool errorResult("not diffable: ${failure.message}", null)
                 }

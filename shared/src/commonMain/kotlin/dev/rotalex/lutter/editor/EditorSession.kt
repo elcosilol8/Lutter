@@ -4,7 +4,7 @@ import dev.rotalex.lutter.editing.DocumentController
 import dev.rotalex.lutter.editing.command.Command
 import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editing.command.EditCodes
-import dev.rotalex.lutter.editing.diff.DocumentDiff
+import dev.rotalex.lutter.editing.diff.DocumentDiff.compute
 import dev.rotalex.lutter.editing.patch.Patch
 import dev.rotalex.lutter.editing.patch.PatchOp
 import dev.rotalex.lutter.editing.policy.DropTarget
@@ -469,7 +469,7 @@ public class EditorSession(
         label: String,
     ): Boolean {
         if (next == document) return false
-        val patch = DocumentDiff.diff(document, next)
+        val patch = compute(document, next)
         if (patch.ops.isEmpty()) return false
         return dispatch(Command.ApplyPatch(patch), label) is CommandResult.Ok
     }
