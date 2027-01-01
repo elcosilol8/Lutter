@@ -7550,7 +7550,7 @@ public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$EditorPanes
 	public final fun getLambda$-1395759022$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1644606335$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1732248808$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$941212821$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$428466234$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$EditorShellKt {
@@ -7613,12 +7613,12 @@ public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$ModifierCat
 public final class dev/rotalex/lutter/editor/ui/ComposableSingletons$PalettePaneKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/editor/ui/ComposableSingletons$PalettePaneKt;
 	public fun <init> ()V
-	public final fun getLambda$-119402794$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-1357140615$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-174502349$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-39154817$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-991215955$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$139057738$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1876780171$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$627690402$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1940537569$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$835998136$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$841489227$dev_rotalex_lutter_shared ()Lkotlin/jvm/functions/Function2;
 }
