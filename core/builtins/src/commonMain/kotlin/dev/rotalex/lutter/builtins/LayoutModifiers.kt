@@ -401,6 +401,197 @@ public object AlignModifier {
     private fun absolute(entry: String): KotlinSymbol = KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.$entry")
 }
 
+/** `layout.aspectRatio`: keeps width and height in a fixed proportion, like a photo frame. */
+public object AspectRatioModifier {
+    /** Width divided by height. One is square, 1.78 is widescreen. */
+    public val ratio: PropertySpec<Float> =
+        prop(
+            "ratio",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.1,
+                    max = 10.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.aspectRatio"),
+            metadata = ModifierMetadata("Aspect ratio", "Keeps width and height in proportion"),
+            params = listOf(ratio),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "aspectRatio")),
+        )
+}
+
+/** `layout.widthIn`: the width may grow and shrink, but only between two bounds. */
+public object WidthInModifier {
+    /** The narrowest the node may become. */
+    public val min: PropertySpec<Float?> =
+        prop(
+            "min",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    /** The widest the node may become. */
+    public val max: PropertySpec<Float?> =
+        prop(
+            "max",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.widthIn"),
+            metadata = ModifierMetadata("Width between", "Bounds how narrow or wide the node may be"),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "widthIn"),
+                    listOf(
+                        EmitCase(setOf(min.key, max.key), "widthIn(min = {min}, max = {max})"),
+                        EmitCase(setOf(min.key), "widthIn(min = {min})"),
+                        EmitCase(setOf(max.key), "widthIn(max = {max})"),
+                    ),
+                ),
+        )
+}
+
+/** `layout.heightIn`: the height may grow and shrink, but only between two bounds. */
+public object HeightInModifier {
+    /** The shortest the node may become. */
+    public val min: PropertySpec<Float?> =
+        prop(
+            "min",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    /** The tallest the node may become. */
+    public val max: PropertySpec<Float?> =
+        prop(
+            "max",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.heightIn"),
+            metadata = ModifierMetadata("Height between", "Bounds how short or tall the node may be"),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "heightIn"),
+                    listOf(
+                        EmitCase(setOf(min.key, max.key), "heightIn(min = {min}, max = {max})"),
+                        EmitCase(setOf(min.key), "heightIn(min = {min})"),
+                        EmitCase(setOf(max.key), "heightIn(max = {max})"),
+                    ),
+                ),
+        )
+}
+
+/** `layout.wrapContentSize`: the node hugs its content instead of stretching. */
+public object WrapContentSizeModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentSize"),
+            metadata = ModifierMetadata("Wrap content", "Hugs the content on both axes"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentSize")),
+        )
+}
+
+/** `layout.wrapContentWidth`: the width hugs its content. */
+public object WrapContentWidthModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentWidth"),
+            metadata = ModifierMetadata("Wrap width", "The width hugs the content"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentWidth")),
+        )
+}
+
+/** `layout.wrapContentHeight`: the height hugs its content. */
+public object WrapContentHeightModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentHeight"),
+            metadata = ModifierMetadata("Wrap height", "The height hugs the content"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentHeight")),
+        )
+}
+
+/** `layout.zIndex`: which sibling draws on top when they overlap. Higher wins. */
+public object ZIndexModifier {
+    /** The stacking order against siblings. */
+    public val zIndex: PropertySpec<Float> =
+        prop(
+            "zIndex",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = -100.0,
+                    max = 100.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = false,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.zIndex"),
+            metadata = ModifierMetadata("Stacking order", "Which sibling draws on top"),
+            params = listOf(zIndex),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui", "zIndex")),
+        )
+}
+
 /**
  * The layout family, in the order the schema registers it.
  *
@@ -420,5 +611,12 @@ public object LayoutModifiers {
             OffsetModifier.spec,
             WeightModifier.spec,
             AlignModifier.spec,
+            AspectRatioModifier.spec,
+            WidthInModifier.spec,
+            HeightInModifier.spec,
+            WrapContentSizeModifier.spec,
+            WrapContentWidthModifier.spec,
+            WrapContentHeightModifier.spec,
+            ZIndexModifier.spec,
         )
 }

@@ -60,8 +60,8 @@ include(":integration:generated-compile")
 
 include(":integration:fixture-plugin")
 include(":samples:desktop-preview")
-include(":apps:editor")
+include(":shared")
 
-include(":apps:desktop")
+include(":desktopApp")
 
-include(":apps:android")
+include(":androidApp")

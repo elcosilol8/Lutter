@@ -46,7 +46,6 @@ import kotlin.test.assertTrue
  * does the failure names what to widen rather than a component to hard-code.
  */
 class DocumentGeneratorCoverageTest {
-
     @Test
     fun `every registered component type is placed, and the plan agrees with the table`() {
         val reached = mutableMapOf<ComponentType, Int>()
@@ -54,9 +53,11 @@ class DocumentGeneratorCoverageTest {
 
         for (seed in seeds(COVERAGE_SEED_COUNT)) {
             val generated = generatedDocument(seed)
-            val inTable = generated.document.nodes.ids().map { typeOf(generated, it) }
+            val inTable =
+                generated.document.nodes
+                    .ids()
+                    .map { typeOf(generated, it) }
             for ((placed, planned) in generated.plan.componentUsage) {
-
                 reached[placed] = (reached[placed] ?: 0) + planned
                 val actual = inTable.count { it == placed }
                 if (actual == planned) continue
@@ -103,7 +104,6 @@ class DocumentGeneratorCoverageTest {
 
     @Test
     fun `an ExactlyOne slot that was written holds exactly one child`() {
-
         val offenders = mutableListOf<String>()
         var checked = 0
 
@@ -113,7 +113,10 @@ class DocumentGeneratorCoverageTest {
             for (filled in generated.plan.filledSlots) {
                 if (shapes.getValue(filled.slot to filled.owner).cardinality != Cardinality.ExactlyOne) continue
                 checked += 1
-                val written = generated.document.nodes[filled.node]?.slots?.get(filled.slot)
+                val written =
+                    generated.document.nodes[filled.node]
+                        ?.slots
+                        ?.get(filled.slot)
                 if (written != null && written.size == 1 && filled.children == 1) continue
                 offenders += "seed $seed: node ${filled.node} of '${filled.owner}' wrote slot " +
                     "'${filled.slot}' with ${filled.children} child(ren) under ExactlyOne\n" +
@@ -133,7 +136,6 @@ class DocumentGeneratorCoverageTest {
 
     @Test
     fun `a child the slot admits is the child that is there`() {
-
         val offenders = mutableListOf<String>()
 
         for (seed in seeds(COVERAGE_SEED_COUNT)) {
@@ -171,12 +173,20 @@ class DocumentGeneratorCoverageTest {
             val document = generated.document
             modes += generated.plan.theme
 
-            val written: Boolean = when (generated.plan.theme) {
-                ThemeSelection.None -> document.themes.isEmpty() && document.theme == null
-                ThemeSelection.Declared -> document.themes.isNotEmpty() && document.theme == null
-                ThemeSelection.Selected ->
-                    document.theme != null && document.theme in document.themes
-            }
+            val written: Boolean =
+                when (generated.plan.theme) {
+                    ThemeSelection.None -> {
+                        document.themes.isEmpty() && document.theme == null
+                    }
+
+                    ThemeSelection.Declared -> {
+                        document.themes.isNotEmpty() && document.theme == null
+                    }
+
+                    ThemeSelection.Selected -> {
+                        document.theme != null && document.theme in document.themes
+                    }
+                }
             if (!written) {
                 offenders += "seed $seed planned ${generated.plan.theme} and wrote " +
                     "themes=${document.themes.size} selected=${document.theme}"
@@ -265,11 +275,17 @@ class DocumentGeneratorCoverageTest {
         assertTrue(branched > 0, "no action step carrying a branch arm in the corpus")
         assertTrue(hostCalls > 0, "no host.call in the corpus")
         assertTrue(navigations > 0, "no nav.navigate in the corpus")
-        assertTrue(dangling.isEmpty(), "${dangling.size} navigation(s) name no declared page:\n" +
-            dangling.joinToString("\n"))
+        assertTrue(
+            dangling.isEmpty(),
+            "${dangling.size} navigation(s) name no declared page:\n" +
+                dangling.joinToString("\n"),
+        )
 
         assertEquals(
-            generatorTestSchema.actions.all().map { it.id }.toSet(),
+            generatorTestSchema.actions
+                .all()
+                .map { it.id }
+                .toSet(),
             actions,
             "the corpus did not use every action the schema registers",
         )
@@ -281,7 +297,10 @@ class DocumentGeneratorCoverageTest {
         for (seed in seeds(COVERAGE_SEED_COUNT)) applied += generatedDocument(seed).plan.modifiers
 
         assertEquals(
-            generatorTestSchema.modifiers.all().map { it.type }.toSet(),
+            generatorTestSchema.modifiers
+                .all()
+                .map { it.type }
+                .toSet(),
             applied,
             "the corpus did not apply every modifier the schema registers",
         )
@@ -291,7 +310,10 @@ class DocumentGeneratorCoverageTest {
     fun `ids are unique, and they are not the positions they were built at`() {
         for (seed in seeds(COVERAGE_SEED_COUNT)) {
             val generated = generatedDocument(seed)
-            val ids: List<NodeId> = generated.document.nodes.ids().toList()
+            val ids: List<NodeId> =
+                generated.document.nodes
+                    .ids()
+                    .toList()
 
             assertEquals(
                 ids.size,
@@ -314,36 +336,46 @@ class DocumentGeneratorCoverageTest {
 
     private fun registeredComponents(): List<ComponentSpec> = generatorTestSchema.components.all()
 
-    private fun typeOf(generated: GeneratedDocument, id: NodeId): ComponentType =
-        generated.document.nodes.require(id).type
+    private fun typeOf(
+        generated: GeneratedDocument,
+        id: NodeId,
+    ): ComponentType =
+        generated.document.nodes
+            .require(id)
+            .type
 
     /** The cardinality and filter every written slot was filled under, keyed by (slot, owner). */
     private fun shapeOf(generated: GeneratedDocument): Map<Pair<SlotName, ComponentType>, SlotShape> =
         generated.plan.slotShapes.associateBy { it.slot to it.owner }
 
     /**
- * Every slot shape the static schema declares.
- *
- * Only the static ones, and that is deliberate: a `doc.*` slot's shape comes from
- * `SchemaOverlay.documentComponentSpec`, which synthesizes `Many` with no filter, so a
- * document component cannot widen the vocabulary this test is measuring. A `SlotShape` for
- * one still appears in `plan.slotShapes` — the generator records it — and it simply does not
- * have to match a declaration here.
- */
-    private fun declaredSlotShapes(): List<SlotShape> = buildList {
-        for (spec in registeredComponents()) {
-            for (slot in spec.slots) add(SlotShape(spec.type, slot.name, slot.cardinality, slot.accepts))
+     * Every slot shape the static schema declares.
+     *
+     * Only the static ones, and that is deliberate: a `doc.*` slot's shape comes from
+     * `SchemaOverlay.documentComponentSpec`, which synthesizes `Many` with no filter, so a
+     * document component cannot widen the vocabulary this test is measuring. A `SlotShape` for
+     * one still appears in `plan.slotShapes` — the generator records it — and it simply does not
+     * have to match a declaration here.
+     */
+    private fun declaredSlotShapes(): List<SlotShape> =
+        buildList {
+            for (spec in registeredComponents()) {
+                for (slot in spec.slots) add(SlotShape(spec.type, slot.name, slot.cardinality, slot.accepts))
+            }
         }
-    }
 
-    private fun admits(filter: ChildFilter, child: ComponentType): Boolean = when (filter) {
-        is ChildFilter.Any -> true
-        is ChildFilter.Only -> child in filter.types
-        is ChildFilter.Except -> child !in filter.types
-    }
+    private fun admits(
+        filter: ChildFilter,
+        child: ComponentType,
+    ): Boolean =
+        when (filter) {
+            is ChildFilter.Any -> true
+            is ChildFilter.Only -> child in filter.types
+            is ChildFilter.Except -> child !in filter.types
+        }
 
     private companion object {
-        const val COVERAGE_SEED_COUNT: Int = 250
+        const val COVERAGE_SEED_COUNT: Int = 900
         const val REPORT_LIMIT: Int = 5
 
         /** The shape a counting generator would have produced, and this one must never write. */
