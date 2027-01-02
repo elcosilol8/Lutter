@@ -33,7 +33,7 @@ internal object CircularProgressIndicatorRenderer : ComponentRenderer {
                 ?: MaterialTheme.colorScheme.primary
         val track =
             props[CircularProgressIndicatorSpec.trackColor]?.toCompose()
-                ?: MaterialTheme.colorScheme.surfaceVariant
+                ?: ProgressIndicatorDefaults.circularTrackColor
         val cap =
             when (props[CircularProgressIndicatorSpec.strokeCap]) {
                 "Butt" -> StrokeCap.Butt

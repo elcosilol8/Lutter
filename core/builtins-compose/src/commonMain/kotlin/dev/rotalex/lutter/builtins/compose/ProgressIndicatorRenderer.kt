@@ -2,6 +2,7 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
@@ -26,7 +27,7 @@ internal object ProgressIndicatorRenderer : ComponentRenderer {
         val color = props[ProgressIndicatorSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.primary
         val track =
             props[ProgressIndicatorSpec.trackColor]?.toCompose()
-                ?: MaterialTheme.colorScheme.surfaceVariant
+                ?: ProgressIndicatorDefaults.linearTrackColor
         val cap =
             when (props[ProgressIndicatorSpec.strokeCap]) {
                 "Butt" -> StrokeCap.Butt
