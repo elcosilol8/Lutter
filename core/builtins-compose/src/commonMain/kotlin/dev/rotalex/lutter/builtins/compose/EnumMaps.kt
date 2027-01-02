@@ -21,42 +21,44 @@ import androidx.compose.ui.state.ToggleableState
  * says "left", so it resolves to the absolute family — `Start` would mirror it in RTL.
  */
 internal object AlignmentMaps {
+    private val twoAxis: Map<String, Alignment> =
+        mapOf(
+            "TopLeft" to AbsoluteAlignment.TopLeft,
+            "TopCenter" to Alignment.TopCenter,
+            "TopRight" to AbsoluteAlignment.TopRight,
+            "CenterLeft" to AbsoluteAlignment.CenterLeft,
+            "Center" to Alignment.Center,
+            "CenterRight" to AbsoluteAlignment.CenterRight,
+            "BottomLeft" to AbsoluteAlignment.BottomLeft,
+            "BottomCenter" to Alignment.BottomCenter,
+            "BottomRight" to AbsoluteAlignment.BottomRight,
+        )
 
-    private val twoAxis: Map<String, Alignment> = mapOf(
-        "TopLeft" to AbsoluteAlignment.TopLeft,
-        "TopCenter" to Alignment.TopCenter,
-        "TopRight" to AbsoluteAlignment.TopRight,
-        "CenterLeft" to AbsoluteAlignment.CenterLeft,
-        "Center" to Alignment.Center,
-        "CenterRight" to AbsoluteAlignment.CenterRight,
-        "BottomLeft" to AbsoluteAlignment.BottomLeft,
-        "BottomCenter" to Alignment.BottomCenter,
-        "BottomRight" to AbsoluteAlignment.BottomRight,
-    )
+    private val verticalAxis: Map<String, Alignment.Vertical> =
+        mapOf(
+            "TopLeft" to Alignment.Top,
+            "TopCenter" to Alignment.Top,
+            "TopRight" to Alignment.Top,
+            "CenterLeft" to Alignment.CenterVertically,
+            "Center" to Alignment.CenterVertically,
+            "CenterRight" to Alignment.CenterVertically,
+            "BottomLeft" to Alignment.Bottom,
+            "BottomCenter" to Alignment.Bottom,
+            "BottomRight" to Alignment.Bottom,
+        )
 
-    private val verticalAxis: Map<String, Alignment.Vertical> = mapOf(
-        "TopLeft" to Alignment.Top,
-        "TopCenter" to Alignment.Top,
-        "TopRight" to Alignment.Top,
-        "CenterLeft" to Alignment.CenterVertically,
-        "Center" to Alignment.CenterVertically,
-        "CenterRight" to Alignment.CenterVertically,
-        "BottomLeft" to Alignment.Bottom,
-        "BottomCenter" to Alignment.Bottom,
-        "BottomRight" to Alignment.Bottom,
-    )
-
-    private val horizontalAxis: Map<String, Alignment.Horizontal> = mapOf(
-        "TopLeft" to AbsoluteAlignment.Left,
-        "TopCenter" to Alignment.CenterHorizontally,
-        "TopRight" to AbsoluteAlignment.Right,
-        "CenterLeft" to AbsoluteAlignment.Left,
-        "Center" to Alignment.CenterHorizontally,
-        "CenterRight" to AbsoluteAlignment.Right,
-        "BottomLeft" to AbsoluteAlignment.Left,
-        "BottomCenter" to Alignment.CenterHorizontally,
-        "BottomRight" to AbsoluteAlignment.Right,
-    )
+    private val horizontalAxis: Map<String, Alignment.Horizontal> =
+        mapOf(
+            "TopLeft" to AbsoluteAlignment.Left,
+            "TopCenter" to Alignment.CenterHorizontally,
+            "TopRight" to AbsoluteAlignment.Right,
+            "CenterLeft" to AbsoluteAlignment.Left,
+            "Center" to Alignment.CenterHorizontally,
+            "CenterRight" to AbsoluteAlignment.Right,
+            "BottomLeft" to AbsoluteAlignment.Left,
+            "BottomCenter" to Alignment.CenterHorizontally,
+            "BottomRight" to AbsoluteAlignment.Right,
+        )
 
     /** The entries each axis holds explicitly, for the coverage gate in `CoverageTests`. */
     val boxEntries: Set<String> get() = twoAxis.keys
@@ -70,8 +72,7 @@ internal object AlignmentMaps {
     fun vertical(entry: String): Alignment.Vertical = verticalAxis[entry] ?: Alignment.CenterVertically
 
     /** The horizontal form, for a column: a column's children move left and right. */
-    fun horizontal(entry: String): Alignment.Horizontal =
-        horizontalAxis[entry] ?: Alignment.CenterHorizontally
+    fun horizontal(entry: String): Alignment.Horizontal = horizontalAxis[entry] ?: Alignment.CenterHorizontally
 }
 
 /**
@@ -80,11 +81,11 @@ internal object AlignmentMaps {
  * in the set defaults to.
  */
 internal object ShapeMaps {
-
-    private val shapes: Map<String, Shape> = mapOf(
-        "Circle" to CircleShape,
-        "Rectangle" to RectangleShape,
-    )
+    private val shapes: Map<String, Shape> =
+        mapOf(
+            "Circle" to CircleShape,
+            "Rectangle" to RectangleShape,
+        )
 
     /** The entries held explicitly, for the coverage gate in `CoverageTests`. */
     val entries: Set<String> get() = shapes.keys
@@ -98,18 +99,19 @@ internal object ShapeMaps {
  * An unknown entry is the axis's default, which is what the layout containers default to.
  */
 internal object ArrangementMaps {
+    private val horizontal: Map<String, Arrangement.Horizontal> =
+        mapOf(
+            "Start" to Arrangement.Start,
+            "Center" to Arrangement.Center,
+            "End" to Arrangement.End,
+        )
 
-    private val horizontal: Map<String, Arrangement.Horizontal> = mapOf(
-        "Start" to Arrangement.Start,
-        "Center" to Arrangement.Center,
-        "End" to Arrangement.End,
-    )
-
-    private val vertical: Map<String, Arrangement.Vertical> = mapOf(
-        "Top" to Arrangement.Top,
-        "Center" to Arrangement.Center,
-        "Bottom" to Arrangement.Bottom,
-    )
+    private val vertical: Map<String, Arrangement.Vertical> =
+        mapOf(
+            "Top" to Arrangement.Top,
+            "Center" to Arrangement.Center,
+            "Bottom" to Arrangement.Bottom,
+        )
 
     /** The entries each axis holds explicitly, for the coverage gate in `CoverageTests`. */
     val horizontalEntries: Set<String> get() = horizontal.keys
@@ -127,12 +129,12 @@ internal object ArrangementMaps {
  * declares. An unknown entry is off, the state a checkbox rests in.
  */
 internal object ToggleableStateMaps {
-
-    private val states: Map<String, ToggleableState> = mapOf(
-        "On" to ToggleableState.On,
-        "Off" to ToggleableState.Off,
-        "Indeterminate" to ToggleableState.Indeterminate,
-    )
+    private val states: Map<String, ToggleableState> =
+        mapOf(
+            "On" to ToggleableState.On,
+            "Off" to ToggleableState.Off,
+            "Indeterminate" to ToggleableState.Indeterminate,
+        )
 
     /** The entries held explicitly, for the coverage gate in `CoverageTests`. */
     val entries: Set<String> get() = states.keys

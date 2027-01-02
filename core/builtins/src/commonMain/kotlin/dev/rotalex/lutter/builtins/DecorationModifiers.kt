@@ -271,7 +271,6 @@ public object BlurModifier {
         )
 }
 
-
 /**
  * `decoration.graphicsLayer`: scale, fade, turn and shift the subtree as one layer.
  *

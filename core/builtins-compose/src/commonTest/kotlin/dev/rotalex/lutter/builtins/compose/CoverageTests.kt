@@ -1,8 +1,8 @@
 package dev.rotalex.lutter.builtins.compose
 
 import dev.rotalex.lutter.builtins.AlignmentSpec
-import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.ShapeSpec
+import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
 import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
@@ -29,7 +29,6 @@ import kotlin.test.assertTrue
  * `CodegenCoverage.actionProblems` holds the emitter's gate.
  */
 class CoverageTests {
-
     /** The builtin engine's own registry walk, the same set renderers and emitters read. */
     private val schema = BuiltinEngine.schema()
 
@@ -48,7 +47,11 @@ class CoverageTests {
 
     @Test
     fun `no handler is registered without a spec`() {
-        val registered = schema.actions.all().map { it.id }.toSet()
+        val registered =
+            schema.actions
+                .all()
+                .map { it.id }
+                .toSet()
         val handlers = IntrinsicHandlers.handlers(Evaluator()).keys
 
         assertEquals(
@@ -76,10 +79,12 @@ class CoverageTests {
 
     @Test
     fun `the registered enum types are the five specs the runtimes map`() {
-        val registered = schema.types.all()
-            .filterIsInstance<EnumTypeSpec>()
-            .map { it.id }
-            .toSet()
+        val registered =
+            schema.types
+                .all()
+                .filterIsInstance<EnumTypeSpec>()
+                .map { it.id }
+                .toSet()
 
         assertEquals(
             setOf(

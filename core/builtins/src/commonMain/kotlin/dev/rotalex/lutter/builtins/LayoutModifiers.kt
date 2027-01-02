@@ -987,7 +987,6 @@ public object AnimateContentSizeModifier {
         )
 }
 
-
 /**
  * `layout.requiredWidthIn`: [WidthInModifier]'s bounds the parent may not override.
  *

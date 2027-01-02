@@ -251,7 +251,6 @@ class ModifierAppliersTest {
         )
     }
 
-
     @Test
     fun `the second coverage wave appliers fold with arguments and rest without them`() {
         val bare = ScopeBag(emptySet(), null)

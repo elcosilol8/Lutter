@@ -193,7 +193,6 @@ class ComposeCoverageSpecsTest :
             }
         }
 
-
         val waveTwo: List<ComponentSpec> =
             listOf(
                 TriStateCheckboxSpec.spec,
@@ -281,7 +280,10 @@ class ComposeCoverageSpecsTest :
             val timeCall =
                 TimePickerSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             timeCall.params.map { it.param } shouldBe listOf("state")
-            timeCall.params.single().from.map { it.value } shouldBe
+            timeCall.params
+                .single()
+                .from
+                .map { it.value } shouldBe
                 listOf("initialHour", "initialMinute", "is24Hour")
             timeCall.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
         }
@@ -292,7 +294,10 @@ class ComposeCoverageSpecsTest :
                 val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
                 call.function.packageName shouldBe "androidx.compose.foundation.pager"
                 call.params.first().param shouldBe "state"
-                call.params.first().from.map { it.value } shouldBe
+                call.params
+                    .first()
+                    .from
+                    .map { it.value } shouldBe
                     listOf("pageCount", "initialPage")
                 spec.slots.map { it.name.value } shouldBe listOf("content")
             }
@@ -306,7 +311,10 @@ class ComposeCoverageSpecsTest :
                 val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
                 call.function.packageName shouldBe "androidx.compose.material3.carousel"
                 call.params.first().param shouldBe "state"
-                call.params.first().from.map { it.value } shouldBe listOf("itemCount")
+                call.params
+                    .first()
+                    .from
+                    .map { it.value } shouldBe listOf("itemCount")
                 call.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
             }
             HorizontalPagerSpec.pageCount.bindable shouldBe false
@@ -323,8 +331,12 @@ class ComposeCoverageSpecsTest :
             RequiredHeightInModifier.spec.emit.cases.size shouldBe 3
             RequiredSizeInModifier.spec.emit.cases.size shouldBe 15
             GraphicsLayerModifier.spec.emit.cases.size shouldBe 255
-            GraphicsLayerModifier.spec.emit.cases.first().whenPresent.size shouldBe 8
-            GraphicsLayerModifier.spec.emit.cases.last().whenPresent.size shouldBe 1
+            GraphicsLayerModifier.spec.emit.cases
+                .first()
+                .whenPresent.size shouldBe 8
+            GraphicsLayerModifier.spec.emit.cases
+                .last()
+                .whenPresent.size shouldBe 1
             SelectableGroupModifier.spec.params shouldBe emptyList()
         }
 

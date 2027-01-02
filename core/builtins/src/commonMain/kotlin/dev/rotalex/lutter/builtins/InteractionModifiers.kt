@@ -121,7 +121,6 @@ public object TestTagModifier {
         )
 }
 
-
 /**
  * `interaction.selectableGroup`: the selectable children below form one group, so
  * accessibility and keyboard traversal treat them as a single choice. No arguments.

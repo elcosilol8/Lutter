@@ -435,10 +435,11 @@ internal fun TypedRowField(
         BindingPickerDialog(
             row = row,
             bindings = bindings,
-            current = boundChoice(
-                bindings,
-                (row.state as? PropertyRowState.Computed)?.expressionText,
-            ),
+            current =
+                boundChoice(
+                    bindings,
+                    (row.state as? PropertyRowState.Computed)?.expressionText,
+                ),
             tagPrefix = effectiveTagPrefix,
             onDismiss = { bindingOpen = false },
             onPick = { choice ->

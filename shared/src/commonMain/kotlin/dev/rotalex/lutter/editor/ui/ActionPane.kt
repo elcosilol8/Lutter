@@ -40,13 +40,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import dev.rotalex.lutter.editing.choice.ActionChoice as CoreActionChoice
 import dev.rotalex.lutter.editing.choice.ActionFieldChoice
 import dev.rotalex.lutter.editing.choice.ActionFieldKind
 import dev.rotalex.lutter.editing.choice.ValueOption
 import dev.rotalex.lutter.editing.choice.WindowActionChoice
 import dev.rotalex.lutter.editing.choice.WindowChoice
-import dev.rotalex.lutter.editing.choice.actionChoices as coreActionChoices
 import dev.rotalex.lutter.editing.choice.bindWindowCommands
 import dev.rotalex.lutter.editing.choice.rememberedValueArg
 import dev.rotalex.lutter.editing.choice.windowActionChoices
@@ -103,6 +101,8 @@ import dev.rotalex.lutter.model.index.NodeOwner
 import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.action.ActionSpec
+import dev.rotalex.lutter.editing.choice.ActionChoice as CoreActionChoice
+import dev.rotalex.lutter.editing.choice.actionChoices as coreActionChoices
 
 /**
  * The selected node's handlers, one step per row, with a `+` wherever a step may go.
@@ -403,8 +403,10 @@ private fun ArgumentSection(
         val friendlyLabel: String =
             (coreField?.label ?: field.key.value) + if (field.required) " *" else ""
         if (coreField != null &&
-            (coreField.kind == ActionFieldKind.Page ||
-                coreField.kind == ActionFieldKind.RememberedValue)
+            (
+                coreField.kind == ActionFieldKind.Page ||
+                    coreField.kind == ActionFieldKind.RememberedValue
+            )
         ) {
             ChoiceArg(
                 tag = tag,
@@ -414,10 +416,17 @@ private fun ArgumentSection(
                 onPick = { option ->
                     val written: PropertyValue? =
                         when (coreField.kind) {
-                            ActionFieldKind.Page -> PropertyValue.Const(option.value)
-                            ActionFieldKind.RememberedValue ->
+                            ActionFieldKind.Page -> {
+                                PropertyValue.Const(option.value)
+                            }
+
+                            ActionFieldKind.RememberedValue -> {
                                 rememberedValueArg(coreField, option)
-                            else -> null
+                            }
+
+                            else -> {
+                                null
+                            }
                         }
                     if (written != null && written != field.value) {
                         dispatch(
@@ -428,53 +437,55 @@ private fun ArgumentSection(
                     }
                 },
             )
-        } else when (field.kind) {
-            ArgKind.Literal -> {
-                LiteralArg(
-                    tag = tag,
-                    label = friendlyLabel,
-                    value = field.value,
-                    clearable = !field.required && field.value != null,
-                    onClear = {
-                        dispatch(
-                            session,
-                            Command.SetStepArg(node.id, event, step.path, field.key, null),
-                            "Clear argument",
-                        ) {
-                            onFailure(it)
-                        }
-                    },
-                    onCommit = { text -> commit(session, node.id, event, step.path, field.key, text, onFailure) },
-                )
-            }
+        } else {
+            when (field.kind) {
+                ArgKind.Literal -> {
+                    LiteralArg(
+                        tag = tag,
+                        label = friendlyLabel,
+                        value = field.value,
+                        clearable = !field.required && field.value != null,
+                        onClear = {
+                            dispatch(
+                                session,
+                                Command.SetStepArg(node.id, event, step.path, field.key, null),
+                                "Clear argument",
+                            ) {
+                                onFailure(it)
+                            }
+                        },
+                        onCommit = { text -> commit(session, node.id, event, step.path, field.key, text, onFailure) },
+                    )
+                }
 
-            ArgKind.State -> {
-                StateArg(
-                    tag = tag,
-                    label = friendlyLabel,
-                    states = states,
-                    current = stateNamed(field.value),
-                    onPick = { id ->
-                        dispatch(
-                            session,
-                            Command.SetStepArg(node.id, event, step.path, field.key, stateReference(id)),
-                            "Set ${field.key.value}",
-                        ) { onFailure(it) }
-                    },
-                )
-            }
+                ArgKind.State -> {
+                    StateArg(
+                        tag = tag,
+                        label = friendlyLabel,
+                        states = states,
+                        current = stateNamed(field.value),
+                        onPick = { id ->
+                            dispatch(
+                                session,
+                                Command.SetStepArg(node.id, event, step.path, field.key, stateReference(id)),
+                                "Set ${field.key.value}",
+                            ) { onFailure(it) }
+                        },
+                    )
+                }
 
-            ArgKind.Positional -> {
-                PositionalArgs(
-                    session = session,
-                    node = node,
-                    event = event,
-                    step = step,
-                    field = field,
-                    callee = field.callee?.let { calleeName(step.args, it) },
-                    document = document,
-                    onFailure = onFailure,
-                )
+                ArgKind.Positional -> {
+                    PositionalArgs(
+                        session = session,
+                        node = node,
+                        event = event,
+                        step = step,
+                        field = field,
+                        callee = field.callee?.let { calleeName(step.args, it) },
+                        document = document,
+                        onFailure = onFailure,
+                    )
+                }
             }
         }
         coreField?.doc?.takeIf { it.isNotBlank() }?.let { doc ->
@@ -931,8 +942,9 @@ private fun WindowSection(
     )
     if (windows.isEmpty()) {
         Text(
-            text = "None in this app yet. Add a dialog or sheet from the palette, " +
-                "then link it here so this can show it.",
+            text =
+                "None in this app yet. Add a dialog or sheet from the palette, " +
+                    "then link it here so this can show it.",
             style = MaterialTheme.typography.bodySmall,
             color = theme.onSurfaceVariant,
             modifier = Modifier.testTag("window-none"),
@@ -985,9 +997,13 @@ private fun WindowSection(
                 FilledTonalButton(
                     onClick = {
                         when (val result = session.dispatchAll(plan, "Link ${window.label}")) {
-                            is CommandResult.Ok -> Unit
-                            is CommandResult.Rejected ->
+                            is CommandResult.Ok -> {
+                                Unit
+                            }
+
+                            is CommandResult.Rejected -> {
                                 onFailure(result.reasons.joinToString("; ") { it.message })
+                            }
                         }
                     },
                     modifier =

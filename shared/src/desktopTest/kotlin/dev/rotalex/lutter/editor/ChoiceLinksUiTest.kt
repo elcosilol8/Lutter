@@ -113,7 +113,11 @@ class ChoiceLinksUiTest {
             waitForIdle()
 
             val linked = session.document
-            val declared = linked.pages.getValue(home).state.single()
+            val declared =
+                linked.pages
+                    .getValue(home)
+                    .state
+                    .single()
             assertEquals(TypeRef.Bool, declared.type)
             assertEquals(
                 PropertyValue.Computed(Expr.Ref(RefTarget.State(declared.id))),

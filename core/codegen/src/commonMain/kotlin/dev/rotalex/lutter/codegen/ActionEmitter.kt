@@ -35,7 +35,6 @@ import dev.rotalex.lutter.schema.registry.Registry
  * form codegen reads does not carry them, so whoever holds the document supplies this.
  */
 public fun interface HostDecl {
-
     /** What [member] declares, or null when no declaration is in reach. */
     public fun declaration(name: String): HostFunctionDecl?
 }
@@ -59,15 +58,14 @@ public class ActionEmitter(
     private val found: MutableList<Diagnostic>,
     models: Map<TypeId, DataModelDecl> = emptyMap(),
 ) {
-
     /**
- * What a record argument spells through: the declarations [models] carries, under the package
- * `model/Models.kt` is written into.
- *
- * Empty by default, because a caller that cannot see the document must refuse a record
- * argument rather than name a class the module does not carry — the same rule the state
- * emitter's record initial follows.
- */
+     * What a record argument spells through: the declarations [models] carries, under the package
+     * `model/Models.kt` is written into.
+     *
+     * Empty by default, because a caller that cannot see the document must refuse a record
+     * argument rather than name a class the module does not carry — the same rule the state
+     * emitter's record initial follows.
+     */
     private val records: RecordSpelling =
         RecordSpelling(models, modelPackage(options.basePackage))
 
@@ -75,13 +73,13 @@ public class ActionEmitter(
     private val printer: KtPrinter = KtPrinter(ImportPolicy(), options.formatting)
 
     /**
- * What a `Template` action's pattern needs imported, for a caller that wants it.
- *
- * Dead: the pattern's symbols ride out on the statement as a `Snippet`, and `KtPrinter` finds
- * a symbol anywhere in the tree including a lambda body, so nothing needs this list. Kept
- * because dropping a public member means regenerating the module's ABI dumps, which this unit
- * does not do.
- */
+     * What a `Template` action's pattern needs imported, for a caller that wants it.
+     *
+     * Dead: the pattern's symbols ride out on the statement as a `Snippet`, and `KtPrinter` finds
+     * a symbol anywhere in the tree including a lambda body, so nothing needs this list. Kept
+     * because dropping a public member means regenerating the module's ABI dumps, which this unit
+     * does not do.
+     */
     public val imports: MutableList<KotlinSymbol> = mutableListOf()
 
     private val reads: MutableSet<ActionReceiver> = mutableSetOf()
@@ -92,11 +90,11 @@ public class ActionEmitter(
     private val exceptionSymbol: KotlinSymbol = KotlinSymbol("kotlin", "Exception")
 
     /**
- * Every receiver the sequences emitted since the last drain ran against, emptied by reading.
- *
- * Drained rather than accumulated because one screen's handlers say nothing about the next
- * screen's signature, and both files come out of the same document.
- */
+     * Every receiver the sequences emitted since the last drain ran against, emptied by reading.
+     *
+     * Drained rather than accumulated because one screen's handlers say nothing about the next
+     * screen's signature, and both files come out of the same document.
+     */
     internal fun drainReads(): Set<ActionReceiver> {
         val drained: Set<ActionReceiver> = reads.toSet()
         reads.clear()
@@ -104,30 +102,36 @@ public class ActionEmitter(
     }
 
     /**
- * Records a receiver this file needs without a handler of its own naming it.
- *
- * A component call is the case: a component function's handlers closed over `navigator`, so
- * every function that *calls* that component passes `navigator` on, and this call is the
- * generator's own emission rather than an action's. Same demand as [on] records, same drain.
- */
-    internal fun require(receiver: ActionReceiver): Unit {
+     * Records a receiver this file needs without a handler of its own naming it.
+     *
+     * A component call is the case: a component function's handlers closed over `navigator`, so
+     * every function that *calls* that component passes `navigator` on, and this call is the
+     * generator's own emission rather than an action's. Same demand as [on] records, same drain.
+     */
+    internal fun require(receiver: ActionReceiver) {
         reads += receiver
     }
 
     /**
- * [sequence] as the statements a handler body is made of, or null once a finding is recorded.
- *
- * A sequence reaching a suspending call is wrapped whole: the wrapper is what makes the body
- * a coroutine, and a step inside it that does not suspend is legal there while the same step
- * outside it would not compile.
- */
-    public fun emit(sequence: ActionSequence, at: DiagnosticLocation): List<KtStmt>? {
+     * [sequence] as the statements a handler body is made of, or null once a finding is recorded.
+     *
+     * A sequence reaching a suspending call is wrapped whole: the wrapper is what makes the body
+     * a coroutine, and a step inside it that does not suspend is legal there while the same step
+     * outside it would not compile.
+     */
+    public fun emit(
+        sequence: ActionSequence,
+        at: DiagnosticLocation,
+    ): List<KtStmt>? {
         val (statements, suspends) = emitRaw(sequence, at) ?: return null
         return if (suspends) listOf(launched(statements)) else statements
     }
 
     /** [sequence] as bare statements plus whether they suspend, for arms an action wraps itself. */
-    private fun emitRaw(sequence: ActionSequence, at: DiagnosticLocation): Pair<List<KtStmt>, Boolean>? {
+    private fun emitRaw(
+        sequence: ActionSequence,
+        at: DiagnosticLocation,
+    ): Pair<List<KtStmt>, Boolean>? {
         val statements: MutableList<KtStmt> = mutableListOf()
         var suspends: Boolean = false
         for ((position, step) in sequence.steps.withIndex()) {
@@ -139,7 +143,10 @@ public class ActionEmitter(
         return statements to suspends
     }
 
-    private fun stepOf(step: ActionStep, at: DiagnosticLocation): Emitted? {
+    private fun stepOf(
+        step: ActionStep,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val spec: ActionSpec? = actions[step.action] as? ActionSpec
         if (spec == null) {
             refuse(DiagnosticCodes.CodegenNoBinding, at, "No ActionSpec for '" + step.action.value + "'")
@@ -152,16 +159,21 @@ public class ActionEmitter(
     }
 
     /**
- * The engine's own emission, keyed by id rather than branched over.
- *
- * A spec claiming engine-owned emission that finds no emitter is a gap on this side of the
- * line, not a document fault, so it throws: the coverage check refuses such a schema when the
- * generator is built, which is what keeps the throw unreachable from a document.
- */
-    private fun intrinsic(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
-        val kind: ActionKind = IntrinsicActions.kindOf(step.action) ?: throw CodegenBug(
-            "Action '" + step.action.value + "' declares intrinsic emission and has no emitter",
-        )
+     * The engine's own emission, keyed by id rather than branched over.
+     *
+     * A spec claiming engine-owned emission that finds no emitter is a gap on this side of the
+     * line, not a document fault, so it throws: the coverage check refuses such a schema when the
+     * generator is built, which is what keeps the throw unreachable from a document.
+     */
+    private fun intrinsic(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
+        val kind: ActionKind =
+            IntrinsicActions.kindOf(step.action) ?: throw CodegenBug(
+                "Action '" + step.action.value + "' declares intrinsic emission and has no emitter",
+            )
         return when (kind) {
             ActionKind.Navigate -> navigate(step, spec, at)
             ActionKind.Back -> Emitted(KtStmt.Expr(on(ActionReceiver.Navigator, "back")))
@@ -179,13 +191,17 @@ public class ActionEmitter(
     }
 
     /**
- * `navigator.navigate(Route.Profile)`: the page's own name on the generated route entry.
- *
- * Route arguments have nowhere to go, because the generated navigator takes a route alone,
- * so a step carrying them is refused rather than emitted into a call that cannot exist —
- * which is also why the strategy is handed an empty argument list.
- */
-    private fun navigate(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+     * `navigator.navigate(Route.Profile)`: the page's own name on the generated route entry.
+     *
+     * Route arguments have nowhere to go, because the generated navigator takes a route alone,
+     * so a step carrying them is refused rather than emitted into a call that cannot exist —
+     * which is also why the strategy is handed an empty argument list.
+     */
+    private fun navigate(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val key: PropertyKey = pageArgument(spec, at) ?: return null
         val reference: Value.Ref = pageReference(step, key, at) ?: return null
         val page: ResolvedPage = namedPage(reference, at) ?: return null
@@ -204,10 +220,14 @@ public class ActionEmitter(
     }
 
     /** The key of the parameter whose declared type is a page reference, which is what says so. */
-    private fun pageArgument(spec: ActionSpec, at: DiagnosticLocation): PropertyKey? {
-        val key: PropertyKey? = spec.params
-            .firstOrNull { param -> (param.type as? TypeRef.Ref)?.kind == RefKind.Page }
-            ?.key
+    private fun pageArgument(
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): PropertyKey? {
+        val key: PropertyKey? =
+            spec.params
+                .firstOrNull { param -> (param.type as? TypeRef.Ref)?.kind == RefKind.Page }
+                ?.key
         if (key == null) {
             refuse(
                 DiagnosticCodes.CodegenStrategyUnsupported,
@@ -218,7 +238,11 @@ public class ActionEmitter(
         return key
     }
 
-    private fun pageReference(step: ActionStep, key: PropertyKey, at: DiagnosticLocation): Value.Ref? {
+    private fun pageReference(
+        step: ActionStep,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ): Value.Ref? {
         val written: PropertyValue? = step.args[key]
         if (written == null) {
             refuseMissing(step, key, at)
@@ -240,8 +264,10 @@ public class ActionEmitter(
         return reference
     }
 
-    private fun namedPage(reference: Value.Ref, at: DiagnosticLocation): ResolvedPage? {
-
+    private fun namedPage(
+        reference: Value.Ref,
+        at: DiagnosticLocation,
+    ): ResolvedPage? {
         val page: ResolvedPage? = runCatching { PageId(reference.id) }.getOrNull()?.let { pages[it] }
         if (page == null) {
             refuse(
@@ -254,13 +280,17 @@ public class ActionEmitter(
     }
 
     /**
- * `state.count = state.count + 1`: the target read as a read, the value as an expression.
- *
- * The write target arrives as an expression that reads the state, and emitting it through the
- * expression reader is what makes it spell as the same access every other read of that
- * declaration spells — `state.count` in a screen, bare in a component.
- */
-    private fun writeState(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+     * `state.count = state.count + 1`: the target read as a read, the value as an expression.
+     *
+     * The write target arrives as an expression that reads the state, and emitting it through the
+     * expression reader is what makes it spell as the same access every other read of that
+     * declaration spells — `state.count` in a screen, bare in a component.
+     */
+    private fun writeState(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val target: PropertyKey = ruleArgument(spec, ArgShape.StateRef, at) ?: return null
         val value: PropertyKey = ruleArgument(spec, ArgShape.TargetValue, at) ?: return null
         val written: KtExpr = argument(step, target, at) ?: return null
@@ -269,12 +299,16 @@ public class ActionEmitter(
     }
 
     /**
- * `if (cond) { … } else { … }`, the arms in the order the spec declares them.
- *
- * An arm the step does not carry is an empty block, which is what the runtime answers with a
- * missing alternative and a false condition: the condition chose nothing and nothing follows.
- */
-    private fun conditional(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+     * `if (cond) { … } else { … }`, the arms in the order the spec declares them.
+     *
+     * An arm the step does not carry is an empty block, which is what the runtime answers with a
+     * missing alternative and a false condition: the condition chose nothing and nothing follows.
+     */
+    private fun conditional(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val arms: List<BranchSpec> = spec.branches
         if (arms.size != 2) {
             refuse(
@@ -299,7 +333,10 @@ public class ActionEmitter(
         )
     }
 
-    private fun conditionArgument(spec: ActionSpec, at: DiagnosticLocation): PropertyKey? {
+    private fun conditionArgument(
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): PropertyKey? {
         val key: PropertyKey? = spec.params.firstOrNull { it.type == TypeRef.Bool }?.key
         if (key == null) {
             refuse(
@@ -312,69 +349,87 @@ public class ActionEmitter(
     }
 
     /**
- * `flow.await`: the call arm in a try, `then` after it, `error` in the catch (D47's
- * sibling in the flow family).
- *
- * The arms emit raw rather than through [emit]: a launched arm would escape the try, and
- * the sequence wrapper owns the launch when any arm suspends. Cancellation is rethrown
- * ahead of the generic arm, exactly as the interpreter routes it.
- */
-    private fun awaitFlow(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
-        val call: ActionSequence = step.branches[BranchName("call")] ?: run {
-            refuse(
-                DiagnosticCodes.CodegenStrategyUnsupported,
-                at,
-                "Action 'flow.await' carries no 'call' arm",
+     * `flow.await`: the call arm in a try, `then` after it, `error` in the catch (D47's
+     * sibling in the flow family).
+     *
+     * The arms emit raw rather than through [emit]: a launched arm would escape the try, and
+     * the sequence wrapper owns the launch when any arm suspends. Cancellation is rethrown
+     * ahead of the generic arm, exactly as the interpreter routes it.
+     */
+    private fun awaitFlow(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
+        val call: ActionSequence =
+            step.branches[BranchName("call")] ?: run {
+                refuse(
+                    DiagnosticCodes.CodegenStrategyUnsupported,
+                    at,
+                    "Action 'flow.await' carries no 'call' arm",
+                )
+                return null
+            }
+        val (callStatements, callSuspends) =
+            emitRaw(
+                call,
+                at.copy(path = at.path + "call"),
+            ) ?: return null
+        val (thenStatements, thenSuspends) =
+            emitRaw(
+                step.branches[BranchName("then")] ?: ActionSequence(emptyList()),
+                at.copy(path = at.path + "then"),
+            ) ?: return null
+        val (errorStatements, errorSuspends) =
+            emitRaw(
+                step.branches[BranchName("error")] ?: ActionSequence(emptyList()),
+                at.copy(path = at.path + "error"),
+            ) ?: return null
+        val failureBody: List<KtStmt> =
+            if (errorStatements.isEmpty()) {
+                listOf(KtStmt.Expr(KtExpr.Snippet("throw e", emptyList())))
+            } else {
+                errorStatements
+            }
+        val statement: KtStmt =
+            KtStmt.Try(
+                callStatements + thenStatements,
+                listOf(
+                    KtStmt.Try.Catch(
+                        "e",
+                        KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
+                        listOf(KtStmt.Expr(KtExpr.Snippet("throw e", emptyList()))),
+                    ),
+                    KtStmt.Try.Catch(
+                        "e",
+                        KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
+                        failureBody,
+                    ),
+                ),
             )
-            return null
-        }
-        val (callStatements, callSuspends) = emitRaw(
-            call,
-            at.copy(path = at.path + "call"),
-        ) ?: return null
-        val (thenStatements, thenSuspends) = emitRaw(
-            step.branches[BranchName("then")] ?: ActionSequence(emptyList()),
-            at.copy(path = at.path + "then"),
-        ) ?: return null
-        val (errorStatements, errorSuspends) = emitRaw(
-            step.branches[BranchName("error")] ?: ActionSequence(emptyList()),
-            at.copy(path = at.path + "error"),
-        ) ?: return null
-        val failureBody: List<KtStmt> = if (errorStatements.isEmpty()) {
-            listOf(KtStmt.Expr(KtExpr.Snippet("throw e", emptyList())))
-        } else {
-            errorStatements
-        }
-        val statement: KtStmt = KtStmt.Try(
-            callStatements + thenStatements,
-            listOf(
-                KtStmt.Try.Catch(
-                    "e",
-                    KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
-                    listOf(KtStmt.Expr(KtExpr.Snippet("throw e", emptyList()))),
-                ),
-                KtStmt.Try.Catch(
-                    "e",
-                    KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
-                    failureBody,
-                ),
-            ),
-        )
         return Emitted(statement, callSuspends || thenSuspends || errorSuspends)
     }
 
-    private fun arm(step: ActionStep, branch: BranchSpec, at: DiagnosticLocation): List<KtStmt>? {
+    private fun arm(
+        step: ActionStep,
+        branch: BranchSpec,
+        at: DiagnosticLocation,
+    ): List<KtStmt>? {
         val nested: ActionSequence = step.branches[branch.name] ?: return emptyList()
         return emit(nested, at.copy(path = at.path + branch.name.value))
     }
 
     /**
- * `host.submit("42")`, wrapped by its caller when the declaration says it suspends.
- *
- * The name is read rather than evaluated because a generated host member is named by the
- * document, and no declaration in reach means nothing says whether the call may suspend.
- */
-    private fun callHost(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+     * `host.submit("42")`, wrapped by its caller when the declaration says it suspends.
+     *
+     * The name is read rather than evaluated because a generated host member is named by the
+     * document, and no declaration in reach means nothing says whether the call may suspend.
+     */
+    private fun callHost(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val rule: ArgRule = positionalRule(spec, at) ?: return null
         val list: ArgShape.Positional = rule.shape as ArgShape.Positional
         val name: String = calleeName(step, list, at) ?: return null
@@ -398,34 +453,39 @@ public class ActionEmitter(
         cancelledBody += KtStmt.Expr(KtExpr.Snippet("throw e", emptyList()))
         val failedBody: MutableList<KtStmt> = mutableListOf()
         if (error != null) {
-            failedBody += KtStmt.Assign(
-                error,
-                KtExpr.Snippet("e.message ?: \"host call failed\"", emptyList()),
-            )
+            failedBody +=
+                KtStmt.Assign(
+                    error,
+                    KtExpr.Snippet("e.message ?: \"host call failed\"", emptyList()),
+                )
         }
         if (status != null) failedBody += KtStmt.Assign(status, KtExpr.Literal("\"error\""))
         if (error == null && status == null) {
             failedBody += KtStmt.Expr(KtExpr.Snippet("throw e", emptyList()))
         }
-        val statement: KtStmt = KtStmt.Try(
-            body,
-            listOf(
-                KtStmt.Try.Catch(
-                    "e",
-                    KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
-                    cancelledBody,
+        val statement: KtStmt =
+            KtStmt.Try(
+                body,
+                listOf(
+                    KtStmt.Try.Catch(
+                        "e",
+                        KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
+                        cancelledBody,
+                    ),
+                    KtStmt.Try.Catch(
+                        "e",
+                        KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
+                        failedBody,
+                    ),
                 ),
-                KtStmt.Try.Catch(
-                    "e",
-                    KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
-                    failedBody,
-                ),
-            ),
-        )
+            )
         return Emitted(statement, declaration.suspend)
     }
 
-    private fun positionalRule(spec: ActionSpec, at: DiagnosticLocation): ArgRule? {
+    private fun positionalRule(
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): ArgRule? {
         val rule: ArgRule? = spec.argRules.firstOrNull { it.shape is ArgShape.Positional }
         if (rule == null) {
             refuse(
@@ -437,7 +497,11 @@ public class ActionEmitter(
         return rule
     }
 
-    private fun calleeName(step: ActionStep, list: ArgShape.Positional, at: DiagnosticLocation): String? {
+    private fun calleeName(
+        step: ActionStep,
+        list: ArgShape.Positional,
+        at: DiagnosticLocation,
+    ): String? {
         val written: PropertyValue? = step.args[list.callee]
         if (written == null) {
             refuseMissing(step, list.callee, at)
@@ -454,7 +518,10 @@ public class ActionEmitter(
         return name
     }
 
-    private fun declarationOf(name: String, at: DiagnosticLocation): HostFunctionDecl? {
+    private fun declarationOf(
+        name: String,
+        at: DiagnosticLocation,
+    ): HostFunctionDecl? {
         val declaration: HostFunctionDecl? = host.declaration(name)
         if (declaration == null) {
             refuse(
@@ -466,7 +533,11 @@ public class ActionEmitter(
         return declaration
     }
 
-    private fun argumentsOf(step: ActionStep, key: PropertyKey, at: DiagnosticLocation): List<KtArg>? {
+    private fun argumentsOf(
+        step: ActionStep,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ): List<KtArg>? {
         val written: PropertyValue = step.args[key] ?: return emptyList()
         val items: List<PropertyValue> = listItems(written, key, at) ?: return null
         val arguments: MutableList<KtArg> = mutableListOf()
@@ -482,12 +553,20 @@ public class ActionEmitter(
         key: PropertyKey,
         at: DiagnosticLocation,
     ): List<PropertyValue>? {
-        val items: List<PropertyValue>? = when (written) {
-            is PropertyValue.Const -> (written.value as? Value.ListOf)?.items
-                ?.map { PropertyValue.Const(it) }
-            is PropertyValue.Computed -> (written.expr as? Expr.ListLiteral)?.items
-                ?.map { PropertyValue.Computed(it) }
-        }
+        val items: List<PropertyValue>? =
+            when (written) {
+                is PropertyValue.Const -> {
+                    (written.value as? Value.ListOf)
+                        ?.items
+                        ?.map { PropertyValue.Const(it) }
+                }
+
+                is PropertyValue.Computed -> {
+                    (written.expr as? Expr.ListLiteral)
+                        ?.items
+                        ?.map { PropertyValue.Computed(it) }
+                }
+            }
         if (items == null) {
             refuse(
                 DiagnosticCodes.ActionArgInvalid,
@@ -499,27 +578,43 @@ public class ActionEmitter(
     }
 
     /** `snackbars.show(message)`: the one operation the presentation host declares. */
-    private fun snackbar(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+    private fun snackbar(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val key: PropertyKey = messageArgument(spec, at) ?: return null
         val message: KtExpr = argument(step, key, at) ?: return null
         return Emitted(KtStmt.Expr(on(ActionReceiver.Snackbars, "show", listOf(KtArg(null, message)))))
     }
 
     /** `state.flag =!state.flag`: the target read twice, once as the operand and once as the write. */
-    private fun toggleState(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+    private fun toggleState(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val target: KtExpr = stateArgument(step, spec, ArgShape.StateRef, at) ?: return null
         return Emitted(KtStmt.Assign(target, KtExpr.Unary(KtOp.Not, target)))
     }
 
     /** `state.items = state.items + value`, Kotlin's own collection-plus for one element. */
-    private fun appendState(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+    private fun appendState(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val target: KtExpr = stateArgument(step, spec, ArgShape.StateRef, at) ?: return null
         val value: KtExpr = stateArgument(step, spec, ArgShape.ElementValue, at) ?: return null
         return Emitted(KtStmt.Assign(target, KtExpr.Binary(KtOp.Add, target, value)))
     }
 
     /** `state.items = state.items - value`: Kotlin's minus for lists, which takes every occurrence. */
-    private fun removeState(step: ActionStep, spec: ActionSpec, at: DiagnosticLocation): Emitted? {
+    private fun removeState(
+        step: ActionStep,
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val target: KtExpr = stateArgument(step, spec, ArgShape.StateRef, at) ?: return null
         val value: KtExpr = stateArgument(step, spec, ArgShape.ElementValue, at) ?: return null
         return Emitted(KtStmt.Assign(target, KtExpr.Binary(KtOp.Sub, target, value)))
@@ -534,13 +629,21 @@ public class ActionEmitter(
     ): Emitted? {
         val title: KtExpr = namedArgument(spec, step, "title", at) ?: return null
         val message: KtExpr = namedArgument(spec, step, "message", at) ?: return null
-        return Emitted(KtStmt.Expr(on(ActionReceiver.Dialogs, member, listOf(KtArg(null, title), KtArg(null, message)))))
+        return Emitted(
+            KtStmt.Expr(on(ActionReceiver.Dialogs, member, listOf(KtArg(null, title), KtArg(null, message)))),
+        )
     }
 
-    private fun namedArgument(spec: ActionSpec, step: ActionStep, name: String, at: DiagnosticLocation): KtExpr? {
-        val key: PropertyKey? = spec.params
-            .firstOrNull { param -> param.key.value == name }
-            ?.key
+    private fun namedArgument(
+        spec: ActionSpec,
+        step: ActionStep,
+        name: String,
+        at: DiagnosticLocation,
+    ): KtExpr? {
+        val key: PropertyKey? =
+            spec.params
+                .firstOrNull { param -> param.key.value == name }
+                ?.key
         if (key == null) {
             refuse(
                 DiagnosticCodes.CodegenStrategyUnsupported,
@@ -553,11 +656,16 @@ public class ActionEmitter(
     }
 
     /**
- * A write-form argument through the shape its rule declares: the target is a read, the value
- * whatever the document wrote. The same reading `writeState` makes, so all four state actions
- * spell their arguments alike.
- */
-    private fun stateArgument(step: ActionStep, spec: ActionSpec, shape: ArgShape, at: DiagnosticLocation): KtExpr? {
+     * A write-form argument through the shape its rule declares: the target is a read, the value
+     * whatever the document wrote. The same reading `writeState` makes, so all four state actions
+     * spell their arguments alike.
+     */
+    private fun stateArgument(
+        step: ActionStep,
+        spec: ActionSpec,
+        shape: ArgShape,
+        at: DiagnosticLocation,
+    ): KtExpr? {
         val key: PropertyKey = ruleArgument(spec, shape, at) ?: return null
         val written: PropertyValue? = step.args[key]
         if (written == null) {
@@ -571,7 +679,10 @@ public class ActionEmitter(
         return argumentValue(written, key, at)
     }
 
-    private fun messageArgument(spec: ActionSpec, at: DiagnosticLocation): PropertyKey? {
+    private fun messageArgument(
+        spec: ActionSpec,
+        at: DiagnosticLocation,
+    ): PropertyKey? {
         val key: PropertyKey? = spec.params.singleOrNull()?.key
         if (key == null) {
             refuse(
@@ -584,15 +695,19 @@ public class ActionEmitter(
     }
 
     /**
- * A plugin's own pattern, its `{key}` placeholders filled from the step's arguments.
- *
- * The same grammar and the same rule a component parameter's pattern follows: a literal
- * fills its hole as its own text, and anything else — a computed argument above all — is
- * rendered by the printer and spliced in parenthesised, with the symbols it names carried
- * beside the text for the snippet's imports. The parentheses are unconditional because the
- * pattern's own text decides what binds to the hole.
- */
-    private fun templated(step: ActionStep, emit: ActionEmit.Template, at: DiagnosticLocation): Emitted? {
+     * A plugin's own pattern, its `{key}` placeholders filled from the step's arguments.
+     *
+     * The same grammar and the same rule a component parameter's pattern follows: a literal
+     * fills its hole as its own text, and anything else — a computed argument above all — is
+     * rendered by the printer and spliced in parenthesised, with the symbols it names carried
+     * beside the text for the snippet's imports. The parentheses are unconditional because the
+     * pattern's own text decides what binds to the hole.
+     */
+    private fun templated(
+        step: ActionStep,
+        emit: ActionEmit.Template,
+        at: DiagnosticLocation,
+    ): Emitted? {
         val filled: StringBuilder = StringBuilder()
         val symbols: MutableList<KotlinSymbol> = emit.imports.toMutableList()
         var index: Int = 0
@@ -609,11 +724,12 @@ public class ActionEmitter(
             }
             filled.append(emit.pattern.substring(index, open))
             val raw: String = emit.pattern.substring(open + 1, close)
-            val key: PropertyKey? = try {
-                PropertyKey(raw)
-            } catch (_: IllegalArgumentException) {
-                null
-            }
+            val key: PropertyKey? =
+                try {
+                    PropertyKey(raw)
+                } catch (_: IllegalArgumentException) {
+                    null
+                }
             if (key == null) {
                 refuse(DiagnosticCodes.CodegenStrategyUnsupported, at, "Bad pattern key '{$raw}'")
                 return null
@@ -636,7 +752,11 @@ public class ActionEmitter(
         return Emitted(KtStmt.Expr(KtExpr.Snippet(filled.toString(), symbols)))
     }
 
-    private fun ruleArgument(spec: ActionSpec, shape: ArgShape, at: DiagnosticLocation): PropertyKey? {
+    private fun ruleArgument(
+        spec: ActionSpec,
+        shape: ArgShape,
+        at: DiagnosticLocation,
+    ): PropertyKey? {
         val key: PropertyKey? = spec.argRules.firstOrNull { it.shape == shape }?.key
         if (key == null) {
             refuse(
@@ -648,7 +768,11 @@ public class ActionEmitter(
         return key
     }
 
-    private fun argument(step: ActionStep, key: PropertyKey, at: DiagnosticLocation): KtExpr? {
+    private fun argument(
+        step: ActionStep,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ): KtExpr? {
         val written: PropertyValue? = step.args[key]
         if (written == null) {
             refuseMissing(step, key, at)
@@ -658,16 +782,24 @@ public class ActionEmitter(
     }
 
     /**
- * One argument as Kotlin: a constant through the literal printer, a computed one through the
- * reader every other computed value gets.
- */
-    private fun argumentValue(written: PropertyValue, key: PropertyKey, at: DiagnosticLocation): KtExpr? =
+     * One argument as Kotlin: a constant through the literal printer, a computed one through the
+     * reader every other computed value gets.
+     */
+    private fun argumentValue(
+        written: PropertyValue,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ): KtExpr? =
         when (written) {
             is PropertyValue.Const -> literal(written.value, key, at)
             is PropertyValue.Computed -> expressions.emitRaw(written.expr)
         }
 
-    private fun literal(value: Value, key: PropertyKey, at: DiagnosticLocation): KtExpr? {
+    private fun literal(
+        value: Value,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ): KtExpr? {
         val emitted: EmittedLiteral? = LiteralPrinter.emit(value, records = records)
         if (emitted == null) {
             refuse(
@@ -680,23 +812,28 @@ public class ActionEmitter(
         return KtExpr.Literal(emitted.text, emitted.symbols)
     }
 
-    private fun PropertyValue.constant(): Value? = when (this) {
-        is PropertyValue.Const -> value
-        is PropertyValue.Computed -> (expr as? Expr.Const)?.value
-    }
+    private fun PropertyValue.constant(): Value? =
+        when (this) {
+            is PropertyValue.Const -> value
+            is PropertyValue.Computed -> (expr as? Expr.Const)?.value
+        }
 
-    private fun on(receiver: ActionReceiver, member: String, args: List<KtArg> = emptyList()): KtExpr.Call {
+    private fun on(
+        receiver: ActionReceiver,
+        member: String,
+        args: List<KtArg> = emptyList(),
+    ): KtExpr.Call {
         reads += receiver
         return KtExpr.Call(KtExpr.Member(KtExpr.Name(receiver.member), member), args)
     }
 
     /**
- * `scope.launch { … }`, the wrapper a suspending sequence needs.
- *
- * Text with the import riding along, because the IR names a library symbol but not a member
- * reached through a receiver the file declares — the same spelling a modifier's own emitted
- * case takes.
- */
+     * `scope.launch { … }`, the wrapper a suspending sequence needs.
+     *
+     * Text with the import riding along, because the IR names a library symbol but not a member
+     * reached through a receiver the file declares — the same spelling a modifier's own emitted
+     * case takes.
+     */
     private fun launched(body: List<KtStmt>): KtStmt {
         reads += ActionReceiver.Scope
         return KtStmt.Expr(
@@ -709,7 +846,11 @@ public class ActionEmitter(
     }
 
     /** The refusal every absent required argument is, naming the action and the key. */
-    private fun refuseMissing(step: ActionStep, key: PropertyKey, at: DiagnosticLocation): Unit {
+    private fun refuseMissing(
+        step: ActionStep,
+        key: PropertyKey,
+        at: DiagnosticLocation,
+    ) {
         refuse(
             DiagnosticCodes.ActionArgInvalid,
             at,
@@ -717,21 +858,26 @@ public class ActionEmitter(
         )
     }
 
-    private fun shapeName(shape: ArgShape): String = when (shape) {
-        ArgShape.StateRef -> "target"
-        ArgShape.TargetValue -> "value"
-        ArgShape.ElementValue -> "value"
-        is ArgShape.Positional -> "positional"
-    }
+    private fun shapeName(shape: ArgShape): String =
+        when (shape) {
+            ArgShape.StateRef -> "target"
+            ArgShape.TargetValue -> "value"
+            ArgShape.ElementValue -> "value"
+            is ArgShape.Positional -> "positional"
+        }
 
     /**
- * Records one finding.
- *
- * One is enough: a result carrying an error is the refusal, so a second would change nothing
- * about what the caller does with it. Nothing is returned, so a call site reads as the value
- * it stands for and the finding never has to be threaded through a return type.
- */
-    private fun refuse(code: DiagnosticCode, at: DiagnosticLocation, message: String): Unit {
+     * Records one finding.
+     *
+     * One is enough: a result carrying an error is the refusal, so a second would change nothing
+     * about what the caller does with it. Nothing is returned, so a call site reads as the value
+     * it stands for and the finding never has to be threaded through a return type.
+     */
+    private fun refuse(
+        code: DiagnosticCode,
+        at: DiagnosticLocation,
+        message: String,
+    ) {
         found += Diagnostic(Severity.Error, code, at, message)
     }
 }
@@ -744,21 +890,21 @@ public class ActionEmitter(
  * depend on, so the id is the only thing the spec and this side share.
  */
 internal object IntrinsicActions {
-
-    private val table: Map<ActionId, ActionKind> = mapOf(
-        ActionId("nav.navigate") to ActionKind.Navigate,
-        ActionId("nav.back") to ActionKind.Back,
-        ActionId("state.set") to ActionKind.WriteState,
-        ActionId("flow.if") to ActionKind.Conditional,
-        ActionId("flow.await") to ActionKind.AwaitFlow,
-        ActionId("host.call") to ActionKind.CallHost,
-        ActionId("ui.showSnackbar") to ActionKind.ShowSnackbar,
-        ActionId("state.toggle") to ActionKind.ToggleState,
-        ActionId("list.append") to ActionKind.AppendState,
-        ActionId("list.remove") to ActionKind.RemoveState,
-        ActionId("ui.showDialog") to ActionKind.ShowDialog,
-        ActionId("ui.showBottomSheet") to ActionKind.ShowSheet,
-    )
+    private val table: Map<ActionId, ActionKind> =
+        mapOf(
+            ActionId("nav.navigate") to ActionKind.Navigate,
+            ActionId("nav.back") to ActionKind.Back,
+            ActionId("state.set") to ActionKind.WriteState,
+            ActionId("flow.if") to ActionKind.Conditional,
+            ActionId("flow.await") to ActionKind.AwaitFlow,
+            ActionId("host.call") to ActionKind.CallHost,
+            ActionId("ui.showSnackbar") to ActionKind.ShowSnackbar,
+            ActionId("state.toggle") to ActionKind.ToggleState,
+            ActionId("list.append") to ActionKind.AppendState,
+            ActionId("list.remove") to ActionKind.RemoveState,
+            ActionId("ui.showDialog") to ActionKind.ShowDialog,
+            ActionId("ui.showBottomSheet") to ActionKind.ShowSheet,
+        )
 
     /** What [id] becomes, or null when the engine has no emitter for it. */
     fun kindOf(id: ActionId): ActionKind? = table[id]
@@ -789,7 +935,9 @@ internal enum class ActionKind {
  * property of the run and travels on `FileContext` instead. Public because a navigation strategy
  * is handed what each screen demanded of its caller.
  */
-public enum class ActionReceiver(public val member: String) {
+public enum class ActionReceiver(
+    public val member: String,
+) {
     Navigator("navigator"),
     Snackbars("snackbars"),
     Dialogs("dialogs"),

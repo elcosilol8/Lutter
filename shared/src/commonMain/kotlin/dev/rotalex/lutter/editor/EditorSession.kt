@@ -885,7 +885,10 @@ public class EditorSession(
             controller.transaction(label) {
                 for (command in commands) {
                     when (val result: CommandResult = dispatch(command)) {
-                        is CommandResult.Ok -> ops += result.patch.ops
+                        is CommandResult.Ok -> {
+                            ops += result.patch.ops
+                        }
+
                         is CommandResult.Rejected -> {
                             refused = result
                             throw DispatchAllAborted()
