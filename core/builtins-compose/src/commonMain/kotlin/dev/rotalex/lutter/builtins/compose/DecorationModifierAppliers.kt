@@ -12,7 +12,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -162,8 +161,9 @@ internal object ShadowApplier : ModifierApplier {
             elevation = elevation.dp,
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
             clip = props[ShadowModifier.clip] ?: false,
-            ambientColor = props[ShadowModifier.ambientColor]?.toCompose() ?: Color.Black,
-            spotColor = props[ShadowModifier.spotColor]?.toCompose() ?: Color.Black,
+            ambientColor =
+                props[ShadowModifier.ambientColor]?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
+            spotColor = props[ShadowModifier.spotColor]?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
         )
     }
 }
@@ -257,8 +257,8 @@ internal object GraphicsLayerApplier : ModifierApplier {
                 },
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
             clip = clip ?: false,
-            ambientShadowColor = ambient?.toCompose() ?: Color.Black,
-            spotShadowColor = spot?.toCompose() ?: Color.Black,
+            ambientShadowColor = ambient?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
+            spotShadowColor = spot?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
         )
     }
 }
