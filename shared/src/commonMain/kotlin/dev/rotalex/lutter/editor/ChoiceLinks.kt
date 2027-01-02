@@ -15,8 +15,9 @@ import dev.rotalex.lutter.editing.choice.WindowChoice
  * one translation, so the inspector, the action pane and any later surface name the same link
  * the same way. No label here names a document field or an action id; the JSON stays the
  * source of truth and these words are only how a person is asked.
+ *
+ * This first label says where a binding's value lives, in the words the picker shows.
  */
-/** Where a binding's value lives, in the words the picker shows. */
 internal fun bindingWhereLabel(choice: BindingChoice): String =
     when (choice.source) {
         BindingSource.State -> {

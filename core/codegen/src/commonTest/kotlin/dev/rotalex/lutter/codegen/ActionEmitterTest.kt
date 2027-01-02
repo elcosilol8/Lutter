@@ -203,14 +203,12 @@ class ActionEmitterTest {
 
     @Test
     fun `an append step refuses a record argument when no declaration is in reach`() {
+        val record = Value.Obj(TypeId("dm_user"), mapOf(PropertyKey("name") to Value.Str("Ada")))
         val step = ActionStep(
             action = ActionId("list.append"),
             args = mapOf(
                 targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to
-                    PropertyValue.Const(
-                        Value.Obj(TypeId("dm_user"), mapOf(PropertyKey("name") to Value.Str("Ada"))),
-                    ),
+                valueKey to PropertyValue.Const(record),
             ),
         )
 

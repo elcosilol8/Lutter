@@ -798,7 +798,6 @@ public enum class ActionReceiver(public val member: String) {
     Dispatcher("dispatcher"),
 }
 
-/** One step's statement, and whether reaching that statement suspends. */
 /**
  * One step's emission.
  *
