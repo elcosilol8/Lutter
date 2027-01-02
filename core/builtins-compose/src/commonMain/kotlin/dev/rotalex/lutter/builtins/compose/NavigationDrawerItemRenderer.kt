@@ -35,13 +35,26 @@ internal object NavigationDrawerItemRenderer : ComponentRenderer {
             modifier = scope.modifierFor(node),
             shape = shapeOf(props[NavigationDrawerItemSpec.shape], props[NavigationDrawerItemSpec.cornerRadius]),
             colors =
-                NavigationDrawerItemDefaults.colors().let { base ->
-                    base.copy(
-                        selectedContainerColor =
-                            props[NavigationDrawerItemSpec.containerColor]?.toCompose() ?: base.selectedContainerColor,
-                        selectedTextColor =
-                            props[NavigationDrawerItemSpec.contentColor]?.toCompose() ?: base.selectedTextColor,
-                    )
+                when {
+                    props[NavigationDrawerItemSpec.containerColor] != null &&
+                        props[NavigationDrawerItemSpec.contentColor] != null ->
+                        NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor =
+                                props[NavigationDrawerItemSpec.containerColor]!!.toCompose(),
+                            selectedTextColor =
+                                props[NavigationDrawerItemSpec.contentColor]!!.toCompose(),
+                        )
+                    props[NavigationDrawerItemSpec.containerColor] != null ->
+                        NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor =
+                                props[NavigationDrawerItemSpec.containerColor]!!.toCompose(),
+                        )
+                    props[NavigationDrawerItemSpec.contentColor] != null ->
+                        NavigationDrawerItemDefaults.colors(
+                            selectedTextColor =
+                                props[NavigationDrawerItemSpec.contentColor]!!.toCompose(),
+                        )
+                    else -> NavigationDrawerItemDefaults.colors()
                 },
             icon = optionalSlot(node, scope, NavigationDrawerItemSpec.icon.name),
             badge = optionalSlot(node, scope, NavigationDrawerItemSpec.badge.name),

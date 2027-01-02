@@ -2,7 +2,6 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -55,7 +54,7 @@ internal object OutlinedButtonRenderer : ComponentRenderer {
                     props[OutlinedButtonSpec.paddingTop],
                     props[OutlinedButtonSpec.paddingEnd],
                     props[OutlinedButtonSpec.paddingBottom],
-                ) ?: OutlinedButtonDefaults.ContentPadding,
+                ) ?: ButtonDefaults.ContentPadding,
             enabled = props[OutlinedButtonSpec.enabled] ?: true,
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, OutlinedButtonSpec.content.name) }

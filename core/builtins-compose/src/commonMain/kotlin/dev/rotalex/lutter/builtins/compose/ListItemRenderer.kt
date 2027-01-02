@@ -33,10 +33,10 @@ internal object ListItemRenderer : ComponentRenderer {
                     base.copy(
                         containerColor =
                             scope.props(node)[ListItemSpec.containerColor]?.toCompose() ?: base.containerColor,
-                        headlineColor =
-                            scope.props(node)[ListItemSpec.headlineColor]?.toCompose() ?: base.headlineColor,
-                        supportingColor =
-                            scope.props(node)[ListItemSpec.supportingColor]?.toCompose() ?: base.supportingColor,
+                        contentColor =
+                            scope.props(node)[ListItemSpec.headlineColor]?.toCompose() ?: base.contentColor,
+                        supportingContentColor =
+                            scope.props(node)[ListItemSpec.supportingColor]?.toCompose() ?: base.supportingContentColor,
                     )
                 },
             tonalElevation = scope.props(node)[ListItemSpec.tonalElevation]?.dp ?: 0.dp,

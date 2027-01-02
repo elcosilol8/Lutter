@@ -95,8 +95,8 @@ public object ListItemSpec {
                             KotlinSymbol("androidx.compose.material3", "ListItemDefaults.colors"),
                             listOf(
                                 containerColor to "containerColor",
-                                headlineColor to "headlineColor",
-                                supportingColor to "supportingColor",
+                                headlineColor to "contentColor",
+                                supportingColor to "supportingContentColor",
                             ),
                         ),
                 )
