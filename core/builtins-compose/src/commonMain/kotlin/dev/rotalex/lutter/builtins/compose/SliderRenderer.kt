@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SliderSpec
@@ -8,6 +9,7 @@ import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The slider renderer: the document's position drawn, the drag dispatched with its new value.
@@ -33,6 +35,22 @@ internal object SliderRenderer : ComponentRenderer {
             },
             modifier = scope.modifierFor(node),
             enabled = props[SliderSpec.enabled] ?: true,
+            valueRange =
+                (props[SliderSpec.rangeMin] ?: 0f)..(props[SliderSpec.rangeMax] ?: 1f),
+            steps = props[SliderSpec.steps] ?: 0,
+            colors =
+                SliderDefaults.colors().let { base ->
+                    base.copy(
+                        thumbColor =
+                            props[SliderSpec.thumbColor]?.toCompose() ?: base.thumbColor,
+                        activeTrackColor =
+                            props[SliderSpec.activeTrackColor]?.toCompose()
+                                ?: base.activeTrackColor,
+                        inactiveTrackColor =
+                            props[SliderSpec.inactiveTrackColor]?.toCompose()
+                                ?: base.inactiveTrackColor,
+                    )
+                },
         )
     }
 }

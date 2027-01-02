@@ -13,6 +13,7 @@ import dev.rotalex.lutter.builtins.CardSpec
 import dev.rotalex.lutter.builtins.CenterAlignedTopAppBarSpec
 import dev.rotalex.lutter.builtins.CheckboxSpec
 import dev.rotalex.lutter.builtins.CircularProgressIndicatorSpec
+import dev.rotalex.lutter.builtins.ClickableSurfaceSpec
 import dev.rotalex.lutter.builtins.ColumnSpec
 import dev.rotalex.lutter.builtins.DatePickerSpec
 import dev.rotalex.lutter.builtins.DateRangePickerSpec
@@ -72,6 +73,7 @@ import dev.rotalex.lutter.builtins.SecondaryScrollableTabRowSpec
 import dev.rotalex.lutter.builtins.SecondaryTabRowSpec
 import dev.rotalex.lutter.builtins.SegmentedButtonRowSpec
 import dev.rotalex.lutter.builtins.SegmentedButtonSpec
+import dev.rotalex.lutter.builtins.SelectableSurfaceSpec
 import dev.rotalex.lutter.builtins.SelectionContainerSpec
 import dev.rotalex.lutter.builtins.SliderSpec
 import dev.rotalex.lutter.builtins.SlotOutletSpec
@@ -88,6 +90,7 @@ import dev.rotalex.lutter.builtins.TextButtonSpec
 import dev.rotalex.lutter.builtins.TextFieldSpec
 import dev.rotalex.lutter.builtins.TextSpec
 import dev.rotalex.lutter.builtins.TimePickerSpec
+import dev.rotalex.lutter.builtins.ToggleableSurfaceSpec
 import dev.rotalex.lutter.builtins.TopAppBarSpec
 import dev.rotalex.lutter.builtins.TriStateCheckboxSpec
 import dev.rotalex.lutter.builtins.VerticalDividerSpec
@@ -125,6 +128,9 @@ public fun RendererRegistryBuilder.registerBuiltinRenderers() {
     register(CardSpec.spec.type, CardRenderer)
     register(SlotOutletSpec.spec.type, SlotOutletRenderer)
     register(SurfaceSpec.spec.type, SurfaceRenderer)
+    register(ClickableSurfaceSpec.spec.type, ClickableSurfaceRenderer)
+    register(SelectableSurfaceSpec.spec.type, SelectableSurfaceRenderer)
+    register(ToggleableSurfaceSpec.spec.type, ToggleableSurfaceRenderer)
     register(BoxWithConstraintsSpec.spec.type, BoxWithConstraintsRenderer)
     register(DialogSpec.spec.type, DialogRenderer)
     register(BottomSheetSpec.spec.type, BottomSheetRenderer)

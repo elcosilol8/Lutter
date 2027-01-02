@@ -49,6 +49,27 @@ public object SuggestionChipSpec {
     /** An optional icon before the label. */
     public val icon: SlotSpec = SlotSpec(SlotName("icon"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The resting elevation. */
+    public val elevation: PropertySpec<Float?> = TransversalProps.elevation()
+
+    /** The border width. */
+    public val borderWidth: PropertySpec<Float?> = TransversalProps.borderWidth()
+
+    /** The border colour. */
+    public val borderColor: PropertySpec<ColorArgb?> = TransversalProps.borderColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.SuggestionChip"), version = 1) {
@@ -61,6 +82,13 @@ public object SuggestionChipSpec {
                 keywords = listOf("chip", "pill", "suggestion", "reply", "choice"),
             )
             property(enabled)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(elevation)
+            property(borderWidth)
+            property(borderColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Button"))
             property(AccessibilitySpecs.hidden)
@@ -72,6 +100,40 @@ public object SuggestionChipSpec {
                 event(onClick, "onClick")
                 slot("label", LambdaTarget.NamedParam("label"))
                 param("enabled", from = enabled)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "SuggestionChipDefaults.suggestionChipColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "labelColor",
+                            ),
+                        ),
+                )
+                param(
+                    "elevation",
+                    from = listOf(elevation.key),
+                    emit =
+                        elevationEmit(
+                            KotlinSymbol(
+                                "androidx.compose.material3",
+                                "SuggestionChipDefaults.suggestionChipElevation",
+                            ),
+                            elevation,
+                        ),
+                )
+                param(
+                    "border",
+                    from = listOf(borderWidth.key, borderColor.key),
+                    emit = borderEmit(borderWidth, borderColor),
+                )
                 slot("icon", LambdaTarget.NamedParam("icon"))
             }
         }

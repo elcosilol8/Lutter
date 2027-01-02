@@ -1,7 +1,10 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.OutlinedButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -30,6 +33,28 @@ internal object OutlinedButtonRenderer : ComponentRenderer {
         OutlinedButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[OutlinedButtonSpec.shape], props[OutlinedButtonSpec.cornerRadius]),
+            colors =
+                ButtonDefaults.outlinedButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[OutlinedButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[OutlinedButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
+            elevation =
+                props[OutlinedButtonSpec.elevation]?.let {
+                    ButtonDefaults.outlinedButtonElevation(defaultElevation = it.dp)
+                } ?: ButtonDefaults.outlinedButtonElevation(),
+            border = borderOf(props[OutlinedButtonSpec.borderWidth], props[OutlinedButtonSpec.borderColor]),
+            contentPadding =
+                paddingOf(
+                    props[OutlinedButtonSpec.paddingStart],
+                    props[OutlinedButtonSpec.paddingTop],
+                    props[OutlinedButtonSpec.paddingEnd],
+                    props[OutlinedButtonSpec.paddingBottom],
+                ) ?: OutlinedButtonDefaults.ContentPadding,
             enabled = props[OutlinedButtonSpec.enabled] ?: true,
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, OutlinedButtonSpec.content.name) }

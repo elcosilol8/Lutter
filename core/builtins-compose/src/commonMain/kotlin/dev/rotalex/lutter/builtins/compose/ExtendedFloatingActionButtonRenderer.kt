@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -35,6 +37,21 @@ internal object ExtendedFloatingActionButtonRenderer : ComponentRenderer {
             icon = { scope.RenderSlot(node, ExtendedFloatingActionButtonSpec.icon.name) },
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape =
+                shapeOf(
+                    props[ExtendedFloatingActionButtonSpec.shape],
+                    props[ExtendedFloatingActionButtonSpec.cornerRadius],
+                ),
+            containerColor =
+                props[ExtendedFloatingActionButtonSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer,
+            contentColor =
+                props[ExtendedFloatingActionButtonSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onPrimaryContainer,
+            elevation =
+                props[ExtendedFloatingActionButtonSpec.elevation]?.let {
+                    FloatingActionButtonDefaults.elevation(defaultElevation = it.dp)
+                } ?: FloatingActionButtonDefaults.elevation(),
             expanded = props[ExtendedFloatingActionButtonSpec.expanded] ?: true,
         )
     }

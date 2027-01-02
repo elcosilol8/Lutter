@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.NavigationDrawerItemSpec
@@ -31,6 +32,16 @@ internal object NavigationDrawerItemRenderer : ComponentRenderer {
             selected = props[NavigationDrawerItemSpec.selected] ?: false,
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[NavigationDrawerItemSpec.shape], props[NavigationDrawerItemSpec.cornerRadius]),
+            colors =
+                NavigationDrawerItemDefaults.colors().let { base ->
+                    base.copy(
+                        selectedContainerColor =
+                            props[NavigationDrawerItemSpec.containerColor]?.toCompose() ?: base.selectedContainerColor,
+                        selectedTextColor =
+                            props[NavigationDrawerItemSpec.contentColor]?.toCompose() ?: base.selectedTextColor,
+                    )
+                },
             icon = optionalSlot(node, scope, NavigationDrawerItemSpec.icon.name),
             badge = optionalSlot(node, scope, NavigationDrawerItemSpec.badge.name),
         )

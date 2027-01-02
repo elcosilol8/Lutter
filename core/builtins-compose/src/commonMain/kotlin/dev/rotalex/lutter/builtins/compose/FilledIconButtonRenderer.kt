@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.FilledIconButtonSpec
@@ -29,6 +30,16 @@ internal object FilledIconButtonRenderer : ComponentRenderer {
         FilledIconButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[FilledIconButtonSpec.shape], props[FilledIconButtonSpec.cornerRadius]),
+            colors =
+                IconButtonDefaults.filledIconButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[FilledIconButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[FilledIconButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
             enabled = props[FilledIconButtonSpec.enabled] ?: true,
         ) {
             scope.RenderSlot(node, FilledIconButtonSpec.content.name)

@@ -5,7 +5,6 @@ import dev.rotalex.lutter.model.doc.ResourceKind
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.schema.component.Category
-import dev.rotalex.lutter.schema.component.CodegenBinding
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
 import dev.rotalex.lutter.schema.component.EmitCase
@@ -56,6 +55,30 @@ public object ImageSpec {
     /** How the image fills its box, Compose's `ContentScale.Fit` as the default. */
     public val fit: PropertySpec<String> = prop("fit", ContentScaleSpec.Type, editor = EditorHints.Choice())
 
+    /** Opacity of the image. */
+    public val alpha: PropertySpec<Float?> =
+        prop(
+            "alpha",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
+
+    /** Where the image sits inside its box. */
+    public val alignment: PropertySpec<String> =
+        prop(
+            "alignment",
+            AlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Image"), version = 1) {
@@ -63,6 +86,8 @@ public object ImageSpec {
             property(source)
             property(contentDescription)
             property(fit)
+            property(alpha)
+            property(alignment)
             composeCall(KotlinSymbol("androidx.compose.foundation", "Image")) {
 
                 param("painter", from = source, emit = ValueEmit.Resource)
@@ -79,6 +104,8 @@ public object ImageSpec {
                         ),
                 )
                 param("contentScale", from = fit)
+                param("alpha", from = alpha)
+                param("alignment", from = alignment)
             }
         }
 }

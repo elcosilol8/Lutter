@@ -19,14 +19,26 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object RowRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[RowSpec.spacing]
         Row(
             modifier = scope.modifierFor(node),
             horizontalArrangement =
-            if (spacing != null) Arrangement.spacedBy(spacing.dp)
-            else ArrangementMaps.horizontal(props[RowSpec.horizontalArrangement]),
+                if (spacing != null) {
+                    Arrangement.spacedBy(spacing.dp)
+                } else {
+                    ArrangementMaps.horizontal(props[RowSpec.horizontalArrangement])
+                },
+            verticalAlignment =
+                when (props[RowSpec.verticalAlignment]) {
+                    "Top" -> androidx.compose.ui.Alignment.Top
+                    "Bottom" -> androidx.compose.ui.Alignment.Bottom
+                    else -> androidx.compose.ui.Alignment.CenterVertically
+                },
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, RowSpec.children.name) }
         }

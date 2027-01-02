@@ -31,6 +31,14 @@ internal object HorizontalMultiBrowseCarouselRenderer : ComponentRenderer {
             preferredItemWidth =
                 (props[HorizontalMultiBrowseCarouselSpec.preferredItemWidth] ?: 0f).dp,
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[HorizontalMultiBrowseCarouselSpec.paddingStart],
+                    props[HorizontalMultiBrowseCarouselSpec.paddingTop],
+                    props[HorizontalMultiBrowseCarouselSpec.paddingEnd],
+                    props[HorizontalMultiBrowseCarouselSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
             itemSpacing = (props[HorizontalMultiBrowseCarouselSpec.itemSpacing] ?: 8f).dp,
         ) {
             scope.RenderSlot(node, HorizontalMultiBrowseCarouselSpec.content.name)

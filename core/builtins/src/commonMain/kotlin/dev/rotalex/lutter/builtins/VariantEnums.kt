@@ -108,7 +108,12 @@ public object WindowInsetsKindSpec {
             "waterfall" to "Waterfall",
             "tappableElement" to "Tappable element",
         ).map { (name, _) ->
-            EnumEntrySpec(name, KotlinSymbol("androidx.compose.foundation.layout", "WindowInsets.$name"))
+            EnumEntrySpec(
+                name,
+                KotlinSymbol("androidx.compose.foundation.layout", "WindowInsets.$name"),
+                imports =
+                    listOf(KotlinSymbol("androidx.compose.foundation.layout", name)),
+            )
         }
 
     /** The schema-side declaration of the enum. */
@@ -219,6 +224,119 @@ public object VerticalAlignmentSpec {
                 KotlinSymbol("androidx.compose.ui", "Alignment.Bottom"),
             ),
         )
+
+    /** The schema-side declaration of the enum. */
+    public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)
+}
+
+/** How the end of a progress stroke is capped. */
+public object StrokeCapSpec {
+    /** The document enum id. */
+    public val Id: TypeId = TypeId("StrokeCap")
+
+    /** The type a property declares to draw its entries from. */
+    public val Type: TypeRef = TypeRef.Enum(Id)
+
+    /** Every entry, with the symbol each one names. */
+    public val entries: List<EnumEntrySpec> =
+        listOf("Butt", "Round", "Square").map {
+            EnumEntrySpec(it, KotlinSymbol("androidx.compose.ui.graphics", "StrokeCap.$it"))
+        }
+
+    /** The schema-side declaration of the enum. */
+    public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)
+}
+
+/** Where text sits inside its own box. */
+public object TextAlignSpec {
+    /** The document enum id. */
+    public val Id: TypeId = TypeId("TextAlign")
+
+    /** The type a property declares to draw its entries from. */
+    public val Type: TypeRef = TypeRef.Enum(Id)
+
+    /** Every entry, with the symbol each one names. */
+    public val entries: List<EnumEntrySpec> =
+        listOf("Left", "Right", "Center", "Justify", "Start", "End").map {
+            EnumEntrySpec(it, KotlinSymbol("androidx.compose.ui.text.style", "TextAlign.$it"))
+        }
+
+    /** The schema-side declaration of the enum. */
+    public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)
+}
+
+/** What text does when it does not fit. */
+public object TextOverflowSpec {
+    /** The document enum id. */
+    public val Id: TypeId = TypeId("TextOverflow")
+
+    /** The type a property declares to draw its entries from. */
+    public val Type: TypeRef = TypeRef.Enum(Id)
+
+    /** Every entry, with the symbol each one names. */
+    public val entries: List<EnumEntrySpec> =
+        listOf("Clip", "Ellipsis", "Visible", "StartEllipsis", "MiddleEllipsis").map {
+            EnumEntrySpec(it, KotlinSymbol("androidx.compose.ui.text.style", "TextOverflow.$it"))
+        }
+
+    /** The schema-side declaration of the enum. */
+    public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)
+}
+
+/** How heavy text draws. */
+public object FontWeightSpec {
+    /** The document enum id. */
+    public val Id: TypeId = TypeId("FontWeight")
+
+    /** The type a property declares to draw its entries from. */
+    public val Type: TypeRef = TypeRef.Enum(Id)
+
+    /** Every entry, with the symbol each one names. */
+    public val entries: List<EnumEntrySpec> =
+        listOf(
+            "Thin",
+            "ExtraLight",
+            "Light",
+            "Normal",
+            "Medium",
+            "SemiBold",
+            "Bold",
+            "ExtraBold",
+            "Black",
+        ).map {
+            EnumEntrySpec(it, KotlinSymbol("androidx.compose.ui.text.font", "FontWeight.$it"))
+        }
+
+    /** The schema-side declaration of the enum. */
+    public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)
+}
+
+/** Which keyboard a text field asks for. */
+public object KeyboardTypeSpec {
+    /** The document enum id. */
+    public val Id: TypeId = TypeId("KeyboardType")
+
+    /** The type a property declares to draw its entries from. */
+    public val Type: TypeRef = TypeRef.Enum(Id)
+
+    /** Every entry, with the symbol each one names. */
+    public val entries: List<EnumEntrySpec> =
+        listOf(
+            "Text",
+            "Ascii",
+            "Number",
+            "Phone",
+            "Uri",
+            "Email",
+            "Password",
+            "NumberPassword",
+            "Decimal",
+        ).map {
+            EnumEntrySpec(
+                it,
+                KotlinSymbol("androidx.compose.ui.text.input", "KeyboardType.$it"),
+            )
+        }
 
     /** The schema-side declaration of the enum. */
     public val spec: EnumTypeSpec = EnumTypeSpec(Id, entries)

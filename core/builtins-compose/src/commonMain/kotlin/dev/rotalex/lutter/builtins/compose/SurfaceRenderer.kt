@@ -21,12 +21,20 @@ import dev.rotalex.lutter.runtime.toCompose
  */
 internal object SurfaceRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Surface(
             color = props[SurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface,
             tonalElevation = props[SurfaceSpec.tonalElevation]?.dp ?: 0.dp,
             shadowElevation = props[SurfaceSpec.shadowElevation]?.dp ?: 0.dp,
+            shape = shapeOf(props[SurfaceSpec.shape], props[SurfaceSpec.cornerRadius]),
+            contentColor =
+                props[SurfaceSpec.contentColor]?.toCompose()
+                    ?: MaterialTheme.colorScheme.onSurface,
+            border = borderOf(props[SurfaceSpec.borderWidth], props[SurfaceSpec.borderColor]),
             modifier = scope.modifierFor(node),
         ) {
             scope.RenderSlot(node, SurfaceSpec.content.name)

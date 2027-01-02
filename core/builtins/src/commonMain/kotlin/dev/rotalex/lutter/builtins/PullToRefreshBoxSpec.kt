@@ -35,6 +35,9 @@ public object PullToRefreshBoxSpec {
     /** The scrollable body the pull drags; no receiver. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
+    /** Where the content sits in the box. */
+    public val contentAlignment: PropertySpec<String> = choiceProp("contentAlignment", AlignmentSpec.Type)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.PullToRefreshBox"), version = 1) {
@@ -45,6 +48,7 @@ public object PullToRefreshBoxSpec {
                 keywords = listOf("pull", "refresh", "swipe", "reload"),
             )
             property(isRefreshing)
+            property(contentAlignment)
             event(onRefresh)
             slot(content)
             composeCall(
@@ -52,6 +56,7 @@ public object PullToRefreshBoxSpec {
             ) {
                 param("isRefreshing", from = isRefreshing)
                 event(onRefresh, param = "onRefresh")
+                param("contentAlignment", from = contentAlignment)
                 slot("content", LambdaTarget.Trailing)
                 requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api"))
             }

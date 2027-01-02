@@ -1,13 +1,16 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.CircularProgressIndicatorSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The circular progress indicator renderer: the document's state drawn, its events dispatched.
@@ -24,11 +27,44 @@ internal object CircularProgressIndicatorRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         val props = scope.props(node)
-        CircularProgressIndicator(
-            modifier = scope.modifierFor(node),
-            strokeWidth =
-                props[CircularProgressIndicatorSpec.strokeWidth]?.dp
-                    ?: ProgressIndicatorDefaults.CircularStrokeWidth,
-        )
+        val progress = props[CircularProgressIndicatorSpec.progress]
+        val color =
+            props[CircularProgressIndicatorSpec.color]?.toCompose()
+                ?: MaterialTheme.colorScheme.primary
+        val track =
+            props[CircularProgressIndicatorSpec.trackColor]?.toCompose()
+                ?: MaterialTheme.colorScheme.surfaceVariant
+        val cap =
+            when (props[CircularProgressIndicatorSpec.strokeCap]) {
+                "Butt" -> StrokeCap.Butt
+                "Square" -> StrokeCap.Square
+                else -> StrokeCap.Round
+            }
+        val gap =
+            props[CircularProgressIndicatorSpec.gapSize]?.dp
+                ?: ProgressIndicatorDefaults.CircularTrackGapSize
+        val stroke =
+            props[CircularProgressIndicatorSpec.strokeWidth]?.dp
+                ?: ProgressIndicatorDefaults.CircularStrokeWidth
+        if (progress != null) {
+            CircularProgressIndicator(
+                progress = { progress },
+                modifier = scope.modifierFor(node),
+                color = color,
+                trackColor = track,
+                strokeWidth = stroke,
+                strokeCap = cap,
+                gapSize = gap,
+            )
+        } else {
+            CircularProgressIndicator(
+                modifier = scope.modifierFor(node),
+                color = color,
+                trackColor = track,
+                strokeWidth = stroke,
+                strokeCap = cap,
+                gapSize = gap,
+            )
+        }
     }
 }

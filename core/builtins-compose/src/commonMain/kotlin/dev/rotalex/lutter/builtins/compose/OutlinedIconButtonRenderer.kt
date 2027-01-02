@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -29,6 +30,17 @@ internal object OutlinedIconButtonRenderer : ComponentRenderer {
         OutlinedIconButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[OutlinedIconButtonSpec.shape], props[OutlinedIconButtonSpec.cornerRadius]),
+            colors =
+                IconButtonDefaults.outlinedIconButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[OutlinedIconButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[OutlinedIconButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
+            border = borderOf(props[OutlinedIconButtonSpec.borderWidth], props[OutlinedIconButtonSpec.borderColor]),
             enabled = props[OutlinedIconButtonSpec.enabled] ?: true,
         ) {
             scope.RenderSlot(node, OutlinedIconButtonSpec.content.name)

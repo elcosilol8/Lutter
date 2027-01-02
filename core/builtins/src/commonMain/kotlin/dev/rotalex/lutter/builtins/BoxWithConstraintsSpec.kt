@@ -22,18 +22,29 @@ import dev.rotalex.lutter.schema.component.componentSpec
  */
 public object BoxWithConstraintsSpec {
     /** The children, providing the constrained box scope the adaptive half reads. */
-    public val content: SlotSpec = SlotSpec(
-        SlotName("content"),
-        Cardinality.Many,
-        provides = setOf(LayoutScopes.BoxWithConstraints),
-    )
+    public val content: SlotSpec =
+        SlotSpec(
+            SlotName("content"),
+            Cardinality.Many,
+            provides = setOf(LayoutScopes.BoxWithConstraints),
+        )
+
+    /** Where children sit inside the box. */
+    public val contentAlignment: PropertySpec<String> =
+        prop(
+            "contentAlignment",
+            AlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
 
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("core.BoxWithConstraints"), version = 1) {
-        metadata(displayName = "BoxWithConstraints", category = Category.Layout)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")) {
-            slot("content", LambdaTarget.Trailing)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("core.BoxWithConstraints"), version = 1) {
+            metadata(displayName = "BoxWithConstraints", category = Category.Layout)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")) {
+                param("contentAlignment", from = contentAlignment)
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

@@ -78,7 +78,7 @@ class BuiltinRenderersTest {
         assertNotNull(registry[NavigationDrawerSpec.spec.type])
         assertNotNull(registry[NavigationItemSpec.spec.type])
 
-        assertEquals(92, registry.types().size)
+        assertEquals(95, registry.types().size)
     }
 
     @Test
@@ -89,7 +89,7 @@ class BuiltinRenderersTest {
                 .build()
         val schema = BuiltinEngine.schema()
 
-        assertEquals(92, schema.components.all().size)
+        assertEquals(95, schema.components.all().size)
         for (spec in schema.components.all()) {
             assertNotNull(registry[spec.type], "${spec.type}")
         }

@@ -1,6 +1,8 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextButtonDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.TextButtonSpec
@@ -30,6 +32,23 @@ internal object TextButtonRenderer : ComponentRenderer {
         TextButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[TextButtonSpec.shape], props[TextButtonSpec.cornerRadius]),
+            colors =
+                ButtonDefaults.textButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[TextButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[TextButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
+            contentPadding =
+                paddingOf(
+                    props[TextButtonSpec.paddingStart],
+                    props[TextButtonSpec.paddingTop],
+                    props[TextButtonSpec.paddingEnd],
+                    props[TextButtonSpec.paddingBottom],
+                ) ?: TextButtonDefaults.ContentPadding,
             enabled = props[TextButtonSpec.enabled] ?: true,
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, TextButtonSpec.content.name) }

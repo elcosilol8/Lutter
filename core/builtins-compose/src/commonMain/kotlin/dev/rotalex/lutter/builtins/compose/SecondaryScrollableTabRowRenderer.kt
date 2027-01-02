@@ -2,6 +2,7 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SecondaryScrollableTabRowSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
@@ -25,6 +26,13 @@ internal object SecondaryScrollableTabRowRenderer : ComponentRenderer {
         SecondaryScrollableTabRow(
             selectedTabIndex = props[SecondaryScrollableTabRowSpec.selectedTabIndex] ?: 0,
             modifier = scope.modifierFor(node),
+            edgePadding = props[SecondaryScrollableTabRowSpec.edgePadding]?.dp ?: 52.dp,
+            containerColor =
+                props[SecondaryScrollableTabRowSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            contentColor =
+                props[SecondaryScrollableTabRowSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
         ) {
             scope.RenderSlot(node, SecondaryScrollableTabRowSpec.content.name)
         }

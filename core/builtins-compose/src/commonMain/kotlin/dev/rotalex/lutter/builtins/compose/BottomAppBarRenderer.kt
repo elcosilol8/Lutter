@@ -29,6 +29,12 @@ internal object BottomAppBarRenderer : ComponentRenderer {
                 }
             },
             modifier = scope.modifierFor(node),
+            containerColor =
+                scope.props(node)[BottomAppBarSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer,
+            contentColor =
+                scope.props(node)[BottomAppBarSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
             floatingActionButton = optionalSlot(node, scope, BottomAppBarSpec.floatingActionButton.name),
         )
     }

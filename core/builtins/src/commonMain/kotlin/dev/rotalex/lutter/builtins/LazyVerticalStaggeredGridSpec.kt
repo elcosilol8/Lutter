@@ -78,6 +78,24 @@ public object LazyVerticalStaggeredGridSpec {
     public val children: SlotSpec =
         SlotSpec(SlotName("children"), Cardinality.Many, iteration = iteration)
 
+    /** Content padding at the start. */
+    public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
+
+    /** Content padding at the top. */
+    public val paddingTop: PropertySpec<Float?> = TransversalProps.paddingTop()
+
+    /** Content padding at the end. */
+    public val paddingEnd: PropertySpec<Float?> = TransversalProps.paddingEnd()
+
+    /** Content padding at the bottom. */
+    public val paddingBottom: PropertySpec<Float?> = TransversalProps.paddingBottom()
+
+    /** Whether items run in reverse order. */
+    public val reverseLayout: PropertySpec<Boolean> = boolProp("reverseLayout", default = false)
+
+    /** Whether the user can scroll. */
+    public val userScrollEnabled: PropertySpec<Boolean> = boolProp("userScrollEnabled", default = true)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("core.LazyVerticalStaggeredGrid"), version = 1) {
@@ -90,6 +108,12 @@ public object LazyVerticalStaggeredGridSpec {
                 keywords = listOf("grid", "staggered", "masonry", "gallery", "scrolling list"),
             )
             property(items)
+            property(paddingStart)
+            property(paddingTop)
+            property(paddingEnd)
+            property(paddingBottom)
+            property(reverseLayout)
+            property(userScrollEnabled)
             property(columns)
             property(spacing)
             slot(children)
@@ -144,6 +168,25 @@ public object LazyVerticalStaggeredGridSpec {
                             ),
                         ),
                 )
+                param(
+                    "contentPadding",
+                    from =
+                        listOf(
+                            paddingStart.key,
+                            paddingTop.key,
+                            paddingEnd.key,
+                            paddingBottom.key,
+                        ),
+                    emit =
+                        contentPaddingEmit(
+                            paddingStart,
+                            paddingTop,
+                            paddingEnd,
+                            paddingBottom,
+                        ),
+                )
+                param("reverseLayout", from = reverseLayout)
+                param("userScrollEnabled", from = userScrollEnabled)
                 slot("children", LambdaTarget.Trailing)
             }
         }

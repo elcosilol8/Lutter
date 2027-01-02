@@ -34,6 +34,12 @@ public object CenterAlignedTopAppBarSpec {
             provides = setOf(LayoutScopes.Row),
         )
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.CenterAlignedTopAppBar"), version = 1) {
@@ -44,6 +50,8 @@ public object CenterAlignedTopAppBarSpec {
                 keywords = listOf("header", "title", "toolbar", "app bar", "top"),
             )
             property(AccessibilitySpecs.label)
+            property(containerColor)
+            property(contentColor)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
             property(AccessibilitySpecs.focusOrder)
@@ -51,6 +59,18 @@ public object CenterAlignedTopAppBarSpec {
             slot(navigationIcon)
             slot(actions)
             composeCall(KotlinSymbol("androidx.compose.material3", "CenterAlignedTopAppBar")) {
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "TopAppBarDefaults.topAppBarColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "titleContentColor",
+                            ),
+                        ),
+                )
                 slot("title", LambdaTarget.NamedParam("title"))
                 slot("navigationIcon", LambdaTarget.NamedParam("navigationIcon"))
                 slot("actions", LambdaTarget.NamedParam("actions"))

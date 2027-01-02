@@ -54,6 +54,14 @@ public object RowSpec {
             doc = "One of Start, Center, End",
         )
 
+    /** Where children sit on the vertical axis. */
+    public val verticalAlignment: PropertySpec<String> =
+        prop(
+            "verticalAlignment",
+            VerticalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
     /** The children, providing the row scope `layout.weight` requires. */
     public val children: SlotSpec =
         SlotSpec(
@@ -68,6 +76,7 @@ public object RowSpec {
             metadata(displayName = "Row", category = Category.Layout)
             property(spacing)
             property(horizontalArrangement)
+            property(verticalAlignment)
             rule(PropertyRule.MutuallyExclusive(setOf(spacing.key, horizontalArrangement.key)))
             slot(children)
             composeCall(KotlinSymbol("androidx.compose.foundation.layout", "Row")) {
@@ -86,6 +95,7 @@ public object RowSpec {
                             ),
                         ),
                 )
+                param("verticalAlignment", from = verticalAlignment)
                 slot("children", LambdaTarget.Trailing)
             }
         }

@@ -2,6 +2,7 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.CenterAlignedTopAppBarSpec
@@ -27,6 +28,15 @@ internal object CenterAlignedTopAppBarRenderer : ComponentRenderer {
         CenterAlignedTopAppBar(
             title = { scope.RenderSlot(node, CenterAlignedTopAppBarSpec.title.name) },
             modifier = scope.modifierFor(node),
+            colors =
+                TopAppBarDefaults.topAppBarColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[CenterAlignedTopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        titleContentColor =
+                            props[CenterAlignedTopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
+                    )
+                },
             navigationIcon = { scope.RenderSlot(node, CenterAlignedTopAppBarSpec.navigationIcon.name) },
             actions = {
                 scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, CenterAlignedTopAppBarSpec.actions.name) }

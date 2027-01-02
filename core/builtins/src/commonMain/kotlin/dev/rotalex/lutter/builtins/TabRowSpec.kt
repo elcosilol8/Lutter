@@ -59,7 +59,7 @@ public object TabRowSpec {
             )
             property(selectedTabIndex)
             slot(content)
-            composeCall(KotlinSymbol("androidx.compose.material3", "TabRow")) {
+            composeCall(KotlinSymbol("androidx.compose.material3", "PrimaryTabRow")) {
                 param("selectedTabIndex", from = selectedTabIndex, omitWhenDefault = false)
                 slot("content", LambdaTarget.Trailing)
             }

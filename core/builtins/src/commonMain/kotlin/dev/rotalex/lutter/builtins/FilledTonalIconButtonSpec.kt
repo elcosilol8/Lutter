@@ -37,6 +37,18 @@ public object FilledTonalIconButtonSpec {
     /** The content area, receiverless as Compose declares it. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.ExactlyOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.FilledTonalIconButton"), version = 1) {
@@ -47,6 +59,10 @@ public object FilledTonalIconButtonSpec {
                 keywords = listOf("icon", "button", "tonal", "tap"),
             )
             property(enabled)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Button"))
             property(AccessibilitySpecs.hidden)
@@ -56,6 +72,26 @@ public object FilledTonalIconButtonSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "FilledTonalIconButton")) {
                 param("enabled", from = enabled)
                 event(onClick, "onClick")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol(
+                                "androidx.compose.material3",
+                                "IconButtonDefaults.filledTonalIconButtonColors",
+                            ),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "contentColor",
+                            ),
+                        ),
+                )
                 slot("content", LambdaTarget.Trailing)
             }
         }

@@ -20,11 +20,20 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object ScaffoldRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         Scaffold(
             topBar = { scope.RenderSlot(node, ScaffoldSpec.topBar.name) },
             floatingActionButton = { scope.RenderSlot(node, ScaffoldSpec.fab.name) },
             modifier = scope.modifierFor(node),
+            containerColor =
+                scope.props(node)[ScaffoldSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.background,
+            contentColor =
+                scope.props(node)[ScaffoldSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
         ) {
             scope.RenderSlot(node, ScaffoldSpec.content.name)
         }

@@ -67,7 +67,7 @@ class ComposeCoverageSpecsTest :
                 LazyHorizontalStaggeredGridSpec.spec,
             )
 
-        test("the wave is thirty-two components and the registry holds ninety-two") {
+        test("the wave is thirty-two components and the registry holds ninety-five") {
             wave.size shouldBe 32
             wave.map { it.type }.toSet().size shouldBe wave.size
 
@@ -75,7 +75,7 @@ class ComposeCoverageSpecsTest :
                 Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
                     registerBuiltinSpecs()
                 }
-            schema.components.all().size shouldBe 92
+            schema.components.all().size shouldBe 95
             for (spec in wave) {
                 schema.components[spec.type] shouldBe spec
             }
@@ -222,7 +222,7 @@ class ComposeCoverageSpecsTest :
                 Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
                     registerBuiltinSpecs()
                 }
-            schema.components.all().size shouldBe 92
+            schema.components.all().size shouldBe 95
             for (spec in waveTwo) {
                 schema.components[spec.type] shouldBe spec
             }

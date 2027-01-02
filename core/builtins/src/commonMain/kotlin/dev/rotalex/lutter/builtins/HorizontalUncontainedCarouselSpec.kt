@@ -92,6 +92,18 @@ public object HorizontalUncontainedCarouselSpec {
     /** The item body, repeated per item; no receiver. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
+    /** Content padding at the start. */
+    public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
+
+    /** Content padding at the top. */
+    public val paddingTop: PropertySpec<Float?> = TransversalProps.paddingTop()
+
+    /** Content padding at the end. */
+    public val paddingEnd: PropertySpec<Float?> = TransversalProps.paddingEnd()
+
+    /** Content padding at the bottom. */
+    public val paddingBottom: PropertySpec<Float?> = TransversalProps.paddingBottom()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.HorizontalUncontainedCarousel"), version = 1) {
@@ -102,6 +114,10 @@ public object HorizontalUncontainedCarouselSpec {
                 keywords = listOf("carousel", "uncontained", "items", "horizontal", "scroll"),
             )
             property(itemCount)
+            property(paddingStart)
+            property(paddingTop)
+            property(paddingEnd)
+            property(paddingBottom)
             property(itemWidth)
             property(itemSpacing)
             slot(content)
@@ -133,6 +149,23 @@ public object HorizontalUncontainedCarouselSpec {
                 )
                 param("itemWidth", from = itemWidth)
                 param("itemSpacing", from = itemSpacing)
+                param(
+                    "contentPadding",
+                    from =
+                        listOf(
+                            paddingStart.key,
+                            paddingTop.key,
+                            paddingEnd.key,
+                            paddingBottom.key,
+                        ),
+                    emit =
+                        contentPaddingEmit(
+                            paddingStart,
+                            paddingTop,
+                            paddingEnd,
+                            paddingBottom,
+                        ),
+                )
                 slot("content", LambdaTarget.Trailing)
                 requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api"))
             }

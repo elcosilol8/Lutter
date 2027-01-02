@@ -22,9 +22,18 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object NavigationRailRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         NavigationRail(
             modifier = scope.modifierFor(node),
+            containerColor =
+                scope.props(node)[NavigationRailSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            contentColor =
+                scope.props(node)[NavigationRailSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
             header = {
                 scope.withScope(ScopeHandle.Column(this)) {
                     RenderSlot(node, NavigationRailSpec.header.name)

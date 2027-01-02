@@ -31,6 +31,21 @@ public object FloatingActionButtonSpec {
     /** The press, which a document names in the node's events and the binding receives. */
     public val onClick: EventSpec = EventSpec(EventKey("onClick"))
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The resting elevation. */
+    public val elevation: PropertySpec<Float?> = TransversalProps.elevation()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.FloatingActionButton"), version = 1) {
@@ -44,6 +59,11 @@ public object FloatingActionButtonSpec {
                 keywords = listOf("fab", "floating", "add", "create", "main action"),
             )
             property(AccessibilitySpecs.label)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(elevation)
             property(AccessibilitySpecs.role("Button"))
             property(AccessibilitySpecs.hidden)
             property(AccessibilitySpecs.focusOrder)
@@ -51,6 +71,22 @@ public object FloatingActionButtonSpec {
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.material3", "FloatingActionButton")) {
                 event(onClick, "onClick")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                param(
+                    "elevation",
+                    from = listOf(elevation.key),
+                    emit =
+                        elevationEmit(
+                            KotlinSymbol("androidx.compose.material3", "FloatingActionButtonDefaults.elevation"),
+                            elevation,
+                        ),
+                )
                 slot("content", LambdaTarget.Trailing)
             }
         }

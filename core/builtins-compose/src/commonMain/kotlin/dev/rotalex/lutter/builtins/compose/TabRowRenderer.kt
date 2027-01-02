@@ -1,6 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.TabRowSpec
@@ -16,19 +16,17 @@ import dev.rotalex.lutter.runtime.RenderScope
  * the slot — a tab is not a row child and there is no scope for a gated modifier inside the
  * strip to answer to. Colour, indicator and divider stay Material's defaults through
  * `MaterialTheme`, because the spec declares no property that could override them.
- * `TabRow` is deprecated in current Material 3 in favour of `PrimaryTabRow`, which carries
- * the same parameters; the spec binds the name the document vocabulary chose, so the
- * deprecation is suppressed here rather than letting the renderer drift from the spec.
+ * The document type keeps its historical name, while both backends call
+ * `PrimaryTabRow`, the non-deprecated Material 3 successor with the same parameters.
  */
 internal object TabRowRenderer : ComponentRenderer {
-    @Suppress("DEPRECATION")
     @Composable
     override fun Render(
         node: ResolvedNode,
         scope: RenderScope,
     ) {
         val props = scope.props(node)
-        TabRow(
+        PrimaryTabRow(
             selectedTabIndex = props[TabRowSpec.selectedTabIndex] ?: 0,
             modifier = scope.modifierFor(node),
         ) {

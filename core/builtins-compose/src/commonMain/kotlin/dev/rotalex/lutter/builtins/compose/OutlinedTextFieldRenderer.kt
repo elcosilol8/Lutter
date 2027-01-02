@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.OutlinedTextFieldSpec
@@ -33,6 +34,35 @@ internal object OutlinedTextFieldRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_VALUE_CHANGE, mapOf("value" to Value.Str(value)))
             },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[OutlinedTextFieldSpec.shape], props[OutlinedTextFieldSpec.cornerRadius]),
+            colors =
+                OutlinedTextFieldDefaults.colors().let { base ->
+                    base.copy(
+                        focusedContainerColor =
+                            props[OutlinedTextFieldSpec.containerColor]?.toCompose() ?: base.focusedContainerColor,
+                        focusedTextColor =
+                            props[OutlinedTextFieldSpec.contentColor]?.toCompose() ?: base.focusedTextColor,
+                    )
+                },
+            maxLines = props[OutlinedTextFieldSpec.maxLines] ?: Int.MAX_VALUE,
+            minLines = props[OutlinedTextFieldSpec.minLines] ?: 1,
+            isError = props[OutlinedTextFieldSpec.isError] ?: false,
+            keyboardOptions =
+                androidx.compose.foundation.text.KeyboardOptions(
+                    keyboardType =
+                        when (props[OutlinedTextFieldSpec.keyboardType]) {
+                            "Number" -> androidx.compose.ui.text.input.KeyboardType.Number
+                            "Phone" -> androidx.compose.ui.text.input.KeyboardType.Phone
+                            "Uri" -> androidx.compose.ui.text.input.KeyboardType.Uri
+                            "Email" -> androidx.compose.ui.text.input.KeyboardType.Email
+                            "Password" -> androidx.compose.ui.text.input.KeyboardType.Password
+                            "NumberPassword" ->
+                                androidx.compose.ui.text.input.KeyboardType.NumberPassword
+                            "Decimal" -> androidx.compose.ui.text.input.KeyboardType.Decimal
+                            "Ascii" -> androidx.compose.ui.text.input.KeyboardType.Ascii
+                            else -> androidx.compose.ui.text.input.KeyboardType.Text
+                        },
+                ),
             enabled = props[OutlinedTextFieldSpec.enabled] ?: true,
             readOnly = props[OutlinedTextFieldSpec.readOnly] ?: false,
             label = optionalSlot(node, scope, OutlinedTextFieldSpec.label.name),

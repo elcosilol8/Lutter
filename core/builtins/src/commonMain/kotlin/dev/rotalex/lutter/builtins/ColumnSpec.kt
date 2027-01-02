@@ -54,6 +54,14 @@ public object ColumnSpec {
             doc = "One of Top, Center, Bottom",
         )
 
+    /** Where children sit on the horizontal axis. */
+    public val horizontalAlignment: PropertySpec<String> =
+        prop(
+            "horizontalAlignment",
+            HorizontalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
     /** The children, providing the column scope to gated modifiers. */
     public val children: SlotSpec =
         SlotSpec(
@@ -68,6 +76,7 @@ public object ColumnSpec {
             metadata(displayName = "Column", category = Category.Layout)
             property(spacing)
             property(verticalArrangement)
+            property(horizontalAlignment)
             rule(PropertyRule.MutuallyExclusive(setOf(spacing.key, verticalArrangement.key)))
             slot(children)
             composeCall(KotlinSymbol("androidx.compose.foundation.layout", "Column")) {
@@ -86,6 +95,7 @@ public object ColumnSpec {
                             ),
                         ),
                 )
+                param("horizontalAlignment", from = horizontalAlignment)
                 slot("children", LambdaTarget.Trailing)
             }
         }

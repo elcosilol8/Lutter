@@ -21,7 +21,15 @@ internal object BadgeRenderer : ComponentRenderer {
         node: ResolvedNode,
         scope: RenderScope,
     ) {
-        Badge(modifier = scope.modifierFor(node)) {
+        Badge(
+            modifier = scope.modifierFor(node),
+            containerColor =
+                scope.props(node)[BadgeSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.error,
+            contentColor =
+                scope.props(node)[BadgeSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onError,
+        ) {
             scope.RenderSlot(node, BadgeSpec.content.name)
         }
     }

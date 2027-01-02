@@ -39,6 +39,15 @@ public object TopAppBarSpec {
             provides = setOf(LayoutScopes.Row),
         )
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The subtitle area under the title. */
+    public val subtitle: SlotSpec = SlotSpec(SlotName("subtitle"), Cardinality.ZeroOrOne)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.TopAppBar"), version = 1) {
@@ -52,14 +61,30 @@ public object TopAppBarSpec {
                 keywords = listOf("header", "title", "toolbar", "app bar", "top"),
             )
             property(AccessibilitySpecs.label)
+            property(containerColor)
+            property(contentColor)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
             property(AccessibilitySpecs.focusOrder)
+            slot(subtitle)
             slot(title)
             slot(navigationIcon)
             slot(actions)
             composeCall(KotlinSymbol("androidx.compose.material3", "TopAppBar")) {
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "TopAppBarDefaults.topAppBarColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "titleContentColor",
+                            ),
+                        ),
+                )
                 slot("title", LambdaTarget.NamedParam("title"))
+                slot("subtitle", LambdaTarget.NamedParam("subtitle"))
                 slot("navigationIcon", LambdaTarget.NamedParam("navigationIcon"))
                 slot("actions", LambdaTarget.NamedParam("actions"))
                 requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api"))

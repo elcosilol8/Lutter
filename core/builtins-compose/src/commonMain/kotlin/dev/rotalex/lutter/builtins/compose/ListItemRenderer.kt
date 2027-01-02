@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.ListItemSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
@@ -25,6 +27,19 @@ internal object ListItemRenderer : ComponentRenderer {
     ) {
         ListItem(
             headlineContent = { scope.RenderSlot(node, ListItemSpec.headlineContent.name) },
+            colors =
+                ListItemDefaults.colors().let { base ->
+                    base.copy(
+                        containerColor =
+                            scope.props(node)[ListItemSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        headlineColor =
+                            scope.props(node)[ListItemSpec.headlineColor]?.toCompose() ?: base.headlineColor,
+                        supportingColor =
+                            scope.props(node)[ListItemSpec.supportingColor]?.toCompose() ?: base.supportingColor,
+                    )
+                },
+            tonalElevation = scope.props(node)[ListItemSpec.tonalElevation]?.dp ?: 0.dp,
+            shadowElevation = scope.props(node)[ListItemSpec.shadowElevation]?.dp ?: 0.dp,
             modifier = scope.modifierFor(node),
             overlineContent =
                 if (node.slots[ListItemSpec.overlineContent.name].isNullOrEmpty()) {

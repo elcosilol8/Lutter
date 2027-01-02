@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SmallFloatingActionButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -28,6 +30,21 @@ internal object SmallFloatingActionButtonRenderer : ComponentRenderer {
         SmallFloatingActionButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape =
+                shapeOf(
+                    props[SmallFloatingActionButtonSpec.shape],
+                    props[SmallFloatingActionButtonSpec.cornerRadius],
+                ),
+            containerColor =
+                props[SmallFloatingActionButtonSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer,
+            contentColor =
+                props[SmallFloatingActionButtonSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onPrimaryContainer,
+            elevation =
+                props[SmallFloatingActionButtonSpec.elevation]?.let {
+                    FloatingActionButtonDefaults.elevation(defaultElevation = it.dp)
+                } ?: FloatingActionButtonDefaults.elevation(),
         ) {
             scope.RenderSlot(node, SmallFloatingActionButtonSpec.content.name)
         }

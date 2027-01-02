@@ -217,7 +217,7 @@ public object FocusTargetModifier {
             type = ModifierType("interaction.focusTarget"),
             metadata = ModifierMetadata("Focus target", "Can hold focus"),
             params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation", "focusTarget")),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.focus", "focusTarget")),
         )
 }
 

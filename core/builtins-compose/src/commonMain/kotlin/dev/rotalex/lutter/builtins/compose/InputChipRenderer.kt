@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.InputChip
+import androidx.compose.material3.InputChipDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.InputChipSpec
@@ -34,6 +35,17 @@ internal object InputChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, InputChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[InputChipSpec.enabled] ?: true,
+            shape = shapeOf(props[InputChipSpec.shape], props[InputChipSpec.cornerRadius]),
+            colors =
+                InputChipDefaults.inputChipColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[InputChipSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        labelColor =
+                            props[InputChipSpec.contentColor]?.toCompose() ?: base.labelColor,
+                    )
+                },
+            border = borderOf(props[InputChipSpec.borderWidth], props[InputChipSpec.borderColor]),
             leadingIcon =
                 if (node.slots[InputChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

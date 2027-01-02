@@ -92,6 +92,30 @@ public object SegmentedButtonSpec {
     /** An optional icon before the label; empty keeps Material's check mark when selected. */
     public val icon: SlotSpec = SlotSpec(SlotName("icon"), Cardinality.ZeroOrOne)
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The border width. */
+    public val borderWidth: PropertySpec<Float?> = TransversalProps.borderWidth()
+
+    /** The border colour. */
+    public val borderColor: PropertySpec<ColorArgb?> = TransversalProps.borderColor()
+
+    /** Content padding at the start. */
+    public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
+
+    /** Content padding at the top. */
+    public val paddingTop: PropertySpec<Float?> = TransversalProps.paddingTop()
+
+    /** Content padding at the end. */
+    public val paddingEnd: PropertySpec<Float?> = TransversalProps.paddingEnd()
+
+    /** Content padding at the bottom. */
+    public val paddingBottom: PropertySpec<Float?> = TransversalProps.paddingBottom()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.SegmentedButton"), version = 1) {
@@ -104,6 +128,14 @@ public object SegmentedButtonSpec {
                 keywords = listOf("segment", "choice", "option", "select", "toggle"),
             )
             property(selected)
+            property(containerColor)
+            property(contentColor)
+            property(borderWidth)
+            property(borderColor)
+            property(paddingStart)
+            property(paddingTop)
+            property(paddingEnd)
+            property(paddingBottom)
             property(enabled)
             property(index)
             property(count)
@@ -169,6 +201,40 @@ public object SegmentedButtonSpec {
                     omitWhenDefault = false,
                 )
                 param("enabled", from = enabled)
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "SegmentedButtonDefaults.colors"),
+                            listOf(
+                                containerColor to "activeContainerColor",
+                                contentColor to "activeContentColor",
+                            ),
+                        ),
+                )
+                param(
+                    "border",
+                    from = listOf(borderWidth.key, borderColor.key),
+                    emit = borderEmit(borderWidth, borderColor),
+                )
+                param(
+                    "contentPadding",
+                    from =
+                        listOf(
+                            paddingStart.key,
+                            paddingTop.key,
+                            paddingEnd.key,
+                            paddingBottom.key,
+                        ),
+                    emit =
+                        contentPaddingEmit(
+                            paddingStart,
+                            paddingTop,
+                            paddingEnd,
+                            paddingBottom,
+                        ),
+                )
                 slot("icon", LambdaTarget.NamedParam("icon"))
                 slot("label", LambdaTarget.Trailing)
             }

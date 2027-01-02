@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.AssistChipSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -31,6 +33,21 @@ internal object AssistChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, AssistChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[AssistChipSpec.enabled] ?: true,
+            shape = shapeOf(props[AssistChipSpec.shape], props[AssistChipSpec.cornerRadius]),
+            colors =
+                AssistChipDefaults.assistChipColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[AssistChipSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        labelColor =
+                            props[AssistChipSpec.contentColor]?.toCompose() ?: base.labelColor,
+                    )
+                },
+            elevation =
+                props[AssistChipSpec.elevation]?.let {
+                    AssistChipDefaults.assistChipElevation(defaultElevation = it.dp)
+                } ?: AssistChipDefaults.assistChipElevation(),
+            border = borderOf(props[AssistChipSpec.borderWidth], props[AssistChipSpec.borderColor]),
             leadingIcon =
                 if (node.slots[AssistChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

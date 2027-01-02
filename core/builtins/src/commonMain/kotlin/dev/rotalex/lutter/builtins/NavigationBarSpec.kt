@@ -26,18 +26,30 @@ import dev.rotalex.lutter.schema.component.componentSpec
  */
 public object NavigationBarSpec {
     /** The bar's items, drawn left to right; the row scope is what their aligns read through. */
-    public val content: SlotSpec = SlotSpec(
-        SlotName("content"),
-        Cardinality.Many,
-        provides = setOf(LayoutScopes.Row),
-    )
+    public val content: SlotSpec =
+        SlotSpec(
+            SlotName("content"),
+            Cardinality.Many,
+            provides = setOf(LayoutScopes.Row),
+        )
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
 
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.NavigationBar"), version = 1) {
-        metadata(displayName = "NavigationBar", category = Category.Layout)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.material3", "NavigationBar")) {
-            slot("content", LambdaTarget.Trailing)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.NavigationBar"), version = 1) {
+            metadata(displayName = "NavigationBar", category = Category.Layout)
+            property(containerColor)
+            property(contentColor)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "NavigationBar")) {
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

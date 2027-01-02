@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.FilterChipSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -33,6 +35,21 @@ internal object FilterChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, FilterChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[FilterChipSpec.enabled] ?: true,
+            shape = shapeOf(props[FilterChipSpec.shape], props[FilterChipSpec.cornerRadius]),
+            colors =
+                FilterChipDefaults.filterChipColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[FilterChipSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        labelColor =
+                            props[FilterChipSpec.contentColor]?.toCompose() ?: base.labelColor,
+                    )
+                },
+            elevation =
+                props[FilterChipSpec.elevation]?.let {
+                    FilterChipDefaults.filterChipElevation(defaultElevation = it.dp)
+                } ?: FilterChipDefaults.filterChipElevation(),
+            border = borderOf(props[FilterChipSpec.borderWidth], props[FilterChipSpec.borderColor]),
             leadingIcon =
                 if (node.slots[FilterChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

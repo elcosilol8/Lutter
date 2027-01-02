@@ -26,6 +26,12 @@ public object BadgeSpec {
     /** What the badge says, usually a small count. Empty draws the plain dot. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.ZeroOrOne)
 
+    /** The badge container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The badge content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Badge"), version = 1) {
@@ -41,8 +47,12 @@ public object BadgeSpec {
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
             property(AccessibilitySpecs.focusOrder)
+            property(containerColor)
+            property(contentColor)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.material3", "Badge")) {
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
                 slot("content", LambdaTarget.Trailing)
             }
         }

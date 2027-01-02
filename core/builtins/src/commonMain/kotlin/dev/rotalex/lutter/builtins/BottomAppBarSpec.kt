@@ -31,6 +31,12 @@ public object BottomAppBarSpec {
     /** The floatingActionButton area, receiverless as Compose declares it. */
     public val floatingActionButton: SlotSpec = SlotSpec(SlotName("floatingActionButton"), Cardinality.ZeroOrOne)
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.BottomAppBar"), version = 1) {
@@ -40,9 +46,13 @@ public object BottomAppBarSpec {
                 description = "The bar across the bottom of a screen, holding actions and an optional floating button.",
                 keywords = listOf("bottom", "app bar", "toolbar", "actions"),
             )
+            property(containerColor)
+            property(contentColor)
             slot(content)
             slot(floatingActionButton)
             composeCall(KotlinSymbol("androidx.compose.material3", "BottomAppBar")) {
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
                 slot("floatingActionButton", LambdaTarget.NamedParam("floatingActionButton"))
                 slot("content", LambdaTarget.NamedParam("actions"))
             }

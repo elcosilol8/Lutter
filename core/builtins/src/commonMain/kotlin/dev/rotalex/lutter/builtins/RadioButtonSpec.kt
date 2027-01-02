@@ -39,11 +39,19 @@ public object RadioButtonSpec {
     /** The press. No argument: the selected radio is the group's decision, not the press's. */
     public val onClick: EventSpec = EventSpec(EventKey("onClick"), emptyList())
 
+    /** Colour when selected. */
+    public val selectedColor: PropertySpec<ColorArgb?> = colorProp("selectedColor")
+
+    /** Colour when unselected. */
+    public val unselectedColor: PropertySpec<ColorArgb?> = colorProp("unselectedColor")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.RadioButton"), version = 1) {
             metadata(displayName = "RadioButton", category = Category.Input)
             property(selected)
+            property(selectedColor)
+            property(unselectedColor)
             property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("RadioButton"))
@@ -54,6 +62,18 @@ public object RadioButtonSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "RadioButton")) {
                 param("selected", from = selected)
                 param("enabled", from = enabled)
+                param(
+                    "colors",
+                    from = listOf(selectedColor.key, unselectedColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "RadioButtonDefaults.colors"),
+                            listOf(
+                                selectedColor to "selectedColor",
+                                unselectedColor to "unselectedColor",
+                            ),
+                        ),
+                )
                 event(onClick, param = "onClick")
             }
         }

@@ -2,6 +2,7 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.PrimaryScrollableTabRowSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
@@ -25,6 +26,13 @@ internal object PrimaryScrollableTabRowRenderer : ComponentRenderer {
         PrimaryScrollableTabRow(
             selectedTabIndex = props[PrimaryScrollableTabRowSpec.selectedTabIndex] ?: 0,
             modifier = scope.modifierFor(node),
+            edgePadding = props[PrimaryScrollableTabRowSpec.edgePadding]?.dp ?: 52.dp,
+            containerColor =
+                props[PrimaryScrollableTabRowSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            contentColor =
+                props[PrimaryScrollableTabRowSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
         ) {
             scope.RenderSlot(node, PrimaryScrollableTabRowSpec.content.name)
         }

@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.IconButtonSpec
@@ -31,6 +32,16 @@ internal object IconButtonRenderer : ComponentRenderer {
         IconButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[IconButtonSpec.shape], props[IconButtonSpec.cornerRadius]),
+            colors =
+                IconButtonDefaults.iconButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[IconButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[IconButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
             enabled = props[IconButtonSpec.enabled] ?: true,
         ) {
             scope.RenderSlot(node, IconButtonSpec.content.name)

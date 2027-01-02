@@ -9,12 +9,14 @@ import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
+import dev.rotalex.lutter.schema.component.EmitCase
 import dev.rotalex.lutter.schema.component.EventArgSpec
 import dev.rotalex.lutter.schema.component.EventSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
+import dev.rotalex.lutter.schema.component.ValueEmit
 import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
@@ -63,6 +65,30 @@ public object OutlinedTextFieldSpec {
     /** The supportingText area, receiverless as Compose declares it. */
     public val supportingText: SlotSpec = SlotSpec(SlotName("supportingText"), Cardinality.ZeroOrOne)
 
+    /** Most lines before scrolling. */
+    public val maxLines: PropertySpec<Int?> = intProp("maxLines", max = 20.0)
+
+    /** Fewest lines the field reserves. */
+    public val minLines: PropertySpec<Int?> = intProp("minLines", max = 20.0)
+
+    /** Whether the field shows its error state. */
+    public val isError: PropertySpec<Boolean> = boolProp("isError", default = false)
+
+    /** Which keyboard the field asks for. */
+    public val keyboardType: PropertySpec<String> = choiceProp("keyboardType", KeyboardTypeSpec.Type)
+
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.OutlinedTextField"), version = 1) {
@@ -73,6 +99,14 @@ public object OutlinedTextFieldSpec {
                 keywords = listOf("text field", "input", "outline", "typing"),
             )
             property(value)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(maxLines)
+            property(minLines)
+            property(isError)
+            property(keyboardType)
             property(enabled)
             property(readOnly)
             property(singleLine)
@@ -88,9 +122,48 @@ public object OutlinedTextFieldSpec {
             slot(supportingText)
             composeCall(KotlinSymbol("androidx.compose.material3", "OutlinedTextField")) {
                 param("value", from = value)
+                param("maxLines", from = maxLines)
+                param("minLines", from = minLines)
+                param("isError", from = isError)
+                param(
+                    "keyboardOptions",
+                    from = listOf(keyboardType.key),
+                    emit =
+                        ValueEmit.Cases(
+                            listOf(
+                                EmitCase(
+                                    setOf(keyboardType.key),
+                                    "KeyboardOptions(keyboardType = {keyboardType})",
+                                    listOf(
+                                        KotlinSymbol(
+                                            "androidx.compose.foundation.text",
+                                            "KeyboardOptions",
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                )
                 param("enabled", from = enabled)
                 param("readOnly", from = readOnly)
                 param("singleLine", from = singleLine)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "OutlinedTextFieldDefaults.colors"),
+                            listOf(
+                                containerColor to "focusedContainerColor",
+                                contentColor to "focusedTextColor",
+                            ),
+                        ),
+                )
                 event(onValueChange, param = "onValueChange", lambdaParams = listOf("value"))
                 slot("label", LambdaTarget.NamedParam("label"))
                 slot("placeholder", LambdaTarget.NamedParam("placeholder"))

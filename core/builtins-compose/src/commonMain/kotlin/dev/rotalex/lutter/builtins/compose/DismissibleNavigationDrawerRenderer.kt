@@ -6,6 +6,7 @@ import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.DismissibleNavigationDrawerSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The dismissible drawer renderer: Material's push-aside drawer, a bare drawer column and a
@@ -29,6 +30,10 @@ internal object DismissibleNavigationDrawerRenderer : ComponentRenderer {
             },
             modifier = scope.modifierFor(node),
             gesturesEnabled = props[DismissibleNavigationDrawerSpec.gesturesEnabled] ?: true,
+            scrimColor =
+                props[DismissibleNavigationDrawerSpec.scrimColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.scrim
+                        .copy(alpha = 0.32f),
         ) {
             scope.RenderSlot(node, DismissibleNavigationDrawerSpec.content.name)
         }

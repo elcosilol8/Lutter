@@ -48,6 +48,18 @@ public object AlertDialogSpec {
     /** The dismissButton area, receiverless as Compose declares it. */
     public val dismissButton: SlotSpec = SlotSpec(SlotName("dismissButton"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.AlertDialog"), version = 1) {
@@ -58,6 +70,10 @@ public object AlertDialogSpec {
                 keywords = listOf("dialog", "alert", "confirm", "popup", "window"),
             )
             property(visible)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
             event(onDismiss)
             slot(title)
             slot(text)
@@ -66,6 +82,13 @@ public object AlertDialogSpec {
             slot(dismissButton)
             composeCall(KotlinSymbol("androidx.compose.material3", "AlertDialog")) {
                 event(onDismiss, "onDismissRequest")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param("containerColor", from = containerColor)
+                param("textContentColor", from = contentColor)
                 slot("title", LambdaTarget.NamedParam("title"))
                 slot("text", LambdaTarget.NamedParam("text"))
                 slot("icon", LambdaTarget.NamedParam("icon"))

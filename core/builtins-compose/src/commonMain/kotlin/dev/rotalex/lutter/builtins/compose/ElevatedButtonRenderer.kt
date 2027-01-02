@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.ElevatedButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -30,6 +32,27 @@ internal object ElevatedButtonRenderer : ComponentRenderer {
         ElevatedButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[ElevatedButtonSpec.shape], props[ElevatedButtonSpec.cornerRadius]),
+            colors =
+                ButtonDefaults.elevatedButtonColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[ElevatedButtonSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        contentColor =
+                            props[ElevatedButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
+                    )
+                },
+            elevation =
+                props[ElevatedButtonSpec.elevation]?.let {
+                    ButtonDefaults.elevatedButtonElevation(defaultElevation = it.dp)
+                } ?: ButtonDefaults.elevatedButtonElevation(),
+            contentPadding =
+                paddingOf(
+                    props[ElevatedButtonSpec.paddingStart],
+                    props[ElevatedButtonSpec.paddingTop],
+                    props[ElevatedButtonSpec.paddingEnd],
+                    props[ElevatedButtonSpec.paddingBottom],
+                ) ?: ButtonDefaults.ContentPadding,
             enabled = props[ElevatedButtonSpec.enabled] ?: true,
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, ElevatedButtonSpec.content.name) }

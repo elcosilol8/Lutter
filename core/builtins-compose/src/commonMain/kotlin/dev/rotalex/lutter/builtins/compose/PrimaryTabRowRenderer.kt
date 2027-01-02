@@ -25,6 +25,12 @@ internal object PrimaryTabRowRenderer : ComponentRenderer {
         PrimaryTabRow(
             selectedTabIndex = props[PrimaryTabRowSpec.selectedTabIndex] ?: 0,
             modifier = scope.modifierFor(node),
+            containerColor =
+                props[PrimaryTabRowSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            contentColor =
+                props[PrimaryTabRowSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
         ) {
             scope.RenderSlot(node, PrimaryTabRowSpec.content.name)
         }

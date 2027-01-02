@@ -43,11 +43,27 @@ public object SwitchSpec {
             listOf(EventArgSpec("checked", TypeRef.Bool)),
         )
 
+    /** Thumb colour when on. */
+    public val checkedThumbColor: PropertySpec<ColorArgb?> = colorProp("checkedThumbColor")
+
+    /** Track colour when on. */
+    public val checkedTrackColor: PropertySpec<ColorArgb?> = colorProp("checkedTrackColor")
+
+    /** Thumb colour when off. */
+    public val uncheckedThumbColor: PropertySpec<ColorArgb?> = colorProp("uncheckedThumbColor")
+
+    /** Track colour when off. */
+    public val uncheckedTrackColor: PropertySpec<ColorArgb?> = colorProp("uncheckedTrackColor")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Switch"), version = 1) {
             metadata(displayName = "Switch", category = Category.Input)
             property(checked)
+            property(checkedThumbColor)
+            property(checkedTrackColor)
+            property(uncheckedThumbColor)
+            property(uncheckedTrackColor)
             property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Switch"))
@@ -58,6 +74,26 @@ public object SwitchSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "Switch")) {
                 param("checked", from = checked)
                 param("enabled", from = enabled)
+                param(
+                    "colors",
+                    from =
+                        listOf(
+                            checkedThumbColor.key,
+                            checkedTrackColor.key,
+                            uncheckedThumbColor.key,
+                            uncheckedTrackColor.key,
+                        ),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "SwitchDefaults.colors"),
+                            listOf(
+                                checkedThumbColor to "checkedThumbColor",
+                                checkedTrackColor to "checkedTrackColor",
+                                uncheckedThumbColor to "uncheckedThumbColor",
+                                uncheckedTrackColor to "uncheckedTrackColor",
+                            ),
+                        ),
+                )
                 event(onCheckedChange, param = "onCheckedChange", lambdaParams = listOf("checked"))
             }
         }

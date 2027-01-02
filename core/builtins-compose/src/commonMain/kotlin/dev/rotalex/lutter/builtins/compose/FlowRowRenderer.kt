@@ -19,14 +19,28 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object FlowRowRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[FlowRowSpec.spacing]
         FlowRow(
             modifier = scope.modifierFor(node),
             horizontalArrangement =
-            if (spacing != null) Arrangement.spacedBy(spacing.dp)
-            else ArrangementMaps.horizontal(props[FlowRowSpec.horizontalArrangement]),
+                if (spacing != null) {
+                    Arrangement.spacedBy(spacing.dp)
+                } else {
+                    ArrangementMaps.horizontal(props[FlowRowSpec.horizontalArrangement])
+                },
+            verticalArrangement = ArrangementMaps.vertical(props[FlowRowSpec.verticalArrangement]),
+            maxItemsInEachRow = props[FlowRowSpec.maxItemsInEachRow] ?: Int.MAX_VALUE,
+            itemVerticalAlignment =
+                when (props[FlowRowSpec.itemVerticalAlignment]) {
+                    "Top" -> androidx.compose.ui.Alignment.Top
+                    "Bottom" -> androidx.compose.ui.Alignment.Bottom
+                    else -> androidx.compose.ui.Alignment.CenterVertically
+                },
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, FlowRowSpec.children.name) }
         }

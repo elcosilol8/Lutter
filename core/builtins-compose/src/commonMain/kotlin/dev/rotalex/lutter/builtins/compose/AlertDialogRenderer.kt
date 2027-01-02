@@ -31,6 +31,13 @@ internal object AlertDialogRenderer : ComponentRenderer {
             onDismissRequest = { scope.Dispatch(node, ON_DISMISS) },
             confirmButton = { scope.RenderSlot(node, AlertDialogSpec.confirmButton.name) },
             modifier = scope.modifierFor(node),
+            shape = shapeOf(props[AlertDialogSpec.shape], props[AlertDialogSpec.cornerRadius]),
+            containerColor =
+                props[AlertDialogSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerHigh,
+            textContentColor =
+                props[AlertDialogSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
             dismissButton = optionalSlot(node, scope, AlertDialogSpec.dismissButton.name),
             icon = optionalSlot(node, scope, AlertDialogSpec.icon.name),
             title = optionalSlot(node, scope, AlertDialogSpec.title.name),

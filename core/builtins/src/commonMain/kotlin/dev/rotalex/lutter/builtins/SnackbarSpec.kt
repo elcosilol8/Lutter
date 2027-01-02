@@ -38,6 +38,21 @@ public object SnackbarSpec {
     /** The dismissAction area, receiverless as Compose declares it. */
     public val dismissAction: SlotSpec = SlotSpec(SlotName("dismissAction"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** Action colour. */
+    public val actionColor: PropertySpec<ColorArgb?> = colorProp("actionColor")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Snackbar"), version = 1) {
@@ -48,6 +63,11 @@ public object SnackbarSpec {
                 keywords = listOf("snackbar", "message", "toast", "action"),
             )
             property(actionOnNewLine)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(actionColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
@@ -57,6 +77,14 @@ public object SnackbarSpec {
             slot(dismissAction)
             composeCall(KotlinSymbol("androidx.compose.material3", "Snackbar")) {
                 param("actionOnNewLine", from = actionOnNewLine)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                param("actionContentColor", from = actionColor)
                 slot("action", LambdaTarget.NamedParam("action"))
                 slot("dismissAction", LambdaTarget.NamedParam("dismissAction"))
                 slot("content", LambdaTarget.Trailing)

@@ -29,6 +29,14 @@ internal object HorizontalCenteredHeroCarouselRenderer : ComponentRenderer {
         HorizontalCenteredHeroCarousel(
             state = rememberCarouselState { itemCount },
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[HorizontalCenteredHeroCarouselSpec.paddingStart],
+                    props[HorizontalCenteredHeroCarouselSpec.paddingTop],
+                    props[HorizontalCenteredHeroCarouselSpec.paddingEnd],
+                    props[HorizontalCenteredHeroCarouselSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
             itemSpacing = (props[HorizontalCenteredHeroCarouselSpec.itemSpacing] ?: 8f).dp,
         ) {
             scope.RenderSlot(node, HorizontalCenteredHeroCarouselSpec.content.name)

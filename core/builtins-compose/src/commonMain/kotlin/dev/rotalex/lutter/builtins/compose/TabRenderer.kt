@@ -34,6 +34,12 @@ internal object TabRenderer : ComponentRenderer {
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
             enabled = props[TabSpec.enabled] ?: true,
+            selectedContentColor =
+                props[TabSpec.selectedContentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
+            unselectedContentColor =
+                props[TabSpec.unselectedContentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
             text =
                 if (node.slots[TabSpec.text.name].isNullOrEmpty()) {
                     null

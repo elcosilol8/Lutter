@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.DropdownMenuItemSpec
@@ -33,6 +34,23 @@ internal object DropdownMenuItemRenderer : ComponentRenderer {
             leadingIcon = optionalSlot(node, scope, DropdownMenuItemSpec.leadingIcon.name),
             trailingIcon = optionalSlot(node, scope, DropdownMenuItemSpec.trailingIcon.name),
             enabled = props[DropdownMenuItemSpec.enabled] ?: true,
+            shape = shapeOf(props[DropdownMenuItemSpec.shape], props[DropdownMenuItemSpec.cornerRadius]),
+            colors =
+                MenuDefaults.itemColors().let { base ->
+                    base.copy(
+                        textColor =
+                            props[DropdownMenuItemSpec.containerColor]?.toCompose() ?: base.textColor,
+                        leadingIconColor =
+                            props[DropdownMenuItemSpec.contentColor]?.toCompose() ?: base.leadingIconColor,
+                    )
+                },
+            contentPadding =
+                paddingOf(
+                    props[DropdownMenuItemSpec.paddingStart],
+                    props[DropdownMenuItemSpec.paddingTop],
+                    props[DropdownMenuItemSpec.paddingEnd],
+                    props[DropdownMenuItemSpec.paddingBottom],
+                ) ?: MenuDefaults.DropdownMenuItemContentPadding,
         )
     }
 }

@@ -37,6 +37,24 @@ public object OutlinedIconButtonSpec {
     /** The content area, receiverless as Compose declares it. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.ExactlyOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The border width. */
+    public val borderWidth: PropertySpec<Float?> = TransversalProps.borderWidth()
+
+    /** The border colour. */
+    public val borderColor: PropertySpec<ColorArgb?> = TransversalProps.borderColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.OutlinedIconButton"), version = 1) {
@@ -47,6 +65,12 @@ public object OutlinedIconButtonSpec {
                 keywords = listOf("icon", "button", "outline", "tap"),
             )
             property(enabled)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(borderWidth)
+            property(borderColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Button"))
             property(AccessibilitySpecs.hidden)
@@ -56,6 +80,28 @@ public object OutlinedIconButtonSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "OutlinedIconButton")) {
                 param("enabled", from = enabled)
                 event(onClick, "onClick")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "IconButtonDefaults.outlinedIconButtonColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "contentColor",
+                            ),
+                        ),
+                )
+                param(
+                    "border",
+                    from = listOf(borderWidth.key, borderColor.key),
+                    emit = borderEmit(borderWidth, borderColor),
+                )
                 slot("content", LambdaTarget.Trailing)
             }
         }

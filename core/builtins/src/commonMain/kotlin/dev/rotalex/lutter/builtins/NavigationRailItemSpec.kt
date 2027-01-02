@@ -44,6 +44,15 @@ public object NavigationRailItemSpec {
     /** The label area, receiverless as Compose declares it. */
     public val label: SlotSpec = SlotSpec(SlotName("label"), Cardinality.ZeroOrOne)
 
+    /** Whether the label always shows, or only when selected. */
+    public val alwaysShowLabel: PropertySpec<Boolean> = boolProp("alwaysShowLabel", default = true)
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.NavigationRailItem"), version = 1) {
@@ -54,7 +63,10 @@ public object NavigationRailItemSpec {
                 keywords = listOf("navigation", "rail", "item", "destination"),
             )
             property(selected)
+            property(containerColor)
+            property(contentColor)
             property(enabled)
+            property(alwaysShowLabel)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Tab"))
             property(AccessibilitySpecs.hidden)
@@ -65,7 +77,20 @@ public object NavigationRailItemSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "NavigationRailItem")) {
                 param("selected", from = selected)
                 param("enabled", from = enabled)
+                param("alwaysShowLabel", from = alwaysShowLabel)
                 event(onClick, "onClick")
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "NavigationRailItemDefaults.colors"),
+                            listOf(
+                                containerColor to "selectedIndicatorColor",
+                                contentColor to "selectedIconColor",
+                            ),
+                        ),
+                )
                 slot("icon", LambdaTarget.NamedParam("icon"))
                 slot("label", LambdaTarget.NamedParam("label"))
             }

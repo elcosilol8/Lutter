@@ -1376,8 +1376,10 @@ public class DocumentGenerator(
                     spec.emit.scopeEntries.isEmpty() ||
                         spec.emit.scopeEntries.keys
                             .any { it in available }
-                policyAllows(spec.type) && scopeFits &&
-                    spec.requiresScope.all { it in available } && (!atRoot || spec.emit.scopeEntries.isEmpty())
+                policyAllows(spec.type) &&
+                    scopeFits &&
+                    spec.requiresScope.all { it in available } &&
+                    (!atRoot || spec.emit.scopeEntries.isEmpty())
             }
         if (usable.isEmpty() || random.nextInt(100) >= MODIFIER_PERCENT) return emptyList()
         val entries = mutableListOf<ModifierEntry>()

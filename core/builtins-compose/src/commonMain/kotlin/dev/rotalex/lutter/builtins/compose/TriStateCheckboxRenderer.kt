@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -7,6 +8,7 @@ import dev.rotalex.lutter.builtins.TriStateCheckboxSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The tri-state checkbox renderer: the document's state drawn, the press dispatched.
@@ -29,6 +31,17 @@ internal object TriStateCheckboxRenderer : ComponentRenderer {
             state = ToggleableStateMaps.of(props[TriStateCheckboxSpec.state]),
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            colors =
+                CheckboxDefaults.colors().let { base ->
+                    base.copy(
+                        checkedColor =
+                            props[TriStateCheckboxSpec.checkedColor]?.toCompose() ?: base.checkedColor,
+                        uncheckedColor =
+                            props[TriStateCheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedColor,
+                        checkmarkColor =
+                            props[TriStateCheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkmarkColor,
+                    )
+                },
             enabled = props[TriStateCheckboxSpec.enabled] ?: true,
         )
     }

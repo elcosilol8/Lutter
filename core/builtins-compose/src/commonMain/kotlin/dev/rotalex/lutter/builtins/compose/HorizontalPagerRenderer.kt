@@ -3,6 +3,7 @@ package dev.rotalex.lutter.builtins.compose
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.HorizontalPagerSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
@@ -29,6 +30,16 @@ internal object HorizontalPagerRenderer : ComponentRenderer {
                     initialPage = props[HorizontalPagerSpec.initialPage] ?: 0,
                 ) { pageCount },
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[HorizontalPagerSpec.paddingStart],
+                    props[HorizontalPagerSpec.paddingTop],
+                    props[HorizontalPagerSpec.paddingEnd],
+                    props[HorizontalPagerSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
+            pageSpacing = props[HorizontalPagerSpec.pageSpacing]?.dp ?: 0.dp,
+            beyondViewportPageCount = props[HorizontalPagerSpec.beyondViewportPageCount] ?: 0,
             reverseLayout = props[HorizontalPagerSpec.reverseLayout] ?: false,
             userScrollEnabled = props[HorizontalPagerSpec.userScrollEnabled] ?: true,
         ) {

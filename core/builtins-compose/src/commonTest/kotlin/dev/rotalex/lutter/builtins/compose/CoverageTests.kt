@@ -8,7 +8,6 @@ import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.interpreter.action.IntrinsicHandlers
 import dev.rotalex.lutter.interpreter.eval.Evaluator
-import dev.rotalex.lutter.model.ids.TypeId
 import dev.rotalex.lutter.schema.types.EnumTypeSpec
 import kotlin.test.Test
 import kotlin.test.assertEquals

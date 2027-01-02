@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.NavigationRailItemSpec
@@ -32,6 +33,16 @@ internal object NavigationRailItemRenderer : ComponentRenderer {
             icon = { scope.RenderSlot(node, NavigationRailItemSpec.icon.name) },
             modifier = scope.modifierFor(node),
             enabled = props[NavigationRailItemSpec.enabled] ?: true,
+            alwaysShowLabel = props[NavigationRailItemSpec.alwaysShowLabel] ?: true,
+            colors =
+                NavigationRailItemDefaults.colors().let { base ->
+                    base.copy(
+                        selectedIndicatorColor =
+                            props[NavigationRailItemSpec.containerColor]?.toCompose() ?: base.selectedIndicatorColor,
+                        selectedIconColor =
+                            props[NavigationRailItemSpec.contentColor]?.toCompose() ?: base.selectedIconColor,
+                    )
+                },
             label = optionalSlot(node, scope, NavigationRailItemSpec.label.name),
         )
     }

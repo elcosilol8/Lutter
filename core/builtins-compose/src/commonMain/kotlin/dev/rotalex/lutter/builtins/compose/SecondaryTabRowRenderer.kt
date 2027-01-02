@@ -25,6 +25,12 @@ internal object SecondaryTabRowRenderer : ComponentRenderer {
         SecondaryTabRow(
             selectedTabIndex = props[SecondaryTabRowSpec.selectedTabIndex] ?: 0,
             modifier = scope.modifierFor(node),
+            containerColor =
+                props[SecondaryTabRowSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            contentColor =
+                props[SecondaryTabRowSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
         ) {
             scope.RenderSlot(node, SecondaryTabRowSpec.content.name)
         }

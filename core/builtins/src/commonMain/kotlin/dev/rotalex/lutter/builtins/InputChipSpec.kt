@@ -59,6 +59,24 @@ public object InputChipSpec {
     /** An optional icon after the label, usually the cross that removes the entry. */
     public val trailingIcon: SlotSpec = SlotSpec(SlotName("trailingIcon"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The border width. */
+    public val borderWidth: PropertySpec<Float?> = TransversalProps.borderWidth()
+
+    /** The border colour. */
+    public val borderColor: PropertySpec<ColorArgb?> = TransversalProps.borderColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.InputChip"), version = 1) {
@@ -71,6 +89,12 @@ public object InputChipSpec {
                 keywords = listOf("chip", "pill", "tag", "entry", "token"),
             )
             property(selected)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(borderWidth)
+            property(borderColor)
             property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Button"))
@@ -86,6 +110,28 @@ public object InputChipSpec {
                 event(onClick, "onClick")
                 slot("label", LambdaTarget.NamedParam("label"))
                 param("enabled", from = enabled)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "InputChipDefaults.inputChipColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "labelColor",
+                            ),
+                        ),
+                )
+                param(
+                    "border",
+                    from = listOf(borderWidth.key, borderColor.key),
+                    emit = borderEmit(borderWidth, borderColor),
+                )
                 slot("leadingIcon", LambdaTarget.NamedParam("leadingIcon"))
                 slot("avatar", LambdaTarget.NamedParam("avatar"))
                 slot("trailingIcon", LambdaTarget.NamedParam("trailingIcon"))

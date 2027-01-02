@@ -23,10 +23,21 @@ internal object DialogRenderer : ComponentRenderer {
     private val ON_DISMISS: dev.rotalex.lutter.model.ids.EventKey = DialogSpec.onDismiss.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         if (props[DialogSpec.visible] != true) return
-        Dialog(onDismissRequest = { scope.Dispatch(node, ON_DISMISS) }) {
+        Dialog(
+            onDismissRequest = { scope.Dispatch(node, ON_DISMISS) },
+            properties =
+                androidx.compose.ui.window.DialogProperties(
+                    dismissOnBackPress = props[DialogSpec.dismissOnBackPress] ?: true,
+                    dismissOnClickOutside = props[DialogSpec.dismissOnClickOutside] ?: true,
+                    usePlatformDefaultWidth = props[DialogSpec.usePlatformDefaultWidth] ?: true,
+                ),
+        ) {
             scope.RenderSlot(node, DialogSpec.content.name)
         }
     }

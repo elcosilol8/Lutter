@@ -27,6 +27,16 @@ internal object SnackbarRenderer : ComponentRenderer {
             action = optionalSlot(node, scope, SnackbarSpec.action.name),
             dismissAction = optionalSlot(node, scope, SnackbarSpec.dismissAction.name),
             actionOnNewLine = props[SnackbarSpec.actionOnNewLine] ?: false,
+            shape = shapeOf(props[SnackbarSpec.shape], props[SnackbarSpec.cornerRadius]),
+            containerColor =
+                props[SnackbarSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.inverseSurface,
+            contentColor =
+                props[SnackbarSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.inverseOnSurface,
+            actionContentColor =
+                props[SnackbarSpec.actionColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.inversePrimary,
         ) {
             scope.RenderSlot(node, SnackbarSpec.content.name)
         }

@@ -46,11 +46,23 @@ public object CheckboxSpec {
             listOf(EventArgSpec("checked", TypeRef.Bool)),
         )
 
+    /** Colour when checked. */
+    public val checkedColor: PropertySpec<ColorArgb?> = colorProp("checkedColor")
+
+    /** Colour when unchecked. */
+    public val uncheckedColor: PropertySpec<ColorArgb?> = colorProp("uncheckedColor")
+
+    /** Colour of the check mark. */
+    public val checkmarkColor: PropertySpec<ColorArgb?> = colorProp("checkmarkColor")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Checkbox"), version = 1) {
             metadata(displayName = "Checkbox", category = Category.Input)
             property(checked)
+            property(checkedColor)
+            property(uncheckedColor)
+            property(checkmarkColor)
             property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Checkbox"))
@@ -61,6 +73,19 @@ public object CheckboxSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "Checkbox")) {
                 param("checked", from = checked)
                 param("enabled", from = enabled)
+                param(
+                    "colors",
+                    from = listOf(checkedColor.key, uncheckedColor.key, checkmarkColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "CheckboxDefaults.colors"),
+                            listOf(
+                                checkedColor to "checkedColor",
+                                uncheckedColor to "uncheckedColor",
+                                checkmarkColor to "checkmarkColor",
+                            ),
+                        ),
+                )
                 event(onCheckedChange, param = "onCheckedChange", lambdaParams = listOf("checked"))
             }
         }

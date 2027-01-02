@@ -37,6 +37,16 @@ internal object LazyVerticalStaggeredGridRenderer : ComponentRenderer {
                     (props[LazyVerticalStaggeredGridSpec.columns] ?: 2).coerceAtLeast(1),
                 ),
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[LazyVerticalStaggeredGridSpec.paddingStart],
+                    props[LazyVerticalStaggeredGridSpec.paddingTop],
+                    props[LazyVerticalStaggeredGridSpec.paddingEnd],
+                    props[LazyVerticalStaggeredGridSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
+            reverseLayout = props[LazyVerticalStaggeredGridSpec.reverseLayout] ?: false,
+            userScrollEnabled = props[LazyVerticalStaggeredGridSpec.userScrollEnabled] ?: true,
             verticalItemSpacing = spacing?.dp ?: 0.dp,
             horizontalArrangement =
                 if (spacing != null) Arrangement.spacedBy(spacing.dp) else Arrangement.Start,

@@ -43,6 +43,18 @@ public object NavigationDrawerItemSpec {
     /** The badge area, receiverless as Compose declares it. */
     public val badge: SlotSpec = SlotSpec(SlotName("badge"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.NavigationDrawerItem"), version = 1) {
@@ -55,6 +67,10 @@ public object NavigationDrawerItemSpec {
                 keywords = listOf("navigation", "drawer", "item", "destination"),
             )
             property(selected)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Tab"))
             property(AccessibilitySpecs.hidden)
@@ -66,6 +82,23 @@ public object NavigationDrawerItemSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "NavigationDrawerItem")) {
                 param("selected", from = selected)
                 event(onClick, "onClick")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "NavigationDrawerItemDefaults.colors"),
+                            listOf(
+                                containerColor to "selectedContainerColor",
+                                contentColor to "selectedTextColor",
+                            ),
+                        ),
+                )
                 slot("label", LambdaTarget.NamedParam("label"))
                 slot("icon", LambdaTarget.NamedParam("icon"))
                 slot("badge", LambdaTarget.NamedParam("badge"))

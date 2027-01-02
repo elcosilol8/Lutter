@@ -8,11 +8,13 @@ import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
+import dev.rotalex.lutter.schema.component.EmitCase
 import dev.rotalex.lutter.schema.component.EventSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
+import dev.rotalex.lutter.schema.component.ValueEmit
 import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
@@ -42,15 +44,68 @@ public object BottomSheetSpec {
     /** The dismissal, drag-to-dismiss and scrim taps included; optional, unbound runs nothing. */
     public val onDismiss: EventSpec = EventSpec(EventKey("onDismiss"), emptyList())
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The tonal elevation. */
+    public val tonalElevation: PropertySpec<Float?> = dpProp("tonalElevation", max = 24.0)
+
+    /** Whether the sheet can rest half-expanded. */
+    public val skipPartiallyExpanded: PropertySpec<Boolean> =
+        boolProp("skipPartiallyExpanded", default = false)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.BottomSheet"), version = 1) {
             metadata(displayName = "BottomSheet", category = Category.Layout)
             property(visible)
+            property(tonalElevation)
+            property(skipPartiallyExpanded)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
             event(onDismiss)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.material3", "ModalBottomSheet")) {
                 event(onDismiss, param = "onDismissRequest")
+                param(
+                    "sheetState",
+                    from = listOf(skipPartiallyExpanded.key),
+                    emit =
+                        ValueEmit.Cases(
+                            listOf(
+                                EmitCase(
+                                    setOf(skipPartiallyExpanded.key),
+                                    "rememberModalBottomSheetState(" +
+                                        "skipPartiallyExpanded = {skipPartiallyExpanded})",
+                                    listOf(
+                                        KotlinSymbol(
+                                            "androidx.compose.material3",
+                                            "rememberModalBottomSheetState",
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                )
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                param("tonalElevation", from = tonalElevation)
                 slot("content", LambdaTarget.Trailing)
                 guard(visible.key)
                 requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api"))

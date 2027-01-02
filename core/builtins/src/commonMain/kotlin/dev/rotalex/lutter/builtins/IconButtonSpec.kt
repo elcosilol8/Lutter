@@ -46,6 +46,18 @@ public object IconButtonSpec {
     /** The press, which a document names in the node's events and the binding receives. */
     public val onClick: EventSpec = EventSpec(EventKey("onClick"))
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.IconButton"), version = 1) {
@@ -59,6 +71,10 @@ public object IconButtonSpec {
                 keywords = listOf("icon", "tap", "click", "action", "toolbar"),
             )
             property(enabled)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Button"))
             property(AccessibilitySpecs.hidden)
@@ -68,6 +84,23 @@ public object IconButtonSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "IconButton")) {
                 event(onClick, "onClick")
                 param("enabled", from = enabled)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "IconButtonDefaults.iconButtonColors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                contentColor to "contentColor",
+                            ),
+                        ),
+                )
                 slot("content", LambdaTarget.Trailing)
             }
         }

@@ -43,6 +43,30 @@ public object DropdownMenuItemSpec {
     /** The trailingIcon area, receiverless as Compose declares it. */
     public val trailingIcon: SlotSpec = SlotSpec(SlotName("trailingIcon"), Cardinality.ZeroOrOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** Content padding at the start. */
+    public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
+
+    /** Content padding at the top. */
+    public val paddingTop: PropertySpec<Float?> = TransversalProps.paddingTop()
+
+    /** Content padding at the end. */
+    public val paddingEnd: PropertySpec<Float?> = TransversalProps.paddingEnd()
+
+    /** Content padding at the bottom. */
+    public val paddingBottom: PropertySpec<Float?> = TransversalProps.paddingBottom()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.DropdownMenuItem"), version = 1) {
@@ -53,6 +77,14 @@ public object DropdownMenuItemSpec {
                 keywords = listOf("menu", "item", "choice", "dropdown"),
             )
             property(enabled)
+            property(shape)
+            property(cornerRadius)
+            property(containerColor)
+            property(contentColor)
+            property(paddingStart)
+            property(paddingTop)
+            property(paddingEnd)
+            property(paddingBottom)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
@@ -64,6 +96,40 @@ public object DropdownMenuItemSpec {
             composeCall(KotlinSymbol("androidx.compose.material3", "DropdownMenuItem")) {
                 param("enabled", from = enabled)
                 event(onClick, "onClick")
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, contentColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "MenuDefaults.itemColors"),
+                            listOf(
+                                containerColor to "textColor",
+                                contentColor to "leadingIconColor",
+                            ),
+                        ),
+                )
+                param(
+                    "contentPadding",
+                    from =
+                        listOf(
+                            paddingStart.key,
+                            paddingTop.key,
+                            paddingEnd.key,
+                            paddingBottom.key,
+                        ),
+                    emit =
+                        contentPaddingEmit(
+                            paddingStart,
+                            paddingTop,
+                            paddingEnd,
+                            paddingBottom,
+                        ),
+                )
                 slot("text", LambdaTarget.NamedParam("text"))
                 slot("leadingIcon", LambdaTarget.NamedParam("leadingIcon"))
                 slot("trailingIcon", LambdaTarget.NamedParam("trailingIcon"))

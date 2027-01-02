@@ -32,6 +32,9 @@ internal object PullToRefreshBoxRenderer : ComponentRenderer {
             isRefreshing = props[PullToRefreshBoxSpec.isRefreshing] ?: false,
             onRefresh = { scope.Dispatch(node, ON_REFRESH) },
             modifier = scope.modifierFor(node),
+            contentAlignment =
+                props[PullToRefreshBoxSpec.contentAlignment]?.let { AlignmentMaps.box(it) }
+                    ?: androidx.compose.ui.Alignment.TopCenter,
         ) {
             scope.RenderSlot(node, PullToRefreshBoxSpec.content.name)
         }

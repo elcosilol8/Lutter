@@ -55,6 +55,12 @@ public object TabSpec {
     /** The tab's icon, optional; a tab may be words alone. */
     public val icon: SlotSpec = SlotSpec(SlotName("icon"), Cardinality.ZeroOrOne)
 
+    /** Colour when selected. */
+    public val selectedContentColor: PropertySpec<ColorArgb?> = colorProp("selectedContentColor")
+
+    /** Colour when unselected. */
+    public val unselectedContentColor: PropertySpec<ColorArgb?> = colorProp("unselectedContentColor")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Tab"), version = 1) {
@@ -68,6 +74,8 @@ public object TabSpec {
             )
             property(selected)
             property(enabled)
+            property(selectedContentColor)
+            property(unselectedContentColor)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Tab"))
             property(AccessibilitySpecs.hidden)
@@ -79,6 +87,8 @@ public object TabSpec {
                 param("selected", from = selected)
                 event(onClick, "onClick")
                 param("enabled", from = enabled)
+                param("selectedContentColor", from = selectedContentColor)
+                param("unselectedContentColor", from = unselectedContentColor)
                 slot("text", LambdaTarget.NamedParam("text"))
                 slot("icon", LambdaTarget.NamedParam("icon"))
             }

@@ -43,6 +43,15 @@ public object PrimaryScrollableTabRowSpec {
     /** The content area, receiverless as Compose declares it. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** Padding at the scroll edges. */
+    public val edgePadding: PropertySpec<Float?> = dpProp("edgePadding", max = 64.0)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.PrimaryScrollableTabRow"), version = 1) {
@@ -53,9 +62,15 @@ public object PrimaryScrollableTabRowSpec {
                 keywords = listOf("tabs", "primary", "scrollable", "tab strip"),
             )
             property(selectedTabIndex)
+            property(edgePadding)
+            property(containerColor)
+            property(contentColor)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.material3", "PrimaryScrollableTabRow")) {
                 param("selectedTabIndex", from = selectedTabIndex, omitWhenDefault = false)
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                param("edgePadding", from = edgePadding)
                 slot("content", LambdaTarget.Trailing)
             }
         }

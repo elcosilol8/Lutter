@@ -2243,9 +2243,11 @@ public class KotlinGenerator<A : Any, T : Any>(
         entries: Map<String, KotlinSymbol>,
     ): KtExpr.Literal? {
         val id: TypeId? = enumIdOf(declared.firstOrNull { it.key == key }?.type)
+        val entrySpec: EnumEntrySpec? =
+            id?.let { typeId -> enumEntries(typeId).firstOrNull { it.name == entry } }
         val symbol: KotlinSymbol? =
             entries[entry] ?: id?.let { typeId ->
-                enumEntries(typeId).firstOrNull { it.name == entry }?.kotlin
+                entrySpec?.kotlin
                     ?: documentEnums[typeId]
                         ?.takeIf { decl -> decl.entries.any { it.name == entry } }
                         ?.let { decl ->
@@ -2265,7 +2267,7 @@ public class KotlinGenerator<A : Any, T : Any>(
         }
 
         val owner: KotlinSymbol = KotlinSymbol(symbol.packageName, symbol.name.substringBeforeLast('.'))
-        return KtExpr.Literal(symbol.name, listOf(owner))
+        return KtExpr.Literal(symbol.name, listOf(owner) + (entrySpec?.imports ?: emptyList()))
     }
 
     private fun enumIdOf(declared: TypeRef?): TypeId? {

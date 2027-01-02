@@ -48,7 +48,7 @@ class TabsSegmentedGridSpecsTest :
 
             val call =
                 TabRowSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
-            call.function shouldBe KotlinSymbol("androidx.compose.material3", "TabRow")
+            call.function shouldBe KotlinSymbol("androidx.compose.material3", "PrimaryTabRow")
             call.params.map { it.param } shouldBe listOf("selectedTabIndex")
             call.params.single().from shouldBe listOf(PropertyKey("selectedTabIndex"))
             call.params.single().emit shouldBe ValueEmit.Direct

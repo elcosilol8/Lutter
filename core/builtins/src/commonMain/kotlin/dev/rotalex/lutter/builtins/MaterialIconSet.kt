@@ -6,7 +6,6 @@ import dev.rotalex.lutter.model.type.TypeRef
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
-import dev.rotalex.lutter.schema.component.EmitCase
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.ValueEmit
@@ -65,18 +64,23 @@ public object IconSpec {
     public val name: PropertySpec<String> =
         prop("name", TypeRef.Str, required = true, resourceKind = ResourceKind.Icon, editor = EditorHints.IconPicker)
 
+    /** The icon tint colour. */
+    public val tint: PropertySpec<ColorArgb?> = colorProp("tint")
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Icon"), version = 1) {
             metadata(displayName = "Icon", category = Category.Basic)
             property(set)
             property(name)
+            property(tint)
             composeCall(KotlinSymbol("androidx.compose.material3", "Icon")) {
                 param(
                     "imageVector",
                     from = listOf(set.key, name.key),
                     emit = ValueEmit.Icon(set.key, name.key),
                 )
+                param("tint", from = tint)
                 param(
                     "contentDescription",
                     from = listOf(),

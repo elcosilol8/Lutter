@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.builtins
 
+import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
@@ -56,7 +57,26 @@ public object FlowColumnSpec {
             doc = "One of Top, Center, Bottom",
         )
 
-    /** The children, providing the column scope to gated modifiers. */
+    /** How columns stack on the horizontal axis. */
+    public val horizontalArrangement: PropertySpec<String?> =
+        prop(
+            "horizontalArrangement",
+            TypeRef.Nullable(HorizontalArrangementSpec.Type),
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
+    /** Most items allowed in one column before wrapping. */
+    public val maxItemsInEachColumn: PropertySpec<Int?> =
+        intProp("maxItemsInEachColumn", max = 20.0)
+
+    /** Where items sit inside their column. */
+    public val itemHorizontalAlignment: PropertySpec<String> =
+        prop(
+            "itemHorizontalAlignment",
+            HorizontalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
     public val children: SlotSpec =
         SlotSpec(
             SlotName("children"),
@@ -70,6 +90,9 @@ public object FlowColumnSpec {
             metadata(displayName = "FlowColumn", category = Category.Layout)
             property(spacing)
             property(verticalArrangement)
+            property(horizontalArrangement)
+            property(maxItemsInEachColumn)
+            property(itemHorizontalAlignment)
             rule(PropertyRule.MutuallyExclusive(setOf(spacing.key, verticalArrangement.key)))
             slot(children)
             composeCall(KotlinSymbol("androidx.compose.foundation.layout", "FlowColumn")) {
@@ -88,6 +111,9 @@ public object FlowColumnSpec {
                             ),
                         ),
                 )
+                param("horizontalArrangement", from = horizontalArrangement)
+                param("maxItemsInEachColumn", from = maxItemsInEachColumn)
+                param("itemHorizontalAlignment", from = itemHorizontalAlignment)
                 slot("children", LambdaTarget.Trailing)
             }
         }

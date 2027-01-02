@@ -30,6 +30,14 @@ internal object HorizontalUncontainedCarouselRenderer : ComponentRenderer {
             state = rememberCarouselState { itemCount },
             itemWidth = (props[HorizontalUncontainedCarouselSpec.itemWidth] ?: 0f).dp,
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[HorizontalUncontainedCarouselSpec.paddingStart],
+                    props[HorizontalUncontainedCarouselSpec.paddingTop],
+                    props[HorizontalUncontainedCarouselSpec.paddingEnd],
+                    props[HorizontalUncontainedCarouselSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
             itemSpacing = (props[HorizontalUncontainedCarouselSpec.itemSpacing] ?: 8f).dp,
         ) {
             scope.RenderSlot(node, HorizontalUncontainedCarouselSpec.content.name)

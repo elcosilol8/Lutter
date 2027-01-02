@@ -65,6 +65,9 @@ public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, 
     component(CardSpec.spec)
     component(SlotOutletSpec.spec)
     component(SurfaceSpec.spec)
+    component(ClickableSurfaceSpec.spec)
+    component(SelectableSurfaceSpec.spec)
+    component(ToggleableSurfaceSpec.spec)
     component(BoxWithConstraintsSpec.spec)
     component(DialogSpec.spec)
     component(BottomSheetSpec.spec)
@@ -162,6 +165,11 @@ public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSp
     type(MarqueeAnimationModeSpec.spec)
     type(HorizontalAlignmentSpec.spec)
     type(VerticalAlignmentSpec.spec)
+    type(StrokeCapSpec.spec)
+    type(TextAlignSpec.spec)
+    type(TextOverflowSpec.spec)
+    type(FontWeightSpec.spec)
+    type(KeyboardTypeSpec.spec)
 }
 
 /** Registers builtin icon set. The runtime resolver half is `MaterialIconImages`. */

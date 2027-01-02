@@ -91,6 +91,24 @@ public object VerticalPagerSpec {
     /** The page body, repeated on every page; no receiver. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
+    /** Content padding at the start. */
+    public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
+
+    /** Content padding at the top. */
+    public val paddingTop: PropertySpec<Float?> = TransversalProps.paddingTop()
+
+    /** Content padding at the end. */
+    public val paddingEnd: PropertySpec<Float?> = TransversalProps.paddingEnd()
+
+    /** Content padding at the bottom. */
+    public val paddingBottom: PropertySpec<Float?> = TransversalProps.paddingBottom()
+
+    /** The gap between pages. */
+    public val pageSpacing: PropertySpec<Float?> = dpProp("pageSpacing", max = 64.0)
+
+    /** Pages kept composed beyond the viewport. */
+    public val beyondViewportPageCount: PropertySpec<Int?> = intProp("beyondViewportPageCount", max = 10.0)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("core.VerticalPager"), version = 1) {
@@ -101,6 +119,12 @@ public object VerticalPagerSpec {
                 keywords = listOf("pager", "pages", "swipe", "vertical"),
             )
             property(pageCount)
+            property(paddingStart)
+            property(paddingTop)
+            property(paddingEnd)
+            property(paddingBottom)
+            property(pageSpacing)
+            property(beyondViewportPageCount)
             property(initialPage)
             property(userScrollEnabled)
             property(reverseLayout)
@@ -129,6 +153,25 @@ public object VerticalPagerSpec {
                 )
                 param("userScrollEnabled", from = userScrollEnabled)
                 param("reverseLayout", from = reverseLayout)
+                param(
+                    "contentPadding",
+                    from =
+                        listOf(
+                            paddingStart.key,
+                            paddingTop.key,
+                            paddingEnd.key,
+                            paddingBottom.key,
+                        ),
+                    emit =
+                        contentPaddingEmit(
+                            paddingStart,
+                            paddingTop,
+                            paddingEnd,
+                            paddingBottom,
+                        ),
+                )
+                param("pageSpacing", from = pageSpacing)
+                param("beyondViewportPageCount", from = beyondViewportPageCount)
                 slot("content", LambdaTarget.Trailing)
             }
         }

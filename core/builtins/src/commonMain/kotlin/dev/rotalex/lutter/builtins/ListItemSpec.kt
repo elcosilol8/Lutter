@@ -44,6 +44,21 @@ public object ListItemSpec {
     public val trailingContent: SlotSpec =
         SlotSpec(SlotName("trailingContent"), Cardinality.ZeroOrOne)
 
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** Headline colour. */
+    public val headlineColor: PropertySpec<ColorArgb?> = colorProp("headlineColor")
+
+    /** Supporting text colour. */
+    public val supportingColor: PropertySpec<ColorArgb?> = colorProp("supportingColor")
+
+    /** The tonal elevation. */
+    public val tonalElevation: PropertySpec<Float?> = dpProp("tonalElevation", max = 24.0)
+
+    /** The shadow elevation. */
+    public val shadowElevation: PropertySpec<Float?> = dpProp("shadowElevation", max = 24.0)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.ListItem"), version = 1) {
@@ -56,15 +71,35 @@ public object ListItemSpec {
                 keywords = listOf("list", "row", "item", "entry"),
             )
             property(AccessibilitySpecs.label)
+            property(containerColor)
+            property(headlineColor)
+            property(supportingColor)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
             property(AccessibilitySpecs.focusOrder)
+            property(tonalElevation)
+            property(shadowElevation)
             slot(headlineContent)
             slot(overlineContent)
             slot(supportingContent)
             slot(leadingContent)
             slot(trailingContent)
             composeCall(KotlinSymbol("androidx.compose.material3", "ListItem")) {
+                param(
+                    "colors",
+                    from = listOf(containerColor.key, headlineColor.key, supportingColor.key),
+                    emit =
+                        colorsEmit(
+                            KotlinSymbol("androidx.compose.material3", "ListItemDefaults.colors"),
+                            listOf(
+                                containerColor to "containerColor",
+                                headlineColor to "headlineColor",
+                                supportingColor to "supportingColor",
+                            ),
+                        ),
+                )
+                param("tonalElevation", from = tonalElevation)
+                param("shadowElevation", from = shadowElevation)
                 slot("headlineContent", LambdaTarget.NamedParam("headlineContent"))
                 slot("overlineContent", LambdaTarget.NamedParam("overlineContent"))
                 slot("supportingContent", LambdaTarget.NamedParam("supportingContent"))

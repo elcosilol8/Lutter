@@ -2,6 +2,7 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.MediumTopAppBarSpec
@@ -27,6 +28,15 @@ internal object MediumTopAppBarRenderer : ComponentRenderer {
         MediumTopAppBar(
             title = { scope.RenderSlot(node, MediumTopAppBarSpec.title.name) },
             modifier = scope.modifierFor(node),
+            colors =
+                TopAppBarDefaults.topAppBarColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[MediumTopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        titleContentColor =
+                            props[MediumTopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
+                    )
+                },
             navigationIcon = { scope.RenderSlot(node, MediumTopAppBarSpec.navigationIcon.name) },
             actions = {
                 scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, MediumTopAppBarSpec.actions.name) }

@@ -50,6 +50,29 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
                         modifier = scope.modifierFor(node),
                         enabled = props[SegmentedButtonSpec.enabled] ?: true,
+                        colors =
+                            SegmentedButtonDefaults.colors().let { base ->
+                                base.copy(
+                                    activeContainerColor =
+                                        props[SegmentedButtonSpec.containerColor]?.toCompose()
+                                            ?: base.activeContainerColor,
+                                    activeContentColor =
+                                        props[SegmentedButtonSpec.contentColor]?.toCompose()
+                                            ?: base.activeContentColor,
+                                )
+                            },
+                        border =
+                            borderOf(
+                                props[SegmentedButtonSpec.borderWidth],
+                                props[SegmentedButtonSpec.borderColor],
+                            ),
+                        contentPadding =
+                            paddingOf(
+                                props[SegmentedButtonSpec.paddingStart],
+                                props[SegmentedButtonSpec.paddingTop],
+                                props[SegmentedButtonSpec.paddingEnd],
+                                props[SegmentedButtonSpec.paddingBottom],
+                            ) ?: SegmentedButtonDefaults.ContentPadding,
                         icon =
                             if (node.slots[SegmentedButtonSpec.icon.name].isNullOrEmpty()) {
                                 { SegmentedButtonDefaults.Icon(selected) }

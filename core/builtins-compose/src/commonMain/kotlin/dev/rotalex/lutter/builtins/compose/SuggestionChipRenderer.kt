@@ -1,7 +1,9 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SuggestionChipSpec
 import dev.rotalex.lutter.model.ids.EventKey
@@ -32,6 +34,21 @@ internal object SuggestionChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, SuggestionChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[SuggestionChipSpec.enabled] ?: true,
+            shape = shapeOf(props[SuggestionChipSpec.shape], props[SuggestionChipSpec.cornerRadius]),
+            colors =
+                SuggestionChipDefaults.suggestionChipColors().let { base ->
+                    base.copy(
+                        containerColor =
+                            props[SuggestionChipSpec.containerColor]?.toCompose() ?: base.containerColor,
+                        labelColor =
+                            props[SuggestionChipSpec.contentColor]?.toCompose() ?: base.labelColor,
+                    )
+                },
+            elevation =
+                props[SuggestionChipSpec.elevation]?.let {
+                    SuggestionChipDefaults.suggestionChipElevation(defaultElevation = it.dp)
+                } ?: SuggestionChipDefaults.suggestionChipElevation(),
+            border = borderOf(props[SuggestionChipSpec.borderWidth], props[SuggestionChipSpec.borderColor]),
             icon =
                 if (node.slots[SuggestionChipSpec.icon.name].isNullOrEmpty()) {
                     null
