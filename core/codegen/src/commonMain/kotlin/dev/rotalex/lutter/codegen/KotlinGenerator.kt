@@ -2062,6 +2062,11 @@ public class KotlinGenerator<A : Any, T : Any>(
      * did before either arm existed, which is what keeps a document with no computed property
      * byte-identical.
      *
+     * A resource reference on a property declaring a `resourceKind` spells through
+     * [resourceValue] here, not only in the direct arm, so a cases pattern that embeds
+     * the property (`AnnotatedString({text})`) resolves the same reference a direct
+     * binding would instead of refusing the value kind.
+     *
      * A constant token is the one place [LiteralPrinter] is handed anything but the value, and
      * it is handed it from [ResolvedProp.token]: pass 7 resolved that token against the selected
      * theme and attached what it decided, so this generator never re-derives it — it only has to
@@ -2080,6 +2085,17 @@ public class KotlinGenerator<A : Any, T : Any>(
             }
         if (constant is Value.Enum) return enumLiteral(constant.entry, declared, prop.key, node, entries)
         if (constant is Value.Plural) return pluralValue(constant, node)
+        if (constant is Value.Ref && constant.kind == RefKind.Resource) {
+            val resourceKind: ResourceKind? =
+                declared.firstOrNull { it.key == prop.key }?.resourceKind
+            if (resourceKind != null) {
+                return resourceValue(
+                    ParamBinding(prop.key.value, listOf(prop.key)),
+                    node,
+                    constant,
+                )
+            }
+        }
 
         if (constant is Value.ListOf && constant.items.isEmpty()) {
             val declaredElement: TypeRef? =
