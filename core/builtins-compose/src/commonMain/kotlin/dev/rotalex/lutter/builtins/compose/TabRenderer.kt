@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -19,6 +20,10 @@ import dev.rotalex.lutter.runtime.toCompose
  * all rather than an empty one, because Material sizes the tab by which lambdas it was
  * handed: words and icon stacked stand taller than either alone. Neither slot opens a
  * handle: `text` and `icon` are receiverless lambdas, so there is no scope to read.
+ * Unwritten content colours keep [LocalContentColor], Material's own default for both
+ * states, so the row decides: a primary row tints both tabs with its content colour and
+ * a secondary row tints both with its own, exactly as generated code omitting the
+ * parameters draws.
  */
 internal object TabRenderer : ComponentRenderer {
     /** The key [TabSpec] binds; read from the spec rather than repeated here. */
@@ -37,10 +42,10 @@ internal object TabRenderer : ComponentRenderer {
             enabled = props[TabSpec.enabled] ?: true,
             selectedContentColor =
                 props[TabSpec.selectedContentColor]?.toCompose()
-                    ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    ?: LocalContentColor.current,
             unselectedContentColor =
                 props[TabSpec.unselectedContentColor]?.toCompose()
-                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                    ?: LocalContentColor.current,
             text =
                 if (node.slots[TabSpec.text.name].isNullOrEmpty()) {
                     null
