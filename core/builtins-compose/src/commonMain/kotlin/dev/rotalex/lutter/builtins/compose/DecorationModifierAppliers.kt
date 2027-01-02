@@ -160,7 +160,7 @@ internal object ShadowApplier : ModifierApplier {
         return modifier.shadow(
             elevation = elevation.dp,
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
-            clip = props[ShadowModifier.clip] ?: false,
+            clip = props[ShadowModifier.clip] ?: (elevation > 0f),
             ambientColor =
                 props[ShadowModifier.ambientColor]?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
             spotColor = props[ShadowModifier.spotColor]?.toCompose() ?: androidx.compose.ui.graphics.DefaultShadowColor,
