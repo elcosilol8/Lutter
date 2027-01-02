@@ -1769,6 +1769,26 @@ public class KotlinGenerator<A : Any, T : Any>(
                 refuse(DiagnosticCodes.CodegenStrategyUnsupported, node, "No emission case matches")
                 return null
             }
+            val soleKey: PropertyKey? =
+                match.pattern
+                    .takeIf { it.startsWith("{") && it.endsWith("}") }
+                    ?.removeSurrounding("{", "}")
+                    ?.takeIf { raw -> raw.none { it == '{' || it == '}' } }
+                    ?.let { raw ->
+                        try {
+                            PropertyKey(raw)
+                        } catch (_: IllegalArgumentException) {
+                            null
+                        }
+                    }
+            if (soleKey != null && soleKey in kept.present) {
+                val prop: ResolvedProp =
+                    checkNotNull(node.props[soleKey]) {
+                        "Present property '${soleKey.value}' left the node"
+                    }
+                val base: KtExpr = valueOf(prop, spec.properties, node) ?: return null
+                return withOverrides(binding, spec, node, soleKey, base)
+            }
             val filled = fillPattern(match.pattern, node.props, spec.properties, node) ?: return null
             return KtExpr.Snippet(filled.first, match.imports + filled.second)
         }
@@ -2492,7 +2512,9 @@ public class KotlinGenerator<A : Any, T : Any>(
 
     /**
      * [base] under the breakpoint overrides for [key] of [node], outermost row first,
-     * or [base] itself when no row overrides it. Only the Direct arm reaches here.
+     * or [base] itself when no row overrides it. The Direct arm and a cases pattern
+     * that is one placeholder reach here; a compound pattern cannot take an override
+     * for one of its fields yet.
      */
     private fun withOverrides(
         binding: ParamBinding,

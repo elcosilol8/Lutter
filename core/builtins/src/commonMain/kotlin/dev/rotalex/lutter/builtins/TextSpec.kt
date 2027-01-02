@@ -11,6 +11,7 @@ import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
 import dev.rotalex.lutter.schema.component.EmitCase
 import dev.rotalex.lutter.schema.component.KotlinSymbol
+import dev.rotalex.lutter.schema.component.Positional
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.ValueEmit
 import dev.rotalex.lutter.schema.component.componentSpec
@@ -143,6 +144,7 @@ public object TextSpec {
                                 EmitCase(setOf(text.key), "{text}"),
                             ),
                         ),
+                    positional = Positional.WhenSole,
                 )
                 param("color", from = color)
                 param("style", from = style)
