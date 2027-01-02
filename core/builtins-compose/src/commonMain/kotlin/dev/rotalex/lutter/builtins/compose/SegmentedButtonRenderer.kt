@@ -57,24 +57,32 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
                         colors =
                             when {
                                 props[SegmentedButtonSpec.containerColor] != null &&
-                                    props[SegmentedButtonSpec.contentColor] != null ->
+                                    props[SegmentedButtonSpec.contentColor] != null -> {
                                     SegmentedButtonDefaults.colors(
                                         activeContainerColor =
                                             props[SegmentedButtonSpec.containerColor]!!.toCompose(),
                                         activeContentColor =
                                             props[SegmentedButtonSpec.contentColor]!!.toCompose(),
                                     )
-                                props[SegmentedButtonSpec.containerColor] != null ->
+                                }
+
+                                props[SegmentedButtonSpec.containerColor] != null -> {
                                     SegmentedButtonDefaults.colors(
                                         activeContainerColor =
                                             props[SegmentedButtonSpec.containerColor]!!.toCompose(),
                                     )
-                                props[SegmentedButtonSpec.contentColor] != null ->
+                                }
+
+                                props[SegmentedButtonSpec.contentColor] != null -> {
                                     SegmentedButtonDefaults.colors(
                                         activeContentColor =
                                             props[SegmentedButtonSpec.contentColor]!!.toCompose(),
                                     )
-                                else -> SegmentedButtonDefaults.colors()
+                                }
+
+                                else -> {
+                                    SegmentedButtonDefaults.colors()
+                                }
                             },
                         border =
                             borderOf(

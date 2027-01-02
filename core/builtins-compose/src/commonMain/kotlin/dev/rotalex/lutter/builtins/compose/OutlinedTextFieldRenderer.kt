@@ -57,16 +57,41 @@ internal object OutlinedTextFieldRenderer : ComponentRenderer {
                 androidx.compose.foundation.text.KeyboardOptions(
                     keyboardType =
                         when (props[OutlinedTextFieldSpec.keyboardType]) {
-                            "Number" -> androidx.compose.ui.text.input.KeyboardType.Number
-                            "Phone" -> androidx.compose.ui.text.input.KeyboardType.Phone
-                            "Uri" -> androidx.compose.ui.text.input.KeyboardType.Uri
-                            "Email" -> androidx.compose.ui.text.input.KeyboardType.Email
-                            "Password" -> androidx.compose.ui.text.input.KeyboardType.Password
-                            "NumberPassword" ->
+                            "Number" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Number
+                            }
+
+                            "Phone" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Phone
+                            }
+
+                            "Uri" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Uri
+                            }
+
+                            "Email" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Email
+                            }
+
+                            "Password" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Password
+                            }
+
+                            "NumberPassword" -> {
                                 androidx.compose.ui.text.input.KeyboardType.NumberPassword
-                            "Decimal" -> androidx.compose.ui.text.input.KeyboardType.Decimal
-                            "Ascii" -> androidx.compose.ui.text.input.KeyboardType.Ascii
-                            else -> androidx.compose.ui.text.input.KeyboardType.Text
+                            }
+
+                            "Decimal" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Decimal
+                            }
+
+                            "Ascii" -> {
+                                androidx.compose.ui.text.input.KeyboardType.Ascii
+                            }
+
+                            else -> {
+                                androidx.compose.ui.text.input.KeyboardType.Text
+                            }
                         },
                 ),
             enabled = props[OutlinedTextFieldSpec.enabled] ?: true,

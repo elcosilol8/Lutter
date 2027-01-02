@@ -76,11 +76,16 @@ class DenominatorBijectionTest :
                         field.append('"')
                         index++
                     }
-                    char == '"' -> quoted = !quoted
+
+                    char == '"' -> {
+                        quoted = !quoted
+                    }
+
                     !quoted && char == ',' -> {
                         row.add(field.toString())
                         field = StringBuilder()
                     }
+
                     !quoted && (char == '\n' || char == '\r') -> {
                         if (char == '\r' && index + 1 < text.length && text[index + 1] == '\n') index++
                         row.add(field.toString())
@@ -88,7 +93,10 @@ class DenominatorBijectionTest :
                         if (row.any { it.isNotEmpty() }) rows.add(row)
                         row = mutableListOf()
                     }
-                    else -> field.append(char)
+
+                    else -> {
+                        field.append(char)
+                    }
                 }
                 index++
             }
@@ -116,15 +124,20 @@ class DenominatorBijectionTest :
                         (spec in registered) shouldBe true
                         wave shouldBe "A"
                     }
+
                     status == "missing" -> {
                         spec shouldBe ""
                         (wave in setOf("B", "C", "D")) shouldBe true
                     }
+
                     status.startsWith("excluded:") -> {
                         (status.removePrefix("excluded:") in excludedReasons) shouldBe true
                         spec shouldBe ""
                     }
-                    else -> error("unknown denominator status $status")
+
+                    else -> {
+                        error("unknown denominator status $status")
+                    }
                 }
             }
         }

@@ -38,7 +38,7 @@ internal object NavigationItemRenderer : ComponentRenderer {
     ) {
         val props = scope.props(node)
         when (val opened = scope.handle) {
-            is ScopeHandle.Row ->
+            is ScopeHandle.Row -> {
                 with(opened.scope) {
                     NavigationBarItem(
                         selected = props[NavigationItemSpec.selected] ?: false,
@@ -61,13 +61,16 @@ internal object NavigationItemRenderer : ComponentRenderer {
                         label = { scope.RenderSlot(node, NavigationItemSpec.label.name) },
                     )
                 }
-            else ->
+            }
+
+            else -> {
                 scope.environment.diagnostics(
                     RuntimeDiagnostic(
                         "m3.NavigationItem composes inside a m3.NavigationBar's row scope and found none",
                         node.id,
                     ),
                 )
+            }
         }
     }
 }
