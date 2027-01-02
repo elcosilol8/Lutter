@@ -193,7 +193,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # WiX 3.14 ships on the Windows image without its `bin` on PATH, and the JDK 21 here
       # knows WiX v3 only: put it on before packaging, never after.
@@ -275,7 +275,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # Debug, and universal on purpose: there is no keystore in this repository, so a "release"
       # APK would be unsigned and uninstallable, and an arm64-only split fails with "app not

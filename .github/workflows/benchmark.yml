@@ -59,7 +59,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # The seed — the last five green runs' medians per row, restored from the cache. On a pull request the
       # cache scope includes the base branch (`dev`), so this is `dev`'s latest green

@@ -77,7 +77,7 @@ jobs:
       # "project doesn't use Gradle wrapper" path, exactly as in `check` and `preview-artifacts`.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # WiX 3.14 ships preinstalled on the Windows image, but its `bin` is not on PATH
       # (actions/runner-images#9551). jpackage looks for `candle.exe` and `light.exe`, and the JDK

@@ -41,7 +41,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       - name: Build CLI distribution, debug APK and API site
         run: |

@@ -72,12 +72,12 @@ jobs:
           # there is only ever one number.
           java-version: '21'
 
-      # The wrapper is committed and pins the same 9.5.0 this step provisions, so the
+      # The wrapper is committed and pins the same 9.9.4 this step provisions, so the
       # run does not depend on a distribution download; an explicit, quoted version, and
       # the `gradle` command below rather than a wrapper script.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # build-logic is a real build with real code. Verifying it is a separate, cheaper CI
       # gate that names build-logic as the culprit instead of blaming the module that merely
@@ -451,7 +451,7 @@ jobs:
       # download". That is exactly what the project's own `gradle.properties` also says.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # `run` rather than an installed distribution: `installDist` names its launcher script
       # after the Gradle project, so the Windows invocation would be `.bat` and the POSIX one
