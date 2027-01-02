@@ -69,8 +69,11 @@ class TabsSegmentedGridSpecsTest :
             TabSpec.spec.metadata.keywords
                 .shouldNotBeEmpty()
             TabSpec.spec.properties.map { it.key } shouldBe
-                listOf(PropertyKey("selected"), PropertyKey("enabled")) +
                 listOf(
+                    PropertyKey("selected"),
+                    PropertyKey("enabled"),
+                    PropertyKey("selectedContentColor"),
+                    PropertyKey("unselectedContentColor"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -88,7 +91,13 @@ class TabsSegmentedGridSpecsTest :
             val call =
                 TabSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Tab")
-            call.params.map { it.param } shouldBe listOf("selected", "enabled")
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "selected",
+                    "enabled",
+                    "selectedContentColor",
+                    "unselectedContentColor",
+                )
             call.events shouldBe listOf(EventBinding(EventKey("onClick"), "onClick"))
             call.guard shouldBe null
             call.requiresOptIn shouldBe null
@@ -135,11 +144,17 @@ class TabsSegmentedGridSpecsTest :
             SegmentedButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
+                    PropertyKey("paddingStart"),
+                    PropertyKey("paddingTop"),
+                    PropertyKey("paddingEnd"),
+                    PropertyKey("paddingBottom"),
                     PropertyKey("enabled"),
                     PropertyKey("index"),
                     PropertyKey("count"),
-                ) +
-                listOf(
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -160,7 +175,15 @@ class TabsSegmentedGridSpecsTest :
             val call =
                 SegmentedButtonSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "SegmentedButton")
-            call.params.map { it.param } shouldBe listOf("selected", "shape", "enabled")
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "selected",
+                    "shape",
+                    "enabled",
+                    "colors",
+                    "border",
+                    "contentPadding",
+                )
             call.events shouldBe listOf(EventBinding(EventKey("onClick"), "onClick"))
             call.guard shouldBe null
             call.requiresOptIn shouldBe null
@@ -202,6 +225,12 @@ class TabsSegmentedGridSpecsTest :
             LazyVerticalGridSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("items"),
+                    PropertyKey("paddingStart"),
+                    PropertyKey("paddingTop"),
+                    PropertyKey("paddingEnd"),
+                    PropertyKey("paddingBottom"),
+                    PropertyKey("reverseLayout"),
+                    PropertyKey("userScrollEnabled"),
                     PropertyKey("columns"),
                     PropertyKey("spacing"),
                 )
@@ -222,7 +251,14 @@ class TabsSegmentedGridSpecsTest :
             call.function shouldBe
                 KotlinSymbol("androidx.compose.foundation.lazy.grid", "LazyVerticalGrid")
             call.params.map { it.param } shouldBe
-                listOf("columns", "verticalArrangement", "horizontalArrangement")
+                listOf(
+                    "columns",
+                    "verticalArrangement",
+                    "horizontalArrangement",
+                    "contentPadding",
+                    "reverseLayout",
+                    "userScrollEnabled",
+                )
             call.events shouldBe emptyList()
             call.guard shouldBe null
             call.requiresOptIn shouldBe null

@@ -117,22 +117,47 @@ class ComposeCoverageSpecsTest :
 
         test("the button and icon button variants share the press shape") {
             val variants =
-                listOf(
-                    OutlinedButtonSpec.spec,
-                    TextButtonSpec.spec,
-                    ElevatedButtonSpec.spec,
-                    FilledTonalButtonSpec.spec,
-                    FilledIconButtonSpec.spec,
-                    FilledTonalIconButtonSpec.spec,
-                    OutlinedIconButtonSpec.spec,
+                mapOf(
+                    OutlinedButtonSpec.spec to
+                        listOf(
+                            "enabled",
+                            "shape",
+                            "colors",
+                            "elevation",
+                            "border",
+                            "contentPadding",
+                        ),
+                    TextButtonSpec.spec to
+                        listOf("enabled", "shape", "colors", "contentPadding"),
+                    ElevatedButtonSpec.spec to
+                        listOf(
+                            "enabled",
+                            "shape",
+                            "colors",
+                            "elevation",
+                            "contentPadding",
+                        ),
+                    FilledTonalButtonSpec.spec to
+                        listOf(
+                            "enabled",
+                            "shape",
+                            "colors",
+                            "elevation",
+                            "contentPadding",
+                        ),
+                    FilledIconButtonSpec.spec to listOf("enabled", "shape", "colors"),
+                    FilledTonalIconButtonSpec.spec to
+                        listOf("enabled", "shape", "colors"),
+                    OutlinedIconButtonSpec.spec to
+                        listOf("enabled", "shape", "colors", "border"),
                 )
-            for (spec in variants) {
+            for ((spec, params) in variants) {
                 spec.events.map { it.key.value } shouldBe listOf("onClick")
                 spec.slots.map { it.name.value } shouldBe listOf("content")
                 val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
                 call.function.packageName shouldBe "androidx.compose.material3"
                 call.function.name shouldBe spec.type.value.removePrefix("m3.")
-                call.params.map { it.param } shouldBe listOf("enabled")
+                call.params.map { it.param } shouldBe params
             }
         }
 
@@ -267,7 +292,7 @@ class ComposeCoverageSpecsTest :
                     "androidx.compose.material3",
                     "TriStateCheckbox",
                 )
-            call.params.map { it.param } shouldBe listOf("state", "enabled")
+            call.params.map { it.param } shouldBe listOf("state", "enabled", "colors")
         }
 
         test("the pickers seed their state through the emission case") {
@@ -336,7 +361,11 @@ class ComposeCoverageSpecsTest :
                 .whenPresent.size shouldBe 14
             GraphicsLayerModifier.spec.emit.cases
                 .last()
-                .whenPresent.size shouldBe 1
+                .whenPresent shouldBe
+                setOf(
+                    GraphicsLayerModifier.transformOriginX.key,
+                    GraphicsLayerModifier.transformOriginY.key,
+                )
             SelectableGroupModifier.spec.params shouldBe emptyList()
         }
 

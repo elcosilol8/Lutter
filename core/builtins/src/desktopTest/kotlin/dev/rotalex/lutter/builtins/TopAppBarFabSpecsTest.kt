@@ -86,6 +86,11 @@ class TopAppBarFabSpecsTest :
             FloatingActionButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("a11yLabel"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
                     PropertyKey("a11yFocusOrder"),
@@ -94,7 +99,8 @@ class TopAppBarFabSpecsTest :
             val call =
                 FloatingActionButtonSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "FloatingActionButton")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe
+                listOf("shape", "containerColor", "contentColor", "elevation")
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot to it.target } shouldBe
@@ -117,6 +123,10 @@ class TopAppBarFabSpecsTest :
             IconButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -125,8 +135,8 @@ class TopAppBarFabSpecsTest :
 
             val call = IconButtonSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "IconButton")
-            call.params.map { it.param to it.from } shouldBe
-                listOf("enabled" to listOf(PropertyKey("enabled")))
+            call.params.map { it.param } shouldBe listOf("enabled", "shape", "colors")
+            call.params.first().from shouldBe listOf(PropertyKey("enabled"))
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot to it.target } shouldBe
@@ -155,6 +165,11 @@ class TopAppBarFabSpecsTest :
             ExtendedFloatingActionButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("expanded"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -166,8 +181,15 @@ class TopAppBarFabSpecsTest :
                     .shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe
                 KotlinSymbol("androidx.compose.material3", "ExtendedFloatingActionButton")
-            call.params.map { it.param to it.from } shouldBe
-                listOf("expanded" to listOf(PropertyKey("expanded")))
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "shape",
+                    "containerColor",
+                    "contentColor",
+                    "elevation",
+                    "expanded",
+                )
+            call.params.last().from shouldBe listOf(PropertyKey("expanded"))
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot to it.target } shouldBe

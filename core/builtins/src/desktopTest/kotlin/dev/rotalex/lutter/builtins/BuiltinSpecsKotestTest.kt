@@ -63,6 +63,16 @@ class BuiltinSpecsKotestTest :
                     PropertyKey("color"),
                     PropertyKey("style"),
                     PropertyKey("fontFamily"),
+                    PropertyKey("fontSize"),
+                    PropertyKey("fontWeight"),
+                    PropertyKey("textAlign"),
+                    PropertyKey("overflow"),
+                    PropertyKey("maxLines"),
+                    PropertyKey("minLines"),
+                    PropertyKey("softWrap"),
+                    PropertyKey("letterSpacing"),
+                    PropertyKey("lineHeight"),
+                    PropertyKey("asAnnotated"),
                 )
             TextSpec.text.required shouldBe true
             TextSpec.fontFamily.resourceKind shouldBe ResourceKind.Font
@@ -70,7 +80,22 @@ class BuiltinSpecsKotestTest :
             val call =
                 TextSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Text")
-            call.params.map { it.param } shouldBe listOf("text", "color", "style", "fontFamily")
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "text",
+                    "color",
+                    "style",
+                    "fontFamily",
+                    "fontSize",
+                    "fontWeight",
+                    "textAlign",
+                    "overflow",
+                    "maxLines",
+                    "minLines",
+                    "softWrap",
+                    "letterSpacing",
+                    "lineHeight",
+                )
             call.params.first().positional shouldBe Positional.WhenSole
         }
 
@@ -84,8 +109,10 @@ class BuiltinSpecsKotestTest :
 
             val call =
                 ColumnSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+            call.params.map { it.param } shouldBe
+                listOf("verticalArrangement", "horizontalAlignment")
             val arrangement =
-                call.params.single()
+                call.params.first()
             arrangement.param shouldBe "verticalArrangement"
             arrangement.from shouldBe listOf(PropertyKey("spacing"), PropertyKey("verticalArrangement"))
             val cases =
@@ -138,8 +165,10 @@ class BuiltinSpecsKotestTest :
             val call =
                 RowSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.foundation.layout", "Row")
+            call.params.map { it.param } shouldBe
+                listOf("horizontalArrangement", "verticalAlignment")
             val arrangement =
-                call.params.single()
+                call.params.first()
             arrangement.param shouldBe "horizontalArrangement"
             arrangement.from shouldBe listOf(PropertyKey("spacing"), PropertyKey("horizontalArrangement"))
             arrangement.emit
@@ -150,14 +179,19 @@ class BuiltinSpecsKotestTest :
 
         test("box is a scope and a call, with no property of its own") {
             BoxSpec.spec.type shouldBe ComponentType("core.Box")
-            BoxSpec.spec.properties.map { it.key } shouldBe emptyList()
+            BoxSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("contentAlignment"),
+                    PropertyKey("propagateMinConstraints"),
+                )
             BoxSpec.children.cardinality shouldBe Cardinality.Many
             BoxSpec.children.provides shouldBe setOf(LayoutScopes.Box)
 
             val call =
                 BoxSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.foundation.layout", "Box")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe
+                listOf("contentAlignment", "propagateMinConstraints")
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }
 
@@ -166,6 +200,11 @@ class BuiltinSpecsKotestTest :
             SurfaceSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("color"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
                     PropertyKey("tonalElevation"),
                     PropertyKey("shadowElevation"),
                 )
@@ -175,20 +214,29 @@ class BuiltinSpecsKotestTest :
             val call =
                 SurfaceSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Surface")
-            call.params.map { it.param } shouldBe listOf("color", "tonalElevation", "shadowElevation")
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "color",
+                    "tonalElevation",
+                    "shadowElevation",
+                    "shape",
+                    "contentColor",
+                    "border",
+                )
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }
 
         test("box with constraints is the box shape with the constrained scope") {
             BoxWithConstraintsSpec.spec.type shouldBe ComponentType("core.BoxWithConstraints")
-            BoxWithConstraintsSpec.spec.properties.map { it.key } shouldBe emptyList()
+            BoxWithConstraintsSpec.spec.properties.map { it.key } shouldBe
+                listOf(PropertyKey("contentAlignment"))
             BoxWithConstraintsSpec.content.cardinality shouldBe Cardinality.Many
             BoxWithConstraintsSpec.content.provides shouldBe setOf(LayoutScopes.BoxWithConstraints)
 
             val call =
                 BoxWithConstraintsSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("contentAlignment")
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }
 
@@ -212,6 +260,17 @@ class BuiltinSpecsKotestTest :
             ButtonSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
+                    PropertyKey("paddingStart"),
+                    PropertyKey("paddingTop"),
+                    PropertyKey("paddingEnd"),
+                    PropertyKey("paddingBottom"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -224,7 +283,8 @@ class BuiltinSpecsKotestTest :
             val call =
                 ButtonSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Button")
-            call.params.map { it.param } shouldBe listOf("enabled")
+            call.params.map { it.param } shouldBe
+                listOf("enabled", "shape", "colors", "elevation", "border", "contentPadding")
             call.events shouldBe listOf(EventBinding(EventKey("onClick"), "onClick"))
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }
@@ -233,8 +293,19 @@ class BuiltinSpecsKotestTest :
             TextFieldSpec.spec.type shouldBe ComponentType("m3.TextField")
             TextFieldSpec.spec.metadata.category shouldBe Category.Input
             TextFieldSpec.spec.properties.map { it.key } shouldBe
-                listOf(PropertyKey("value")) +
                 listOf(
+                    PropertyKey("value"),
+                    PropertyKey("enabled"),
+                    PropertyKey("readOnly"),
+                    PropertyKey("singleLine"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("maxLines"),
+                    PropertyKey("minLines"),
+                    PropertyKey("isError"),
+                    PropertyKey("keyboardType"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -250,29 +321,65 @@ class BuiltinSpecsKotestTest :
             val call =
                 TextFieldSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "TextField")
-            call.params.single().param shouldBe "value"
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "value",
+                    "enabled",
+                    "readOnly",
+                    "singleLine",
+                    "maxLines",
+                    "minLines",
+                    "isError",
+                    "keyboardOptions",
+                    "shape",
+                    "colors",
+                )
 
             call.events shouldBe listOf(EventBinding(EventKey("onValueChange"), "onValueChange", listOf("value")))
-            call.slots shouldBe emptyList()
+            call.slots.map { it.slot to it.target } shouldBe
+                listOf(
+                    SlotName("label") to LambdaTarget.NamedParam("label"),
+                    SlotName("placeholder") to LambdaTarget.NamedParam("placeholder"),
+                    SlotName("leadingIcon") to LambdaTarget.NamedParam("leadingIcon"),
+                    SlotName("trailingIcon") to LambdaTarget.NamedParam("trailingIcon"),
+                    SlotName("supportingText") to LambdaTarget.NamedParam("supportingText"),
+                )
         }
 
         test("card is a surface with a body the column scope aligns") {
             CardSpec.spec.type shouldBe ComponentType("m3.Card")
             CardSpec.spec.metadata.category shouldBe Category.Basic
-            CardSpec.spec.properties.map { it.key } shouldBe emptyList()
+            CardSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("enabled"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
+                )
             CardSpec.content.cardinality shouldBe Cardinality.Many
             CardSpec.content.provides shouldBe setOf(LayoutScopes.Column)
 
             val call =
                 CardSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Card")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe
+                listOf("enabled", "shape", "colors", "elevation", "border")
             call.slots.single().target shouldBe LambdaTarget.Trailing
         }
 
         test("dialog is a guarded window whose body carries no scope") {
             DialogSpec.spec.type shouldBe ComponentType("m3.Dialog")
-            DialogSpec.spec.properties.map { it.key } shouldBe listOf(PropertyKey("visible"))
+            DialogSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("visible"),
+                    PropertyKey("dismissOnBackPress"),
+                    PropertyKey("dismissOnClickOutside"),
+                    PropertyKey("usePlatformDefaultWidth"),
+                )
             DialogSpec.visible.type shouldBe TypeRef.Bool
             DialogSpec.content.cardinality shouldBe Cardinality.Many
             DialogSpec.content.provides shouldBe emptySet()
@@ -282,7 +389,7 @@ class BuiltinSpecsKotestTest :
 
             call.function shouldBe KotlinSymbol("androidx.compose.ui.window", "Dialog")
 
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("properties")
             call.guard shouldBe PropertyKey("visible")
             call.requiresOptIn shouldBe null
             call.events.single().param shouldBe "onDismissRequest"
@@ -291,14 +398,30 @@ class BuiltinSpecsKotestTest :
 
         test("bottom sheet is the guarded window whose body the column scope aligns") {
             BottomSheetSpec.spec.type shouldBe ComponentType("m3.BottomSheet")
-            BottomSheetSpec.spec.properties.map { it.key } shouldBe listOf(PropertyKey("visible"))
+            BottomSheetSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("visible"),
+                    PropertyKey("tonalElevation"),
+                    PropertyKey("skipPartiallyExpanded"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                )
             BottomSheetSpec.content.cardinality shouldBe Cardinality.Many
             BottomSheetSpec.content.provides shouldBe setOf(LayoutScopes.Column)
 
             val call =
                 BottomSheetSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "ModalBottomSheet")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe
+                listOf(
+                    "sheetState",
+                    "shape",
+                    "containerColor",
+                    "contentColor",
+                    "tonalElevation",
+                )
             call.guard shouldBe PropertyKey("visible")
 
             call.requiresOptIn shouldBe KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api")
@@ -309,7 +432,11 @@ class BuiltinSpecsKotestTest :
         test("scaffold frames the screen with three slots and no property") {
             ScaffoldSpec.spec.type shouldBe ComponentType("m3.Scaffold")
 
-            ScaffoldSpec.spec.properties.map { it.key } shouldBe emptyList()
+            ScaffoldSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                )
 
             ScaffoldSpec.topBar.cardinality shouldBe Cardinality.Many
             ScaffoldSpec.topBar.provides shouldBe emptySet()
@@ -321,7 +448,7 @@ class BuiltinSpecsKotestTest :
             val call =
                 ScaffoldSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "Scaffold")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("containerColor", "contentColor")
 
             call.guard shouldBe null
             call.requiresOptIn shouldBe null
@@ -338,7 +465,11 @@ class BuiltinSpecsKotestTest :
             NavigationBarSpec.spec.type shouldBe ComponentType("m3.NavigationBar")
 
             NavigationBarSpec.spec.metadata.category shouldBe Category.Layout
-            NavigationBarSpec.spec.properties.map { it.key } shouldBe emptyList()
+            NavigationBarSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                )
 
             NavigationBarSpec.content.cardinality shouldBe Cardinality.Many
             NavigationBarSpec.content.provides shouldBe setOf(LayoutScopes.Row)
@@ -346,7 +477,7 @@ class BuiltinSpecsKotestTest :
             val call =
                 NavigationBarSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "NavigationBar")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("containerColor", "contentColor")
 
             call.guard shouldBe null
             call.requiresOptIn shouldBe null
@@ -356,7 +487,11 @@ class BuiltinSpecsKotestTest :
         test("navigation rail is a columned header and a column of items the column scope aligns") {
             NavigationRailSpec.spec.type shouldBe ComponentType("m3.NavigationRail")
             NavigationRailSpec.spec.metadata.category shouldBe Category.Layout
-            NavigationRailSpec.spec.properties.map { it.key } shouldBe emptyList()
+            NavigationRailSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                )
 
             NavigationRailSpec.header.cardinality shouldBe Cardinality.Many
             NavigationRailSpec.header.provides shouldBe setOf(LayoutScopes.Column)
@@ -366,7 +501,7 @@ class BuiltinSpecsKotestTest :
             val call =
                 NavigationRailSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "NavigationRail")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("containerColor", "contentColor")
 
             call.slots.map { it.slot to it.target } shouldBe
                 listOf(
@@ -378,7 +513,11 @@ class BuiltinSpecsKotestTest :
         test("navigation drawer is a bare drawer column and a bare body") {
             NavigationDrawerSpec.spec.type shouldBe ComponentType("m3.NavigationDrawer")
             NavigationDrawerSpec.spec.metadata.category shouldBe Category.Layout
-            NavigationDrawerSpec.spec.properties.map { it.key } shouldBe emptyList()
+            NavigationDrawerSpec.spec.properties.map { it.key } shouldBe
+                listOf(
+                    PropertyKey("gesturesEnabled"),
+                    PropertyKey("scrimColor"),
+                )
 
             NavigationDrawerSpec.drawerContent.cardinality shouldBe Cardinality.Many
             NavigationDrawerSpec.drawerContent.provides shouldBe emptySet()
@@ -389,7 +528,7 @@ class BuiltinSpecsKotestTest :
                 NavigationDrawerSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
 
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "ModalNavigationDrawer")
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("gesturesEnabled", "scrimColor")
             call.guard shouldBe null
             call.requiresOptIn shouldBe null
 
@@ -404,8 +543,12 @@ class BuiltinSpecsKotestTest :
             NavigationItemSpec.spec.type shouldBe ComponentType("m3.NavigationItem")
             NavigationItemSpec.spec.metadata.category shouldBe Category.Basic
             NavigationItemSpec.spec.properties.map { it.key } shouldBe
-                listOf(PropertyKey("selected")) +
                 listOf(
+                    PropertyKey("selected"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("enabled"),
+                    PropertyKey("alwaysShowLabel"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -424,7 +567,8 @@ class BuiltinSpecsKotestTest :
             val call =
                 NavigationItemSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "NavigationBarItem")
-            call.params.single().param shouldBe "selected"
+            call.params.map { it.param } shouldBe
+                listOf("selected", "enabled", "alwaysShowLabel", "colors")
             call.events shouldBe listOf(EventBinding(EventKey("onClick"), "onClick"))
             call.guard shouldBe null
             call.requiresOptIn shouldBe null

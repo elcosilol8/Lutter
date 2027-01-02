@@ -1,7 +1,21 @@
 package dev.rotalex.lutter.builtins.compose
 
 import dev.rotalex.lutter.builtins.AlignmentSpec
+import dev.rotalex.lutter.builtins.BlurredEdgeTreatmentSpec
+import dev.rotalex.lutter.builtins.FontWeightSpec
+import dev.rotalex.lutter.builtins.HorizontalAlignmentSpec
+import dev.rotalex.lutter.builtins.IntrinsicSizeSpec
+import dev.rotalex.lutter.builtins.KeyboardTypeSpec
+import dev.rotalex.lutter.builtins.MarqueeAnimationModeSpec
+import dev.rotalex.lutter.builtins.OrientationSpec
+import dev.rotalex.lutter.builtins.PointerIconKindSpec
+import dev.rotalex.lutter.builtins.RoleSpec
 import dev.rotalex.lutter.builtins.ShapeSpec
+import dev.rotalex.lutter.builtins.StrokeCapSpec
+import dev.rotalex.lutter.builtins.TextAlignSpec
+import dev.rotalex.lutter.builtins.TextOverflowSpec
+import dev.rotalex.lutter.builtins.VerticalAlignmentSpec
+import dev.rotalex.lutter.builtins.WindowInsetsKindSpec
 import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
 import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
@@ -93,9 +107,23 @@ class CoverageTests {
                 HorizontalArrangementSpec.Id,
                 ContentScaleSpec.Id,
                 ToggleableStateSpec.Id,
+                IntrinsicSizeSpec.Id,
+                RoleSpec.Id,
+                OrientationSpec.Id,
+                WindowInsetsKindSpec.Id,
+                PointerIconKindSpec.Id,
+                BlurredEdgeTreatmentSpec.Id,
+                MarqueeAnimationModeSpec.Id,
+                HorizontalAlignmentSpec.Id,
+                VerticalAlignmentSpec.Id,
+                StrokeCapSpec.Id,
+                TextAlignSpec.Id,
+                TextOverflowSpec.Id,
+                FontWeightSpec.Id,
+                KeyboardTypeSpec.Id,
             ),
             registered,
-            "a seventh enum registered without a runtime mapping, or a spec declared without registration",
+            "an enum registered without a runtime mapping, or a spec declared without registration",
         )
     }
 

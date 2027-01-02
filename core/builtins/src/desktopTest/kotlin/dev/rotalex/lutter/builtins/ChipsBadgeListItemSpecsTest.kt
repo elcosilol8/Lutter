@@ -34,6 +34,13 @@ class ChipsBadgeListItemSpecsTest :
             AssistChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -53,8 +60,9 @@ class ChipsBadgeListItemSpecsTest :
             val call = AssistChipSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "AssistChip"
-            call.params.map { it.param } shouldBe listOf("enabled")
-            call.params.single().from shouldBe listOf(PropertyKey("enabled"))
+            call.params.map { it.param } shouldBe
+                listOf("enabled", "shape", "colors", "elevation", "border")
+            call.params.first().from shouldBe listOf(PropertyKey("enabled"))
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot } shouldBe
@@ -73,6 +81,13 @@ class ChipsBadgeListItemSpecsTest :
             FilterChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
                     PropertyKey("enabled"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
@@ -94,7 +109,8 @@ class ChipsBadgeListItemSpecsTest :
             val call = FilterChipSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "FilterChip"
-            call.params.map { it.param } shouldBe listOf("selected", "enabled")
+            call.params.map { it.param } shouldBe
+                listOf("selected", "enabled", "shape", "colors", "elevation", "border")
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot } shouldBe
@@ -113,6 +129,12 @@ class ChipsBadgeListItemSpecsTest :
             InputChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("selected"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
                     PropertyKey("enabled"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
@@ -137,7 +159,8 @@ class ChipsBadgeListItemSpecsTest :
             val call = InputChipSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "InputChip"
-            call.params.map { it.param } shouldBe listOf("selected", "enabled")
+            call.params.map { it.param } shouldBe
+                listOf("selected", "enabled", "shape", "colors", "border")
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot } shouldBe
@@ -161,6 +184,13 @@ class ChipsBadgeListItemSpecsTest :
             SuggestionChipSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("enabled"),
+                    PropertyKey("shape"),
+                    PropertyKey("cornerRadius"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
+                    PropertyKey("elevation"),
+                    PropertyKey("borderWidth"),
+                    PropertyKey("borderColor"),
                     PropertyKey("a11yLabel"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
@@ -179,7 +209,8 @@ class ChipsBadgeListItemSpecsTest :
                 SuggestionChipSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "SuggestionChip"
-            call.params.map { it.param } shouldBe listOf("enabled")
+            call.params.map { it.param } shouldBe
+                listOf("enabled", "shape", "colors", "elevation", "border")
             call.events.map { it.event to it.param } shouldBe
                 listOf(EventKey("onClick") to "onClick")
             call.slots.map { it.slot } shouldBe listOf(SlotName("label"), SlotName("icon"))
@@ -200,6 +231,8 @@ class ChipsBadgeListItemSpecsTest :
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
                     PropertyKey("a11yFocusOrder"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
                 )
             BadgeSpec.spec.events shouldBe emptyList()
             BadgeSpec.spec.slots.map { it.name } shouldBe listOf(SlotName("content"))
@@ -208,7 +241,7 @@ class ChipsBadgeListItemSpecsTest :
             val call = BadgeSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "Badge"
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe listOf("containerColor", "contentColor")
             call.events shouldBe emptyList()
             call.slots.map { it.slot } shouldBe listOf(SlotName("content"))
         }
@@ -225,9 +258,14 @@ class ChipsBadgeListItemSpecsTest :
             ListItemSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("a11yLabel"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("headlineColor"),
+                    PropertyKey("supportingColor"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
                     PropertyKey("a11yFocusOrder"),
+                    PropertyKey("tonalElevation"),
+                    PropertyKey("shadowElevation"),
                 )
             ListItemSpec.spec.events shouldBe emptyList()
             ListItemSpec.spec.slots.map { it.name } shouldBe
@@ -247,7 +285,8 @@ class ChipsBadgeListItemSpecsTest :
             val call = ListItemSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function.packageName shouldBe "androidx.compose.material3"
             call.function.name shouldBe "ListItem"
-            call.params shouldBe emptyList()
+            call.params.map { it.param } shouldBe
+                listOf("colors", "tonalElevation", "shadowElevation")
             call.events shouldBe emptyList()
             call.slots.map { it.slot } shouldBe
                 listOf(
