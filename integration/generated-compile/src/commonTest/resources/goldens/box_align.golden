@@ -74,7 +74,7 @@ import androidx.compose.ui.unit.dp
 public fun HomeScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(height = 80.0.dp, width = 160.0.dp),
+            .size(width = 160.0.dp, height = 80.0.dp),
     ) {
         Text("Corner")
         Text(

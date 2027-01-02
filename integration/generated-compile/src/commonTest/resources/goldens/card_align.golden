@@ -79,7 +79,9 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .padding(12.0.dp),
     ) {
-        Card {
+        Card(
+            onClick = {},
+        ) {
             Text(
                 "Card body",
                 modifier = Modifier

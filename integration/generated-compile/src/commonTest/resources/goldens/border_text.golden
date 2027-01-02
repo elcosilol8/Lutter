@@ -79,7 +79,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
         Text(
             "Boxed",
             modifier = Modifier
-                .border(color = Color(0xFF1B5E20), width = 2.0.dp)
+                .border(width = 2.0.dp, color = Color(0xFF1B5E20))
                 .padding(8.0.dp),
         )
     }

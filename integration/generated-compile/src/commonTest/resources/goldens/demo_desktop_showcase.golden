@@ -146,7 +146,9 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .height(height = 24.0.dp),
             ) {}
-            Card {
+            Card(
+                onClick = {},
+            ) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.0.dp),
                     modifier = Modifier
@@ -185,6 +187,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     .fillMaxWidth(),
             ) {
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.0f),
                 ) {
@@ -199,6 +202,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     }
                 }
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.0f),
                 ) {
@@ -213,6 +217,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     }
                 }
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.0f),
                 ) {
@@ -227,6 +232,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     }
                 }
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.0f),
                 ) {
@@ -247,6 +253,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     .fillMaxWidth(),
             ) {
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.6f),
                 ) {
@@ -333,6 +340,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
                     }
                 }
                 Card(
+                    onClick = {},
                     modifier = Modifier
                         .weight(weight = 1.0f),
                 ) {
