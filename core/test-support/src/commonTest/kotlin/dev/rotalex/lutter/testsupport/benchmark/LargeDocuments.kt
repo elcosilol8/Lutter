@@ -47,20 +47,15 @@ internal const val BENCHMARK_BASE_PACKAGE: String = "com.example.benchmark"
  * regression report name a difference in the engine rather than a difference in the fixture.
  */
 internal class ComposedDocument(
-
     /** The document. */
     val document: UiDocument,
-
     /** How many nodes the **generated** document held before a single page was copied. */
     val baseNodes: Int,
-
     /** How many pages were added to reach the target. Zero when the base document was big enough. */
     val addedPages: Int,
-
     /** The page every copy was taken from, named so a failure can say what it copied. */
     val copiedFrom: PageId,
 ) {
-
     /** The node count targets are stated for. */
     val nodes: Int get() = document.nodes.size
 
@@ -68,28 +63,27 @@ internal class ComposedDocument(
     val pages: Int get() = document.pages.size
 
     /**
- * How many nodes one copy contributed, or zero when nothing was copied.
- *
- * This is the divisor [addedPages] hides behind. The composer grows the document by cloning
- * **one subtree** — the source page's tree, re-owned by a new page — so every iteration adds
- * exactly the same number of rows and this is exact division rather than an estimate.
- *
- * It exists because the relationship it encodes is the entire explanation of the shape, and
- * because nobody reads [addedPages] on its own and thinks "a thousand": a copied page is a
- * screen and whatever sits under it, which is a handful of nodes, so reaching
- * [BENCHMARK_TARGET_NODES] takes **a thousand pages or more** rather than the few hundred an
- * unstated assumption of a larger subtree would give. `LargeDocumentTest` asserts the
- * divisor, so the prose in `refusalOf` that depends on it cannot drift into a second guess —
- * it already made one, at three hundred, with nothing in the build able to contradict it.
- *
- * Division by [addedPages] is guarded rather than assumed: the count is zero when the base
- * document was already big enough, and there is no copy to divide by in that case.
- */
+     * How many nodes one copy contributed, or zero when nothing was copied.
+     *
+     * This is the divisor [addedPages] hides behind. The composer grows the document by cloning
+     * **one subtree** — the source page's tree, re-owned by a new page — so every iteration adds
+     * exactly the same number of rows and this is exact division rather than an estimate.
+     *
+     * It exists because the relationship it encodes is the entire explanation of the shape, and
+     * because nobody reads [addedPages] on its own and thinks "hundreds": a copied page is a
+     * screen and whatever sits under it, so reaching [BENCHMARK_TARGET_NODES] takes **hundreds
+     * of pages**. `LargeDocumentTest` asserts the
+     * divisor, so the prose in `refusalOf` that depends on it cannot drift into a second guess —
+     * it already made one, at three hundred, with nothing in the build able to contradict it.
+     *
+     * Division by [addedPages] is guarded rather than assumed: the count is zero when the base
+     * document was already big enough, and there is no copy to divide by in that case.
+     */
     val nodesPerCopy: Int get() = if (addedPages <= 0) 0 else (nodes - baseNodes) / addedPages
 
     /** One line for a failure message: what was built, without the ten thousand nodes in it. */
     fun describe(): String =
-        "seed $BENCHMARK_BASE_SEED, ${nodes} node(s) over ${pages} page(s) from a $baseNodes-node " +
+        "seed $BENCHMARK_BASE_SEED, $nodes node(s) over $pages page(s) from a $baseNodes-node " +
             "base, $addedPages copies of $nodesPerCopy node(s) from '$copiedFrom'"
 }
 
@@ -103,7 +97,7 @@ internal class ComposedDocument(
  * pattern — "*a bulk paste remaps twice with the same instance and is guaranteed two
  * disjoint sets of ids*" — and it is also what makes the loop affordable. A remapper per
  * copy reserves every id in the document on construction (`NodeTable.ids` is an `O(n log
- * n)` sort), so a remapper per copy is quadratic over the run and a thousand copies is a
+ * n)` sort), so a remapper per copy is quadratic over the run and hundreds of copies is a
  * hundred million string comparisons before the first measurement.
  * * **[SequentialIdGenerator], not a random one.** Ids are counted, not drawn, so the
  * thousandth copy carries the id it carried yesterday. "never derived from
@@ -137,15 +131,15 @@ internal fun composeLargeDocument(
     target: Int = BENCHMARK_TARGET_NODES,
     seed: Long = BENCHMARK_BASE_SEED,
 ): ComposedDocument {
-
     val view = codegenCorpusView
 
     var document: UiDocument = DocumentGenerator(view, seed).generate().document
 
     val baseNodes: Int = document.nodes.size
 
-    val source: Page = document.pages.values.firstOrNull()
-        ?: error("seed $seed produced a document with no page, so there is nothing to copy")
+    val source: Page =
+        document.pages.values.firstOrNull()
+            ?: error("seed $seed produced a document with no page, so there is nothing to copy")
     val sourceRoot: NodeId = source.root
 
     val ids = SequentialIdGenerator(BENCHMARK_NODE_PREFIX)
@@ -155,26 +149,34 @@ internal fun composeLargeDocument(
     while (document.nodes.size < target) {
         val template: NodeTemplate =
             remapper.remap(NodeTemplate.capture(document, listOf(sourceRoot)).nodes)
-        val root: Node = template.root
-            ?: error("copying '$sourceRoot' out of a document that holds it produced no rows")
+        val root: Node =
+            template.root
+                ?: error("copying '$sourceRoot' out of a document that holds it produced no rows")
 
-        val page = Page(
-            id = PageId(BENCHMARK_PAGE_PREFIX + added),
-            name = "BenchScreen$added",
-            route = "/benchmark/$added",
-            params = source.params,
-            state = source.state,
-            root = root.id,
-        )
+        val page =
+            Page(
+                id = PageId(BENCHMARK_PAGE_PREFIX + added),
+                name = "BenchScreen$added",
+                route = "/benchmark/$added",
+                params = source.params,
+                state = source.state,
+                root = root.id,
+            )
 
         val command = Command.AddPage(page, template)
-        val patch = when (val planned = CommandPlanner.plan(command, document, view, ids)) {
-            is CommandResult.Ok -> planned.patch
-            is CommandResult.Rejected -> error(
-                "adding page '${page.id}' was refused: " +
-                    planned.reasons.joinToString("; ") { it.code.value + " " + it.message },
-            )
-        }
+        val patch =
+            when (val planned = CommandPlanner.plan(command, document, view, ids)) {
+                is CommandResult.Ok -> {
+                    planned.patch
+                }
+
+                is CommandResult.Rejected -> {
+                    error(
+                        "adding page '${page.id}' was refused: " +
+                            planned.reasons.joinToString("; ") { it.code.value + " " + it.message },
+                    )
+                }
+            }
         document = PatchApplier.apply(patch, document)
         added += 1
     }
