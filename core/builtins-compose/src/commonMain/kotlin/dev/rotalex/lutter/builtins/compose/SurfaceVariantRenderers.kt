@@ -24,17 +24,17 @@ internal object ClickableSurfaceRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         val props = scope.props(node)
+        val color =
+            props[ClickableSurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface
         Surface(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
             enabled = props[ClickableSurfaceSpec.enabled] ?: true,
             shape = shapeOf(props[ClickableSurfaceSpec.shape], props[ClickableSurfaceSpec.cornerRadius]),
-            color =
-                props[ClickableSurfaceSpec.color]?.toCompose()
-                    ?: MaterialTheme.colorScheme.surface,
+            color = color,
             contentColor =
                 props[ClickableSurfaceSpec.contentColor]?.toCompose()
-                    ?: MaterialTheme.colorScheme.onSurface,
+                    ?: androidx.compose.material3.contentColorFor(color),
             tonalElevation = props[ClickableSurfaceSpec.tonalElevation]?.dp ?: 0.dp,
             shadowElevation = props[ClickableSurfaceSpec.shadowElevation]?.dp ?: 0.dp,
             border =
@@ -58,6 +58,8 @@ internal object SelectableSurfaceRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         val props = scope.props(node)
+        val color =
+            props[SelectableSurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface
         Surface(
             selected = props[SelectableSurfaceSpec.selected] ?: false,
             onClick = { scope.Dispatch(node, ON_CLICK) },
@@ -68,12 +70,10 @@ internal object SelectableSurfaceRenderer : ComponentRenderer {
                     props[SelectableSurfaceSpec.shape],
                     props[SelectableSurfaceSpec.cornerRadius],
                 ),
-            color =
-                props[SelectableSurfaceSpec.color]?.toCompose()
-                    ?: MaterialTheme.colorScheme.surface,
+            color = color,
             contentColor =
                 props[SelectableSurfaceSpec.contentColor]?.toCompose()
-                    ?: MaterialTheme.colorScheme.onSurface,
+                    ?: androidx.compose.material3.contentColorFor(color),
             tonalElevation = props[SelectableSurfaceSpec.tonalElevation]?.dp ?: 0.dp,
             shadowElevation = props[SelectableSurfaceSpec.shadowElevation]?.dp ?: 0.dp,
             border =
@@ -97,6 +97,8 @@ internal object ToggleableSurfaceRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         val props = scope.props(node)
+        val color =
+            props[ToggleableSurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface
         Surface(
             checked = props[ToggleableSurfaceSpec.checked] ?: false,
             onCheckedChange = { checked ->
@@ -109,12 +111,10 @@ internal object ToggleableSurfaceRenderer : ComponentRenderer {
                     props[ToggleableSurfaceSpec.shape],
                     props[ToggleableSurfaceSpec.cornerRadius],
                 ),
-            color =
-                props[ToggleableSurfaceSpec.color]?.toCompose()
-                    ?: MaterialTheme.colorScheme.surface,
+            color = color,
             contentColor =
                 props[ToggleableSurfaceSpec.contentColor]?.toCompose()
-                    ?: MaterialTheme.colorScheme.onSurface,
+                    ?: androidx.compose.material3.contentColorFor(color),
             tonalElevation = props[ToggleableSurfaceSpec.tonalElevation]?.dp ?: 0.dp,
             shadowElevation = props[ToggleableSurfaceSpec.shadowElevation]?.dp ?: 0.dp,
             border =

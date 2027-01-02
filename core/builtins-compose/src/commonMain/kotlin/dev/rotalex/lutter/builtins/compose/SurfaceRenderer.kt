@@ -26,14 +26,15 @@ internal object SurfaceRenderer : ComponentRenderer {
         scope: RenderScope,
     ) {
         val props = scope.props(node)
+        val color = props[SurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface
         Surface(
-            color = props[SurfaceSpec.color]?.toCompose() ?: MaterialTheme.colorScheme.surface,
+            color = color,
             tonalElevation = props[SurfaceSpec.tonalElevation]?.dp ?: 0.dp,
             shadowElevation = props[SurfaceSpec.shadowElevation]?.dp ?: 0.dp,
             shape = shapeOf(props[SurfaceSpec.shape], props[SurfaceSpec.cornerRadius]),
             contentColor =
                 props[SurfaceSpec.contentColor]?.toCompose()
-                    ?: MaterialTheme.colorScheme.onSurface,
+                    ?: androidx.compose.material3.contentColorFor(color),
             border = borderOf(props[SurfaceSpec.borderWidth], props[SurfaceSpec.borderColor]),
             modifier = scope.modifierFor(node),
         ) {
