@@ -1,6 +1,6 @@
 name: editor-artifacts
 
-# Downloadable, installable builds of `:apps:desktop` — and proof that they launch.
+# Downloadable, installable builds of `:desktopApp` — and proof that they launch.
 #
 # Separate from `check`, for the reason `preview-artifacts.yml` is: `check` answers "is this
 # branch sound?" and throws away everything it builds. This answers "can somebody install this and
@@ -19,8 +19,8 @@ on:
   pull_request:
     branches: [ dev, main ]
     paths:
-      - 'apps/desktop/**'
-      - 'apps/editor/**'
+      - 'desktopApp/**'
+      - 'shared/**'
       - 'core/**'
       - 'integration/generated-compile/fixtures-navigating/**'
       - 'build-logic/**'
@@ -60,6 +60,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
 
       - name: Apply the CI-only Gradle properties
         run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
@@ -75,7 +77,7 @@ jobs:
       # "project doesn't use Gradle wrapper" path, exactly as in `check` and `preview-artifacts`.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # WiX 3.14 ships preinstalled on the Windows image, but its `bin` is not on PATH
       # (actions/runner-images#9551). jpackage looks for `candle.exe` and `light.exe`, and the JDK
@@ -107,13 +109,13 @@ jobs:
       # the installer format fails to build on that runner, which is the difference between a red
       # leg with a usable download and a red leg with nothing.
       - name: Package the editor for this operating system
-        run: gradle :apps:desktop:createDistributable :apps:desktop:packageDistributionForCurrentOS
+        run: gradle :desktopApp:createDistributable :desktopApp:packageDistributionForCurrentOS
 
       # The gate that matters: the launcher is a native binary nothing else here executes. It
       # calls `JNI_CreateJavaVM` before any application code, so an incomplete jlink image is
       # reported as a packaging defect rather than as a headless runner.
       - name: Probe the packaged editor
-        run: scripts/probe-desktop-package.sh LutterEditor apps/desktop editor-probe
+        run: scripts/probe-desktop-package.sh LutterEditor desktopApp editor-probe
 
       # The installer alone. `binaries/main` also holds `app/`, and uploading the directory would
       # deliver the `.msi` wrapped around the app-image. Each runner has exactly one of the two
@@ -125,8 +127,8 @@ jobs:
         with:
           name: editor-installer-${{ matrix.os }}
           path: |
-            apps/desktop/build/compose/binaries/main/msi/
-            apps/desktop/build/compose/binaries/main/deb/
+            desktopApp/build/compose/binaries/main/msi/
+            desktopApp/build/compose/binaries/main/deb/
           if-no-files-found: ignore
           retention-days: 30
 
@@ -136,7 +138,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: editor-app-image-${{ matrix.os }}
-          path: 'apps/desktop/build/compose/binaries/main/app/'
+          path: 'desktopApp/build/compose/binaries/main/app/'
           if-no-files-found: error
           retention-days: 30
 

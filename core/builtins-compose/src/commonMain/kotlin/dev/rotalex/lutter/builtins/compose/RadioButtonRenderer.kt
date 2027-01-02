@@ -25,6 +25,7 @@ internal object RadioButtonRenderer : ComponentRenderer {
             selected = props[RadioButtonSpec.selected] ?: false,
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            enabled = props[RadioButtonSpec.enabled] ?: true,
         )
     }
 }

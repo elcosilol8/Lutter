@@ -29,6 +29,7 @@ internal object SliderRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_VALUE_CHANGE, mapOf("value" to Value.Float32(value)))
             },
             modifier = scope.modifierFor(node),
+            enabled = props[SliderSpec.enabled] ?: true,
         )
     }
 }

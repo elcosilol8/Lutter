@@ -63,6 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           fetch-depth: 0
           fetch-tags: true
       - name: Derive the version
@@ -179,6 +180,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           ref: ${{ needs.version.outputs.target }}
 
       - name: Apply the CI-only Gradle properties
@@ -191,7 +193,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # WiX 3.14 ships on the Windows image without its `bin` on PATH, and the JDK 21 here
       # knows WiX v3 only: put it on before packaging, never after.
@@ -216,21 +218,21 @@ jobs:
         env:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          gradle :apps:desktop:createDistributable :apps:desktop:packageDistributionForCurrentOS \
+          gradle :desktopApp:createDistributable :desktopApp:packageDistributionForCurrentOS \
             -PpackageVersion="${VERSION%%-*}" -PpackageVersionSuffix="${VERSION#*-}"
 
       # The only step that executes the launcher. An incomplete jlink image fails here rather than
       # in somebody's hands.
       - name: Probe the packaged editor
-        run: scripts/probe-desktop-package.sh LutterEditor apps/desktop editor-probe
+        run: scripts/probe-desktop-package.sh LutterEditor desktopApp editor-probe
 
       - name: Upload the installer
         uses: actions/upload-artifact@v7
         with:
           name: installer-${{ matrix.os }}
           path: |
-            apps/desktop/build/compose/binaries/main/msi/
-            apps/desktop/build/compose/binaries/main/deb/
+            desktopApp/build/compose/binaries/main/msi/
+            desktopApp/build/compose/binaries/main/deb/
           if-no-files-found: error
           retention-days: 7
 
@@ -251,7 +253,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           ref: ${{ needs.version.outputs.target }}
+
+      # The editor library's Android native core is built with CMake against
+      # this NDK (the version its own CI pins); without it the Android
+      # packaging of :core:ui's editor dependency cannot run.
+      - name: Install Android NDK for the editor native core
+        run: |
+          SDK=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.14904198" >/dev/null
+          ls "$SDK/ndk"
 
       - name: Apply the CI-only Gradle properties
         run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
@@ -263,7 +275,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # Debug, and universal on purpose: there is no keystore in this repository, so a "release"
       # APK would be unsigned and uninstallable, and an arm64-only split fails with "app not
@@ -274,14 +286,14 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           VERSION_CODE: ${{ needs.version.outputs.version_code }}
         run: |
-          gradle :apps:android:assembleDebug \
+          gradle :androidApp:assembleDebug \
             -PversionCode="$VERSION_CODE" -PversionName="$VERSION"
 
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
           name: apk
-          path: apps/android/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 7
 

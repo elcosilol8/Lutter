@@ -3,6 +3,7 @@ package dev.rotalex.lutter.builtins
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.CodegenBinding
 import dev.rotalex.lutter.schema.component.ComponentSpec
@@ -30,6 +31,16 @@ public object CheckboxSpec {
     public val checked: PropertySpec<Boolean> =
         prop("checked", TypeRef.Bool, required = true, editor = EditorHints.Toggle)
 
+    /** Whether the control answers taps. On unless the document turns it off. */
+    public val enabled: PropertySpec<Boolean> =
+        prop(
+            "enabled",
+            TypeRef.Bool,
+            default = Value.Bool(true),
+            editor = EditorHints.Toggle,
+            doc = "Whether the control answers taps.",
+        )
+
     /** The change, carrying the new state as its one handler argument. */
     public val onCheckedChange: EventSpec =
         EventSpec(
@@ -42,6 +53,7 @@ public object CheckboxSpec {
         componentSpec(ComponentType("m3.Checkbox"), version = 1) {
             metadata(displayName = "Checkbox", category = Category.Input)
             property(checked)
+            property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role("Checkbox"))
             property(AccessibilitySpecs.hidden)
@@ -50,6 +62,7 @@ public object CheckboxSpec {
             event(onCheckedChange)
             composeCall(KotlinSymbol("androidx.compose.material3", "Checkbox")) {
                 param("checked", from = checked)
+                param("enabled", from = enabled)
                 event(onCheckedChange, param = "onCheckedChange", lambdaParams = listOf("checked"))
             }
         }

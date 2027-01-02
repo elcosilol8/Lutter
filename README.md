@@ -88,12 +88,12 @@ git clone https://github.com/rotalexdev/Lutter.git
 cd Lutter
 
 # Desktop editor — run it
-./gradlew :apps:desktop:run
+./gradlew :desktopApp:run
 
 # Android app — build the debug APK (then install it with `adb install`, or open
 # the project in Android Studio). The APK lands in
-# apps/android/build/outputs/apk/debug/ after the build.
-./gradlew :apps:android:assembleDebug
+# androidApp/build/outputs/apk/debug/ after the build.
+./gradlew :androidApp:assembleDebug
 
 # Full verification suite
 ./gradlew check
@@ -128,8 +128,8 @@ in the code view (a swappable pane on desktop, a separate screen on Android).
 
 | Path | What lives there |
 | --- | --- |
-| `apps/editor` | The editor UI, shared by desktop and Android hosts |
-| `apps/desktop` / `apps/android` | The desktop and Android applications |
+| `shared` | The editor UI, shared by desktop and Android hosts |
+| `desktopApp` / `androidApp` | The desktop and Android applications |
 | `core/model`, `core/schema` | The document model and component schemas |
 | `core/analysis` | Resource resolution and validation |
 | `core/codegen` | Compose code generation |

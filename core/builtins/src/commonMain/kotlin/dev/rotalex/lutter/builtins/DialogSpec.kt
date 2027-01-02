@@ -40,7 +40,15 @@ public object DialogSpec {
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Dialog"), version = 1) {
-            metadata(displayName = "Dialog", category = Category.Layout)
+            metadata(
+                displayName = "Dialog",
+                category = Category.Layout,
+                description =
+                    "A window over the page. Link a button to it with a Show a dialog " +
+                        "action, or bind Shown to a value the page remembers. Edit what is inside " +
+                        "by selecting its children in the tree.",
+                keywords = listOf("popup", "modal", "alert", "window"),
+            )
 
             modifiers(ModifierPolicy.None)
             property(visible)
