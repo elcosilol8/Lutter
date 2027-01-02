@@ -194,12 +194,17 @@ class ModifierCatalogModelTest {
     fun `every registered modifier can be added edited reordered and removed where it is legal`() {
         for (spec in schema.modifiers.all()) {
             val type = spec.type
-            // A legal context: Row opens the weight scope and every align scopeEntry.
-            val doc = documentWith("core.Row")
+            val parent =
+                if (spec.requiresScope.any { it.value == "compose.BoxScope" }) {
+                    "core.Box"
+                } else {
+                    "core.Row"
+                }
+            val doc = documentWith(parent)
             val session = EditorSession.open(doc, schema)
             val model = assertNotNull(Inspector.of(doc, schema, LEAF), "model for $type")
             val entry = model.modifierCatalog.single { it.type == type }
-            assertTrue(entry.available, "$type should be available in a Row: ${entry.unavailableReason}")
+            assertTrue(entry.available, "$type should be available in a $parent: ${entry.unavailableReason}")
 
             val seededArgs: Map<PropertyKey, PropertyValue> =
                 if (type == PADDING) {
@@ -428,7 +433,14 @@ class ModifierCatalogModelTest {
         assertEquals(listOf("layout", "decoration", "interaction"), groups)
 
         assertEquals(
-            listOf(ModifierType("layout.padding")),
+            listOf(
+                ModifierType("layout.imePadding"),
+                ModifierType("layout.navigationBarsPadding"),
+                ModifierType("layout.padding"),
+                ModifierType("layout.safeDrawingPadding"),
+                ModifierType("layout.statusBarsPadding"),
+                ModifierType("layout.systemBarsPadding"),
+            ),
             Inspector.filterCatalog(model.modifierCatalog, "pad").map { it.type },
         )
         assertTrue(Inspector.filterCatalog(model.modifierCatalog, "zzz").isEmpty())

@@ -20,9 +20,10 @@ import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
 import dev.rotalex.lutter.runtime.UiRuntime
 import dev.rotalex.lutter.schema.component.prop
-import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
+import java.awt.image.BufferedImage
 import java.io.File
+import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -33,6 +34,11 @@ import kotlin.test.assertTrue
  * if this renders wrongly, the window renders wrongly. Headless through `renderComposeScene`,
  * the same property the sample's screenshot test relies on, and the file lands in
  * `build/screenshots`, which the check workflow already uploads beside the smoke screenshot.
+ *
+ * The PNG is written by AWT from the rendered pixels, not by Skia's `encodeToData`: this
+ * module's classpath mixes the Compose plugin's Skiko with the newer one the editor library
+ * brings, and that call is binary-incompatible across the mix (`NoSuchMethodError` in CI),
+ * while the pixels themselves render fine.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 class EditorShellScreenshotTest {
@@ -95,10 +101,17 @@ class EditorShellScreenshotTest {
                         }
                     }
                 }
-            val bytes: ByteArray = image.encodeToData(EncodedImageFormat.PNG)!!.bytes
-            output.resolve(name).writeBytes(bytes)
             assertTrue(image.width > 0 && image.height > 0, "the shell rendered empty")
-            assertTrue(bytes.isNotEmpty(), "the shell screenshot encoded to nothing")
+            val pixmap = checkNotNull(image.peekPixels()) { "the shell screenshot has no pixels" }
+            val pixels =
+                IntArray(image.width * image.height) { index ->
+                    pixmap.getColor(index % image.width, index / image.width)
+                }
+            val buffered = BufferedImage(image.width, image.height, BufferedImage.TYPE_INT_ARGB)
+            buffered.setRGB(0, 0, image.width, image.height, pixels, 0, image.width)
+            val target = output.resolve(name)
+            assertTrue(ImageIO.write(buffered, "png", target), "no PNG writer for the shell screenshot")
+            assertTrue(target.length() > 0, "the shell screenshot encoded to nothing")
         }
 
         shot("editor-shell.png", WIDTH, HEIGHT, ThemeChoice.Light)

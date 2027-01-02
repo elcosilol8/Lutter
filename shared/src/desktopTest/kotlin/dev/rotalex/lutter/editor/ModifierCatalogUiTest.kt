@@ -75,8 +75,8 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class ModifierCatalogUiTest {
     private val padding = ModifierType("layout.padding")
-    private val fillMaxSize = ModifierType("layout.fillMaxSize")
     private val fillMaxWidth = ModifierType("layout.fillMaxWidth")
+    private val wrapContentSize = ModifierType("layout.wrapContentSize")
 
     private fun sessionWith(
         modifiers: List<ModifierEntry> = emptyList(),
@@ -112,11 +112,13 @@ class ModifierCatalogUiTest {
             waitForIdle()
             onNodeWithText("layout").assertExists()
             onNodeWithText("decoration").assertExists()
-            onNodeWithTag("modifier-catalog:layout.fillMaxSize").performClick()
+            onNodeWithTag("modifier-search").performTextInput("layout.wrapContentSize")
+            waitForIdle()
+            onNodeWithTag("modifier-catalog:layout.wrapContentSize").performClick()
             waitForIdle()
 
-            assertEquals(listOf(ModifierEntry(fillMaxSize, emptyMap())), chain(session))
-            onNodeWithTag("modifier:0:layout.fillMaxSize").assertExists()
+            assertEquals(listOf(ModifierEntry(wrapContentSize, emptyMap())), chain(session))
+            onNodeWithTag("modifier:0:layout.wrapContentSize").assertExists()
 
             assertTrue(session.undo())
             assertTrue(chain(session).isEmpty())

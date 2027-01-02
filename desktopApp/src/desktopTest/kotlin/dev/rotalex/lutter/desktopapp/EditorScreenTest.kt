@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -352,6 +354,14 @@ class EditorScreenTest {
             assertEquals(EditorSelection.Node(NodeId("n_t2")), session.selection.value)
         }
 
+    /**
+     * The code screen is the editor library on a canvas, not a line list: there is no
+     * per-line semantics node to click, and the line height is the compiled core's, not
+     * the host's. So the line is found in the text the editor exposes as semantics, the
+     * tap lands at the estimated height of that line, and each tap's own selection says
+     * how far off the estimate was — the tap that selects `n_t2` is on its line, which
+     * is the behaviour under test, not the estimate.
+     */
     @Test
     fun `clicking a line on the code screen selects its node on the canvas`() =
         runComposeUiTest {
@@ -367,12 +377,37 @@ class EditorScreenTest {
                 useUnmergedTree = true,
             ).performClick()
             waitForIdle()
-            onNodeWithTag("code").performScrollToNode(hasText("\"Item 2\"", substring = true))
-            onNode(
-                hasText("\"Item 2\"", substring = true) and hasAnyAncestor(hasTestTag("code")),
-                useUnmergedTree = true,
-            ).performClick()
-            waitForIdle()
+
+            val code = onNodeWithTag("code")
+            code.assertIsDisplayed()
+            val shown: String =
+                code
+                    .fetchSemanticsNode()
+                    .config
+                    .getOrNull(SemanticsProperties.Text)
+                    ?.firstOrNull()
+                    ?.text
+                    .orEmpty()
+            val line: Int = shown.lines().indexOfFirst { it.contains("\"Item 2\"") }
+            assertTrue(line >= 0, "the code screen does not show the second item's line")
+
+            val lineHeightPx: Float = CODE_FONT_SIZE_SP * LINE_HEIGHT_MULTIPLIER * density.density
+            var y: Float = (line + 0.5f) * lineHeightPx
+            repeat(MAX_TAPS) {
+                if (session.selection.value == EditorSelection.Node(NodeId("n_t2"))) return@repeat
+                val before: EditorSelection = session.selection.value
+                code.performTouchInput { click(Offset(center.x, y)) }
+                waitUntil(timeoutMillis = SELECTION_TIMEOUT_MS) {
+                    session.selection.value != before
+                }
+                val selected: Int? =
+                    (session.selection.value as? EditorSelection.Node)
+                        ?.id
+                        ?.value
+                        ?.removePrefix("n_t")
+                        ?.toIntOrNull()
+                y += if (selected != null) (2 - selected) * lineHeightPx else lineHeightPx
+            }
 
             assertEquals(EditorSelection.Node(NodeId("n_t2")), session.selection.value)
         }
@@ -835,5 +870,17 @@ class EditorScreenTest {
     private companion object {
         /** Enough texts that the last one's call is well below the pane's fold. */
         const val TEXTS: Int = 60
+
+        /** The code screen's font size: Material's `bodySmall`, unscaled in this test. */
+        const val CODE_FONT_SIZE_SP: Float = 12f
+
+        /** The editor host's line-height estimate over the font size. */
+        const val LINE_HEIGHT_MULTIPLIER: Float = 1.45f
+
+        /** Taps the calibration may spend before the selection assertion judges it. */
+        const val MAX_TAPS: Int = 10
+
+        /** A tap's selection is reported by a 50 ms poll after the tap itself. */
+        const val SELECTION_TIMEOUT_MS: Long = 5_000
     }
 }

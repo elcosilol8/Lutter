@@ -5,6 +5,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import io.github.rotalexdev.sweeteditor.compose.SweetEditorView
 import io.github.rotalexdev.sweeteditor.core.EditorDocument
 import io.github.rotalexdev.sweeteditor.core.SweetEditorState
@@ -24,6 +27,11 @@ import kotlinx.coroutines.delay
  * its state is a plain snapshot mirror of the compiled core, not snapshot
  * state a composition can observe. The poll is one offset comparison per
  * interval and stops with the composition.
+ *
+ * The document text is exposed as semantics text: the editor paints on a
+ * canvas, so without it the code is invisible to accessibility services and
+ * to UI tests alike, and a screen whose whole job is showing generated code
+ * would announce nothing.
  */
 @Composable
 public fun CodeEditorView(
@@ -55,7 +63,7 @@ public fun CodeEditorView(
     }
     SweetEditorView(
         state = state,
-        modifier = modifier,
+        modifier = modifier.semantics { text = AnnotatedString(document.text) },
         fontSizeSp = fontSizeSp,
         editable = false,
         completionProvider = null,

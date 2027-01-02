@@ -554,70 +554,116 @@ public object Inspector {
                     Value.Enum("Rectangle")
                 }
 
+                modifierType == "decoration.blur" && key == "radius" -> {
+                    Value.Dp(8f)
+                }
+
+                modifierType == "decoration.shadow" && key == "elevation" -> {
+                    Value.Dp(4f)
+                }
+
                 else -> {
                     null
                 }
             }
-        if (named != null) return named
+        if (named != null) return clampedToHardRange(param, named)
         val inner = (param.type as? TypeRef.Nullable)?.inner ?: param.type
-        return when (inner) {
-            is TypeRef.Bool -> {
-                Value.Bool(true)
-            }
+        val generic =
+            when (inner) {
+                is TypeRef.Bool -> {
+                    Value.Bool(true)
+                }
 
-            is TypeRef.Color -> {
-                Value.Color(ColorArgb.parse("#FF000000"))
-            }
+                is TypeRef.Color -> {
+                    Value.Color(ColorArgb.parse("#FF000000"))
+                }
 
-            is TypeRef.Dp -> {
-                Value.Dp(if (key == "x" || key == "y") 0f else 100f)
-            }
+                is TypeRef.Dp -> {
+                    Value.Dp(if (key == "x" || key == "y") 0f else 100f)
+                }
 
-            is TypeRef.Sp -> {
-                Value.Sp(14f)
-            }
+                is TypeRef.Sp -> {
+                    Value.Sp(14f)
+                }
 
-            is TypeRef.Int32 -> {
-                Value.Int32(1)
-            }
+                is TypeRef.Int32 -> {
+                    Value.Int32(1)
+                }
 
-            is TypeRef.Int64 -> {
-                Value.Int64(1L)
-            }
+                is TypeRef.Int64 -> {
+                    Value.Int64(1L)
+                }
 
-            is TypeRef.Float32 -> {
-                Value.Float32(1f)
-            }
+                is TypeRef.Float32 -> {
+                    Value.Float32(1f)
+                }
 
-            is TypeRef.Float64 -> {
-                Value.Float64(1.0)
-            }
+                is TypeRef.Float64 -> {
+                    Value.Float64(1.0)
+                }
 
-            is TypeRef.Enum -> {
-                val asked =
-                    (choice.control as? PropertyControl.Choice)?.options
-                        ?: (
-                            propertyChoice(document, schema, param.withEditor(EditorHints.Choice()), null)
-                                .control as? PropertyControl.Choice
-                        )?.options.orEmpty()
-                val entries = asked.mapNotNull { (it.value as? Value.Enum)?.entry }
-                val pick = if ("Center" in entries) "Center" else entries.firstOrNull()
-                pick?.let { Value.Enum(it) }
-            }
+                is TypeRef.Enum -> {
+                    val asked =
+                        (choice.control as? PropertyControl.Choice)?.options
+                            ?: (
+                                propertyChoice(document, schema, param.withEditor(EditorHints.Choice()), null)
+                                    .control as? PropertyControl.Choice
+                            )?.options.orEmpty()
+                    val entries = asked.mapNotNull { (it.value as? Value.Enum)?.entry }
+                    val pick = if ("Center" in entries) "Center" else entries.firstOrNull()
+                    pick?.let { Value.Enum(it) }
+                }
 
-            is TypeRef.Token -> {
-                tokenOptionsFor(document, inner)
-                    .firstOrNull()
-                    ?.let { Value.Token(inner.kind, it.name) }
-            }
+                is TypeRef.Token -> {
+                    tokenOptionsFor(document, inner)
+                        .firstOrNull()
+                        ?.let { Value.Token(inner.kind, it.name) }
+                }
 
-            is TypeRef.ListOf -> {
-                Value.ListOf(emptyList())
-            }
+                is TypeRef.ListOf -> {
+                    Value.ListOf(emptyList())
+                }
 
-            else -> {
-                null
+                is TypeRef.Str -> {
+                    Value.Str("")
+                }
+
+                is TypeRef.Url -> {
+                    Value.Url("")
+                }
+
+                else -> {
+                    null
+                }
             }
+        return generic?.let { clampedToHardRange(param, it) }
+    }
+
+    /**
+     * [seed] brought inside [param]'s hard editor range when it declares one, so the add
+     * form never opens already refusing its own starting value. A soft range is guidance
+     * the person may cross, so it leaves the seed alone.
+     */
+    private fun clampedToHardRange(
+        param: PropertySpec<*>,
+        seed: Value,
+    ): Value {
+        val hint = param.editor as? EditorHints.Numeric ?: return seed
+        if (!hint.hardRange) return seed
+        fun clamp(amount: Double): Double {
+            var clamped = amount
+            hint.min?.let { clamped = maxOf(clamped, it) }
+            hint.max?.let { clamped = minOf(clamped, it) }
+            return clamped
+        }
+        return when (seed) {
+            is Value.Dp -> Value.Dp(clamp(seed.v.toDouble()).toFloat())
+            is Value.Sp -> Value.Sp(clamp(seed.v.toDouble()).toFloat())
+            is Value.Float32 -> Value.Float32(clamp(seed.v.toDouble()).toFloat())
+            is Value.Float64 -> Value.Float64(clamp(seed.v))
+            is Value.Int32 -> Value.Int32(clamp(seed.v.toDouble()).toInt())
+            is Value.Int64 -> Value.Int64(clamp(seed.v.toDouble()).toLong())
+            else -> seed
         }
     }
 
