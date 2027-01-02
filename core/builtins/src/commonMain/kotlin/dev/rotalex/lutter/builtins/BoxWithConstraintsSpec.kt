@@ -5,11 +5,13 @@ import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
+import dev.rotalex.lutter.schema.component.EditorHints
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
+import dev.rotalex.lutter.schema.component.prop
 
 /**
  * The `core.BoxWithConstraints` spec: a box whose scope carries the incoming constraints.
@@ -42,6 +44,7 @@ public object BoxWithConstraintsSpec {
     public val spec: ComponentSpec =
         componentSpec(ComponentType("core.BoxWithConstraints"), version = 1) {
             metadata(displayName = "BoxWithConstraints", category = Category.Layout)
+            property(contentAlignment)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")) {
                 param("contentAlignment", from = contentAlignment)
