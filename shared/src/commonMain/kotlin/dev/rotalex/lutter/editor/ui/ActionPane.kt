@@ -996,14 +996,9 @@ private fun WindowSection(
             } else {
                 FilledTonalButton(
                     onClick = {
-                        when (val result = session.dispatchAll(plan, "Link ${window.label}")) {
-                            is CommandResult.Ok -> {
-                                Unit
-                            }
-
-                            is CommandResult.Rejected -> {
-                                onFailure(result.reasons.joinToString("; ") { it.message })
-                            }
+                        val result = session.dispatchAll(plan, "Link ${window.label}")
+                        if (result is CommandResult.Rejected) {
+                            onFailure(result.reasons.joinToString("; ") { it.message })
                         }
                     },
                     modifier =
