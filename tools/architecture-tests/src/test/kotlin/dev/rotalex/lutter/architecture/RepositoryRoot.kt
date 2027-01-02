@@ -18,20 +18,19 @@ internal class KotlinFile(
     val text: String,
     val relativePath: String,
 ) {
-
     /**
- * Every imported name, in declaration order and without duplicates.
- *
- * Read from the file header only — the region before the first declaration, which is the
- * only place Kotlin accepts an import. Reading the whole text would count an import that
- * a module *emits* as one it *compiles*: a scaffolder writing `import android.app.Activity`
- * into a generated file carries those characters in a string literal, imports nothing from
- * the Android SDK, and is not the rule's target. The header is what the compiler sees.
- *
- * Parsed from the text rather than from a compiler front end. These rules are text
- * scanners on purpose — see `SourceRules` — and an import list is the one piece of
- * structure they do need, which the header reads exactly.
- */
+     * Every imported name, in declaration order and without duplicates.
+     *
+     * Read from the file header only — the region before the first declaration, which is the
+     * only place Kotlin accepts an import. Reading the whole text would count an import that
+     * a module *emits* as one it *compiles*: a scaffolder writing `import android.app.Activity`
+     * into a generated file carries those characters in a string literal, imports nothing from
+     * the Android SDK, and is not the rule's target. The header is what the compiler sees.
+     *
+     * Parsed from the text rather than from a compiler front end. These rules are text
+     * scanners on purpose — see `SourceRules` — and an import list is the one piece of
+     * structure they do need, which the header reads exactly.
+     */
     val imports: List<String> = headerImports()
 
     private fun headerImports(): List<String> {
@@ -46,19 +45,22 @@ internal class KotlinFile(
                 continue
             }
             if (annotationDepth > 0) {
-                annotationDepth = (annotationDepth + line.count { it == '(' } - line.count { it == ')' })
-                    .coerceAtLeast(0)
+                annotationDepth =
+                    (annotationDepth + line.count { it == '(' } - line.count { it == ')' })
+                        .coerceAtLeast(0)
                 continue
             }
             when {
                 line.isEmpty() || line.startsWith("//") -> Unit
                 line.startsWith("/*") -> inBlockComment = !line.contains("*/")
                 line.startsWith("package ") -> Unit
-                line.startsWith("@") -> annotationDepth =
-                    (line.count { it == '(' } - line.count { it == ')' }).coerceAtLeast(0)
+                line.startsWith("@") ->
+                    annotationDepth =
+                        (line.count { it == '(' } - line.count { it == ')' }).coerceAtLeast(0)
                 else -> {
-                    val imported = IMPORT.matchEntire(line)?.groupValues?.get(1)
-                        ?: return imports.distinct()
+                    val imported =
+                        IMPORT.matchEntire(line)?.groupValues?.get(1)
+                            ?: return imports.distinct()
                     imports += imported
                 }
             }
@@ -94,7 +96,6 @@ internal class KotlinFile(
  * belongs, and the test task's working directory is the thing to fix first.
  */
 internal object RepositoryRoot {
-
     val path: Path = locateRepositoryRoot()
 
     private fun locateRepositoryRoot(): Path {
@@ -113,13 +114,12 @@ internal object RepositoryRoot {
     }
 
     /**
- * Every Kotlin file under [relativeDirectory], relative to the repository root.
- *
- * A directory that does not exist, or that holds no Kotlin file, yields an empty list:
- * a rule over an empty module is a no-op, not a failure.
- */
-    fun kotlinFilesIn(relativeDirectory: String): List<KotlinFile> =
-        kotlinFilesIn(path.resolve(relativeDirectory))
+     * Every Kotlin file under [relativeDirectory], relative to the repository root.
+     *
+     * A directory that does not exist, or that holds no Kotlin file, yields an empty list:
+     * a rule over an empty module is a no-op, not a failure.
+     */
+    fun kotlinFilesIn(relativeDirectory: String): List<KotlinFile> = kotlinFilesIn(path.resolve(relativeDirectory))
 
     /** Every Kotlin file under [directory]. */
     fun kotlinFilesIn(directory: Path): List<KotlinFile> {
@@ -129,21 +129,20 @@ internal object RepositoryRoot {
         return try {
             files
                 .filter { Files.isRegularFile(it) && it.fileName?.toString()?.endsWith(".kt") == true }
-
                 .filter { file ->
                     val asText = file.toString()
-                    !asText.contains("/build/") && !asText.contains("/.gradle/") &&
-                        !asText.contains("/.git/")
-                }
-                .sorted(compareBy { it.toString() })
+                    !asText.contains("/build/") &&
+                        !asText.contains("/.gradle/") &&
+                        !asText.contains("/.git/") &&
+                        !asText.contains("/external/")
+                }.sorted(compareBy { it.toString() })
                 .map { file ->
                     KotlinFile(
                         file.fileName.toString(),
                         Files.readString(file),
                         path.relativize(file).toString(),
                     )
-                }
-                .collect(Collectors.toList())
+                }.collect(Collectors.toList())
         } finally {
             files.close()
         }
@@ -153,34 +152,37 @@ internal object RepositoryRoot {
     fun engineSourceDirectories(): List<Path> = childDirectoriesOf("core").map { it.resolve("src") }
 
     /**
- * Every module under `core/`, by name, to its source root.
- *
- * The keyed form is what lets a rule classify modules instead of listing them: a name is
- * the thing a rule's failure message needs and the thing a classification is keyed on.
- */
+     * Every module under `core/`, by name, to its source root.
+     *
+     * The keyed form is what lets a rule classify modules instead of listing them: a name is
+     * the thing a rule's failure message needs and the thing a classification is keyed on.
+     */
     fun engineModules(): Map<String, Path> =
         childDirectoriesOf("core").associate { it.fileName.toString() to it.resolve("src") }
 
     /** The text of [fileName] in the module directory that owns [sourceRoot], or empty. */
-    fun buildFileText(sourceRoot: Path, fileName: String): String {
+    fun buildFileText(
+        sourceRoot: Path,
+        fileName: String,
+    ): String {
         val file = sourceRoot.parent.resolve(fileName)
         return if (Files.isRegularFile(file)) Files.readString(file) else ""
     }
 
     /**
- * Every `src/commonMain` directory in the repository.
- *
- * Matching the `src/commonMain` suffix rather than a module list is the point: a new
- * module becomes covered the moment it is created, with nothing to update here.
- */
+     * Every `src/commonMain` directory in the repository.
+     *
+     * Matching the `src/commonMain` suffix rather than a module list is the point: a new
+     * module becomes covered the moment it is created, with nothing to update here.
+     */
     fun commonMainDirectories(): List<Path> {
-
         val candidates = Files.walk(path)
         return try {
             candidates
                 .filter { Files.isDirectory(it) }
                 .filter { it.fileName?.toString() == "commonMain" && it.parent?.fileName?.toString() == "src" }
                 .filter { !it.toString().contains("/build/") && !it.toString().contains("/.gradle/") }
+                .filter { !it.toString().contains("/external/") }
                 .sorted(compareBy { it.toString() })
                 .collect(Collectors.toList())
         } finally {
@@ -192,17 +194,16 @@ internal object RepositoryRoot {
     private const val TEST_SOURCE_SET_SUFFIX: String = "Test"
 
     /**
- * Every `src/<name>Test` directory in the repository, and every `src/test`.
- *
- * Matching the directory name rather than listing the source sets is the whole point:
- * `commonTest`, `desktopTest` and the `androidHostTest` that `withHostTest {}` configures are
- * all found by it, and so is whatever a future module adds — with nothing here to update.
- * `test` is the JVM modules' own spelling, `tools/architecture-tests` among them, and it is
- * matched because a rule that ignored it would report a code as untested on the strength of
- * where its test happens to live.
- */
+     * Every `src/<name>Test` directory in the repository, and every `src/test`.
+     *
+     * Matching the directory name rather than listing the source sets is the whole point:
+     * `commonTest`, `desktopTest` and the `androidHostTest` that `withHostTest {}` configures are
+     * all found by it, and so is whatever a future module adds — with nothing here to update.
+     * `test` is the JVM modules' own spelling, `tools/architecture-tests` among them, and it is
+     * matched because a rule that ignored it would report a code as untested on the strength of
+     * where its test happens to live.
+     */
     fun testSourceDirectories(): List<Path> {
-
         val candidates = Files.walk(path)
         return try {
             candidates
@@ -210,7 +211,7 @@ internal object RepositoryRoot {
                 .filter { isTestSourceSet(it) }
                 .filter { it.parent?.fileName?.toString() == "src" }
                 .filter { !it.toString().contains("/build/") && !it.toString().contains("/.gradle/") }
-
+                .filter { !it.toString().contains("/external/") }
                 .filter { !it.toString().contains("/.git/") }
                 .sorted(compareBy { it.toString() })
                 .collect(Collectors.toList())
