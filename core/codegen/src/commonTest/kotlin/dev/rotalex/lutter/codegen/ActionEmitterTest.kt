@@ -208,12 +208,10 @@ class ActionEmitterTest {
                 TypeId("dm_user"),
                 mapOf(PropertyKey("name") to Value.Str("Ada")),
             )
+        val target = PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))
         val step = ActionStep(
             action = ActionId("list.append"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(record),
-            ),
+            args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record)),
         )
 
         val found = mutableListOf<Diagnostic>()
