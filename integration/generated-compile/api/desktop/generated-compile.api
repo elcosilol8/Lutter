@@ -675,7 +675,7 @@ public abstract interface class dev/rotalex/lutter/generated/card_align/Snackbar
 public final class dev/rotalex/lutter/generated/card_align/screens/ComposableSingletons$HomeScreenKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/generated/card_align/screens/ComposableSingletons$HomeScreenKt;
 	public fun <init> ()V
-	public final fun getLambda$1843930599$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1703201494$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/rotalex/lutter/generated/card_align/screens/HomeScreenKt {
@@ -1102,17 +1102,17 @@ public final class dev/rotalex/lutter/generated/demo_desktop_showcase/screens/Co
 	public fun <init> ()V
 	public final fun getLambda$-1457371657$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-1492657250$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1501809652$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-156055445$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1636392341$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-1698397085$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-249097408$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-383680097$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-455646849$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-554221515$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1189698762$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-881147384$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1076633170$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1561205132$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1765299645$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1918747842$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$2053330531$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1933483016$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2068065705$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$464606823$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$581363552$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
 }
 
@@ -2620,13 +2620,13 @@ public abstract interface class dev/rotalex/lutter/generated/tabs_segmented/Snac
 public final class dev/rotalex/lutter/generated/tabs_segmented/screens/ComposableSingletons$HomeScreenKt {
 	public static final field INSTANCE Ldev/rotalex/lutter/generated/tabs_segmented/screens/ComposableSingletons$HomeScreenKt;
 	public fun <init> ()V
-	public final fun getLambda$-1464826574$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-468843240$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-936826993$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1770318253$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1267487848$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1371581264$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1853214639$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$223648938$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$29220209$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$773823854$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$376248212$dev_rotalex_lutter_generated_compile ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/rotalex/lutter/generated/tabs_segmented/screens/HomeScreenKt {
