@@ -55,15 +55,26 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
                         modifier = scope.modifierFor(node),
                         enabled = props[SegmentedButtonSpec.enabled] ?: true,
                         colors =
-                            SegmentedButtonDefaults.colors().let { base ->
-                                base.copy(
-                                    activeContainerColor =
-                                        props[SegmentedButtonSpec.containerColor]?.toCompose()
-                                            ?: base.activeContainerColor,
-                                    activeContentColor =
-                                        props[SegmentedButtonSpec.contentColor]?.toCompose()
-                                            ?: base.activeContentColor,
-                                )
+                            when {
+                                props[SegmentedButtonSpec.containerColor] != null &&
+                                    props[SegmentedButtonSpec.contentColor] != null ->
+                                    SegmentedButtonDefaults.colors(
+                                        activeContainerColor =
+                                            props[SegmentedButtonSpec.containerColor]!!.toCompose(),
+                                        activeContentColor =
+                                            props[SegmentedButtonSpec.contentColor]!!.toCompose(),
+                                    )
+                                props[SegmentedButtonSpec.containerColor] != null ->
+                                    SegmentedButtonDefaults.colors(
+                                        activeContainerColor =
+                                            props[SegmentedButtonSpec.containerColor]!!.toCompose(),
+                                    )
+                                props[SegmentedButtonSpec.contentColor] != null ->
+                                    SegmentedButtonDefaults.colors(
+                                        activeContentColor =
+                                            props[SegmentedButtonSpec.contentColor]!!.toCompose(),
+                                    )
+                                else -> SegmentedButtonDefaults.colors()
                             },
                         border =
                             borderOf(
