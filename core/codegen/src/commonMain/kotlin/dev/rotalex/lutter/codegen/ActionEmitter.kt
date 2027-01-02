@@ -87,9 +87,9 @@ public class ActionEmitter(
     private val reads: MutableSet<ActionReceiver> = mutableSetOf()
 
     private val launch: KotlinSymbol = KotlinSymbol("kotlinx.coroutines", "launch")
-    private val CancellationExceptionSymbol: KotlinSymbol =
+    private val cancellationexceptionSymbol: KotlinSymbol =
         KotlinSymbol("kotlinx.coroutines", "CancellationException")
-    private val ExceptionSymbol: KotlinSymbol = KotlinSymbol("kotlin", "Exception")
+    private val exceptionSymbol: KotlinSymbol = KotlinSymbol("kotlin", "Exception")
 
     /**
  * Every receiver the sequences emitted since the last drain ran against, emptied by reading.
@@ -350,12 +350,12 @@ public class ActionEmitter(
             listOf(
                 KtStmt.Try.Catch(
                     "e",
-                    KtExpr.Ref(KtSymbolRef(CancellationExceptionSymbol)),
+                    KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
                     listOf(KtStmt.Expr(KtExpr.Snippet("throw e", emptyList()))),
                 ),
                 KtStmt.Try.Catch(
                     "e",
-                    KtExpr.Ref(KtSymbolRef(ExceptionSymbol)),
+                    KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
                     failureBody,
                 ),
             ),
@@ -412,12 +412,12 @@ public class ActionEmitter(
             listOf(
                 KtStmt.Try.Catch(
                     "e",
-                    KtExpr.Ref(KtSymbolRef(CancellationExceptionSymbol)),
+                    KtExpr.Ref(KtSymbolRef(cancellationexceptionSymbol)),
                     cancelledBody,
                 ),
                 KtStmt.Try.Catch(
                     "e",
-                    KtExpr.Ref(KtSymbolRef(ExceptionSymbol)),
+                    KtExpr.Ref(KtSymbolRef(exceptionSymbol)),
                     failedBody,
                 ),
             ),
