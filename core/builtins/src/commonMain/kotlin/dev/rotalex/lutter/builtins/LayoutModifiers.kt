@@ -984,7 +984,7 @@ public object AnimateContentSizeModifier {
             type = ModifierType("layout.animateContentSize"),
             metadata = ModifierMetadata("Animate size", "Size changes animate instead of jumping"),
             params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.animation", "animateContentSize")),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.animation", "animateContentSize")),
         )
 }
 

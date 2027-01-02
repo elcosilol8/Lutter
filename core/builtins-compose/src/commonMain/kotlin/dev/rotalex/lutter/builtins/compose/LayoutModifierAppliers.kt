@@ -1,6 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
-import androidx.compose.foundation.animation.animateContentSize
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight

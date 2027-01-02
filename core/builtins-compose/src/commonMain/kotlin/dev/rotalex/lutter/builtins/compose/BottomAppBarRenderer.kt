@@ -20,11 +20,14 @@ internal object BottomAppBarRenderer : ComponentRenderer {
     @Composable
     override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
         BottomAppBar(
+            actions = {
+                scope.withScope(ScopeHandle.Row(this)) {
+                    RenderSlot(node, BottomAppBarSpec.content.name)
+                }
+            },
             modifier = scope.modifierFor(node),
             floatingActionButton = optionalSlot(node, scope, BottomAppBarSpec.floatingActionButton.name),
-        ) {
-            scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, BottomAppBarSpec.content.name) }
-        }
+        )
     }
 }
 
