@@ -87,12 +87,20 @@ public object BottomSheetSpec {
                             listOf(
                                 EmitCase(
                                     setOf(skipPartiallyExpanded.key),
-                                    "rememberModalBottomSheetState(" +
-                                        "skipPartiallyExpanded = {skipPartiallyExpanded})",
+                                    "rememberBottomSheetState(" +
+                                        "initialValue = SheetValue.Hidden, " +
+                                        "enabledValues = if ({skipPartiallyExpanded}) " +
+                                        "setOf(SheetValue.Hidden, SheetValue.Expanded) else " +
+                                        "setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, " +
+                                        "SheetValue.Expanded))",
                                     listOf(
                                         KotlinSymbol(
                                             "androidx.compose.material3",
-                                            "rememberModalBottomSheetState",
+                                            "rememberBottomSheetState",
+                                        ),
+                                        KotlinSymbol(
+                                            "androidx.compose.material3",
+                                            "SheetValue",
                                         ),
                                     ),
                                 ),
