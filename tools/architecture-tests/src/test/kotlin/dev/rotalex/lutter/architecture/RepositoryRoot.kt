@@ -51,17 +51,13 @@ internal class KotlinFile(
                 continue
             }
             when {
-                line.isEmpty() || line.startsWith("//") -> {
-                    Unit
-                }
+                line.isEmpty() || line.startsWith("//") -> Unit
 
                 line.startsWith("/*") -> {
                     inBlockComment = !line.contains("*/")
                 }
 
-                line.startsWith("package ") -> {
-                    Unit
-                }
+                line.startsWith("package ") -> Unit
 
                 line.startsWith("@") -> {
                     annotationDepth =
