@@ -1,35 +1,100 @@
 package dev.rotalex.lutter.builtins.compose
 
+import dev.rotalex.lutter.builtins.AlertDialogSpec
+import dev.rotalex.lutter.builtins.AssistChipSpec
+import dev.rotalex.lutter.builtins.BadgeSpec
+import dev.rotalex.lutter.builtins.BadgedBoxSpec
+import dev.rotalex.lutter.builtins.BottomAppBarSpec
 import dev.rotalex.lutter.builtins.BottomSheetSpec
 import dev.rotalex.lutter.builtins.BoxSpec
 import dev.rotalex.lutter.builtins.BoxWithConstraintsSpec
 import dev.rotalex.lutter.builtins.ButtonSpec
 import dev.rotalex.lutter.builtins.CardSpec
+import dev.rotalex.lutter.builtins.CenterAlignedTopAppBarSpec
 import dev.rotalex.lutter.builtins.CheckboxSpec
+import dev.rotalex.lutter.builtins.CircularProgressIndicatorSpec
+import dev.rotalex.lutter.builtins.ClickableSurfaceSpec
 import dev.rotalex.lutter.builtins.ColumnSpec
+import dev.rotalex.lutter.builtins.DatePickerSpec
+import dev.rotalex.lutter.builtins.DateRangePickerSpec
 import dev.rotalex.lutter.builtins.DialogSpec
+import dev.rotalex.lutter.builtins.DisableSelectionSpec
+import dev.rotalex.lutter.builtins.DismissibleNavigationDrawerSpec
+import dev.rotalex.lutter.builtins.DividerSpec
+import dev.rotalex.lutter.builtins.DropdownMenuItemSpec
+import dev.rotalex.lutter.builtins.DropdownMenuSpec
+import dev.rotalex.lutter.builtins.ElevatedButtonSpec
+import dev.rotalex.lutter.builtins.ElevatedCardSpec
+import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.FilledIconButtonSpec
+import dev.rotalex.lutter.builtins.FilledTonalButtonSpec
+import dev.rotalex.lutter.builtins.FilledTonalIconButtonSpec
+import dev.rotalex.lutter.builtins.FilterChipSpec
+import dev.rotalex.lutter.builtins.FloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.FlowColumnSpec
+import dev.rotalex.lutter.builtins.FlowRowSpec
+import dev.rotalex.lutter.builtins.HorizontalCenteredHeroCarouselSpec
+import dev.rotalex.lutter.builtins.HorizontalMultiBrowseCarouselSpec
+import dev.rotalex.lutter.builtins.HorizontalPagerSpec
+import dev.rotalex.lutter.builtins.HorizontalUncontainedCarouselSpec
+import dev.rotalex.lutter.builtins.IconButtonSpec
+import dev.rotalex.lutter.builtins.IconSpec
+import dev.rotalex.lutter.builtins.ImageSpec
+import dev.rotalex.lutter.builtins.InputChipSpec
+import dev.rotalex.lutter.builtins.LargeFloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.LargeTopAppBarSpec
+import dev.rotalex.lutter.builtins.LazyColumnSpec
+import dev.rotalex.lutter.builtins.LazyHorizontalGridSpec
+import dev.rotalex.lutter.builtins.LazyHorizontalStaggeredGridSpec
+import dev.rotalex.lutter.builtins.LazyRowSpec
+import dev.rotalex.lutter.builtins.LazyVerticalGridSpec
+import dev.rotalex.lutter.builtins.LazyVerticalStaggeredGridSpec
+import dev.rotalex.lutter.builtins.ListItemSpec
+import dev.rotalex.lutter.builtins.MediumTopAppBarSpec
+import dev.rotalex.lutter.builtins.NavigationBarSpec
+import dev.rotalex.lutter.builtins.NavigationDrawerItemSpec
+import dev.rotalex.lutter.builtins.NavigationDrawerSpec
+import dev.rotalex.lutter.builtins.NavigationItemSpec
+import dev.rotalex.lutter.builtins.NavigationRailItemSpec
+import dev.rotalex.lutter.builtins.NavigationRailSpec
+import dev.rotalex.lutter.builtins.OutlinedButtonSpec
+import dev.rotalex.lutter.builtins.OutlinedCardSpec
+import dev.rotalex.lutter.builtins.OutlinedIconButtonSpec
+import dev.rotalex.lutter.builtins.OutlinedTextFieldSpec
+import dev.rotalex.lutter.builtins.PermanentNavigationDrawerSpec
+import dev.rotalex.lutter.builtins.PrimaryScrollableTabRowSpec
+import dev.rotalex.lutter.builtins.PrimaryTabRowSpec
+import dev.rotalex.lutter.builtins.ProgressIndicatorSpec
+import dev.rotalex.lutter.builtins.PullToRefreshBoxSpec
 import dev.rotalex.lutter.builtins.RadioButtonSpec
 import dev.rotalex.lutter.builtins.RowSpec
 import dev.rotalex.lutter.builtins.ScaffoldSpec
-import dev.rotalex.lutter.builtins.SlotOutletSpec
-import dev.rotalex.lutter.builtins.SurfaceSpec
-import dev.rotalex.lutter.builtins.DividerSpec
-import dev.rotalex.lutter.builtins.FlowColumnSpec
-import dev.rotalex.lutter.builtins.FlowRowSpec
-import dev.rotalex.lutter.builtins.IconSpec
-import dev.rotalex.lutter.builtins.ImageSpec
-import dev.rotalex.lutter.builtins.LazyColumnSpec
-import dev.rotalex.lutter.builtins.LazyRowSpec
-import dev.rotalex.lutter.builtins.NavigationBarSpec
-import dev.rotalex.lutter.builtins.NavigationDrawerSpec
-import dev.rotalex.lutter.builtins.NavigationItemSpec
-import dev.rotalex.lutter.builtins.NavigationRailSpec
-import dev.rotalex.lutter.builtins.ProgressIndicatorSpec
+import dev.rotalex.lutter.builtins.SecondaryScrollableTabRowSpec
+import dev.rotalex.lutter.builtins.SecondaryTabRowSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonRowSpec
+import dev.rotalex.lutter.builtins.SegmentedButtonSpec
+import dev.rotalex.lutter.builtins.SelectableSurfaceSpec
+import dev.rotalex.lutter.builtins.SelectionContainerSpec
 import dev.rotalex.lutter.builtins.SliderSpec
+import dev.rotalex.lutter.builtins.SlotOutletSpec
+import dev.rotalex.lutter.builtins.SmallFloatingActionButtonSpec
+import dev.rotalex.lutter.builtins.SnackbarSpec
 import dev.rotalex.lutter.builtins.SpacerSpec
+import dev.rotalex.lutter.builtins.SuggestionChipSpec
+import dev.rotalex.lutter.builtins.SurfaceSpec
+import dev.rotalex.lutter.builtins.SwipeToDismissBoxSpec
 import dev.rotalex.lutter.builtins.SwitchSpec
+import dev.rotalex.lutter.builtins.TabRowSpec
+import dev.rotalex.lutter.builtins.TabSpec
+import dev.rotalex.lutter.builtins.TextButtonSpec
 import dev.rotalex.lutter.builtins.TextFieldSpec
 import dev.rotalex.lutter.builtins.TextSpec
+import dev.rotalex.lutter.builtins.TimePickerSpec
+import dev.rotalex.lutter.builtins.ToggleableSurfaceSpec
+import dev.rotalex.lutter.builtins.TopAppBarSpec
+import dev.rotalex.lutter.builtins.TriStateCheckboxSpec
+import dev.rotalex.lutter.builtins.VerticalDividerSpec
+import dev.rotalex.lutter.builtins.VerticalPagerSpec
 import dev.rotalex.lutter.runtime.RendererRegistryBuilder
 
 /**
@@ -40,7 +105,7 @@ import dev.rotalex.lutter.runtime.RendererRegistryBuilder
  * none — and `core.SlotOutlet` is a schema component like any other, however intrinsic its
  * emission is.
  */
-public fun RendererRegistryBuilder.registerBuiltinRenderers(): Unit {
+public fun RendererRegistryBuilder.registerBuiltinRenderers() {
     register(ColumnSpec.spec.type, ColumnRenderer)
     register(RowSpec.spec.type, RowRenderer)
     register(BoxSpec.spec.type, BoxRenderer)
@@ -63,6 +128,9 @@ public fun RendererRegistryBuilder.registerBuiltinRenderers(): Unit {
     register(CardSpec.spec.type, CardRenderer)
     register(SlotOutletSpec.spec.type, SlotOutletRenderer)
     register(SurfaceSpec.spec.type, SurfaceRenderer)
+    register(ClickableSurfaceSpec.spec.type, ClickableSurfaceRenderer)
+    register(SelectableSurfaceSpec.spec.type, SelectableSurfaceRenderer)
+    register(ToggleableSurfaceSpec.spec.type, ToggleableSurfaceRenderer)
     register(BoxWithConstraintsSpec.spec.type, BoxWithConstraintsRenderer)
     register(DialogSpec.spec.type, DialogRenderer)
     register(BottomSheetSpec.spec.type, BottomSheetRenderer)
@@ -71,4 +139,66 @@ public fun RendererRegistryBuilder.registerBuiltinRenderers(): Unit {
     register(NavigationRailSpec.spec.type, NavigationRailRenderer)
     register(NavigationDrawerSpec.spec.type, NavigationDrawerRenderer)
     register(NavigationItemSpec.spec.type, NavigationItemRenderer)
+    register(TopAppBarSpec.spec.type, TopAppBarRenderer)
+    register(FloatingActionButtonSpec.spec.type, FloatingActionButtonRenderer)
+    register(IconButtonSpec.spec.type, IconButtonRenderer)
+    register(ExtendedFloatingActionButtonSpec.spec.type, ExtendedFloatingActionButtonRenderer)
+    register(AssistChipSpec.spec.type, AssistChipRenderer)
+    register(FilterChipSpec.spec.type, FilterChipRenderer)
+    register(InputChipSpec.spec.type, InputChipRenderer)
+    register(SuggestionChipSpec.spec.type, SuggestionChipRenderer)
+    register(BadgeSpec.spec.type, BadgeRenderer)
+    register(ListItemSpec.spec.type, ListItemRenderer)
+    register(TabRowSpec.spec.type, TabRowRenderer)
+    register(TabSpec.spec.type, TabRenderer)
+    register(SegmentedButtonRowSpec.spec.type, SegmentedButtonRowRenderer)
+    register(SegmentedButtonSpec.spec.type, SegmentedButtonRenderer)
+    register(LazyVerticalGridSpec.spec.type, LazyVerticalGridRenderer)
+    register(OutlinedButtonSpec.spec.type, OutlinedButtonRenderer)
+    register(TextButtonSpec.spec.type, TextButtonRenderer)
+    register(ElevatedButtonSpec.spec.type, ElevatedButtonRenderer)
+    register(FilledTonalButtonSpec.spec.type, FilledTonalButtonRenderer)
+    register(FilledIconButtonSpec.spec.type, FilledIconButtonRenderer)
+    register(FilledTonalIconButtonSpec.spec.type, FilledTonalIconButtonRenderer)
+    register(OutlinedIconButtonSpec.spec.type, OutlinedIconButtonRenderer)
+    register(ElevatedCardSpec.spec.type, ElevatedCardRenderer)
+    register(OutlinedCardSpec.spec.type, OutlinedCardRenderer)
+    register(SmallFloatingActionButtonSpec.spec.type, SmallFloatingActionButtonRenderer)
+    register(LargeFloatingActionButtonSpec.spec.type, LargeFloatingActionButtonRenderer)
+    register(VerticalDividerSpec.spec.type, VerticalDividerRenderer)
+    register(CircularProgressIndicatorSpec.spec.type, CircularProgressIndicatorRenderer)
+    register(OutlinedTextFieldSpec.spec.type, OutlinedTextFieldRenderer)
+    register(AlertDialogSpec.spec.type, AlertDialogRenderer)
+    register(DropdownMenuSpec.spec.type, DropdownMenuRenderer)
+    register(DropdownMenuItemSpec.spec.type, DropdownMenuItemRenderer)
+    register(BottomAppBarSpec.spec.type, BottomAppBarRenderer)
+    register(CenterAlignedTopAppBarSpec.spec.type, CenterAlignedTopAppBarRenderer)
+    register(MediumTopAppBarSpec.spec.type, MediumTopAppBarRenderer)
+    register(LargeTopAppBarSpec.spec.type, LargeTopAppBarRenderer)
+    register(SnackbarSpec.spec.type, SnackbarRenderer)
+    register(BadgedBoxSpec.spec.type, BadgedBoxRenderer)
+    register(NavigationRailItemSpec.spec.type, NavigationRailItemRenderer)
+    register(NavigationDrawerItemSpec.spec.type, NavigationDrawerItemRenderer)
+    register(PrimaryTabRowSpec.spec.type, PrimaryTabRowRenderer)
+    register(SecondaryTabRowSpec.spec.type, SecondaryTabRowRenderer)
+    register(PrimaryScrollableTabRowSpec.spec.type, PrimaryScrollableTabRowRenderer)
+    register(SecondaryScrollableTabRowSpec.spec.type, SecondaryScrollableTabRowRenderer)
+    register(LazyHorizontalGridSpec.spec.type, LazyHorizontalGridRenderer)
+    register(LazyVerticalStaggeredGridSpec.spec.type, LazyVerticalStaggeredGridRenderer)
+    register(LazyHorizontalStaggeredGridSpec.spec.type, LazyHorizontalStaggeredGridRenderer)
+    register(TriStateCheckboxSpec.spec.type, TriStateCheckboxRenderer)
+    register(DismissibleNavigationDrawerSpec.spec.type, DismissibleNavigationDrawerRenderer)
+    register(PermanentNavigationDrawerSpec.spec.type, PermanentNavigationDrawerRenderer)
+    register(SelectionContainerSpec.spec.type, SelectionContainerRenderer)
+    register(DisableSelectionSpec.spec.type, DisableSelectionRenderer)
+    register(PullToRefreshBoxSpec.spec.type, PullToRefreshBoxRenderer)
+    register(DatePickerSpec.spec.type, DatePickerRenderer)
+    register(DateRangePickerSpec.spec.type, DateRangePickerRenderer)
+    register(TimePickerSpec.spec.type, TimePickerRenderer)
+    register(HorizontalPagerSpec.spec.type, HorizontalPagerRenderer)
+    register(VerticalPagerSpec.spec.type, VerticalPagerRenderer)
+    register(SwipeToDismissBoxSpec.spec.type, SwipeToDismissBoxRenderer)
+    register(HorizontalMultiBrowseCarouselSpec.spec.type, HorizontalMultiBrowseCarouselRenderer)
+    register(HorizontalUncontainedCarouselSpec.spec.type, HorizontalUncontainedCarouselRenderer)
+    register(HorizontalCenteredHeroCarouselSpec.spec.type, HorizontalCenteredHeroCarouselRenderer)
 }

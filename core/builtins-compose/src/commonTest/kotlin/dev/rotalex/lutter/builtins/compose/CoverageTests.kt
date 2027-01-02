@@ -1,13 +1,27 @@
 package dev.rotalex.lutter.builtins.compose
 
 import dev.rotalex.lutter.builtins.AlignmentSpec
-import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
+import dev.rotalex.lutter.builtins.BlurredEdgeTreatmentSpec
+import dev.rotalex.lutter.builtins.FontWeightSpec
+import dev.rotalex.lutter.builtins.HorizontalAlignmentSpec
+import dev.rotalex.lutter.builtins.IntrinsicSizeSpec
+import dev.rotalex.lutter.builtins.KeyboardTypeSpec
+import dev.rotalex.lutter.builtins.MarqueeAnimationModeSpec
+import dev.rotalex.lutter.builtins.OrientationSpec
+import dev.rotalex.lutter.builtins.PointerIconKindSpec
+import dev.rotalex.lutter.builtins.RoleSpec
 import dev.rotalex.lutter.builtins.ShapeSpec
+import dev.rotalex.lutter.builtins.StrokeCapSpec
+import dev.rotalex.lutter.builtins.TextAlignSpec
+import dev.rotalex.lutter.builtins.TextOverflowSpec
+import dev.rotalex.lutter.builtins.VerticalAlignmentSpec
+import dev.rotalex.lutter.builtins.WindowInsetsKindSpec
+import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
+import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.interpreter.action.IntrinsicHandlers
 import dev.rotalex.lutter.interpreter.eval.Evaluator
-import dev.rotalex.lutter.model.ids.TypeId
 import dev.rotalex.lutter.schema.types.EnumTypeSpec
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -28,7 +42,6 @@ import kotlin.test.assertTrue
  * `CodegenCoverage.actionProblems` holds the emitter's gate.
  */
 class CoverageTests {
-
     /** The builtin engine's own registry walk, the same set renderers and emitters read. */
     private val schema = BuiltinEngine.schema()
 
@@ -47,7 +60,11 @@ class CoverageTests {
 
     @Test
     fun `no handler is registered without a spec`() {
-        val registered = schema.actions.all().map { it.id }.toSet()
+        val registered =
+            schema.actions
+                .all()
+                .map { it.id }
+                .toSet()
         val handlers = IntrinsicHandlers.handlers(Evaluator()).keys
 
         assertEquals(
@@ -75,10 +92,12 @@ class CoverageTests {
 
     @Test
     fun `the registered enum types are the five specs the runtimes map`() {
-        val registered = schema.types.all()
-            .filterIsInstance<EnumTypeSpec>()
-            .map { it.id }
-            .toSet()
+        val registered =
+            schema.types
+                .all()
+                .filterIsInstance<EnumTypeSpec>()
+                .map { it.id }
+                .toSet()
 
         assertEquals(
             setOf(
@@ -87,9 +106,24 @@ class CoverageTests {
                 VerticalArrangementSpec.Id,
                 HorizontalArrangementSpec.Id,
                 ContentScaleSpec.Id,
+                ToggleableStateSpec.Id,
+                IntrinsicSizeSpec.Id,
+                RoleSpec.Id,
+                OrientationSpec.Id,
+                WindowInsetsKindSpec.Id,
+                PointerIconKindSpec.Id,
+                BlurredEdgeTreatmentSpec.Id,
+                MarqueeAnimationModeSpec.Id,
+                HorizontalAlignmentSpec.Id,
+                VerticalAlignmentSpec.Id,
+                StrokeCapSpec.Id,
+                TextAlignSpec.Id,
+                TextOverflowSpec.Id,
+                FontWeightSpec.Id,
+                KeyboardTypeSpec.Id,
             ),
             registered,
-            "a sixth enum registered without a runtime mapping, or a spec declared without registration",
+            "an enum registered without a runtime mapping, or a spec declared without registration",
         )
     }
 
@@ -122,6 +156,15 @@ class CoverageTests {
             HorizontalArrangementSpec.entries.map { it.name }.toSet(),
             ArrangementMaps.horizontalEntries,
             "the horizontal arrangement axis is missing an entry",
+        )
+    }
+
+    @Test
+    fun `every toggleable state entry is mapped explicitly`() {
+        assertEquals(
+            ToggleableStateSpec.entries.map { it.name }.toSet(),
+            ToggleableStateMaps.entries,
+            "`ToggleableStateMaps` is missing an entry `ToggleableStateSpec` declares",
         )
     }
 }

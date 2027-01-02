@@ -74,6 +74,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
 
       - name: Apply the CI-only Gradle properties
         run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
@@ -89,7 +91,7 @@ jobs:
       # "project doesn't use Gradle wrapper" path, exactly as in `check` and `conformance`.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       # Renders `UiApp` — the same composable `main` hands to `Window` — through Skia and writes
       # PNGs. Headless, so no display and no Xvfb.

@@ -2,11 +2,13 @@ package dev.rotalex.lutter.builtins
 
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
+import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
 
@@ -28,27 +30,40 @@ import dev.rotalex.lutter.schema.component.componentSpec
  */
 public object NavigationRailSpec {
     /** The block above the items — a brand, a logo; the column scope is what its aligns read through. */
-    public val header: SlotSpec = SlotSpec(
-        SlotName("header"),
-        Cardinality.Many,
-        provides = setOf(LayoutScopes.Column),
-    )
+    public val header: SlotSpec =
+        SlotSpec(
+            SlotName("header"),
+            Cardinality.Many,
+            provides = setOf(LayoutScopes.Column),
+        )
 
     /** The rail's items, drawn top to bottom; the column scope is what their aligns read through. */
-    public val content: SlotSpec = SlotSpec(
-        SlotName("content"),
-        Cardinality.Many,
-        provides = setOf(LayoutScopes.Column),
-    )
+    public val content: SlotSpec =
+        SlotSpec(
+            SlotName("content"),
+            Cardinality.Many,
+            provides = setOf(LayoutScopes.Column),
+        )
+
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
 
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.NavigationRail"), version = 1) {
-        metadata(displayName = "NavigationRail", category = Category.Layout)
-        slot(header)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.material3", "NavigationRail")) {
-            slot("header", LambdaTarget.NamedParam("header"))
-            slot("content", LambdaTarget.Trailing)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.NavigationRail"), version = 1) {
+            metadata(displayName = "NavigationRail", category = Category.Layout)
+            property(containerColor)
+            property(contentColor)
+            slot(header)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "NavigationRail")) {
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                slot("header", LambdaTarget.NamedParam("header"))
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

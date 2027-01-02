@@ -29,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           ref: ${{ inputs.ref }}
           fetch-depth: 0
 
@@ -42,10 +43,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
+      # Root-qualified on purpose: Spotless is applied only at the root, and the
+      # unqualified name also resolves inside the included builds, where the
+      # sweeteditor composite fails to configure (`:sweeteditor-compose` not
+      # found in build `:sweeteditor`). `:spotlessApply` stays in this build;
+      # its target still covers every subproject's sources.
       - name: Apply Spotless formatting
-        run: gradle spotlessApply
+        run: gradle :spotlessApply
 
       - name: Commit the formatted files
         uses: stefanzweifel/git-auto-commit-action@v6

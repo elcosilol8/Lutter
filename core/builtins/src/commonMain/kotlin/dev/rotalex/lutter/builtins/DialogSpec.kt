@@ -8,12 +8,14 @@ import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
+import dev.rotalex.lutter.schema.component.EmitCase
 import dev.rotalex.lutter.schema.component.EventSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
 import dev.rotalex.lutter.schema.component.ModifierPolicy
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
+import dev.rotalex.lutter.schema.component.ValueEmit
 import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
@@ -37,17 +39,70 @@ public object DialogSpec {
     /** The dismissal, outside taps and back included; optional, an unbound one runs nothing. */
     public val onDismiss: EventSpec = EventSpec(EventKey("onDismiss"), emptyList())
 
+    /** Whether back press dismisses. */
+    public val dismissOnBackPress: PropertySpec<Boolean> =
+        boolProp("dismissOnBackPress", default = true)
+
+    /** Whether tapping outside dismisses. */
+    public val dismissOnClickOutside: PropertySpec<Boolean> =
+        boolProp("dismissOnClickOutside", default = true)
+
+    /** Whether the platform default width applies. */
+    public val usePlatformDefaultWidth: PropertySpec<Boolean> =
+        boolProp("usePlatformDefaultWidth", default = true)
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Dialog"), version = 1) {
-            metadata(displayName = "Dialog", category = Category.Layout)
+            metadata(
+                displayName = "Dialog",
+                category = Category.Layout,
+                description =
+                    "A window over the page. Link a button to it with a Show a dialog " +
+                        "action, or bind Shown to a value the page remembers. Edit what is inside " +
+                        "by selecting its children in the tree.",
+                keywords = listOf("popup", "modal", "alert", "window"),
+            )
 
             modifiers(ModifierPolicy.None)
             property(visible)
+            property(dismissOnBackPress)
+            property(dismissOnClickOutside)
+            property(usePlatformDefaultWidth)
             event(onDismiss)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.ui.window", "Dialog"), modifierParam = null) {
                 event(onDismiss, param = "onDismissRequest")
+                param(
+                    "properties",
+                    from =
+                        listOf(
+                            dismissOnBackPress.key,
+                            dismissOnClickOutside.key,
+                            usePlatformDefaultWidth.key,
+                        ),
+                    emit =
+                        ValueEmit.Cases(
+                            listOf(
+                                EmitCase(
+                                    setOf(
+                                        dismissOnBackPress.key,
+                                        dismissOnClickOutside.key,
+                                        usePlatformDefaultWidth.key,
+                                    ),
+                                    "DialogProperties(dismissOnBackPress = {dismissOnBackPress}, " +
+                                        "dismissOnClickOutside = {dismissOnClickOutside}, " +
+                                        "usePlatformDefaultWidth = {usePlatformDefaultWidth})",
+                                    listOf(
+                                        KotlinSymbol(
+                                            "androidx.compose.ui.window",
+                                            "DialogProperties",
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                )
                 slot("content", LambdaTarget.Trailing)
                 guard(visible.key)
             }

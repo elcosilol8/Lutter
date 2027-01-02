@@ -5,9 +5,11 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -68,5 +70,36 @@ class CoreUiComponentsTest {
             waitForIdle()
             assertTrue(expandedState.value)
             onNodeWithText("Body").assertExists()
+        }
+
+    @Test
+    fun `the editing gate blocks clicks while closed and lets them through while open`() =
+        runComposeUiTest {
+            var clicks = 0
+            val enabledState = androidx.compose.runtime.mutableStateOf(false)
+            setContent {
+                MaterialTheme {
+                    EditingGate(editingEnabled = enabledState.value) {
+                        androidx.compose.material3.Button(
+                            onClick = { clicks += 1 },
+                            modifier = Modifier.testTag("gated-button"),
+                        ) {
+                            Text("Edit")
+                        }
+                    }
+                }
+            }
+
+            onNodeWithTag("editing-disabled-overlay").assertExists()
+            onNodeWithTag("gated-button").performTouchInput { click(center) }
+            waitForIdle()
+            assertEquals(0, clicks)
+
+            enabledState.value = true
+            waitForIdle()
+            onNodeWithTag("editing-disabled-overlay").assertDoesNotExist()
+            onNodeWithTag("gated-button").performClick()
+            waitForIdle()
+            assertEquals(1, clicks)
         }
 }

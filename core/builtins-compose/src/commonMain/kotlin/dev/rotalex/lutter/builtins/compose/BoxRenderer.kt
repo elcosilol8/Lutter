@@ -16,8 +16,20 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object BoxRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
-        Box(modifier = scope.modifierFor(node)) {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
+        Box(
+            modifier = scope.modifierFor(node),
+            contentAlignment =
+                scope
+                    .props(node)[BoxSpec.contentAlignment]
+                    ?.let { AlignmentMaps.box(it) }
+                    ?: androidx.compose.ui.Alignment.TopStart,
+            propagateMinConstraints =
+                scope.props(node)[BoxSpec.propagateMinConstraints] ?: false,
+        ) {
             scope.withScope(ScopeHandle.Box(this)) { RenderSlot(node, BoxSpec.children.name) }
         }
     }

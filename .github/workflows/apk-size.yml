@@ -1,0 +1,137 @@
+name: APK size
+
+# The installable Android APK, one per ABI, minified: release R8 plus
+# `-Plutter.abi=<abi>` (see androidApp/build.gradle.kts for why a
+# property and not flavors or unconditional splits). The debug APK the
+# nightly publishes stays universal and unminified on purpose; this
+# workflow is the size gate for the APK a person actually installs,
+# and it fails if the native core regresses to shipping the shared
+# libsweeteditor.so next to the JNI library, if an APK carries more
+# than one ABI, or if R8 renames the name-based JNI surface.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [dev]
+    paths:
+      - 'androidApp/**'
+      - 'shared/**'
+      - 'core/**'
+      - 'tools/mcp/**'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'settings.gradle.kts'
+      - 'external/sweeteditor'
+      - '.github/workflows/apk-size.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Release APK per ABI (size gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # The editor library's Android native core is built with CMake against
+      # this NDK (the version its own CI pins); without it the Android
+      # packaging of :core:ui's editor dependency cannot run.
+      - name: Install Android NDK for the editor native core
+        run: |
+          SDK=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.14904198" >/dev/null
+          ls "$SDK/ndk"
+
+      - name: Apply the CI-only Gradle properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+
+      # Two invocations, one per ABI: the R8 dex is identical, only the
+      # packaged native library differs, so the second run repackages.
+      - name: Assemble the arm64-v8a release APK
+        run: gradle :androidApp:assembleRelease -Plutter.abi=arm64-v8a
+
+      - name: Stage the arm64-v8a APK
+        run: |
+          mkdir -p dist
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk \
+            dist/lutter-arm64-v8a-release.apk
+
+      - name: Assemble the x86_64 release APK
+        run: gradle :androidApp:assembleRelease -Plutter.abi=x86_64
+
+      - name: Stage the x86_64 APK
+        run: |
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk \
+            dist/lutter-x86_64-release.apk
+          ls -l dist
+
+      - name: Verify size and contents
+        run: |
+          set -euo pipefail
+          # Ceilings with headroom over the measured build, far below the
+          # 124 MB universal debug APK this replaced: a regression to an
+          # unminified dex or an unstripped/shared native core trips them.
+          max_apk_bytes=$((25 * 1024 * 1024))
+          max_jni_bytes=$((8 * 1024 * 1024))
+          for abi in arm64-v8a x86_64; do
+            apk="dist/lutter-${abi}-release.apk"
+            size=$(stat -c%s "$apk")
+            echo "$apk: $size bytes"
+            test "$size" -le "$max_apk_bytes" || {
+              echo "::error::$apk is $size bytes, over the $max_apk_bytes ceiling"
+              exit 1
+            }
+            listing=$(unzip -l "$apk")
+            echo "$listing" | grep -E 'classes.*\.dex|lib/' || true
+            # The JNI library links the core statically; a separate
+            # libsweeteditor.so in the APK is the old 24 MB regression.
+            if echo "$listing" | grep -qE 'lib/[^/]*/libsweeteditor\.so$'; then
+              echo "::error::$apk packages libsweeteditor.so; the core must stay static-only"
+              exit 1
+            fi
+            abis=$(echo "$listing" | grep -oE 'lib/[^/]+/' | sort -u)
+            test "$abis" = "lib/${abi}/" || {
+              echo "::error::$apk carries ABIs [$abis], expected only lib/${abi}/"
+              exit 1
+            }
+            jni_bytes=$(unzip -l "$apk" "lib/${abi}/libsweeteditor_jni.so" \
+              | awk 'NR==4 {print $1}')
+            echo "libsweeteditor_jni.so ($abi): $jni_bytes bytes"
+            test -n "$jni_bytes" && test "$jni_bytes" -le "$max_jni_bytes" || {
+              echo "::error::libsweeteditor_jni.so ($abi) is $jni_bytes bytes, over the $max_jni_bytes ceiling"
+              exit 1
+            }
+          done
+          # R8 ran and kept the name-based JNI surface unrenamed.
+          mapping=androidApp/build/outputs/mapping/release/mapping.txt
+          test -f "$mapping" || { echo "::error::no R8 mapping at $mapping"; exit 1; }
+          for cls in \
+            io.github.rotalexdev.sweeteditor.native.NativeJni \
+            io.github.rotalexdev.sweeteditor.compose.ComposeNativeMeasurer; do
+            grep -q "^${cls} -> ${cls}:" "$mapping" || {
+              echo "::error::$cls was renamed or shrunk by R8; see androidApp/proguard-rules.pro"
+              exit 1
+            }
+          done
+          echo "APK size gate passed"
+
+      - name: Upload the release APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: lutter-apk-release
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30

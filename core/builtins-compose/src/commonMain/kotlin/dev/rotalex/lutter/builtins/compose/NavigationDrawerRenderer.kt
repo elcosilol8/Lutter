@@ -6,6 +6,7 @@ import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.NavigationDrawerSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The navigation drawer renderer: Material's modal drawer, a bare drawer column and a bare body.
@@ -21,9 +22,18 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object NavigationDrawerRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
+        val props = scope.props(node)
         ModalNavigationDrawer(
             modifier = scope.modifierFor(node),
+            gesturesEnabled = props[NavigationDrawerSpec.gesturesEnabled] ?: true,
+            scrimColor =
+                props[NavigationDrawerSpec.scrimColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.scrim
+                        .copy(alpha = 0.32f),
             drawerContent = {
                 scope.RenderSlot(node, NavigationDrawerSpec.drawerContent.name)
             },

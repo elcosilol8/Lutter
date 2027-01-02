@@ -26,6 +26,7 @@ import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.TextRole
 import dev.rotalex.lutter.model.doc.ThemeDecl
 import dev.rotalex.lutter.model.doc.TokenName
+import dev.rotalex.lutter.model.expr.BinaryOp
 import dev.rotalex.lutter.model.expr.Expr
 import dev.rotalex.lutter.model.expr.ExprType
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -80,14 +81,13 @@ import dev.rotalex.lutter.schema.types.TypeSpec
 import dev.rotalex.lutter.schema.types.type
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /** Codegen over hand-built resolved documents: no analyzer, no fixtures, no filesystem. */
 class CodegenTest {
-
     private val columnType: ComponentType = ComponentType("test.Column")
     private val textType: ComponentType = ComponentType("test.Text")
     private val styledType: ComponentType = ComponentType("test.Styled")
@@ -124,26 +124,29 @@ class CodegenTest {
     private val count: StateId = StateId("s_count")
     private val theme: StateId = StateId("s_theme")
 
-    private val arrangementEnum: EnumTypeSpec = EnumTypeSpec(
-        arrangementId,
-        listOf(
-            EnumEntrySpec("Center", KotlinSymbol("androidx.compose.foundation.layout", "Arrangement.Center")),
-        ),
-    )
+    private val arrangementEnum: EnumTypeSpec =
+        EnumTypeSpec(
+            arrangementId,
+            listOf(
+                EnumEntrySpec("Center", KotlinSymbol("androidx.compose.foundation.layout", "Arrangement.Center")),
+            ),
+        )
 
-    private val navigate: ActionSpec = ActionSpec(
-        id = ActionId("nav.navigate"),
-        metadata = ActionMetadata("Navigate"),
-        params = listOf(prop<String>("page", TypeRef.Ref(RefKind.Page), required = true)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val navigate: ActionSpec =
+        ActionSpec(
+            id = ActionId("nav.navigate"),
+            metadata = ActionMetadata("Navigate"),
+            params = listOf(prop<String>("page", TypeRef.Ref(RefKind.Page), required = true)),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val showSnackbar: ActionSpec = ActionSpec(
-        id = ActionId("ui.showSnackbar"),
-        metadata = ActionMetadata("Show snackbar"),
-        params = listOf(prop<String>("message", TypeRef.Str, required = true)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val showSnackbar: ActionSpec =
+        ActionSpec(
+            id = ActionId("ui.showSnackbar"),
+            metadata = ActionMetadata("Show snackbar"),
+            params = listOf(prop<String>("message", TypeRef.Str, required = true)),
+            emit = ActionEmit.Intrinsic,
+        )
 
     private val clickKey: EventKey = EventKey("onClick")
     private val contentSlot: SlotName = SlotName("content")
@@ -154,20 +157,22 @@ class CodegenTest {
     private val profileId: PageId = PageId("p_profile")
     private val settingsId: PageId = PageId("p_settings")
 
-    private val callHost: ActionSpec = ActionSpec(
-        id = ActionId("host.call"),
-        metadata = ActionMetadata("Call host function"),
-        params = listOf(prop<String>("name", TypeRef.Str, required = true)),
-        argRules = listOf(ArgRule(argsKey, ArgShape.Positional(nameKey))),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val callHost: ActionSpec =
+        ActionSpec(
+            id = ActionId("host.call"),
+            metadata = ActionMetadata("Call host function"),
+            params = listOf(prop<String>("name", TypeRef.Str, required = true)),
+            argRules = listOf(ArgRule(argsKey, ArgShape.Positional(nameKey))),
+            emit = ActionEmit.Intrinsic,
+        )
 
     @Test
     fun `a node with an event emits its handler as the component's own argument`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            iconButtonStub(),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                iconButtonStub(),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         assertEquals(
@@ -198,11 +203,11 @@ class CodegenTest {
 
     @Test
     fun `a screen's navigator parameter is typed by the strategy that emits it`() {
-
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = RenamedNavigator("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = RenamedNavigator("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -212,10 +217,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation Compose types a screen with its controller and navigates by route`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = NavigationCompose("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = NavigationCompose("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -226,10 +232,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation Compose declares one route constant per page`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = NavigationCompose("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = NavigationCompose("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val navigation = contentOf(result, "Navigation.kt")
@@ -240,10 +247,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation Compose builds a NavHost with one destination per page`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = NavigationCompose("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = NavigationCompose("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val app = contentOf(result, "App.kt")
@@ -258,10 +266,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation3 types a screen with the generated stack and navigates by route`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = Navigation3("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = Navigation3("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -273,10 +282,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation3 declares a sealed route hierarchy of keys`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = Navigation3("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = Navigation3("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val navigation = contentOf(result, "Navigation.kt")
@@ -289,10 +299,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation3 navigator owns a snapshot list the display observes`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = Navigation3("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = Navigation3("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val navigation = contentOf(result, "Navigation.kt")
@@ -308,10 +319,11 @@ class CodegenTest {
 
     @Test
     fun `Navigation3 builds a NavDisplay with one entry per page`() {
-        val result = eventResult(
-            iconButtonNode(navigateStep()),
-            navigation = Navigation3("com.example.app"),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(navigateStep()),
+                navigation = Navigation3("com.example.app"),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val app = contentOf(result, "App.kt")
@@ -346,10 +358,11 @@ class CodegenTest {
 
     @Test
     fun `a node with both a slot and an event emits both`() {
-        val result = eventResult(
-            buttonNode(snackbarStep(PropertyValue.Const(Value.Str("Saved")))),
-            buttonStub(),
-        )
+        val result =
+            eventResult(
+                buttonNode(snackbarStep(PropertyValue.Const(Value.Str("Saved")))),
+                buttonStub(),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         assertEquals(
@@ -382,96 +395,105 @@ class CodegenTest {
 
     @Test
     fun `an iterating slot wraps its children in the items call the list drives`() {
-
         val elementsKey = PropertyKey("elements")
-        val lazyStub: ComponentSpec = componentSpec(lazyType, 1) {
-            metadata("LazyList", Category.Basic)
-            property(prop<String>("elements", TypeRef.ListOf(TypeRef.Str)))
-            slot(
-                "children",
-                Cardinality.Many,
-                iteration = IterationSpec("item", TypeRef.Str, elementsKey),
-            )
-            composeCall(KotlinSymbol("androidx.compose.foundation.lazy", "LazyColumn")) {
-                slot("children", LambdaTarget.Trailing)
+        val lazyStub: ComponentSpec =
+            componentSpec(lazyType, 1) {
+                metadata("LazyList", Category.Basic)
+                property(prop<String>("elements", TypeRef.ListOf(TypeRef.Str)))
+                slot(
+                    "children",
+                    Cardinality.Many,
+                    iteration = IterationSpec("item", TypeRef.Str, elementsKey),
+                )
+                composeCall(KotlinSymbol("androidx.compose.foundation.lazy", "LazyColumn")) {
+                    slot("children", LambdaTarget.Trailing)
+                }
             }
-        }
 
-        val rowStub: ComponentSpec = componentSpec(textType, 1) {
-            val text = prop<String>("text", TypeRef.Str, required = true)
-            val maxLines = prop<Int>("maxLines", TypeRef.Int32)
-            metadata("Text", Category.Basic)
-            property(text)
-            property(maxLines)
-            composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
-                param("text", from = text, positional = Positional.WhenSole)
-                param("maxLines", from = maxLines)
+        val rowStub: ComponentSpec =
+            componentSpec(textType, 1) {
+                val text = prop<String>("text", TypeRef.Str, required = true)
+                val maxLines = prop<Int>("maxLines", TypeRef.Int32)
+                metadata("Text", Category.Basic)
+                property(text)
+                property(maxLines)
+                composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
+                    param("text", from = text, positional = Positional.WhenSole)
+                    param("maxLines", from = maxLines)
+                }
             }
-        }
-        val row = ResolvedNode(
-            NodeId("n_9"),
-            textType,
-            mapOf(
-                textKey to ResolvedProp(
-                    textKey,
-                    PropertyValue.Const(Value.Str("Hi")),
-                    PropOrigin.Specified,
-                    null,
+        val row =
+            ResolvedNode(
+                NodeId("n_9"),
+                textType,
+                mapOf(
+                    textKey to
+                        ResolvedProp(
+                            textKey,
+                            PropertyValue.Const(Value.Str("Hi")),
+                            PropOrigin.Specified,
+                            null,
+                        ),
+                    maxKey to
+                        ResolvedProp(
+                            maxKey,
+                            PropertyValue.Computed(Expr.Ref(RefTarget.Item("item"))),
+                            PropOrigin.Specified,
+                            null,
+                            TypedExpr(Expr.Ref(RefTarget.Item("item")), ExprType.Of(TypeRef.Str), emptySet()),
+                        ),
                 ),
-                maxKey to ResolvedProp(
-                    maxKey,
-                    PropertyValue.Computed(Expr.Ref(RefTarget.Item("item"))),
-                    PropOrigin.Specified,
-                    null,
-                    TypedExpr(Expr.Ref(RefTarget.Item("item")), ExprType.Of(TypeRef.Str), emptySet()),
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
+        val listNode =
+            ResolvedNode(
+                NodeId("n_1"),
+                lazyType,
+                mapOf(
+                    elementsKey to
+                        ResolvedProp(
+                            elementsKey,
+                            PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
+                            PropOrigin.Specified,
+                            null,
+                            TypedExpr(
+                                Expr.Ref(RefTarget.State(count)),
+                                ExprType.Of(TypeRef.ListOf(TypeRef.Str)),
+                                emptySet(),
+                            ),
+                        ),
                 ),
-            ),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
-        val listNode = ResolvedNode(
-            NodeId("n_1"),
-             lazyType,
-             mapOf(
-                 elementsKey to ResolvedProp(
-                     elementsKey,
-                     PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                     PropOrigin.Specified,
-                     null,
-                     TypedExpr(
-                         Expr.Ref(RefTarget.State(count)),
-                         ExprType.Of(TypeRef.ListOf(TypeRef.Str)),
-                         emptySet(),
-                     ),
-                 ),
-             ),
-             emptyList(),
-             mapOf(SlotName("children") to listOf(row)),
-             emptySet(),
-         )
+                emptyList(),
+                mapOf(SlotName("children") to listOf(row)),
+                emptySet(),
+            )
         val schema: Schema<ComponentSpec, ModifierSpec, String, FunctionSpec, String> =
             Schema.build {
                 component(lazyStub)
                 component(rowStub)
             }
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(
-                PageId("p_home"),
-                "Home",
-                "home",
-                listNode,
-                listOf(
-                    ResolvedState(
-                        StateDecl(count, "count", TypeRef.ListOf(TypeRef.Str), Value.Null),
-                        null,
+        val pages =
+            mapOf(
+                PageId("p_home") to
+                    ResolvedPage(
+                        PageId("p_home"),
+                        "Home",
+                        "home",
+                        listNode,
+                        listOf(
+                            ResolvedState(
+                                StateDecl(count, "count", TypeRef.ListOf(TypeRef.Str), Value.Null),
+                                null,
+                            ),
+                        ),
                     ),
-                ),
-            ),
-        )
-        val result = KotlinGenerator(schema, CodegenOptions("com.example.app")).generate(
-            ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
-        )
+            )
+        val result =
+            KotlinGenerator(schema, CodegenOptions("com.example.app")).generate(
+                ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -495,40 +517,44 @@ class CodegenTest {
     }
 
     /**
- * A handler whose step reads app state, the shape the fuzz batch generates and the compiler
- * refuses: `LocalAppState.current` is a composable accessor, and the event lambda it lands in
- * is not one. The read the argument spelled has to become a read of the hoisted local, and the
- * enclosing screen has to declare it before the tree that hands the lambda over.
- */
+     * A handler whose step reads app state, the shape the fuzz batch generates and the compiler
+     * refuses: `LocalAppState.current` is a composable accessor, and the event lambda it lands in
+     * is not one. The read the argument spelled has to become a read of the hoisted local, and the
+     * enclosing screen has to declare it before the tree that hands the lambda over.
+     */
     @Test
     fun `a handler reading app state reads the hoisted local instead of the composition local`() {
         val greeting: StateId = StateId("s_greeting")
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(
-                PageId("p_home"),
-                "Home",
-                "home",
-                iconButtonNode(
-                    snackbarStep(
-                        PropertyValue.Computed(
-                            Expr.Member(Expr.Ref(RefTarget.State(greeting)), "greeting"),
+        val pages =
+            mapOf(
+                PageId("p_home") to
+                    ResolvedPage(
+                        PageId("p_home"),
+                        "Home",
+                        "home",
+                        iconButtonNode(
+                            snackbarStep(
+                                PropertyValue.Computed(
+                                    Expr.Member(Expr.Ref(RefTarget.State(greeting)), "greeting"),
+                                ),
+                            ),
                         ),
                     ),
+                profileId to ResolvedPage(profileId, "Profile", "profile", textNode("n_9", "Far")),
+            )
+        val result =
+            KotlinGenerator(eventSchema(), CodegenOptions("com.example.app")).generate(
+                ResolvedDocument(
+                    pages,
+                    emptyMap(),
+                    indexOf(pages),
+                    ResolvedTheme(null),
+                    appState =
+                        listOf(
+                            ResolvedState(StateDecl(greeting, "greeting", TypeRef.Str, Value.Str("Hello")), null),
+                        ),
                 ),
-            ),
-            profileId to ResolvedPage(profileId, "Profile", "profile", textNode("n_9", "Far")),
-        )
-        val result = KotlinGenerator(eventSchema(), CodegenOptions("com.example.app")).generate(
-            ResolvedDocument(
-                pages,
-                emptyMap(),
-                indexOf(pages),
-                ResolvedTheme(null),
-                appState = listOf(
-                    ResolvedState(StateDecl(greeting, "greeting", TypeRef.Str, Value.Str("Hello")), null),
-                ),
-            ),
-        )
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -542,16 +568,17 @@ class CodegenTest {
     }
 
     /**
- * The inverse pin: a document whose handler reads no app state must still emit exactly the
- * file the event tests pinned, so the hoist is demonstrably demand-driven and no byte moves
- * for documents that need none.
- */
+     * The inverse pin: a document whose handler reads no app state must still emit exactly the
+     * file the event tests pinned, so the hoist is demonstrably demand-driven and no byte moves
+     * for documents that need none.
+     */
     @Test
     fun `a screen whose handlers read no app state emits no hoisted local`() {
-        val result = eventResult(
-            buttonNode(snackbarStep(PropertyValue.Const(Value.Str("Saved")))),
-            buttonStub(),
-        )
+        val result =
+            eventResult(
+                buttonNode(snackbarStep(PropertyValue.Const(Value.Str("Saved")))),
+                buttonStub(),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -588,30 +615,33 @@ class CodegenTest {
     }
 
     /**
- * Two pages, one screen file.
- *
- * Only the name is shared: a distinct id, a distinct route and a distinct tree each, because
- * `planDocument` spells the path from the name alone and the path is the whole of what
- * `refuseCollisions` reads. A second id is what makes the document two pages rather than one
- * page listed twice, and a distinct route keeps the collision from being an accident of this
- * fixture rather than the thing it is about.
- */
+     * Two pages, one screen file.
+     *
+     * Only the name is shared: a distinct id, a distinct route and a distinct tree each, because
+     * `planDocument` spells the path from the name alone and the path is the whole of what
+     * `refuseCollisions` reads. A second id is what makes the document two pages rather than one
+     * page listed twice, and a distinct route keeps the collision from being an accident of this
+     * fixture rather than the thing it is about.
+     */
     @Test
     fun `two pages sharing a name refuse, because their screens are one file`() {
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(
-                PageId("p_home"),
-                "Home",
-                "home",
-                columnNode("n_1", emptyMap(), listOf(textNode("n_2", "Hi"))),
-            ),
-            PageId("p_home_again") to ResolvedPage(
-                PageId("p_home_again"),
-                "Home",
-                "home_again",
-                columnNode("n_3", emptyMap(), listOf(textNode("n_4", "Hi"))),
-            ),
-        )
+        val pages =
+            mapOf(
+                PageId("p_home") to
+                    ResolvedPage(
+                        PageId("p_home"),
+                        "Home",
+                        "home",
+                        columnNode("n_1", emptyMap(), listOf(textNode("n_2", "Hi"))),
+                    ),
+                PageId("p_home_again") to
+                    ResolvedPage(
+                        PageId("p_home_again"),
+                        "Home",
+                        "home_again",
+                        columnNode("n_3", emptyMap(), listOf(textNode("n_4", "Hi"))),
+                    ),
+            )
         val result = generate(ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)))
 
         assertTrue(result.files.files.isEmpty(), "got ${result.files.files.map { it.path }}")
@@ -636,10 +666,12 @@ class CodegenTest {
 
     @Test
     fun `AppRoot forwards what the screens need and receives it itself`() {
-
         val result = eventResult(iconButtonNode(navigateStep()), iconButtonStub())
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
-        val app = result.files.files.single { it.path == "App.kt" }.content
+        val app =
+            result.files.files
+                .single { it.path == "App.kt" }
+                .content
 
         assertTrue(app.contains("navigator: AppNavigator"), app)
 
@@ -695,16 +727,17 @@ class CodegenTest {
 
     private fun maxLinesSchema(): Schema<ComponentSpec, ModifierSpec, String, FunctionSpec, String> {
         val maxLines = prop<Int>("maxLines", TypeRef.Int32)
-        val stub: ComponentSpec = componentSpec(textType, 1) {
-            val text = prop<String>("text", TypeRef.Str, required = true)
-            metadata("Text", Category.Basic)
-            property(text)
-            property(maxLines)
-            composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
-                param("text", from = text, positional = Positional.WhenSole)
-                param("maxLines", from = maxLines)
+        val stub: ComponentSpec =
+            componentSpec(textType, 1) {
+                val text = prop<String>("text", TypeRef.Str, required = true)
+                metadata("Text", Category.Basic)
+                property(text)
+                property(maxLines)
+                composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
+                    param("text", from = text, positional = Positional.WhenSole)
+                    param("maxLines", from = maxLines)
+                }
             }
-        }
         return Schema.build { component(stub) }
     }
 
@@ -725,12 +758,12 @@ class CodegenTest {
 
     @Test
     fun `a theme default emits its parameter, which Compose does not carry`() {
-
         val node = maxLinesNode(PropOrigin.Theme)
         val pages = mapOf(PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", node, emptyList()))
-        val result = KotlinGenerator(maxLinesSchema(), CodegenOptions("com.example.app")).generate(
-            ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
-        )
+        val result =
+            KotlinGenerator(maxLinesSchema(), CodegenOptions("com.example.app")).generate(
+                ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         assertTrue(homeScreenOf(result).contains("maxLines = 3"), homeScreenOf(result))
@@ -740,9 +773,10 @@ class CodegenTest {
     fun `a spec default still omits its parameter, which Compose carries`() {
         val node = maxLinesNode(PropOrigin.Default)
         val pages = mapOf(PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", node, emptyList()))
-        val result = KotlinGenerator(maxLinesSchema(), CodegenOptions("com.example.app")).generate(
-            ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
-        )
+        val result =
+            KotlinGenerator(maxLinesSchema(), CodegenOptions("com.example.app")).generate(
+                ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         assertTrue(!homeScreenOf(result).contains("maxLines"), homeScreenOf(result))
@@ -752,65 +786,73 @@ class CodegenTest {
     fun `a guarded call renders only when the guard holds`() {
         val visible = prop<Boolean>("visible", TypeRef.Bool)
         val open = StateId("s_open")
-        val stub: ComponentSpec = componentSpec(textType, 1) {
-            val text = prop<String>("text", TypeRef.Str, required = true)
-            metadata("Text", Category.Basic)
-            property(text)
-            property(visible)
-            composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
-                param("text", from = text, positional = Positional.WhenSole)
-                guard(visible.key)
+        val stub: ComponentSpec =
+            componentSpec(textType, 1) {
+                val text = prop<String>("text", TypeRef.Str, required = true)
+                metadata("Text", Category.Basic)
+                property(text)
+                property(visible)
+                composeCall(KotlinSymbol("androidx.compose.material3", "Text")) {
+                    param("text", from = text, positional = Positional.WhenSole)
+                    guard(visible.key)
+                }
             }
-        }
 
-        val container: ComponentSpec = componentSpec(ComponentType("test.Column"), 1) {
-            metadata("Column", Category.Layout)
-            slot("children", Cardinality.Many)
-            composeCall(KotlinSymbol("test", "Column")) {
-                slot("children", LambdaTarget.Trailing)
+        val container: ComponentSpec =
+            componentSpec(ComponentType("test.Column"), 1) {
+                metadata("Column", Category.Layout)
+                slot("children", Cardinality.Many)
+                composeCall(KotlinSymbol("test", "Column")) {
+                    slot("children", LambdaTarget.Trailing)
+                }
             }
-        }
-        val node = ResolvedNode(
-            NodeId("n_1"),
-            textType,
-            mapOf(
-                textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
-                visible.key to ResolvedProp(
-                    visible.key,
-                    PropertyValue.Computed(Expr.Ref(RefTarget.State(open))),
-                    PropOrigin.Specified,
-                    null,
-                    TypedExpr(Expr.Ref(RefTarget.State(open)), ExprType.Of(TypeRef.Bool), emptySet()),
+        val node =
+            ResolvedNode(
+                NodeId("n_1"),
+                textType,
+                mapOf(
+                    textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
+                    visible.key to
+                        ResolvedProp(
+                            visible.key,
+                            PropertyValue.Computed(Expr.Ref(RefTarget.State(open))),
+                            PropOrigin.Specified,
+                            null,
+                            TypedExpr(Expr.Ref(RefTarget.State(open)), ExprType.Of(TypeRef.Bool), emptySet()),
+                        ),
                 ),
-            ),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
-        val root = ResolvedNode(
-            NodeId("n_root"),
-            container.type,
-            emptyMap(),
-            emptyList(),
-            mapOf(SlotName("children") to listOf(node)),
-            emptySet(),
-        )
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(
-                PageId("p_home"),
-                "Home",
-                "home",
-                root,
-                listOf(ResolvedState(StateDecl(open, "open", TypeRef.Bool, Value.Bool(false)), null)),
-            ),
-        )
-        val result = KotlinGenerator(
-            Schema.build<ComponentSpec, ModifierSpec, String, FunctionSpec, String> {
-                component(stub)
-                component(container)
-            },
-            CodegenOptions("com.example.app"),
-        ).generate(ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)))
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_root"),
+                container.type,
+                emptyMap(),
+                emptyList(),
+                mapOf(SlotName("children") to listOf(node)),
+                emptySet(),
+            )
+        val pages =
+            mapOf(
+                PageId("p_home") to
+                    ResolvedPage(
+                        PageId("p_home"),
+                        "Home",
+                        "home",
+                        root,
+                        listOf(ResolvedState(StateDecl(open, "open", TypeRef.Bool, Value.Bool(false)), null)),
+                    ),
+            )
+        val result =
+            KotlinGenerator(
+                Schema.build<ComponentSpec, ModifierSpec, String, FunctionSpec, String> {
+                    component(stub)
+                    component(container)
+                },
+                CodegenOptions("com.example.app"),
+            ).generate(ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -820,10 +862,11 @@ class CodegenTest {
 
     @Test
     fun `every page becomes a route of its own`() {
-        val nav = contentOf(
-            eventResult(iconButtonNode(navigateStep()), iconButtonStub()),
-            "Navigation.kt",
-        )
+        val nav =
+            contentOf(
+                eventResult(iconButtonNode(navigateStep()), iconButtonStub()),
+                "Navigation.kt",
+            )
 
         assertTrue(
             nav.contains(
@@ -876,15 +919,17 @@ class CodegenTest {
 
     @Test
     fun `a handler naming a page emits that page's route`() {
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(
-                PageId("p_home"),
-                "Home",
-                "home",
-                iconButtonNode(navigateStep(settingsId)),
-            ),
-            settingsId to ResolvedPage(settingsId, "Settings", "settings", textNode("n_8", "Prefs")),
-        )
+        val pages =
+            mapOf(
+                PageId("p_home") to
+                    ResolvedPage(
+                        PageId("p_home"),
+                        "Home",
+                        "home",
+                        iconButtonNode(navigateStep(settingsId)),
+                    ),
+                settingsId to ResolvedPage(settingsId, "Settings", "settings", textNode("n_8", "Prefs")),
+            )
         val document = ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null))
         val result = KotlinGenerator(eventSchema(), CodegenOptions("com.example.app")).generate(document)
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -894,7 +939,6 @@ class CodegenTest {
 
     @Test
     fun `AppRoot declares a parameter for every receiver the screens used`() {
-
         val app = contentOf(hostAndNavigatorAndSnackbars(), "App.kt")
 
         assertTrue(
@@ -921,7 +965,6 @@ class CodegenTest {
 
     @Test
     fun `AppRoot renders the screen of the route the navigator is on`() {
-
         assertEquals(
             """
             // Generated by Lutter. Do not edit.
@@ -956,7 +999,6 @@ class CodegenTest {
 
     @Test
     fun `AppRoot declares a navigator when no handler asked for one`() {
-
         val app = contentOf(generate(homeDocument(columnNode("n_1", emptyMap(), emptyList()))), "App.kt")
 
         assertTrue(
@@ -1002,13 +1044,14 @@ class CodegenTest {
 
     @Test
     fun `several host functions become several members in declaration order`() {
-        val host = appHostOf(
-            listOf(
-                hostDecl("submitOrder", listOf(ParamDecl(ParamName("id"), TypeRef.Str))),
-                hostDecl("logEvent", listOf(ParamDecl(ParamName("count"), TypeRef.Int32))),
-                hostDecl("clear", emptyList()),
-            ),
-        )
+        val host =
+            appHostOf(
+                listOf(
+                    hostDecl("submitOrder", listOf(ParamDecl(ParamName("id"), TypeRef.Str))),
+                    hostDecl("logEvent", listOf(ParamDecl(ParamName("count"), TypeRef.Int32))),
+                    hostDecl("clear", emptyList()),
+                ),
+            )
 
         assertTrue(
             host.contains(
@@ -1028,19 +1071,19 @@ class CodegenTest {
 
     @Test
     fun `a declared return does not give an abstract member braces`() {
-
-        val host = appHostOf(
-            listOf(
-                hostDecl(
-                    "genHost1",
-                    listOf(
-                        ParamDecl(ParamName("first"), TypeRef.Str),
-                        ParamDecl(ParamName("second"), TypeRef.Str),
+        val host =
+            appHostOf(
+                listOf(
+                    hostDecl(
+                        "genHost1",
+                        listOf(
+                            ParamDecl(ParamName("first"), TypeRef.Str),
+                            ParamDecl(ParamName("second"), TypeRef.Str),
+                        ),
                     ),
+                    HostFunctionDecl("fetch", emptyList(), returns = TypeRef.Str, suspend = false),
                 ),
-                HostFunctionDecl("fetch", emptyList(), returns = TypeRef.Str, suspend = false),
-            ),
-        )
+            )
 
         assertTrue(
             host.contains(
@@ -1060,21 +1103,22 @@ class CodegenTest {
 
     @Test
     fun `a declaration that suspends is declared suspend`() {
-        val host = appHostOf(
-            listOf(hostDecl("refresh", listOf(ParamDecl(ParamName("token"), TypeRef.Str)), suspending = true)),
-        )
+        val host =
+            appHostOf(
+                listOf(hostDecl("refresh", listOf(ParamDecl(ParamName("token"), TypeRef.Str)), suspending = true)),
+            )
 
         assertTrue(host.contains("public suspend fun refresh(token: String)"), host)
     }
 
     @Test
     fun `a suspending host call is wrapped in the handler that carries it`() {
-
-        val result = eventResult(
-            iconButtonNode(hostStep("refresh")),
-            iconButtonStub(),
-            listOf(hostDecl("refresh", listOf(ParamDecl(ParamName("token"), TypeRef.Str)), suspending = true)),
-        )
+        val result =
+            eventResult(
+                iconButtonNode(hostStep("refresh")),
+                iconButtonStub(),
+                listOf(hostDecl("refresh", listOf(ParamDecl(ParamName("token"), TypeRef.Str)), suspending = true)),
+            )
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
 
         assertTrue(homeScreenOf(result).contains("scope.launch {"), homeScreenOf(result))
@@ -1082,7 +1126,6 @@ class CodegenTest {
 
     @Test
     fun `a handler naming a host function no declaration holds is refused`() {
-
         val result = eventResult(iconButtonNode(hostStep("submitOrder")), iconButtonStub())
 
         assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
@@ -1097,12 +1140,13 @@ class CodegenTest {
 
     @Test
     fun `the same host function declared twice is refused`() {
-        val result = generate(
-            homeDocument(
-                columnNode("n_1", emptyMap(), emptyList()),
-                hostFunctions = listOf(hostDecl("ping", emptyList()), hostDecl("ping", emptyList())),
-            ),
-        )
+        val result =
+            generate(
+                homeDocument(
+                    columnNode("n_1", emptyMap(), emptyList()),
+                    hostFunctions = listOf(hostDecl("ping", emptyList()), hostDecl("ping", emptyList())),
+                ),
+            )
 
         assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
     }
@@ -1127,15 +1171,16 @@ class CodegenTest {
     }
 
     /** One screen whose single handler closes over every receiver a handler can reach. */
-    private fun hostAndNavigatorAndSnackbars(): CodegenResult = eventResult(
-        iconButtonNode(
-            navigateStep(),
-            snackbarStep(PropertyValue.Const(Value.Str("Saved"))),
-            hostStep("submitOrder"),
-        ),
-        iconButtonStub(),
-        listOf(hostDecl("submitOrder", listOf(ParamDecl(ParamName("id"), TypeRef.Str)))),
-    )
+    private fun hostAndNavigatorAndSnackbars(): CodegenResult =
+        eventResult(
+            iconButtonNode(
+                navigateStep(),
+                snackbarStep(PropertyValue.Const(Value.Str("Saved"))),
+                hostStep("submitOrder"),
+            ),
+            iconButtonStub(),
+            listOf(hostDecl("submitOrder", listOf(ParamDecl(ParamName("id"), TypeRef.Str)))),
+        )
 
     private fun navigationOf(document: ResolvedDocument): String {
         val result: CodegenResult = generate(document)
@@ -1144,9 +1189,10 @@ class CodegenTest {
     }
 
     private fun appHostOf(hostFunctions: List<HostFunctionDecl>): String {
-        val result: CodegenResult = generate(
-            homeDocument(columnNode("n_1", emptyMap(), emptyList()), hostFunctions = hostFunctions),
-        )
+        val result: CodegenResult =
+            generate(
+                homeDocument(columnNode("n_1", emptyMap(), emptyList()), hostFunctions = hostFunctions),
+            )
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         return contentOf(result, "AppHost.kt")
     }
@@ -1155,54 +1201,60 @@ class CodegenTest {
     private fun iconButtonStub(
         lambdaParams: List<String> = emptyList(),
         bindsClick: Boolean = true,
-    ): ComponentSpec = componentSpec(iconButtonType, 1) {
-        metadata("IconButton", Category.Basic)
-        if (bindsClick) event(clickKey.value, listOf(EventArgSpec("pressed", TypeRef.Str)))
-        composeCall(KotlinSymbol("androidx.compose.material3", "IconButton")) {
-            if (bindsClick) event(clickKey, "onClick", lambdaParams)
+    ): ComponentSpec =
+        componentSpec(iconButtonType, 1) {
+            metadata("IconButton", Category.Basic)
+            if (bindsClick) event(clickKey.value, listOf(EventArgSpec("pressed", TypeRef.Str)))
+            composeCall(KotlinSymbol("androidx.compose.material3", "IconButton")) {
+                if (bindsClick) event(clickKey, "onClick", lambdaParams)
+            }
         }
-    }
 
     /** The same handler beside a trailing content lambda, which is the shape `Button` declares. */
-    private fun buttonStub(): ComponentSpec = componentSpec(buttonType, 1) {
-        metadata("Button", Category.Basic)
-        event(clickKey.value, listOf(EventArgSpec("pressed", TypeRef.Str)))
-        slot("content", Cardinality.Many)
-        composeCall(KotlinSymbol("androidx.compose.material3", "Button")) {
-            event(clickKey, "onClick")
-            slot("content", LambdaTarget.Trailing)
+    private fun buttonStub(): ComponentSpec =
+        componentSpec(buttonType, 1) {
+            metadata("Button", Category.Basic)
+            event(clickKey.value, listOf(EventArgSpec("pressed", TypeRef.Str)))
+            slot("content", Cardinality.Many)
+            composeCall(KotlinSymbol("androidx.compose.material3", "Button")) {
+                event(clickKey, "onClick")
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 
-    private fun navigateStep(page: PageId = profileId): ActionStep = ActionStep(
-        action = ActionId("nav.navigate"),
-        args = mapOf(pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, page.value))),
-    )
+    private fun navigateStep(page: PageId = profileId): ActionStep =
+        ActionStep(
+            action = ActionId("nav.navigate"),
+            args = mapOf(pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, page.value))),
+        )
 
-    private fun snackbarStep(message: PropertyValue): ActionStep = ActionStep(
-        action = ActionId("ui.showSnackbar"),
-        args = mapOf(messageKey to message),
-    )
+    private fun snackbarStep(message: PropertyValue): ActionStep =
+        ActionStep(
+            action = ActionId("ui.showSnackbar"),
+            args = mapOf(messageKey to message),
+        )
 
-    private fun iconButtonNode(vararg steps: ActionStep): ResolvedNode = ResolvedNode(
-        NodeId("n_1"),
-        iconButtonType,
-        emptyMap(),
-        emptyList(),
-        emptyMap(),
-        emptySet(),
-        if (steps.isEmpty()) emptyMap() else mapOf(clickKey to ActionSequence(steps.toList())),
-    )
+    private fun iconButtonNode(vararg steps: ActionStep): ResolvedNode =
+        ResolvedNode(
+            NodeId("n_1"),
+            iconButtonType,
+            emptyMap(),
+            emptyList(),
+            emptyMap(),
+            emptySet(),
+            if (steps.isEmpty()) emptyMap() else mapOf(clickKey to ActionSequence(steps.toList())),
+        )
 
-    private fun buttonNode(vararg steps: ActionStep): ResolvedNode = ResolvedNode(
-        NodeId("n_1"),
-        buttonType,
-        emptyMap(),
-        emptyList(),
-        mapOf(contentSlot to listOf(textNode("n_2", "Continue"))),
-        emptySet(),
-        mapOf(clickKey to ActionSequence(steps.toList())),
-    )
+    private fun buttonNode(vararg steps: ActionStep): ResolvedNode =
+        ResolvedNode(
+            NodeId("n_1"),
+            buttonType,
+            emptyMap(),
+            emptyList(),
+            mapOf(contentSlot to listOf(textNode("n_2", "Continue"))),
+            emptySet(),
+            mapOf(clickKey to ActionSequence(steps.toList())),
+        )
 
     private fun eventResult(
         root: ResolvedNode,
@@ -1214,13 +1266,15 @@ class CodegenTest {
             .generate(eventDocument(root, hostFunctions))
 
     /**
- * A strategy that declares its navigator under another name, and nothing else.
- *
- * Every emission is the default's, because the question this answers is not what a second
- * navigation strategy *does* — it is which strategy a screen's parameter type comes from.
- * A strategy that reused the default's class name could not tell those apart.
- */
-    private class RenamedNavigator(basePackage: String) : NavigationStrategy by SimpleBackStack(basePackage) {
+     * A strategy that declares its navigator under another name, and nothing else.
+     *
+     * Every emission is the default's, because the question this answers is not what a second
+     * navigation strategy *does* — it is which strategy a screen's parameter type comes from.
+     * A strategy that reused the default's class name could not tell those apart.
+     */
+    private class RenamedNavigator(
+        basePackage: String,
+    ) : NavigationStrategy by SimpleBackStack(basePackage) {
         override val navigatorType: KotlinSymbol = KotlinSymbol("com.example.app", "RenamedNavigator")
     }
 
@@ -1235,26 +1289,37 @@ class CodegenTest {
             action(callHost)
         }
 
-    private fun eventScreen(root: ResolvedNode, clicked: ComponentSpec): String {
+    private fun eventScreen(
+        root: ResolvedNode,
+        clicked: ComponentSpec,
+    ): String {
         val result: CodegenResult = eventResult(root, clicked)
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         return homeScreenOf(result)
     }
 
     private fun homeScreenOf(result: CodegenResult): String =
-        result.files.files.single { it.path == "screens/HomeScreen.kt" }.content
+        result.files.files
+            .single { it.path == "screens/HomeScreen.kt" }
+            .content
 
-    private fun contentOf(result: CodegenResult, path: String): String =
-        result.files.files.single { it.path == path }.content
+    private fun contentOf(
+        result: CodegenResult,
+        path: String,
+    ): String =
+        result.files.files
+            .single { it.path == path }
+            .content
 
     private fun eventDocument(
         root: ResolvedNode,
         hostFunctions: List<HostFunctionDecl> = emptyList(),
     ): ResolvedDocument {
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", root),
-            profileId to ResolvedPage(profileId, "Profile", "profile", textNode("n_9", "Far")),
-        )
+        val pages =
+            mapOf(
+                PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", root),
+                profileId to ResolvedPage(profileId, "Profile", "profile", textNode("n_9", "Far")),
+            )
         return ResolvedDocument(
             pages,
             emptyMap(),
@@ -1264,16 +1329,21 @@ class CodegenTest {
         )
     }
 
-    private fun hostStep(callee: String): ActionStep = ActionStep(
-        action = ActionId("host.call"),
-        args = mapOf(
-            nameKey to PropertyValue.Const(Value.Str(callee)),
-            argsKey to PropertyValue.Const(Value.ListOf(listOf(Value.Str("42")))),
-        ),
-    )
+    private fun hostStep(callee: String): ActionStep =
+        ActionStep(
+            action = ActionId("host.call"),
+            args =
+                mapOf(
+                    nameKey to PropertyValue.Const(Value.Str(callee)),
+                    argsKey to PropertyValue.Const(Value.ListOf(listOf(Value.Str("42")))),
+                ),
+        )
 
-    private fun hostDecl(name: String, params: List<ParamDecl>, suspending: Boolean = false): HostFunctionDecl =
-        HostFunctionDecl(name, params, returns = null, suspend = suspending)
+    private fun hostDecl(
+        name: String,
+        params: List<ParamDecl>,
+        suspending: Boolean = false,
+    ): HostFunctionDecl = HostFunctionDecl(name, params, returns = null, suspend = suspending)
 
     @Test
     fun `same document prints byte-identical output twice`() {
@@ -1333,13 +1403,15 @@ class CodegenTest {
                 component(textStub(alpha, KotlinSymbol("com.example.a", "Text")))
                 component(textStub(beta, KotlinSymbol("com.example.b", "Text")))
             }
-        val root = columnNode(
-            "n_1",
-            emptyMap(),
-            listOf(textAs("n_2", alpha, "A"), textAs("n_3", beta, "B")),
-        )
-        val result = KotlinGenerator(schema, CodegenOptions("com.example.app"))
-            .generate(homeDocument(root))
+        val root =
+            columnNode(
+                "n_1",
+                emptyMap(),
+                listOf(textAs("n_2", alpha, "A"), textAs("n_3", beta, "B")),
+            )
+        val result =
+            KotlinGenerator(schema, CodegenOptions("com.example.app"))
+                .generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
@@ -1351,20 +1423,23 @@ class CodegenTest {
 
     @Test
     fun `files come out sorted by path`() {
-        val pages = linkedMapOf(
-            PageId("p_zeta") to ResolvedPage(
-                PageId("p_zeta"),
-                "Zeta",
-                "zeta",
-                columnNode("n_1", emptyMap(), listOf(textNode("n_2", "Z"))),
-            ),
-            PageId("p_alpha") to ResolvedPage(
-                PageId("p_alpha"),
-                "Alpha",
-                "alpha",
-                columnNode("n_3", emptyMap(), listOf(textNode("n_4", "A"))),
-            ),
-        )
+        val pages =
+            linkedMapOf(
+                PageId("p_zeta") to
+                    ResolvedPage(
+                        PageId("p_zeta"),
+                        "Zeta",
+                        "zeta",
+                        columnNode("n_1", emptyMap(), listOf(textNode("n_2", "Z"))),
+                    ),
+                PageId("p_alpha") to
+                    ResolvedPage(
+                        PageId("p_alpha"),
+                        "Alpha",
+                        "alpha",
+                        columnNode("n_3", emptyMap(), listOf(textNode("n_4", "A"))),
+                    ),
+            )
         val result = generate(ResolvedDocument(pages, emptyMap(), indexOf(pages), ResolvedTheme(null)))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1385,9 +1460,10 @@ class CodegenTest {
     @Test
     fun `a document carrying errors emits nothing`() {
         val document = homeDocument(columnNode("n_1", emptyMap(), listOf(textNode("n_2", "Hi"))))
-        val incoming = listOf(
-            Diagnostic(Severity.Error, DiagnosticCodes.ComponentUnknown, DiagnosticLocation(), "boom"),
-        )
+        val incoming =
+            listOf(
+                Diagnostic(Severity.Error, DiagnosticCodes.ComponentUnknown, DiagnosticLocation(), "boom"),
+            )
         val result = generate(document, incoming)
 
         assertTrue(result.files.files.isEmpty())
@@ -1405,7 +1481,6 @@ class CodegenTest {
 
     @Test
     fun `a computed property emits the expression pass five checked, through the scope that declared it`() {
-
         assertEquals(
             """
             // Generated by Lutter. Do not edit.
@@ -1449,21 +1524,22 @@ class CodegenTest {
 
     @Test
     fun `a computed property with no checked expression is a bug rather than a finding`() {
-
-        val untyped = ResolvedProp(
-            textKey,
-            PropertyValue.Computed(Expr.Ref(RefTarget.State(theme))),
-            PropOrigin.Specified,
-            null,
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            textType,
-            mapOf(textKey to untyped),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
+        val untyped =
+            ResolvedProp(
+                textKey,
+                PropertyValue.Computed(Expr.Ref(RefTarget.State(theme))),
+                PropOrigin.Specified,
+                null,
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                textType,
+                mapOf(textKey to untyped),
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
 
         val failure = assertFailsWith<CodegenBug> { generate(homeDocument(root, appTheme())) }
 
@@ -1474,49 +1550,153 @@ class CodegenTest {
     }
 
     @Test
-    fun `a computed value cannot fill a pattern, because a pattern is text`() {
-
-        val entry = ResolvedModifier(
-            casedPaddingType,
-            mapOf(
-                allKey to ResolvedProp(
-                    allKey,
-                    PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                    PropOrigin.Specified,
-                    null,
-                    TypedExpr(Expr.Ref(RefTarget.State(count)), ExprType.Of(TypeRef.Int32), emptySet()),
+    fun `a computed value fills a modifier pattern parenthesised`() {
+        val entry =
+            ResolvedModifier(
+                casedPaddingType,
+                mapOf(
+                    allKey to
+                        ResolvedProp(
+                            allKey,
+                            PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
+                            PropOrigin.Specified,
+                            null,
+                            TypedExpr(Expr.Ref(RefTarget.State(count)), ExprType.Of(TypeRef.Int32), emptySet()),
+                        ),
                 ),
-            ),
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            columnType,
-            emptyMap(),
-            listOf(entry),
-            mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
-            emptySet(),
-        )
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                columnType,
+                emptyMap(),
+                listOf(entry),
+                mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
+                emptySet(),
+            )
 
         val result = generate(homeDocument(root, pageCount()))
 
-        assertTrue(result.files.files.isEmpty())
-        assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(screen.content.contains(".padding((state.count))"), screen.content)
+    }
+
+    @Test
+    fun `a computed value fills a parameter pattern parenthesised, deterministically`() {
+        val sum =
+            Expr.Binary(
+                BinaryOp.Add,
+                Expr.Ref(RefTarget.State(count)),
+                Expr.Const(Value.Int32(1)),
+            )
+        val props =
+            mapOf(
+                spacingKey to
+                    ResolvedProp(
+                        spacingKey,
+                        PropertyValue.Computed(sum),
+                        PropOrigin.Specified,
+                        null,
+                        TypedExpr(sum, ExprType.Of(TypeRef.Int32), emptySet()),
+                    ),
+            )
+        val document =
+            homeDocument(
+                columnNode("n_1", props, listOf(textNode("n_2", "Hi"))),
+                pageCount(),
+            )
+
+        val result = generate(document)
+        val again = generate(document)
+
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(
+            screen.content.contains("verticalArrangement = Arrangement.spacedBy((state.count + 1))"),
+            screen.content,
+        )
         assertEquals(
-            "Pattern key '{all}' holds a computed value, and a pattern is text at 'n_1'",
-            result.diagnostics.single().message,
+            result.files.files.map { it.path to it.content },
+            again.files.files.map { it.path to it.content },
+        )
+    }
+
+    @Test
+    fun `a computed value under a pattern suffix binds to the parentheses and imports what it names`() {
+        val dpPaddingType = ModifierType("test.dpPadding")
+        val schema =
+            Schema.build<ComponentSpec, ModifierSpec, String, FunctionSpec, TypeSpec> {
+                component(columnStub(columnType))
+                component(textStub(textType, KotlinSymbol("androidx.compose.material3", "Text")))
+                modifier(
+                    ModifierSpec(
+                        dpPaddingType,
+                        ModifierMetadata("Padding"),
+                        listOf(prop<Float>("all", TypeRef.Dp)),
+                        emit =
+                            ModifierEmit(
+                                KotlinSymbol("androidx.compose.foundation.layout", "padding"),
+                                listOf(EmitCase(setOf(allKey), "padding({all}.dp)")),
+                            ),
+                    ),
+                )
+            }
+        val sum =
+            Expr.Binary(
+                BinaryOp.Add,
+                Expr.Ref(RefTarget.State(count)),
+                Expr.Const(Value.Dp(1f)),
+            )
+        val entry =
+            ResolvedModifier(
+                dpPaddingType,
+                mapOf(
+                    allKey to
+                        ResolvedProp(
+                            allKey,
+                            PropertyValue.Computed(sum),
+                            PropOrigin.Specified,
+                            null,
+                            TypedExpr(sum, ExprType.Of(TypeRef.Dp), emptySet()),
+                        ),
+                ),
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                columnType,
+                emptyMap(),
+                listOf(entry),
+                mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
+                emptySet(),
+            )
+
+        val result =
+            KotlinGenerator(schema, CodegenOptions("com.example.app"))
+                .generate(homeDocument(root, pageCount()))
+
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(screen.content.contains(".padding((state.count + 1.0.dp).dp)"), screen.content)
+        assertTrue(
+            screen.content.contains("import androidx.compose.ui.unit.dp\n"),
+            screen.content,
         )
     }
 
     @Test
     fun `a spacing reads as an arrangement call`() {
-        val props = mapOf(
-            spacingKey to ResolvedProp(
-                spacingKey,
-                PropertyValue.Const(Value.Dp(8f)),
-                PropOrigin.Specified,
-                null,
-            ),
-        )
+        val props =
+            mapOf(
+                spacingKey to
+                    ResolvedProp(
+                        spacingKey,
+                        PropertyValue.Const(Value.Dp(8f)),
+                        PropOrigin.Specified,
+                        null,
+                    ),
+            )
         val result = generate(homeDocument(columnNode("n_1", props, listOf(textNode("n_2", "Hi")))))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1533,25 +1713,28 @@ class CodegenTest {
 
     @Test
     fun `modifiers chain off the modifier parameter`() {
-        val entry = ResolvedModifier(
-            paddingType,
-            mapOf(
-                PropertyKey("all") to ResolvedProp(
-                    PropertyKey("all"),
-                    PropertyValue.Const(Value.Dp(8f)),
-                    PropOrigin.Specified,
-                    null,
+        val entry =
+            ResolvedModifier(
+                paddingType,
+                mapOf(
+                    PropertyKey("all") to
+                        ResolvedProp(
+                            PropertyKey("all"),
+                            PropertyValue.Const(Value.Dp(8f)),
+                            PropOrigin.Specified,
+                            null,
+                        ),
                 ),
-            ),
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            columnType,
-            emptyMap(),
-            listOf(entry),
-            mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
-            emptySet(),
-        )
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                columnType,
+                emptyMap(),
+                listOf(entry),
+                mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
+                emptySet(),
+            )
         val result = generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1566,13 +1749,14 @@ class CodegenTest {
 
     @Test
     fun `a modifier case picks the call its arguments match`() {
-        val shapes = listOf(
-            listOf(allKey to 8f) to ".padding(8.0.dp)",
-            listOf(horizontalKey to 8f, verticalKey to 4f) to
-                ".padding(horizontal = 8.0.dp, vertical = 4.0.dp)",
-            listOf(horizontalKey to 8f) to ".padding(horizontal = 8.0.dp)",
-            listOf(verticalKey to 4f) to ".padding(vertical = 4.0.dp)",
-        )
+        val shapes =
+            listOf(
+                listOf(allKey to 8f) to ".padding(8.0.dp)",
+                listOf(horizontalKey to 8f, verticalKey to 4f) to
+                    ".padding(horizontal = 8.0.dp, vertical = 4.0.dp)",
+                listOf(horizontalKey to 8f) to ".padding(horizontal = 8.0.dp)",
+                listOf(verticalKey to 4f) to ".padding(vertical = 4.0.dp)",
+            )
 
         for ((args, expected) in shapes) {
             val content = paddedScreen(args)
@@ -1596,15 +1780,16 @@ class CodegenTest {
 
     @Test
     fun `a null spacing keeps the renderers default arrangement`() {
-
-        val props = mapOf(
-            spacingKey to ResolvedProp(
-                spacingKey,
-                PropertyValue.Const(Value.Null),
-                PropOrigin.Specified,
-                null,
-            ),
-        )
+        val props =
+            mapOf(
+                spacingKey to
+                    ResolvedProp(
+                        spacingKey,
+                        PropertyValue.Const(Value.Null),
+                        PropOrigin.Specified,
+                        null,
+                    ),
+            )
         val result = generate(homeDocument(columnNode("n_1", props, listOf(textNode("n_2", "Hi")))))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1615,7 +1800,6 @@ class CodegenTest {
 
     @Test
     fun `a null axis falls to the per-axis shape the applier reads`() {
-
         val content = nullishPaddedScreen(listOf(horizontalKey to 8f, verticalKey to null))
 
         assertTrue(content.contains(".padding(horizontal = 8.0.dp)"), content)
@@ -1626,7 +1810,6 @@ class CodegenTest {
 
     @Test
     fun `a modifier entry with nothing to spell drops out`() {
-
         val content = nullishPaddedScreen(listOf(allKey to null))
 
         assertTrue(content.contains("modifier = modifier"), content)
@@ -1649,8 +1832,9 @@ class CodegenTest {
                 component(spacerStub())
             }
 
-        val result = KotlinGenerator(schema, CodegenOptions("com.example.app"))
-            .generate(homeDocument(layoutNode("n_1", columnType, listOf(spacerNode()))))
+        val result =
+            KotlinGenerator(schema, CodegenOptions("com.example.app"))
+                .generate(homeDocument(layoutNode("n_1", columnType, listOf(spacerNode()))))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -1674,24 +1858,28 @@ class CodegenTest {
                     ),
                 )
             }
-        val fallen = spacerNode().copy(
-            modifiers = listOf(
-                ResolvedModifier(
-                    paddingType,
-                    mapOf(
-                        PropertyKey("all") to ResolvedProp(
-                            PropertyKey("all"),
-                            PropertyValue.Const(Value.Null),
-                            PropOrigin.Specified,
-                            null,
+        val fallen =
+            spacerNode().copy(
+                modifiers =
+                    listOf(
+                        ResolvedModifier(
+                            paddingType,
+                            mapOf(
+                                PropertyKey("all") to
+                                    ResolvedProp(
+                                        PropertyKey("all"),
+                                        PropertyValue.Const(Value.Null),
+                                        PropOrigin.Specified,
+                                        null,
+                                    ),
+                            ),
                         ),
                     ),
-                ),
-            ),
-        )
+            )
 
-        val result = KotlinGenerator(schema, CodegenOptions("com.example.app"))
-            .generate(homeDocument(layoutNode("n_1", columnType, listOf(fallen))))
+        val result =
+            KotlinGenerator(schema, CodegenOptions("com.example.app"))
+                .generate(homeDocument(layoutNode("n_1", columnType, listOf(fallen))))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val screen = homeScreenOf(result)
@@ -1702,7 +1890,6 @@ class CodegenTest {
 
     @Test
     fun `a pattern's doubled braces spell the lambda literally`() {
-
         val result = scopedResult(rowType, ResolvedModifier(clickableType, emptyMap()))
 
         val screen = screenOf(result, "clickable tile")
@@ -1713,26 +1900,28 @@ class CodegenTest {
 
     @Test
     fun `a no-case modifier arg that reads null drops its entry`() {
-
-        val entry = ResolvedModifier(
-            paddingType,
-            mapOf(
-                allKey to ResolvedProp(
-                    allKey,
-                    PropertyValue.Const(Value.Null),
-                    PropOrigin.Specified,
-                    null,
+        val entry =
+            ResolvedModifier(
+                paddingType,
+                mapOf(
+                    allKey to
+                        ResolvedProp(
+                            allKey,
+                            PropertyValue.Const(Value.Null),
+                            PropOrigin.Specified,
+                            null,
+                        ),
                 ),
-            ),
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            columnType,
-            emptyMap(),
-            listOf(entry),
-            mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
-            emptySet(),
-        )
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                columnType,
+                emptyMap(),
+                listOf(entry),
+                mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
+                emptySet(),
+            )
         val result = generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1799,7 +1988,6 @@ class CodegenTest {
 
     @Test
     fun `the nearest open scope reads the entry`() {
-
         val content = screenOf(scopedResult(boxType, alignEntry(), nested = true), "row in box")
 
         assertTrue(content.contains(".align(Alignment.Bottom)"), content)
@@ -1809,8 +1997,9 @@ class CodegenTest {
     @Test
     fun `align outside a layout scope refuses`() {
         val root = textAs("n_root", textType, "Hi").copy(modifiers = listOf(alignEntry()))
-        val result = KotlinGenerator(scopedSchema(), CodegenOptions("com.example.app"))
-            .generate(homeDocument(root))
+        val result =
+            KotlinGenerator(scopedSchema(), CodegenOptions("com.example.app"))
+                .generate(homeDocument(root))
 
         assertTrue(result.files.files.isEmpty())
         assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
@@ -1819,14 +2008,15 @@ class CodegenTest {
     @Test
     fun `a parameter reads the property the node carries and nothing else`() {
         val value = ResolvedProp(valueKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null)
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            choiceType,
-            mapOf(valueKey to value),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                choiceType,
+                mapOf(valueKey to value),
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
         val result = generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
@@ -1838,25 +2028,29 @@ class CodegenTest {
     /** A screen whose only argument is a computed read of the app's `s_theme`. */
     private fun computedScreen(): String {
         val read = Expr.Ref(RefTarget.State(theme))
-        val prop = ResolvedProp(
-            textKey,
-            PropertyValue.Computed(read),
-            PropOrigin.Specified,
-            null,
-            TypedExpr(read, ExprType.Of(TypeRef.Str), setOf(RefTarget.State(theme))),
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            textType,
-            mapOf(textKey to prop),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
+        val prop =
+            ResolvedProp(
+                textKey,
+                PropertyValue.Computed(read),
+                PropOrigin.Specified,
+                null,
+                TypedExpr(read, ExprType.Of(TypeRef.Str), setOf(RefTarget.State(theme))),
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                textType,
+                mapOf(textKey to prop),
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
         val result = generate(homeDocument(root, pageCount(), appTheme()))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
-        return result.files.files.firstOrNull { it.path == "screens/HomeScreen.kt" }?.content
+        return result.files.files
+            .firstOrNull { it.path == "screens/HomeScreen.kt" }
+            ?.content
             ?: error("no screen in ${result.files.files.map { it.path }}")
     }
 
@@ -1867,46 +2061,53 @@ class CodegenTest {
         listOf(ResolvedState(StateDecl(theme, "theme", TypeRef.Str, Value.Str("light")), null))
 
     private fun paddedScreen(args: List<Pair<PropertyKey, Float>>): String {
-        val entry = ResolvedModifier(
-            casedPaddingType,
-            args.associate { (key, value) ->
-                key to ResolvedProp(key, PropertyValue.Const(Value.Dp(value)), PropOrigin.Specified, null)
-            },
-        )
+        val entry =
+            ResolvedModifier(
+                casedPaddingType,
+                args.associate { (key, value) ->
+                    key to ResolvedProp(key, PropertyValue.Const(Value.Dp(value)), PropOrigin.Specified, null)
+                },
+            )
         val root = ResolvedNode(NodeId("n_1"), columnType, emptyMap(), listOf(entry), emptyMap(), emptySet())
         val result = generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
-        return result.files.files.single { it.path == "screens/HomeScreen.kt" }.content
+        return result.files.files
+            .single { it.path == "screens/HomeScreen.kt" }
+            .content
     }
 
     /**
- * [paddedScreen]'s null-bearing twin: the fuzz batch mints `Value.Null` on nullable Dp
- * properties about a quarter of the time, and a null here is the arrival the appliers read
- * as absent before `?: 0f` answers it.
- */
+     * [paddedScreen]'s null-bearing twin: the fuzz batch mints `Value.Null` on nullable Dp
+     * properties about a quarter of the time, and a null here is the arrival the appliers read
+     * as absent before `?: 0f` answers it.
+     */
     private fun nullishPaddedScreen(args: List<Pair<PropertyKey, Float?>>): String {
-        val entry = ResolvedModifier(
-            casedPaddingType,
-            args.associate { (key, value) ->
-                key to when (value) {
-                    null -> ResolvedProp(key, PropertyValue.Const(Value.Null), PropOrigin.Specified, null)
-                    else -> ResolvedProp(key, PropertyValue.Const(Value.Dp(value)), PropOrigin.Specified, null)
-                }
-            },
-        )
+        val entry =
+            ResolvedModifier(
+                casedPaddingType,
+                args.associate { (key, value) ->
+                    key to
+                        when (value) {
+                            null -> ResolvedProp(key, PropertyValue.Const(Value.Null), PropOrigin.Specified, null)
+                            else -> ResolvedProp(key, PropertyValue.Const(Value.Dp(value)), PropOrigin.Specified, null)
+                        }
+                },
+            )
         val root = ResolvedNode(NodeId("n_1"), columnType, emptyMap(), listOf(entry), emptyMap(), emptySet())
         val result = generate(homeDocument(root))
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
-        return result.files.files.single { it.path == "screens/HomeScreen.kt" }.content
+        return result.files.files
+            .single { it.path == "screens/HomeScreen.kt" }
+            .content
     }
 
     /**
- * A layout of [parent] type at the root holding one Text that carries [modifier].
- *
- * [nested] puts a row between them, which is the only way a node can have two open scopes.
- */
+     * A layout of [parent] type at the root holding one Text that carries [modifier].
+     *
+     * [nested] puts a row between them, which is the only way a node can have two open scopes.
+     */
     private fun scopedResult(
         parent: ComponentType,
         modifier: ResolvedModifier,
@@ -1919,41 +2120,51 @@ class CodegenTest {
             .generate(homeDocument(root))
     }
 
-    private fun screenOf(result: CodegenResult, fixture: String): String {
+    private fun screenOf(
+        result: CodegenResult,
+        fixture: String,
+    ): String {
         assertTrue(result.diagnostics.isEmpty(), "$fixture: ${result.diagnostics}")
-        return result.files.files.single { it.path == "screens/HomeScreen.kt" }.content
+        return result.files.files
+            .single { it.path == "screens/HomeScreen.kt" }
+            .content
     }
 
-    private fun weightEntry(): ResolvedModifier = ResolvedModifier(
-        weightType,
-        mapOf(
-            weightKey to ResolvedProp(
-                weightKey,
-                PropertyValue.Const(Value.Float32(1f)),
-                PropOrigin.Specified,
-                null,
+    private fun weightEntry(): ResolvedModifier =
+        ResolvedModifier(
+            weightType,
+            mapOf(
+                weightKey to
+                    ResolvedProp(
+                        weightKey,
+                        PropertyValue.Const(Value.Float32(1f)),
+                        PropOrigin.Specified,
+                        null,
+                    ),
             ),
-        ),
-    )
+        )
 
-    private fun alignEntry(): ResolvedModifier = ResolvedModifier(
-        alignType,
-        mapOf(
-            alignKey to ResolvedProp(
-                alignKey,
-                PropertyValue.Const(Value.Enum("BottomRight")),
-                PropOrigin.Specified,
-                null,
+    private fun alignEntry(): ResolvedModifier =
+        ResolvedModifier(
+            alignType,
+            mapOf(
+                alignKey to
+                    ResolvedProp(
+                        alignKey,
+                        PropertyValue.Const(Value.Enum("BottomRight")),
+                        PropOrigin.Specified,
+                        null,
+                    ),
             ),
-        ),
-    )
+        )
 
     /** One entry, the three projections `AlignModifier` declares for it. */
-    private val alignEntries: Map<ScopeId, Map<String, KotlinSymbol>> = mapOf(
-        rowScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "Alignment.Bottom")),
-        columnScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.Right")),
-        boxScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.BottomRight")),
-    )
+    private val alignEntries: Map<ScopeId, Map<String, KotlinSymbol>> =
+        mapOf(
+            rowScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "Alignment.Bottom")),
+            columnScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.Right")),
+            boxScope to mapOf("BottomRight" to KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.BottomRight")),
+        )
 
     private fun scopedSchema(): Schema<ComponentSpec, ModifierSpec, String, FunctionSpec, TypeSpec> =
         Schema.build<ComponentSpec, ModifierSpec, String, FunctionSpec, TypeSpec> {
@@ -1978,7 +2189,11 @@ class CodegenTest {
         }
 
     /** A layout whose `children` slot provides [scope], which is what the scope tests walk into. */
-    private fun layoutStub(type: ComponentType, name: String, scope: ScopeId): ComponentSpec =
+    private fun layoutStub(
+        type: ComponentType,
+        name: String,
+        scope: ScopeId,
+    ): ComponentSpec =
         componentSpec(type, 1) {
             metadata(name, Category.Layout)
             slot("children", Cardinality.Many, provides = setOf(scope))
@@ -1987,39 +2202,45 @@ class CodegenTest {
             }
         }
 
-    private fun weightStub(): ModifierSpec = ModifierSpec(
-        weightType,
-        ModifierMetadata("Weight"),
-        listOf(prop<Float>("weight", TypeRef.Float32)),
-        requiresScope = setOf(rowScope),
-        emit = ModifierEmit(
-            KotlinSymbol("androidx.compose.foundation.layout", "weight"),
-            scopeMember = true,
-        ),
-    )
+    private fun weightStub(): ModifierSpec =
+        ModifierSpec(
+            weightType,
+            ModifierMetadata("Weight"),
+            listOf(prop<Float>("weight", TypeRef.Float32)),
+            requiresScope = setOf(rowScope),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "weight"),
+                    scopeMember = true,
+                ),
+        )
 
-    private fun alignStub(): ModifierSpec = ModifierSpec(
-        alignType,
-        ModifierMetadata("Align"),
-        listOf(prop<String>("alignment", TypeRef.Enum(alignmentId), required = true)),
-        emit = ModifierEmit(
-            KotlinSymbol("androidx.compose.foundation.layout", "align"),
-            listOf(EmitCase(setOf(alignKey), "align({alignment})")),
-            scopeMember = true,
-            scopeEntries = alignEntries,
-        ),
-    )
+    private fun alignStub(): ModifierSpec =
+        ModifierSpec(
+            alignType,
+            ModifierMetadata("Align"),
+            listOf(prop<String>("alignment", TypeRef.Enum(alignmentId), required = true)),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "align"),
+                    listOf(EmitCase(setOf(alignKey), "align({alignment})")),
+                    scopeMember = true,
+                    scopeEntries = alignEntries,
+                ),
+        )
 
     /** A pattern whose doubled braces are literal: the shape a bare trailing lambda needs. */
-    private fun clickableStub(): ModifierSpec = ModifierSpec(
-        clickableType,
-        ModifierMetadata("Clickable"),
-        emptyList(),
-        emit = ModifierEmit(
-            KotlinSymbol("androidx.compose.foundation", "clickable"),
-            listOf(EmitCase(emptySet(), "clickable {{ }}")),
-        ),
-    )
+    private fun clickableStub(): ModifierSpec =
+        ModifierSpec(
+            clickableType,
+            ModifierMetadata("Clickable"),
+            emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation", "clickable"),
+                    listOf(EmitCase(emptySet(), "clickable {{ }}")),
+                ),
+        )
 
     private fun arrangementScreen(withEnum: Boolean): CodegenResult {
         val schema: Schema<ComponentSpec, ModifierSpec, String, FunctionSpec, TypeSpec> =
@@ -2027,20 +2248,22 @@ class CodegenTest {
                 component(rowStub())
                 if (withEnum) type(arrangementEnum)
             }
-        val entry = ResolvedProp(
-            arrangementKey,
-            PropertyValue.Const(Value.Enum("Center")),
-            PropOrigin.Specified,
-            null,
-        )
-        val root = ResolvedNode(
-            NodeId("n_1"),
-            rowType,
-            mapOf(entry.key to entry),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
+        val entry =
+            ResolvedProp(
+                arrangementKey,
+                PropertyValue.Const(Value.Enum("Center")),
+                PropOrigin.Specified,
+                null,
+            )
+        val root =
+            ResolvedNode(
+                NodeId("n_1"),
+                rowType,
+                mapOf(entry.key to entry),
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
         return KotlinGenerator(schema, CodegenOptions("com.example.app")).generate(homeDocument(root))
     }
 
@@ -2069,69 +2292,82 @@ class CodegenTest {
 
     @Test
     fun `a token whose provenance is gone refuses rather than assuming material`() {
-        val node: ResolvedNode = ResolvedNode(
-            NodeId("n_1"),
-            styledType,
-            mapOf(
-                textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
-                styleKey to ResolvedProp(
-                    styleKey,
-                    PropertyValue.Const(Value.Token(TokenKind.Typography, "md.typography.bodyLarge")),
-                    PropOrigin.Specified,
-                    null,
+        val node: ResolvedNode =
+            ResolvedNode(
+                NodeId("n_1"),
+                styledType,
+                mapOf(
+                    textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
+                    styleKey to
+                        ResolvedProp(
+                            styleKey,
+                            PropertyValue.Const(Value.Token(TokenKind.Typography, "md.typography.bodyLarge")),
+                            PropOrigin.Specified,
+                            null,
+                        ),
                 ),
-            ),
-            emptyList(),
-            emptyMap(),
-            emptySet(),
-        )
+                emptyList(),
+                emptyMap(),
+                emptySet(),
+            )
 
         val result = generate(homeDocument(node))
 
         assertTrue(result.files.files.isEmpty())
         assertTrue(
-            result.diagnostics.single().message.contains("no resolved provenance"),
+            result.diagnostics
+                .single()
+                .message
+                .contains("no resolved provenance"),
             result.diagnostics.toString(),
         )
     }
 
     /** The screen a styled node generated, for the two token cases above. */
     private fun styleScreen(result: CodegenResult): String =
-        result.files.files.single { it.path == "screens/HomeScreen.kt" }.content
+        result.files.files
+            .single { it.path == "screens/HomeScreen.kt" }
+            .content
 
     /** One `Text` styled by [name] with [token] as the provenance pass 7 would have attached. */
-    private fun styledWith(name: String, token: ResolvedToken): ResolvedNode = ResolvedNode(
-        NodeId("n_1"),
-        styledType,
-        mapOf(
-            textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
-            styleKey to ResolvedProp(
-                styleKey,
-                PropertyValue.Const(Value.Token(TokenKind.Typography, name)),
-                PropOrigin.Specified,
-                token,
+    private fun styledWith(
+        name: String,
+        token: ResolvedToken,
+    ): ResolvedNode =
+        ResolvedNode(
+            NodeId("n_1"),
+            styledType,
+            mapOf(
+                textKey to ResolvedProp(textKey, PropertyValue.Const(Value.Str("Hi")), PropOrigin.Specified, null),
+                styleKey to
+                    ResolvedProp(
+                        styleKey,
+                        PropertyValue.Const(Value.Token(TokenKind.Typography, name)),
+                        PropOrigin.Specified,
+                        token,
+                    ),
             ),
-        ),
-        emptyList(),
-        emptyMap(),
-        emptySet(),
-    )
+            emptyList(),
+            emptyMap(),
+            emptySet(),
+        )
 
     private fun material(): ResolvedToken =
         ResolvedToken(TokenKind.Typography, "md.typography.bodyLarge", TokenSource.Material)
 
-    private fun custom(): ResolvedToken =
-        ResolvedToken(TokenKind.Typography, "caption", TokenSource.Custom)
+    private fun custom(): ResolvedToken = ResolvedToken(TokenKind.Typography, "caption", TokenSource.Custom)
 
-    private fun brandTheme(): ResolvedTheme = ResolvedTheme(
-        ThemeDecl(
-            id = ThemeId("t_brand"),
-            name = "Brand",
-            typography = mapOf(
-                TextRole("caption") to mapOf(PropertyKey("fontSize") to Value.Sp(28f)),
+    private fun brandTheme(): ResolvedTheme =
+        ResolvedTheme(
+            ThemeDecl(
+                id = ThemeId("t_brand"),
+                name = "Brand",
+                typography =
+                    mapOf(
+                        TextRole("caption") to mapOf(PropertyKey("fontSize") to Value.Sp(28f)),
+                    ),
             ),
-        ),
-    )
+        )
 
     @Test
     fun `a document with no declarations plans no model file`() {
@@ -2154,12 +2390,13 @@ class CodegenTest {
 
     @Test
     fun `a declared enum is emitted as an enum class`() {
-        val result = generate(
-            homeDocument(
-                textNode("n_1", "Hi"),
-                enums = listOf(EnumTypeDecl(TypeId("t_role"), "Role", listOf(EnumEntryDecl("Admin")))),
-            ),
-        )
+        val result =
+            generate(
+                homeDocument(
+                    textNode("n_1", "Hi"),
+                    enums = listOf(EnumTypeDecl(TypeId("t_role"), "Role", listOf(EnumEntryDecl("Admin")))),
+                ),
+            )
 
         val models = assertNotNull(result.files.files.firstOrNull { it.path == "model/Models.kt" })
         assertTrue(models.content.contains("public enum class Role {"), models.content)
@@ -2168,15 +2405,16 @@ class CodegenTest {
 
     @Test
     fun `a field typed by another declaration is spelled by its name`() {
-
-        val friend: DataModelDecl = DataModelDecl(
-            DataModelId("dm_friend"),
-            "Friend",
-            listOf(FieldDecl(PropertyKey("user"), TypeRef.Object(TypeId("dm_user")))),
-        )
-        val result = generate(
-            homeDocument(textNode("n_1", "Hi"), dataModels = listOf(userModel(), friend)),
-        )
+        val friend: DataModelDecl =
+            DataModelDecl(
+                DataModelId("dm_friend"),
+                "Friend",
+                listOf(FieldDecl(PropertyKey("user"), TypeRef.Object(TypeId("dm_user")))),
+            )
+        val result =
+            generate(
+                homeDocument(textNode("n_1", "Hi"), dataModels = listOf(userModel(), friend)),
+            )
 
         val models = assertNotNull(result.files.files.firstOrNull { it.path == "model/Models.kt" })
         assertTrue(models.content.contains("public val user: User"), models.content)
@@ -2184,22 +2422,24 @@ class CodegenTest {
 
     @Test
     fun `an app state typed by a declared model starts as a constructor call`() {
-
-        val initial: Value = Value.Obj(
-            TypeId("dm_user"),
-            mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
-        )
-        val user: ResolvedState = ResolvedState(
-            StateDecl(StateId("s_user"), "user", TypeRef.Object(TypeId("dm_user")), initial),
-            null,
-        )
-        val result = generate(
-            homeDocument(
-                textNode("n_1", "Hi"),
-                appState = listOf(user),
-                dataModels = listOf(userModel()),
-            ),
-        )
+        val initial: Value =
+            Value.Obj(
+                TypeId("dm_user"),
+                mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
+            )
+        val user: ResolvedState =
+            ResolvedState(
+                StateDecl(StateId("s_user"), "user", TypeRef.Object(TypeId("dm_user")), initial),
+                null,
+            )
+        val result =
+            generate(
+                homeDocument(
+                    textNode("n_1", "Hi"),
+                    appState = listOf(user),
+                    dataModels = listOf(userModel()),
+                ),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val holder = assertNotNull(result.files.files.firstOrNull { it.path == "state/AppState.kt" })
@@ -2210,26 +2450,28 @@ class CodegenTest {
 
     @Test
     fun `an app state holding a list of records spells the model element and its initial`() {
-
-        val initial: Value = Value.ListOf(
-            listOf(
-                Value.Obj(
-                    TypeId("dm_user"),
-                    mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
+        val initial: Value =
+            Value.ListOf(
+                listOf(
+                    Value.Obj(
+                        TypeId("dm_user"),
+                        mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
+                    ),
                 ),
-            ),
-        )
-        val users: ResolvedState = ResolvedState(
-            StateDecl(StateId("s_users"), "users", TypeRef.ListOf(TypeRef.Object(TypeId("dm_user"))), initial),
-            null,
-        )
-        val result = generate(
-            homeDocument(
-                textNode("n_1", "Hi"),
-                appState = listOf(users),
-                dataModels = listOf(userModel()),
-            ),
-        )
+            )
+        val users: ResolvedState =
+            ResolvedState(
+                StateDecl(StateId("s_users"), "users", TypeRef.ListOf(TypeRef.Object(TypeId("dm_user"))), initial),
+                null,
+            )
+        val result =
+            generate(
+                homeDocument(
+                    textNode("n_1", "Hi"),
+                    appState = listOf(users),
+                    dataModels = listOf(userModel()),
+                ),
+            )
 
         assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
         val holder = assertNotNull(result.files.files.firstOrNull { it.path == "state/AppState.kt" })
@@ -2241,48 +2483,51 @@ class CodegenTest {
     @Test
     fun `a record literal naming a field the model does not declare is refused`() {
         val initial: Value = Value.Obj(TypeId("dm_user"), mapOf(PropertyKey("nickname") to Value.Str("Ada")))
-        val user: ResolvedState = ResolvedState(
-            StateDecl(StateId("s_user"), "user", TypeRef.Object(TypeId("dm_user")), initial),
-            null,
-        )
-        val result = generate(
-            homeDocument(
-                textNode("n_1", "Hi"),
-                appState = listOf(user),
-                dataModels = listOf(userModel()),
-            ),
-        )
+        val user: ResolvedState =
+            ResolvedState(
+                StateDecl(StateId("s_user"), "user", TypeRef.Object(TypeId("dm_user")), initial),
+                null,
+            )
+        val result =
+            generate(
+                homeDocument(
+                    textNode("n_1", "Hi"),
+                    appState = listOf(user),
+                    dataModels = listOf(userModel()),
+                ),
+            )
 
         assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
     }
 
     @Test
     fun `a field type with no spelling is refused before a file is written`() {
-        val broken: DataModelDecl = DataModelDecl(
-            DataModelId("dm_broken"),
-            "Broken",
-            listOf(FieldDecl(PropertyKey("color"), TypeRef.Token(TokenKind.Color))),
-        )
+        val broken: DataModelDecl =
+            DataModelDecl(
+                DataModelId("dm_broken"),
+                "Broken",
+                listOf(FieldDecl(PropertyKey("color"), TypeRef.Token(TokenKind.Color))),
+            )
         val result = generate(homeDocument(textNode("n_1", "Hi"), dataModels = listOf(broken)))
 
         assertEquals(listOf("codegen.no_type_spelling"), result.diagnostics.map { it.code.value })
         assertTrue(result.files.files.isEmpty(), "got ${result.files.files.map { it.path }}")
     }
 
-    private fun userModel(): DataModelDecl = DataModelDecl(
-        DataModelId("dm_user"),
-        "User",
-        listOf(
-            FieldDecl(PropertyKey("name"), TypeRef.Str),
-            FieldDecl(PropertyKey("age"), TypeRef.Int32),
-        ),
-    )
+    private fun userModel(): DataModelDecl =
+        DataModelDecl(
+            DataModelId("dm_user"),
+            "User",
+            listOf(
+                FieldDecl(PropertyKey("name"), TypeRef.Str),
+                FieldDecl(PropertyKey("age"), TypeRef.Int32),
+            ),
+        )
 
     private fun generate(
         document: ResolvedDocument,
         incoming: List<Diagnostic> = emptyList(),
-    ): CodegenResult =
-        KotlinGenerator(testSchema(), CodegenOptions("com.example.app")).generate(document, incoming)
+    ): CodegenResult = KotlinGenerator(testSchema(), CodegenOptions("com.example.app")).generate(document, incoming)
 
     private fun homeDocument(
         root: ResolvedNode,
@@ -2293,9 +2538,10 @@ class CodegenTest {
         dataModels: List<DataModelDecl> = emptyList(),
         enums: List<EnumTypeDecl> = emptyList(),
     ): ResolvedDocument {
-        val pages = mapOf(
-            PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", root, state),
-        )
+        val pages =
+            mapOf(
+                PageId("p_home") to ResolvedPage(PageId("p_home"), "Home", "home", root, state),
+            )
         return ResolvedDocument(
             pages,
             emptyMap(),
@@ -2310,6 +2556,7 @@ class CodegenTest {
 
     private fun indexOf(pages: Map<PageId, ResolvedPage>): Map<NodeId, ResolvedNode> {
         val index = LinkedHashMap<NodeId, ResolvedNode>()
+
         fun walk(node: ResolvedNode) {
             index[node.id] = node
             for (kids in node.slots.values) kids.forEach(::walk)
@@ -2318,48 +2565,63 @@ class CodegenTest {
         return index
     }
 
-    private fun textNode(id: String, text: String): ResolvedNode = textAs(id, textType, text)
+    private fun textNode(
+        id: String,
+        text: String,
+    ): ResolvedNode = textAs(id, textType, text)
 
     /** A leaf that carries nothing at all, which is the shape the aura-free `Spacer` travels in. */
-    private fun spacerNode(): ResolvedNode = ResolvedNode(
-        NodeId("n_2"),
-        spacerType,
-        emptyMap(),
-        emptyList(),
-        emptyMap(),
-        emptySet(),
-    )
+    private fun spacerNode(): ResolvedNode =
+        ResolvedNode(
+            NodeId("n_2"),
+            spacerType,
+            emptyMap(),
+            emptyList(),
+            emptyMap(),
+            emptySet(),
+        )
 
-    private fun textAs(id: String, type: ComponentType, text: String): ResolvedNode = ResolvedNode(
-        NodeId(id),
-        type,
-        mapOf(
-            textKey to ResolvedProp(
-                textKey,
-                PropertyValue.Const(Value.Str(text)),
-                PropOrigin.Specified,
-                null,
+    private fun textAs(
+        id: String,
+        type: ComponentType,
+        text: String,
+    ): ResolvedNode =
+        ResolvedNode(
+            NodeId(id),
+            type,
+            mapOf(
+                textKey to
+                    ResolvedProp(
+                        textKey,
+                        PropertyValue.Const(Value.Str(text)),
+                        PropOrigin.Specified,
+                        null,
+                    ),
             ),
-        ),
-        emptyList(),
-        emptyMap(),
-        emptySet(),
-    )
+            emptyList(),
+            emptyMap(),
+            emptySet(),
+        )
 
     private fun columnNode(
         id: String,
         props: Map<PropertyKey, ResolvedProp>,
         kids: List<ResolvedNode>,
-    ): ResolvedNode = ResolvedNode(
-        NodeId(id),
-        columnType,
-        props,
-        emptyList(),
-        if (kids.isEmpty()) emptyMap() else mapOf(childrenSlot to kids),
-        emptySet(),
-    )
+    ): ResolvedNode =
+        ResolvedNode(
+            NodeId(id),
+            columnType,
+            props,
+            emptyList(),
+            if (kids.isEmpty()) emptyMap() else mapOf(childrenSlot to kids),
+            emptySet(),
+        )
 
-    private fun layoutNode(id: String, type: ComponentType, kids: List<ResolvedNode>): ResolvedNode =
+    private fun layoutNode(
+        id: String,
+        type: ComponentType,
+        kids: List<ResolvedNode>,
+    ): ResolvedNode =
         ResolvedNode(
             NodeId(id),
             type,
@@ -2381,20 +2643,21 @@ class CodegenTest {
                         param(
                             "verticalArrangement",
                             from = listOf(spacing.key),
-                            emit = ValueEmit.Cases(
-                                listOf(
-                                    EmitCase(
-                                        setOf(spacing.key),
-                                        "Arrangement.spacedBy({spacing})",
-                                        listOf(
-                                            KotlinSymbol(
-                                                "androidx.compose.foundation.layout",
-                                                "Arrangement",
+                            emit =
+                                ValueEmit.Cases(
+                                    listOf(
+                                        EmitCase(
+                                            setOf(spacing.key),
+                                            "Arrangement.spacedBy({spacing})",
+                                            listOf(
+                                                KotlinSymbol(
+                                                    "androidx.compose.foundation.layout",
+                                                    "Arrangement",
+                                                ),
                                             ),
                                         ),
                                     ),
                                 ),
-                            ),
                         )
                         slot("children", LambdaTarget.Trailing)
                     }
@@ -2414,27 +2677,29 @@ class CodegenTest {
             modifier(casedPaddingStub())
         }
 
-    private fun casedPaddingStub(): ModifierSpec = ModifierSpec(
-        casedPaddingType,
-        ModifierMetadata("Padding"),
-        listOf(
-            prop<Float>("all", TypeRef.Dp),
-            prop<Float>("horizontal", TypeRef.Dp),
-            prop<Float>("vertical", TypeRef.Dp),
-        ),
-        emit = ModifierEmit(
-            KotlinSymbol("androidx.compose.foundation.layout", "padding"),
+    private fun casedPaddingStub(): ModifierSpec =
+        ModifierSpec(
+            casedPaddingType,
+            ModifierMetadata("Padding"),
             listOf(
-                EmitCase(setOf(allKey), "padding({all})"),
-                EmitCase(
-                    setOf(horizontalKey, verticalKey),
-                    "padding(horizontal = {horizontal}, vertical = {vertical})",
-                ),
-                EmitCase(setOf(horizontalKey), "padding(horizontal = {horizontal})"),
-                EmitCase(setOf(verticalKey), "padding(vertical = {vertical})"),
+                prop<Float>("all", TypeRef.Dp),
+                prop<Float>("horizontal", TypeRef.Dp),
+                prop<Float>("vertical", TypeRef.Dp),
             ),
-        ),
-    )
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "padding"),
+                    listOf(
+                        EmitCase(setOf(allKey), "padding({all})"),
+                        EmitCase(
+                            setOf(horizontalKey, verticalKey),
+                            "padding(horizontal = {horizontal}, vertical = {vertical})",
+                        ),
+                        EmitCase(setOf(horizontalKey), "padding(horizontal = {horizontal})"),
+                        EmitCase(setOf(verticalKey), "padding(vertical = {vertical})"),
+                    ),
+                ),
+        )
 
     private fun rowStub(): ComponentSpec {
         val arrangement = prop<String?>("horizontalArrangement", TypeRef.Nullable(TypeRef.Enum(arrangementId)))
@@ -2445,9 +2710,10 @@ class CodegenTest {
                 param(
                     "horizontalArrangement",
                     from = listOf(arrangement.key),
-                    emit = ValueEmit.Cases(
-                        listOf(EmitCase(setOf(arrangement.key), "{horizontalArrangement}")),
-                    ),
+                    emit =
+                        ValueEmit.Cases(
+                            listOf(EmitCase(setOf(arrangement.key), "{horizontalArrangement}")),
+                        ),
                 )
             }
         }
@@ -2476,12 +2742,16 @@ class CodegenTest {
         }
 
     /** `Spacer`'s binding: no properties, and a modifier parameter with no default. */
-    private fun spacerStub(): ComponentSpec = componentSpec(spacerType, 1) {
-        metadata("Spacer", Category.Layout)
-        composeCall(KotlinSymbol("androidx.compose.foundation.layout", "Spacer"), modifierRequired = true)
-    }
+    private fun spacerStub(): ComponentSpec =
+        componentSpec(spacerType, 1) {
+            metadata("Spacer", Category.Layout)
+            composeCall(KotlinSymbol("androidx.compose.foundation.layout", "Spacer"), modifierRequired = true)
+        }
 
-    private fun textStub(type: ComponentType, function: KotlinSymbol): ComponentSpec {
+    private fun textStub(
+        type: ComponentType,
+        function: KotlinSymbol,
+    ): ComponentSpec {
         val text = prop<String>("text", TypeRef.Str, required = true)
         return componentSpec(type, 1) {
             metadata("Text", Category.Basic)
@@ -2493,9 +2763,9 @@ class CodegenTest {
     }
 
     /**
- * `Text` with its `style` parameter, which is the one property in the engine typed as
- * a token and so the only one a token test can travel through.
- */
+     * `Text` with its `style` parameter, which is the one property in the engine typed as
+     * a token and so the only one a token test can travel through.
+     */
     private fun styledStub(): ComponentSpec {
         val text = prop<String>("text", TypeRef.Str, required = true)
         val style = prop<TokenName?>("style", TypeRef.Nullable(TypeRef.Token(TokenKind.Typography)))

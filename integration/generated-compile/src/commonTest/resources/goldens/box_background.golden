@@ -76,7 +76,7 @@ public fun HomeScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .background(color = Color(0xFFEDE7F1))
-            .size(height = 64.0.dp, width = 128.0.dp),
+            .size(width = 128.0.dp, height = 64.0.dp),
     ) {
         Text("Painted")
     }

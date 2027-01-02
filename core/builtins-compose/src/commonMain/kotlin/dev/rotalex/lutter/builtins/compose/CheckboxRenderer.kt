@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.CheckboxSpec
@@ -8,6 +9,7 @@ import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The checkbox renderer: the document's state drawn, the change dispatched with its new value.
@@ -21,7 +23,10 @@ internal object CheckboxRenderer : ComponentRenderer {
     private val ON_CHECKED_CHANGE: EventKey = CheckboxSpec.onCheckedChange.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Checkbox(
             checked = props[CheckboxSpec.checked] ?: false,
@@ -29,6 +34,18 @@ internal object CheckboxRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_CHECKED_CHANGE, mapOf("checked" to Value.Bool(checked)))
             },
             modifier = scope.modifierFor(node),
+            colors =
+                CheckboxDefaults.colors().let { base ->
+                    base.copy(
+                        checkedBoxColor =
+                            props[CheckboxSpec.checkedColor]?.toCompose() ?: base.checkedBoxColor,
+                        uncheckedBoxColor =
+                            props[CheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedBoxColor,
+                        checkedCheckmarkColor =
+                            props[CheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkedCheckmarkColor,
+                    )
+                },
+            enabled = props[CheckboxSpec.enabled] ?: true,
         )
     }
 }

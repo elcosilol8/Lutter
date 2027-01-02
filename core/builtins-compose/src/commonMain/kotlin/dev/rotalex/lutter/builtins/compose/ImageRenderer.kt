@@ -1,10 +1,11 @@
+@file:Suppress("ktlint:standard:property-naming")
+
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -25,9 +26,7 @@ import kotlinx.coroutines.withContext
  * because a ref is not a string and the reader's decode would be the wrong question. The
  * load runs once per id: a resource's bytes do not change while a node is on screen, so a
  * re-render subscribes the same loaded value rather than re-reading the provider.
- */
-
-/**
+ *
  * The tag a not-yet-loaded image's placeholder carries while the provider's load is in
  * flight. Observable loading state: a host's tests can wait for it to disappear instead of
  * guessing at frame timing, which is what the conformance harness does.
@@ -40,16 +39,21 @@ public const val ImageLoadingTag: String = "lutter.resource.loading"
  */
 internal object ImageRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val id = resourceRef(node) ?: return
         val fit = scope.props(node)[ImageSpec.fit]?.let(ContentScaleMap::get) ?: ContentScale.Fit
         val description = scope.props(node)[ImageSpec.contentDescription]
 
-        val loaded = produceState<LoadedResource?>(null, id) {
-            value = withContext(Dispatchers.Default) {
-                scope.environment.resources.load(id)
-            }
-        }.value
+        val loaded =
+            produceState<LoadedResource?>(null, id) {
+                value =
+                    withContext(Dispatchers.Default) {
+                        scope.environment.resources.load(id)
+                    }
+            }.value
 
         val bitmap = (loaded as? LoadedResource.Image)?.bitmap
         if (bitmap != null) {
@@ -58,9 +62,12 @@ internal object ImageRenderer : ComponentRenderer {
                 contentDescription = description,
                 contentScale = fit,
                 modifier = scope.modifierFor(node),
+                alpha = scope.props(node)[ImageSpec.alpha] ?: 1f,
+                alignment =
+                    scope.props(node)[ImageSpec.alignment]?.let { AlignmentMaps.box(it) }
+                        ?: androidx.compose.ui.Alignment.Center,
             )
         } else {
-
             Box(modifier = scope.modifierFor(node).testTag(ImageLoadingTag))
         }
     }
@@ -76,11 +83,12 @@ internal object ImageRenderer : ComponentRenderer {
 }
 
 /** The `fit` entry's Compose scale, the same member-qualified vocabulary the spec declares. */
-private val ContentScaleMap: Map<String, ContentScale> = mapOf(
-    "Crop" to ContentScale.Crop,
-    "FillBounds" to ContentScale.FillBounds,
-    "FillWidth" to ContentScale.FillWidth,
-    "FillHeight" to ContentScale.FillHeight,
-    "Fit" to ContentScale.Fit,
-    "Inside" to ContentScale.Inside,
-)
+private val ContentScaleMap: Map<String, ContentScale> =
+    mapOf(
+        "Crop" to ContentScale.Crop,
+        "FillBounds" to ContentScale.FillBounds,
+        "FillWidth" to ContentScale.FillWidth,
+        "FillHeight" to ContentScale.FillHeight,
+        "Fit" to ContentScale.Fit,
+        "Inside" to ContentScale.Inside,
+    )

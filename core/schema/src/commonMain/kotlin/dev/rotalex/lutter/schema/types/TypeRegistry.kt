@@ -26,16 +26,21 @@ public sealed interface TypeSpec {
  * the schema knows how an entry emits.
  */
 public class EnumTypeSpec(
-    override public val id: TypeId,
+    public override val id: TypeId,
     public val entries: List<EnumEntrySpec>,
 ) : TypeSpec
 
 /**
  * One enum entry: the name a document writes, and the symbol generated code uses.
+ *
+ * [imports] carries extra symbols the spelling needs beyond its owner: an entry
+ * naming an extension property (`WindowInsets.statusBars`) resolves only when
+ * the extension itself is imported, which the owner import does not bring.
  */
 public data class EnumEntrySpec(
     public val name: String,
     public val kotlin: KotlinSymbol,
+    public val imports: List<KotlinSymbol> = emptyList(),
 )
 
 /**
@@ -45,7 +50,7 @@ public data class EnumEntrySpec(
  * element type the document declares with.
  */
 public class ObjectTypeSpec(
-    override public val id: TypeId,
+    public override val id: TypeId,
     public val fields: List<FieldDecl>,
 ) : TypeSpec
 
@@ -91,12 +96,12 @@ public class TypeRegistryBuilder {
     private val icons: RegistryBuilder<String, IconSet> = RegistryBuilder()
 
     /** Registers an enum or object type under its own id. */
-    public fun register(spec: TypeSpec): Unit {
+    public fun register(spec: TypeSpec) {
         types.register(spec.id, spec)
     }
 
     /** Registers an icon set under its own name. */
-    public fun iconSet(set: IconSet): Unit {
+    public fun iconSet(set: IconSet) {
         icons.register(set.name, set)
     }
 
@@ -119,6 +124,5 @@ public typealias TypeSchema<C, M, A, F> =
  * Registers an already-built spec under its own id. An overload, not a member: S1's
  * generic mechanics stay untouched and its stub-typed tests keep compiling.
  */
-public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSpec>.type(
-    spec: TypeSpec,
-): Unit = type(spec.id, spec)
+public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSpec>.type(spec: TypeSpec): Unit =
+    type(spec.id, spec)

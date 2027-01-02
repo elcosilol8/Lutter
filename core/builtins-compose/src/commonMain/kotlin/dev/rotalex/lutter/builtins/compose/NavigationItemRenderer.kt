@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.NavigationItemSpec
@@ -9,6 +10,7 @@ import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The navigation item renderer: the document's selection drawn, the press dispatched with no
@@ -30,25 +32,45 @@ internal object NavigationItemRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = NavigationItemSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         when (val opened = scope.handle) {
-            is ScopeHandle.Row -> with(opened.scope) {
-                NavigationBarItem(
-                    selected = props[NavigationItemSpec.selected] ?: false,
+            is ScopeHandle.Row -> {
+                with(opened.scope) {
+                    NavigationBarItem(
+                        selected = props[NavigationItemSpec.selected] ?: false,
+                        onClick = { scope.Dispatch(node, ON_CLICK) },
+                        modifier = scope.modifierFor(node),
+                        enabled = props[NavigationItemSpec.enabled] ?: true,
+                        alwaysShowLabel = props[NavigationItemSpec.alwaysShowLabel] ?: true,
+                        colors =
+                            NavigationBarItemDefaults.colors().let { base ->
+                                base.copy(
+                                    selectedIndicatorColor =
+                                        props[NavigationItemSpec.containerColor]?.toCompose()
+                                            ?: base.selectedIndicatorColor,
+                                    selectedIconColor =
+                                        props[NavigationItemSpec.contentColor]?.toCompose()
+                                            ?: base.selectedIconColor,
+                                )
+                            },
+                        icon = { scope.RenderSlot(node, NavigationItemSpec.icon.name) },
+                        label = { scope.RenderSlot(node, NavigationItemSpec.label.name) },
+                    )
+                }
+            }
 
-                    onClick = { scope.Dispatch(node, ON_CLICK) },
-                    modifier = scope.modifierFor(node),
-                    icon = { scope.RenderSlot(node, NavigationItemSpec.icon.name) },
-                    label = { scope.RenderSlot(node, NavigationItemSpec.label.name) },
+            else -> {
+                scope.environment.diagnostics(
+                    RuntimeDiagnostic(
+                        "m3.NavigationItem composes inside a m3.NavigationBar's row scope and found none",
+                        node.id,
+                    ),
                 )
             }
-            else -> scope.environment.diagnostics(
-                RuntimeDiagnostic(
-                    "m3.NavigationItem composes inside a m3.NavigationBar's row scope and found none",
-                    node.id,
-                ),
-            )
         }
     }
 }

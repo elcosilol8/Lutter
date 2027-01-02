@@ -1,19 +1,19 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.LazyColumnSpec
 import dev.rotalex.lutter.builtins.LazyRowSpec
 import dev.rotalex.lutter.model.value.Value
-import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.schema.component.PropertySpec
 
 /**
  * Compose's virtualizing column, with the document's list as the iteration source.
@@ -30,14 +30,30 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object LazyColumnRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[LazyColumnSpec.spacing]
         LazyColumn(
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[LazyColumnSpec.paddingStart],
+                    props[LazyColumnSpec.paddingTop],
+                    props[LazyColumnSpec.paddingEnd],
+                    props[LazyColumnSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
+            reverseLayout = props[LazyColumnSpec.reverseLayout] ?: false,
+            userScrollEnabled = props[LazyColumnSpec.userScrollEnabled] ?: true,
             verticalArrangement =
-            if (spacing != null) Arrangement.spacedBy(spacing.dp)
-            else ArrangementMaps.vertical(props[LazyColumnSpec.verticalArrangement]),
+                if (spacing != null) {
+                    Arrangement.spacedBy(spacing.dp)
+                } else {
+                    ArrangementMaps.vertical(props[LazyColumnSpec.verticalArrangement])
+                },
         ) {
             itemScope(node, scope, LazyColumnSpec.items, LazyColumnSpec.iteration.itemName, ::renderItem)
         }
@@ -47,14 +63,30 @@ internal object LazyColumnRenderer : ComponentRenderer {
 /** [LazyRowSpec]'s row pass: `LazyColumnRenderer` on the other axis, `RowRenderer`'s map. */
 internal object LazyRowRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[LazyRowSpec.spacing]
         LazyRow(
             modifier = scope.modifierFor(node),
+            contentPadding =
+                paddingOf(
+                    props[LazyRowSpec.paddingStart],
+                    props[LazyRowSpec.paddingTop],
+                    props[LazyRowSpec.paddingEnd],
+                    props[LazyRowSpec.paddingBottom],
+                ) ?: androidx.compose.foundation.layout
+                    .PaddingValues(0.dp),
+            reverseLayout = props[LazyRowSpec.reverseLayout] ?: false,
+            userScrollEnabled = props[LazyRowSpec.userScrollEnabled] ?: true,
             horizontalArrangement =
-            if (spacing != null) Arrangement.spacedBy(spacing.dp)
-            else ArrangementMaps.horizontal(props[LazyRowSpec.horizontalArrangement]),
+                if (spacing != null) {
+                    Arrangement.spacedBy(spacing.dp)
+                } else {
+                    ArrangementMaps.horizontal(props[LazyRowSpec.horizontalArrangement])
+                },
         ) {
             itemScope(node, scope, LazyRowSpec.items, LazyRowSpec.iteration.itemName, ::renderItem)
         }

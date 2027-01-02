@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package dev.rotalex.lutter.testsupport.generator
 
 import dev.rotalex.lutter.model.action.ActionSequence
@@ -10,12 +12,6 @@ import dev.rotalex.lutter.model.doc.DataModelDecl
 import dev.rotalex.lutter.model.doc.DocumentMeta
 import dev.rotalex.lutter.model.doc.EnumEntryDecl
 import dev.rotalex.lutter.model.doc.EnumTypeDecl
-import dev.rotalex.lutter.model.doc.ResourceDecl
-import dev.rotalex.lutter.model.doc.ResourceKind
-import dev.rotalex.lutter.model.doc.ResourceSource
-import dev.rotalex.lutter.model.doc.ResourceVariant
-import dev.rotalex.lutter.model.ids.A11yPropertyKeys
-import dev.rotalex.lutter.model.ids.ResourceId
 import dev.rotalex.lutter.model.doc.FieldDecl
 import dev.rotalex.lutter.model.doc.HostFunctionDecl
 import dev.rotalex.lutter.model.doc.ModifierEntry
@@ -24,6 +20,10 @@ import dev.rotalex.lutter.model.doc.NodeTable
 import dev.rotalex.lutter.model.doc.Page
 import dev.rotalex.lutter.model.doc.ParamDecl
 import dev.rotalex.lutter.model.doc.Persistence
+import dev.rotalex.lutter.model.doc.ResourceDecl
+import dev.rotalex.lutter.model.doc.ResourceKind
+import dev.rotalex.lutter.model.doc.ResourceSource
+import dev.rotalex.lutter.model.doc.ResourceVariant
 import dev.rotalex.lutter.model.doc.ShapeRole
 import dev.rotalex.lutter.model.doc.SlotDecl
 import dev.rotalex.lutter.model.doc.StateDecl
@@ -36,6 +36,7 @@ import dev.rotalex.lutter.model.expr.Expr
 import dev.rotalex.lutter.model.expr.PropertyValue
 import dev.rotalex.lutter.model.expr.RefTarget
 import dev.rotalex.lutter.model.expr.UnaryOp
+import dev.rotalex.lutter.model.ids.A11yPropertyKeys
 import dev.rotalex.lutter.model.ids.ActionId
 import dev.rotalex.lutter.model.ids.BranchName
 import dev.rotalex.lutter.model.ids.ComponentDeclId
@@ -48,6 +49,7 @@ import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.model.ids.PageId
 import dev.rotalex.lutter.model.ids.ParamName
 import dev.rotalex.lutter.model.ids.PropertyKey
+import dev.rotalex.lutter.model.ids.ResourceId
 import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.model.ids.StateId
 import dev.rotalex.lutter.model.ids.ThemeId
@@ -87,23 +89,27 @@ import kotlin.random.Random
  * and the fill arm below points every resource-kind prop at its kind's declaration. Image and
  * font are the kinds a registered spec declares today, one declaration each.
  */
-private val GENERATED_RESOURCE = ResourceDecl(
-    id = ResourceId("gen_hero"),
-    name = "hero",
-    kind = ResourceKind.Image,
-    variants = listOf(
-        ResourceVariant(qualifiers = emptySet(), source = ResourceSource.Bundled("drawable/hero.png")),
-    ),
-)
+private val GENERATED_RESOURCE =
+    ResourceDecl(
+        id = ResourceId("gen_hero"),
+        name = "hero",
+        kind = ResourceKind.Image,
+        variants =
+            listOf(
+                ResourceVariant(qualifiers = emptySet(), source = ResourceSource.Bundled("drawable/hero.png")),
+            ),
+    )
 
-private val GENERATED_FONT = ResourceDecl(
-    id = ResourceId("gen_font"),
-    name = "body",
-    kind = ResourceKind.Font,
-    variants = listOf(
-        ResourceVariant(qualifiers = emptySet(), source = ResourceSource.Bundled("font/body.ttf")),
-    ),
-)
+private val GENERATED_FONT =
+    ResourceDecl(
+        id = ResourceId("gen_font"),
+        name = "body",
+        kind = ResourceKind.Font,
+        variants =
+            listOf(
+                ResourceVariant(qualifiers = emptySet(), source = ResourceSource.Bundled("font/body.ttf")),
+            ),
+    )
 
 private val GENERATED_RESOURCES: Map<ResourceKind, ResourceDecl> =
     listOf(GENERATED_RESOURCE, GENERATED_FONT).associateBy { it.kind }
@@ -171,20 +177,18 @@ private val GENERATED_RESOURCES: Map<ResourceKind, ResourceDecl> =
  */
 public class DocumentGenerator(
     schema: SchemaView<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec>,
-
     /** The seed every draw comes from, and the first word of every failure about a document. */
     public val seed: Long,
 ) {
-
     private val view: SchemaView<ComponentSpec, ModifierSpec, ActionSpec, FunctionSpec, TypeSpec> = schema
 
     /**
- * The components this generator may place, read once.
- *
- * `Registry.all` returns a copy, so holding the list costs nothing and keeps every later
- * choice off the registry: a document that looked a component up per node would have bytes
- * that depend on lookup order.
- */
+     * The components this generator may place, read once.
+     *
+     * `Registry.all` returns a copy, so holding the list costs nothing and keeps every later
+     * choice off the registry: a document that looked a component up per node would have bytes
+     * that depend on lookup order.
+     */
     private val components: List<ComponentSpec> = view.components.all()
 
     /** The modifiers this generator may apply, narrowed per node by the scopes in reach. */
@@ -229,15 +233,14 @@ public class DocumentGenerator(
     private var tokenVocabulary: List<String> = MATERIAL_TOKENS
 
     /**
- * One document, and what the generator meant by it.
- *
- * The plan is not a summary of [GeneratedDocument.document]: it records the decisions taken
- * while building it, and the coverage test checks the two against each other rather than
- * against anything written out by hand. See [GenerationPlan] for why that matters here more
- * than anywhere else in the repository's test code.
- */
+     * One document, and what the generator meant by it.
+     *
+     * The plan is not a summary of [GeneratedDocument.document]: it records the decisions taken
+     * while building it, and the coverage test checks the two against each other rather than
+     * against anything written out by hand. See [GenerationPlan] for why that matters here more
+     * than anywhere else in the repository's test code.
+     */
     public fun generate(): GeneratedDocument {
-
         random = Random(seed.toInt())
         mint = IdMint(random)
         reset()
@@ -259,46 +262,49 @@ public class DocumentGenerator(
         val pages = linkedMapOf<PageId, Page>()
         for (plan in pagePlans) {
             val root = pageRoot(Scope(appStates, plan.state, plan.params), instancesFor(plan))
-            pages[plan.id] = Page(
-                id = plan.id,
-                name = plan.name,
-                route = plan.route,
-                params = plan.params,
-                state = plan.state,
-                root = root,
-            )
+            pages[plan.id] =
+                Page(
+                    id = plan.id,
+                    name = plan.name,
+                    route = plan.route,
+                    params = plan.params,
+                    state = plan.state,
+                    root = root,
+                )
         }
 
         val components = linkedMapOf<ComponentDeclId, ComponentDecl>()
         for (plan in componentPlans) {
             val root = componentRoot(Scope(appStates, plan.state, plan.params), plan.slots.map { it.name })
-            components[plan.id] = ComponentDecl(
-                id = plan.id,
-                name = plan.name,
-                params = plan.params,
-                slots = plan.slots,
-                state = plan.state,
-                root = root,
-            )
+            components[plan.id] =
+                ComponentDecl(
+                    id = plan.id,
+                    name = plan.name,
+                    params = plan.params,
+                    slots = plan.slots,
+                    state = plan.state,
+                    root = root,
+                )
         }
 
         var table = NodeTable.EMPTY
         for (node in nodes) table = table.with(node)
 
-        val document = UiDocument(
-            meta = DocumentMeta(name = "generated", componentVersions = recordedVersions()),
-            app = AppSpec(packageName = "com.example.generated", startPage = pagePlans.first().id),
-            pages = pages,
-            components = components,
-            nodes = table,
-            appState = appStates,
-            dataModels = declaredModels,
-            enums = declaredEnums,
-            hostFunctions = hosts,
-            themes = themes,
-            theme = selection,
-            resources = GENERATED_RESOURCES.values.associateBy { it.id },
-        )
+        val document =
+            UiDocument(
+                meta = DocumentMeta(name = "generated", componentVersions = recordedVersions()),
+                app = AppSpec(packageName = "com.example.generated", startPage = pagePlans.first().id),
+                pages = pages,
+                components = components,
+                nodes = table,
+                appState = appStates,
+                dataModels = declaredModels,
+                enums = declaredEnums,
+                hostFunctions = hosts,
+                themes = themes,
+                theme = selection,
+                resources = GENERATED_RESOURCES.values.associateBy { it.id },
+            )
 
         return GeneratedDocument(seed, document, planFor(mode))
     }
@@ -330,31 +336,31 @@ public class DocumentGenerator(
     }
 
     /**
- * Four app-scoped declarations, one of them derived.
- *
- * The derived one exists so write rule has something to be right about: pass 6
- * refuses `state.set` against a computed declaration as `action.state_not_writable`, and a
- * generator that only ever declared held state would never produce a document where that
- * rule has to be obeyed by *omission*. Its body reads `appCount` because puts the app
- * store at the root, above every page's and every component's — which is also the only store
- * a derived *app* declaration can read.
- */
+     * Four app-scoped declarations, one of them derived.
+     *
+     * The derived one exists so write rule has something to be right about: pass 6
+     * refuses `state.set` against a computed declaration as `action.state_not_writable`, and a
+     * generator that only ever declared held state would never produce a document where that
+     * rule has to be obeyed by *omission*. Its body reads `appCount` because puts the app
+     * store at the root, above every page's and every component's — which is also the only store
+     * a derived *app* declaration can read.
+     */
     private fun buildAppState(): List<StateDecl> {
         val count = heldState("appCount", TypeRef.Int32, Value.Int32(smallInt()))
         return listOf(
             heldState("appText", TypeRef.Str, Value.Str("gen")),
             count,
             heldState("appFlag", TypeRef.Bool, Value.Bool(random.nextBoolean())),
-
             heldState("appItems", TypeRef.ListOf(TypeRef.Str), Value.ListOf(listOf(Value.Str("gen")))),
             derivedState(
                 label = "appTotal",
                 declared = TypeRef.Int32,
-                body = Expr.Binary(
-                    op = BinaryOp.Add,
-                    left = Expr.Ref(RefTarget.State(count.id)),
-                    right = Expr.Const(Value.Int32(smallInt())),
-                ),
+                body =
+                    Expr.Binary(
+                        op = BinaryOp.Add,
+                        left = Expr.Ref(RefTarget.State(count.id)),
+                        right = Expr.Const(Value.Int32(smallInt())),
+                    ),
             ),
         )
     }
@@ -364,36 +370,39 @@ public class DocumentGenerator(
         val count = 2 + random.nextInt(2)
         val plans = mutableListOf<PagePlan>()
         for (index in 0 until count) {
-            val params = if (index == 0 || random.nextInt(2) == 0) {
-                emptyList()
-            } else {
-                listOf(ParamDecl(ParamName("pageParam$index"), TypeRef.Str))
-            }
-            val state = listOf(
-                heldState("pageText$index", TypeRef.Str, Value.Str("gen")),
-                heldState("pageCount$index", TypeRef.Int32, Value.Int32(smallInt())),
-            )
+            val params =
+                if (index == 0 || random.nextInt(2) == 0) {
+                    emptyList()
+                } else {
+                    listOf(ParamDecl(ParamName("pageParam$index"), TypeRef.Str))
+                }
+            val state =
+                listOf(
+                    heldState("pageText$index", TypeRef.Str, Value.Str("gen")),
+                    heldState("pageCount$index", TypeRef.Int32, Value.Int32(smallInt())),
+                )
             stateCount += state.size
-            plans += PagePlan(
-                id = mint.page(),
-                name = "GenScreen$index",
-                route = "/generated/$index",
-                params = params,
-                state = state,
-            )
+            plans +=
+                PagePlan(
+                    id = mint.page(),
+                    name = "GenScreen$index",
+                    route = "/generated/$index",
+                    params = params,
+                    state = state,
+                )
         }
         return plans
     }
 
     /**
- * Zero to two document-defined components.
- *
- * Zero is in the range on purpose. overlay is built by `Analyzer` only when
- * `document.components` is not empty, so a document with no declaration is analysed against
- * the static schema and one with a declaration against the overlay — and a generator that
- * always declared one would never produce the first kind, which is the kind a W2 permutation
- * test has to survive.
- */
+     * Zero to two document-defined components.
+     *
+     * Zero is in the range on purpose. overlay is built by `Analyzer` only when
+     * `document.components` is not empty, so a document with no declaration is analysed against
+     * the static schema and one with a declaration against the overlay — and a generator that
+     * always declared one would never produce the first kind, which is the kind a W2 permutation
+     * test has to survive.
+     */
     private fun buildComponentPlans(): List<ComponentPlan> {
         val plans = mutableListOf<ComponentPlan>()
         for (index in 0 until random.nextInt(3)) {
@@ -401,20 +410,21 @@ public class DocumentGenerator(
             if (random.nextInt(2) == 0) slots += SlotDecl(SlotName("actions"))
             val state = listOf(heldState("compText$index", TypeRef.Str, Value.Str("gen")))
             stateCount += state.size
-            val plan = ComponentPlan(
-                id = mint.componentDecl(),
-                name = "GenWidget$index",
-
-                params = List(random.nextInt(3)) { position ->
-                    ParamDecl(
-                        name = ParamName("compParam$position"),
-                        type = listOf(TypeRef.Str, TypeRef.Int32, TypeRef.Bool)[random.nextInt(3)],
-                        required = true,
-                    )
-                },
-                slots = slots,
-                state = state,
-            )
+            val plan =
+                ComponentPlan(
+                    id = mint.componentDecl(),
+                    name = "GenWidget$index",
+                    params =
+                        List(random.nextInt(3)) { position ->
+                            ParamDecl(
+                                name = ParamName("compParam$position"),
+                                type = listOf(TypeRef.Str, TypeRef.Int32, TypeRef.Bool)[random.nextInt(3)],
+                                required = true,
+                            )
+                        },
+                    slots = slots,
+                    state = state,
+                )
             plans += plan
             declaredComponents += plan.id
         }
@@ -422,31 +432,33 @@ public class DocumentGenerator(
     }
 
     /**
- * One or two host functions, every parameter a `Str`.
- *
- * All `Str` because `ActionPass.checkPositional` typechecks each argument against
- * `HostFunctionDecl.params[position].type`, and a generated argument of the wrong variant is
- * `prop.type_mismatch` on a step that is otherwise entirely legal. `returns` is written
- * explicitly because gave the field no default and `null` is the honest answer for a
- * function that answers nothing.
- */
+     * One or two host functions, every parameter a `Str`.
+     *
+     * All `Str` because `ActionPass.checkPositional` typechecks each argument against
+     * `HostFunctionDecl.params[position].type`, and a generated argument of the wrong variant is
+     * `prop.type_mismatch` on a step that is otherwise entirely legal. `returns` is written
+     * explicitly because gave the field no default and `null` is the honest answer for a
+     * function that answers nothing.
+     */
     private fun buildHostFunctions(): List<HostFunctionDecl> {
         val built = mutableListOf<HostFunctionDecl>()
         for (index in 0 until 1 + random.nextInt(2)) {
-            val params = if (random.nextInt(2) == 0) {
-                emptyList()
-            } else {
-                listOf(
-                    ParamDecl(ParamName("first"), TypeRef.Str),
-                    ParamDecl(ParamName("second"), TypeRef.Str),
+            val params =
+                if (random.nextInt(2) == 0) {
+                    emptyList()
+                } else {
+                    listOf(
+                        ParamDecl(ParamName("first"), TypeRef.Str),
+                        ParamDecl(ParamName("second"), TypeRef.Str),
+                    )
+                }
+            built +=
+                HostFunctionDecl(
+                    name = "genHost$index",
+                    params = params,
+                    returns = if (random.nextInt(2) == 0) null else TypeRef.Str,
+                    suspend = random.nextInt(2) == 0,
                 )
-            }
-            built += HostFunctionDecl(
-                name = "genHost$index",
-                params = params,
-                returns = if (random.nextInt(2) == 0) null else TypeRef.Str,
-                suspend = random.nextInt(2) == 0,
-            )
         }
         return built
     }
@@ -465,33 +477,38 @@ public class DocumentGenerator(
     }
 
     /**
- * One theme, with a role in each of the five maps `ReferencePass` and `themeKnows` look at.
- *
- * The five maps are the point rather than the colours. `themeKnows` answers a token question
- * by checking `colors`, `typography`, `shapes`, `dimensions` and `custom` in turn, so a theme
- * carrying one colour and nothing else produces documents whose only legal token is that
- * colour — and the generator reads its vocabulary back out of the theme, so the other four
- * arms would never be reached. One role in each is the smallest theme that keeps all five
- * reachable.
- */
+     * One theme, with a role in each of the five maps `ReferencePass` and `themeKnows` look at.
+     *
+     * The five maps are the point rather than the colours. `themeKnows` answers a token question
+     * by checking `colors`, `typography`, `shapes`, `dimensions` and `custom` in turn, so a theme
+     * carrying one colour and nothing else produces documents whose only legal token is that
+     * colour — and the generator reads its vocabulary back out of the theme, so the other four
+     * arms would never be reached. One role in each is the smallest theme that keeps all five
+     * reachable.
+     */
     private fun theme(index: Int): ThemeDecl {
-        val typography: Map<TextRole, Map<PropertyKey, Value>> = mapOf(
-            TextRole("gen.title") to mapOf(
-                PropertyKey("size") to Value.Sp(smallUnit()),
-                PropertyKey("label") to Value.Str("gen"),
-            ),
-        )
-        val shapes: Map<ShapeRole, Map<PropertyKey, Value>> = mapOf(
-            ShapeRole("gen.round") to mapOf(PropertyKey("radius") to Value.Dp(smallUnit())),
-        )
+        val typography: Map<TextRole, Map<PropertyKey, Value>> =
+            mapOf(
+                TextRole("gen.title") to
+                    mapOf(
+                        PropertyKey("size") to Value.Sp(smallUnit()),
+                        PropertyKey("label") to Value.Str("gen"),
+                    ),
+            )
+        val shapes: Map<ShapeRole, Map<PropertyKey, Value>> =
+            mapOf(
+                ShapeRole("gen.round") to mapOf(PropertyKey("radius") to Value.Dp(smallUnit())),
+            )
         val dimensions: Map<TokenName, Value.Dp> = mapOf(TokenName("gen.gap") to Value.Dp(smallUnit()))
         val custom: Map<TokenName, Value> = mapOf(TokenName("gen.accent") to Value.Str("gen"))
-        val colors: Map<ColorRole, ColorSpec> = mapOf(
-            ColorRole("gen.primary") to ColorSpec(
-                light = ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)),
-                dark = ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)),
-            ),
-        )
+        val colors: Map<ColorRole, ColorSpec> =
+            mapOf(
+                ColorRole("gen.primary") to
+                    ColorSpec(
+                        light = ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)),
+                        dark = ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)),
+                    ),
+            )
         return ThemeDecl(
             id = mint.theme(),
             name = "Generated theme $index",
@@ -504,15 +521,18 @@ public class DocumentGenerator(
     }
 
     /**
- * Every token name a document of this shape may legally write.
- *
- * has two rules and they are not the same rule, which is why this reads the theme
- * rather than returning a constant: with nothing selected, `ReferencePass` accepts any name
- * starting `md.`; with a theme resolved, it accepts only a name that theme declares. A
- * generator using one vocabulary for both would produce documents that are valid under one
- * rule and not the other, half the time.
- */
-    private fun tokenNamesFor(themes: Map<ThemeId, ThemeDecl>, selection: ThemeId?): List<String> {
+     * Every token name a document of this shape may legally write.
+     *
+     * has two rules and they are not the same rule, which is why this reads the theme
+     * rather than returning a constant: with nothing selected, `ReferencePass` accepts any name
+     * starting `md.`; with a theme resolved, it accepts only a name that theme declares. A
+     * generator using one vocabulary for both would produce documents that are valid under one
+     * rule and not the other, half the time.
+     */
+    private fun tokenNamesFor(
+        themes: Map<ThemeId, ThemeDecl>,
+        selection: ThemeId?,
+    ): List<String> {
         if (selection != null) return namesDeclaredBy(themes.getValue(selection))
         if (themes.size == 1) return namesDeclaredBy(themes.values.first())
         return MATERIAL_TOKENS
@@ -526,19 +546,22 @@ public class DocumentGenerator(
             theme.custom.keys.map { it.value }
 
     /**
- * A page's root: a `core.Column`, with the `doc.*` instances hung into its `children`.
- *
- * Every root is a `Column`, in pages and in component bodies alike, and it is worth saying
- * why rather than leaving it as a simplification. `Column.children` is `Many` with
- * `ChildFilter.Any`, so it is the one slot in this schema that will take a `doc.*` node of any
- * shape at all — and a document component has to be *instantiated somewhere*, which means a
- * slot that admits it. Choosing the root by draw would mean asking, for every root, whether
- * the component that won has a slot a `doc.*` node may go in.
- *
- * The variety a reader is after is in the subtrees, which is where every other registered
- * component type is reached anyway.
- */
-    private fun pageRoot(scope: Scope, instances: List<NodeId>): NodeId {
+     * A page's root: a `core.Column`, with the `doc.*` instances hung into its `children`.
+     *
+     * Every root is a `Column`, in pages and in component bodies alike, and it is worth saying
+     * why rather than leaving it as a simplification. `Column.children` is `Many` with
+     * `ChildFilter.Any`, so it is the one slot in this schema that will take a `doc.*` node of any
+     * shape at all — and a document component has to be *instantiated somewhere*, which means a
+     * slot that admits it. Choosing the root by draw would mean asking, for every root, whether
+     * the component that won has a slot a `doc.*` node may go in.
+     *
+     * The variety a reader is after is in the subtrees, which is where every other registered
+     * component type is reached anyway.
+     */
+    private fun pageRoot(
+        scope: Scope,
+        instances: List<NodeId>,
+    ): NodeId {
         val spec = specOf(COLUMN)
         val slots = linkedMapOf<SlotName, List<NodeId>>()
         for (declared in spec.slots) {
@@ -550,7 +573,10 @@ public class DocumentGenerator(
     }
 
     /** A component body: a `core.Column` with one `core.SlotOutlet` per declared slot. */
-    private fun componentRoot(scope: Scope, slotNames: List<SlotName>): NodeId {
+    private fun componentRoot(
+        scope: Scope,
+        slotNames: List<SlotName>,
+    ): NodeId {
         val spec = specOf(COLUMN)
         val slots = linkedMapOf<SlotName, List<NodeId>>()
         for (declared in spec.slots) {
@@ -563,30 +589,33 @@ public class DocumentGenerator(
     }
 
     /** One `core.SlotOutlet` naming one of the declaration's slots. */
-    private fun outlet(scope: Scope, slotNames: List<SlotName>): NodeId {
-
+    private fun outlet(
+        scope: Scope,
+        slotNames: List<SlotName>,
+    ): NodeId {
         specOf(SLOT_OUTLET)
         val name = slotNames[random.nextInt(slotNames.size)]
-        val props: Map<PropertyKey, PropertyValue> = mapOf(
-            PropertyKey("slot") to PropertyValue.Const(Value.Str(name.value)),
-        )
+        val props: Map<PropertyKey, PropertyValue> =
+            mapOf(
+                PropertyKey("slot") to PropertyValue.Const(Value.Str(name.value)),
+            )
         return emit(SLOT_OUTLET, scope, emptySet(), emptyMap(), props)
     }
 
     /**
- * The `doc.*` instances this page carries, some of the time.
- *
- * overlay is what makes such a node resolvable at all: `Analyzer` builds
- * `SchemaOverlay(schema, document)` whenever `document.components` is not empty, and the
- * synthesized spec is what `SchemaPass` then validates the instance against. found
- * the same thing from the other side — a `DropTargets` check could not resolve a `doc.*`
- * parent through the static schema — so the validity test analyses through `Analyzer`, which
- * is the one path that overlays.
- *
- * The scope is the *page's*, not the declaration's: puts an instance's children in the
- * page's table, so `DocumentIndex` reports the page as their owner and that is the scope
- * they resolve against.
- */
+     * The `doc.*` instances this page carries, some of the time.
+     *
+     * overlay is what makes such a node resolvable at all: `Analyzer` builds
+     * `SchemaOverlay(schema, document)` whenever `document.components` is not empty, and the
+     * synthesized spec is what `SchemaPass` then validates the instance against. found
+     * the same thing from the other side — a `DropTargets` check could not resolve a `doc.*`
+     * parent through the static schema — so the validity test analyses through `Analyzer`, which
+     * is the one path that overlays.
+     *
+     * The scope is the *page's*, not the declaration's: puts an instance's children in the
+     * page's table, so `DocumentIndex` reports the page as their owner and that is the scope
+     * they resolve against.
+     */
     private fun instancesFor(plan: PagePlan): List<NodeId> {
         if (componentPlans.isEmpty()) return emptyList()
         val scope = Scope(appStates, plan.state, plan.params)
@@ -599,7 +628,10 @@ public class DocumentGenerator(
         return built
     }
 
-    private fun instance(decl: ComponentPlan, scope: Scope): NodeId {
+    private fun instance(
+        decl: ComponentPlan,
+        scope: Scope,
+    ): NodeId {
         val type = ComponentType(DOCUMENT_PREFIX + decl.id.value)
 
         check(documentDeclIdOf(type.value) == decl.id) {
@@ -607,8 +639,9 @@ public class DocumentGenerator(
         }
         val props = linkedMapOf<PropertyKey, PropertyValue>()
         for (param in decl.params) {
-            val value = constantFor(param.type, scope)
-                ?: error("Component '${decl.id}' declares a parameter this generator cannot write")
+            val value =
+                constantFor(param.type, scope)
+                    ?: error("Component '${decl.id}' declares a parameter this generator cannot write")
             props[PropertyKey(param.name.value)] = PropertyValue.Const(value)
         }
 
@@ -629,13 +662,18 @@ public class DocumentGenerator(
     }
 
     /**
- * One node and everything below it, recursively.
- *
- * Depth is the only bound, and it is a bound rather than a budget: at [MAX_DEPTH] every child
- * is a leaf, so the table is a few dozen nodes and the recursion terminates whatever the
- * registry holds.
- */
-    private fun buildNode(type: ComponentType, scope: Scope, depth: Int, available: Set<ScopeId>): NodeId {
+     * One node and everything below it, recursively.
+     *
+     * Depth is the only bound, and it is a bound rather than a budget: at [MAX_DEPTH] every child
+     * is a leaf, so the table is a few dozen nodes and the recursion terminates whatever the
+     * registry holds.
+     */
+    private fun buildNode(
+        type: ComponentType,
+        scope: Scope,
+        depth: Int,
+        available: Set<ScopeId>,
+    ): NodeId {
         val spec = specOf(type)
         val slots = linkedMapOf<SlotName, List<NodeId>>()
         for (declared in spec.slots) {
@@ -647,13 +685,13 @@ public class DocumentGenerator(
     }
 
     /**
- * Fills [children] from [declared], then appends [extra].
- *
- * The cardinality decides how many and [pickChild] decides what, and the filter is consulted
- * before a child is chosen rather than after one is built: a generator that built a child and
- * then asked whether the slot would take it would have to throw the node away, and a node in
- * the table that no root reaches is `struct.orphan`.
- */
+     * Fills [children] from [declared], then appends [extra].
+     *
+     * The cardinality decides how many and [pickChild] decides what, and the filter is consulted
+     * before a child is chosen rather than after one is built: a generator that built a child and
+     * then asked whether the slot would take it would have to throw the node away, and a node in
+     * the table that no root reaches is `struct.orphan`.
+     */
     private fun fillSlot(
         declared: SlotSpec,
         scope: Scope,
@@ -670,74 +708,101 @@ public class DocumentGenerator(
     }
 
     /**
- * A child the slot admits.
- *
- * Two pools, and the choice between them is the depth rule rather than a policy: at the
- * bottom of the tree the child is a leaf, so the subtree cannot grow another level and the
- * termination argument does not depend on the registry happening to hold no containers. If
- * the admissible set has no leaf at all the deeper pool is used anyway, because a tree the
- * depth rule flattened is more useful to a property test than no tree.
- */
-    private fun pickChild(filter: ChildFilter, depth: Int, host: ComponentType): ComponentSpec {
+     * A child the slot admits.
+     *
+     * Two pools, and the choice between them is the depth rule rather than a policy: at the
+     * bottom of the tree the child is a leaf, so the subtree cannot grow another level and the
+     * termination argument does not depend on the registry happening to hold no containers. If
+     * the admissible set has no leaf at all the deeper pool is used anyway, because a tree the
+     * depth rule flattened is more useful to a property test than no tree.
+     */
+    private fun pickChild(
+        filter: ChildFilter,
+        depth: Int,
+        host: ComponentType,
+    ): ComponentSpec {
         val admissible = components.filter { admits(filter, it.type) }
         if (admissible.isEmpty()) error("No registered component satisfies the filter '$filter'")
 
         /**
- * An outlet names a slot of the declaration its body sits in, and a page tree or a
- * `doc.*` instance has none: the only name a draw could write is `constantFor`'s
- * free-form `gen-…`, which is no `SlotName`. Rewriting it into one emits `slot0` —
- * a call to a parameter the generated signature does not declare.
- */
+         * An outlet names a slot of the declaration its body sits in, and a page tree or a
+         * `doc.*` instance has none: the only name a draw could write is `constantFor`'s
+         * free-form `gen-…`, which is no `SlotName`. Rewriting it into one emits `slot0` —
+         * a call to a parameter the generated signature does not declare.
+         */
         val drawable = admissible.filter { it.type != SLOT_OUTLET && hostAllows(it.type, host) }
         if (drawable.isEmpty()) error("Only '$SLOT_OUTLET' satisfies '$filter', and an outlet cannot be drawn here")
         val leaves = drawable.filter { it.slots.isEmpty() }
         val pool = if (depth <= 0 && leaves.isNotEmpty()) leaves else drawable
-        return pool[random.nextInt(pool.size)]
+
+        /**
+         * A child bound to this host is weighted to parity with the rest of the pool combined.
+         *
+         * It can be drawn nowhere else, so a uniform draw starves it twice over: its host must
+         * first be drawn from the whole registry, and then it must win against that same
+         * registry inside the one slot that admits it. At a hundred-odd registered types that
+         * left `m3.NavigationItem` unplaced across the coverage corpus's nine hundred seeds,
+         * and widening the seed count only moves the same cliff to the next host-bound child
+         * the registry grows. Weighting by the pool's own size keeps the bound child's share
+         * where it is however large the registry gets, and a bar whose content is half items
+         * is the shape a document means anyway.
+         */
+        val bound = pool.filter { HOST_BOUND[it.type] == host }
+        if (bound.isEmpty()) return pool[random.nextInt(pool.size)]
+        val weighted = pool + bound.flatMap { child -> List(pool.size) { child } }
+        return weighted[random.nextInt(weighted.size)]
     }
 
     /**
- * Whether the pool may draw [child] under the component whose slot is being filled.
- *
- * Most children draw anywhere, but one pair is host-bound: `m3.NavigationItem` composes
- * through Compose's `RowScope.NavigationBarItem` extension, so the generated call needs the
- * row scope `m3.NavigationBar` opens, and an item drawn anywhere else compiles into nothing
- * (PR #144's CI settled the shape). The map names the host each bound child requires and
- * stays empty against schemas that register neither component — `generatorSchema` among
- * them, so its draws are untouched — and this is the generator's constraint rather than a
- * schema one: the fuzz is the caller that has to produce screens the codegen can compile,
- * and v1 binds no rail or drawer item the same rule would apply to.
- */
-    private fun hostAllows(child: ComponentType, host: ComponentType): Boolean =
-        HOST_BOUND[child]?.let { it == host } ?: true
+     * Whether the pool may draw [child] under the component whose slot is being filled.
+     *
+     * Most children draw anywhere, but one pair is host-bound: `m3.NavigationItem` composes
+     * through Compose's `RowScope.NavigationBarItem` extension, so the generated call needs the
+     * row scope `m3.NavigationBar` opens, and an item drawn anywhere else compiles into nothing
+     * (PR #144's CI settled the shape). The map names the host each bound child requires and
+     * stays empty against schemas that register neither component — `generatorSchema` among
+     * them, so its draws are untouched — and this is the generator's constraint rather than a
+     * schema one: the fuzz is the caller that has to produce screens the codegen can compile,
+     * and v1 binds no rail or drawer item the same rule would apply to.
+     */
+    private fun hostAllows(
+        child: ComponentType,
+        host: ComponentType,
+    ): Boolean = HOST_BOUND[child]?.let { it == host } ?: true
 
-    private fun admits(filter: ChildFilter, child: ComponentType): Boolean = when (filter) {
-        is ChildFilter.Any -> true
-        is ChildFilter.Only -> child in filter.types
-        is ChildFilter.Except -> child !in filter.types
-    }
+    private fun admits(
+        filter: ChildFilter,
+        child: ComponentType,
+    ): Boolean =
+        when (filter) {
+            is ChildFilter.Any -> true
+            is ChildFilter.Only -> child in filter.types
+            is ChildFilter.Except -> child !in filter.types
+        }
 
-    private fun childCount(cardinality: Cardinality): Int = when (cardinality) {
-        Cardinality.ExactlyOne -> 1
-        Cardinality.ZeroOrOne -> random.nextInt(2)
-        Cardinality.Many -> random.nextInt(3)
-    }
+    private fun childCount(cardinality: Cardinality): Int =
+        when (cardinality) {
+            Cardinality.ExactlyOne -> 1
+            Cardinality.ZeroOrOne -> random.nextInt(2)
+            Cardinality.Many -> random.nextInt(3)
+        }
 
     /**
- * Appends the node and records what the plan has to say about it, then returns its id.
- *
- * Every declared slot is written, empty or not, and that is a deliberate choice over writing
- * only the populated ones: [FilledSlot.children] is the assertion the awkward shapes need,
- * and a slot the generator omitted from the node entirely has no count to assert against.
- * An empty `"children": []` on a `Column` is a few bytes that make the plan a complete
- * declaration of what was written rather than a summary of the parts somebody remembered to
- * record.
- *
- * [extraShapes] exists for one caller: a `doc.*` instance has no static `ComponentSpec`, so
- * the shapes it was written against are handed in from the synthesis rules rather than read.
- *
- * [atRoot] names the two roots and nothing else: a node with no ancestor slot above it has no
- * scope for a spec's `emit.scopeEntries` to be read through.
- */
+     * Appends the node and records what the plan has to say about it, then returns its id.
+     *
+     * Every declared slot is written, empty or not, and that is a deliberate choice over writing
+     * only the populated ones: [FilledSlot.children] is the assertion the awkward shapes need,
+     * and a slot the generator omitted from the node entirely has no count to assert against.
+     * An empty `"children": []` on a `Column` is a few bytes that make the plan a complete
+     * declaration of what was written rather than a summary of the parts somebody remembered to
+     * record.
+     *
+     * [extraShapes] exists for one caller: a `doc.*` instance has no static `ComponentSpec`, so
+     * the shapes it was written against are handed in from the synthesis rules rather than read.
+     *
+     * [atRoot] names the two roots and nothing else: a node with no ancestor slot above it has no
+     * scope for a spec's `emit.scopeEntries` to be read through.
+     */
     private fun emit(
         type: ComponentType,
         scope: Scope,
@@ -755,15 +820,16 @@ public class DocumentGenerator(
             filledSlots += FilledSlot(node = id, owner = type, slot = entry.key, children = entry.value.size)
         }
 
-        nodes += Node(
-            id = id,
-            type = type,
-            name = if (random.nextInt(3) == 0) "gen-" + smallInt(100000) else null,
-            props = props,
-            modifiers = buildModifiers(available, atRoot, spec?.modifiers ?: ModifierPolicy.All),
-            slots = slots,
-            events = buildEvents(spec, scope),
-        )
+        nodes +=
+            Node(
+                id = id,
+                type = type,
+                name = if (random.nextInt(3) == 0) "gen-" + smallInt(100000) else null,
+                props = props,
+                modifiers = buildModifiers(available, atRoot, spec?.modifiers ?: ModifierPolicy.All),
+                slots = slots,
+                events = buildEvents(spec, scope),
+            )
         componentUsage[type] = (componentUsage[type] ?: 0) + 1
         return id
     }
@@ -771,21 +837,24 @@ public class DocumentGenerator(
     private fun specOf(type: ComponentType): ComponentSpec =
         view.components[type] ?: error("Component '$type' is not in the schema this generator reads")
 
-    private fun recordShape(owner: ComponentType, declared: SlotSpec) {
+    private fun recordShape(
+        owner: ComponentType,
+        declared: SlotSpec,
+    ) {
         val shape = SlotShape(owner, declared.name, declared.cardinality, declared.accepts)
         if (shape !in slotShapes) slotShapes += shape
     }
 
     /**
- * The properties one node carries, and the rules it must not break.
- *
- * The order below is the order the rules need rather than an arbitrary sequence: what a spec
- * *requires* first, then what its own rules require, then what a draw would like, and the
- * exclusivity last because it removes keys the earlier steps added. A `Column` is the case
- * that makes the ordering matter — `spacing` and `verticalArrangement` are mutually exclusive,
- * both optional, and writing both is `component.conflicting_properties`, which is the one
- * diagnostic a document can pick up from a generator that did nothing wrong locally.
- */
+     * The properties one node carries, and the rules it must not break.
+     *
+     * The order below is the order the rules need rather than an arbitrary sequence: what a spec
+     * *requires* first, then what its own rules require, then what a draw would like, and the
+     * exclusivity last because it removes keys the earlier steps added. A `Column` is the case
+     * that makes the ordering matter — `spacing` and `verticalArrangement` are mutually exclusive,
+     * both optional, and writing both is `component.conflicting_properties`, which is the one
+     * diagnostic a document can pick up from a generator that did nothing wrong locally.
+     */
     private fun buildProps(
         spec: ComponentSpec,
         scope: Scope,
@@ -825,14 +894,17 @@ public class DocumentGenerator(
 
         val resourceFills = resourceFillsFor(spec)
 
-        val iterationSources: Map<PropertyKey, TypeRef> = spec.slots
-            .mapNotNull { it.iteration }
-            .associate { it.source to TypeRef.ListOf(it.itemType) }
+        val iterationSources: Map<PropertyKey, TypeRef> =
+            spec.slots
+                .mapNotNull { it.iteration }
+                .associate { it.source to TypeRef.ListOf(it.itemType) }
         for (key in wanted) {
-            var value = iconFills?.get(key)
-                ?.let { PropertyValue.Const(Value.Str(it)) }
-                ?: resourceFills?.get(key)
-                ?: propertyValueFor(declared.getValue(key), scope, bounds[key])
+            var value =
+                iconFills
+                    ?.get(key)
+                    ?.let { PropertyValue.Const(Value.Str(it)) }
+                    ?: resourceFills?.get(key)
+                    ?: propertyValueFor(declared.getValue(key), scope, bounds[key])
             if (value is PropertyValue.Computed) {
                 val sourceType = iterationSources[key]
                 if (sourceType != null) {
@@ -845,13 +917,13 @@ public class DocumentGenerator(
     }
 
     /**
- * The (set, name) fills a component's icon arm wants, when it has one.
- *
- * Read from the component's own binding: the `ValueEmit.Icon` declaration names the two
- * properties the pair rides on, and the schema's icon registry supplies a pair that passes
- * `checkIcons` — the first set's first name, deterministic so a seed regenerates the same
- * document. Components without an icon arm get null and keep the ordinary filler.
- */
+     * The (set, name) fills a component's icon arm wants, when it has one.
+     *
+     * Read from the component's own binding: the `ValueEmit.Icon` declaration names the two
+     * properties the pair rides on, and the schema's icon registry supplies a pair that passes
+     * `checkIcons` — the first set's first name, deterministic so a seed regenerates the same
+     * document. Components without an icon arm get null and keep the ordinary filler.
+     */
     private fun iconFillsFor(spec: ComponentSpec): Map<PropertyKey, String>? {
         val binding = spec.codegen as? CodegenBinding.ComposeCall ?: return null
         val emit = binding.params.firstNotNullOfOrNull { it.emit as? ValueEmit.Icon } ?: return null
@@ -861,28 +933,28 @@ public class DocumentGenerator(
     }
 
     /**
- * The fill a component's resource-kind props want, when it has any.
- *
- * Read from the component's own binding: every `ValueEmit.Resource` param gets its kind's
- * declaration from [GENERATED_RESOURCES], deterministic so a seed regenerates the same
- * document. Components without a resource arm get null and keep the ordinary filler.
- */
+     * The fill a component's resource-kind props want, when it has any.
+     *
+     * Read from the component's own binding: every `ValueEmit.Resource` param gets its kind's
+     * declaration from [GENERATED_RESOURCES], deterministic so a seed regenerates the same
+     * document. Components without a resource arm get null and keep the ordinary filler.
+     */
     private fun resourceFillsFor(spec: ComponentSpec): Map<PropertyKey, PropertyValue>? {
         val binding = spec.codegen as? CodegenBinding.ComposeCall ?: return null
-        val fills = binding.params
-            .filter { it.emit is ValueEmit.Resource }
-            .flatMap { param ->
-                param.from.mapNotNull { key ->
-                    val kind = spec.properties.firstOrNull { it.key == key }?.resourceKind
-                    val decl = kind?.let { GENERATED_RESOURCES[it] }
-                    if (decl == null) {
-                        null
-                    } else {
-                        key to PropertyValue.Const(Value.Ref(RefKind.Resource, decl.id.value))
+        val fills =
+            binding.params
+                .filter { it.emit is ValueEmit.Resource }
+                .flatMap { param ->
+                    param.from.mapNotNull { key ->
+                        val kind = spec.properties.firstOrNull { it.key == key }?.resourceKind
+                        val decl = kind?.let { GENERATED_RESOURCES[it] }
+                        if (decl == null) {
+                            null
+                        } else {
+                            key to PropertyValue.Const(Value.Ref(RefKind.Resource, decl.id.value))
+                        }
                     }
-                }
-            }
-            .toMap()
+                }.toMap()
         return if (fills.isEmpty()) null else fills
     }
 
@@ -905,27 +977,34 @@ public class DocumentGenerator(
     }
 
     /**
- * One property's value, a constant or an expression.
- *
- * An expression is only ever written for a **required** property, and only for the four
- * types [computedFor] knows how to produce. The restriction earns its keep: a computed value
- * is pass 5's to check against the declared type, and each of those four is one it can check
- * against the same tree. A property typed `TypeRef.Object` or `TypeRef.Icon` has no
- * expression form the checker settles without a registry, and a generator that guessed would
- * produce `expr.type_mismatch` on a shape it believed was fine.
- *
- * A required list always prefers its expression form when one exists: a bound list is what
- * an iterating slot is for, and the corpus documents a lazy list through the binding it was
- * designed for — a constant list would compile, but it would exercise none of the frame
- * machinery the corpus exists to pin.
- */
+     * One property's value, a constant or an expression.
+     *
+     * An expression is only ever written for a **required**, **bindable** property, and only
+     * for the four types [computedFor] knows how to produce. A property declared
+     * `bindable = false` never gets one: the spec has declared computed values refused there
+     * (`prop.not_bindable`), so writing one would make the document invalid by construction
+     * — the pager and carousel counts are the standing case, spelled inside a
+     * non-composable count lambda where a state read cannot compile. The restriction earns
+     * its keep: a computed value is pass 5's to check against the declared type, and each
+     * of those four is one it can check against the same tree. A property typed
+     * `TypeRef.Object` or `TypeRef.Icon` has no expression form the checker settles
+     * without a registry, and a generator that guessed would produce
+     * `expr.type_mismatch` on a shape it believed was fine.
+     *
+     * A required bindable list always prefers its expression form when one exists: a
+     * bound list is what an iterating slot is for, and the corpus documents a lazy list
+     * through the binding it was designed for — a constant list would compile, but it
+     * would exercise none of the frame machinery the corpus exists to pin.
+     */
     private fun propertyValueFor(
         property: PropertySpec<*>,
         scope: Scope,
         bounds: NumberBounds?,
     ): PropertyValue? {
-        val wantsComputed = property.required &&
-            (property.type is TypeRef.ListOf || random.nextInt(100) < COMPUTED_PROPERTY_PERCENT)
+        val wantsComputed =
+            property.bindable &&
+                property.required &&
+                (property.type is TypeRef.ListOf || random.nextInt(100) < COMPUTED_PROPERTY_PERCENT)
         if (wantsComputed) {
             val computed = computedFor(property.type, scope)
             if (computed != null) {
@@ -938,77 +1017,140 @@ public class DocumentGenerator(
     }
 
     /**
- * A constant that fits [declared], or `null` when this generator writes none.
- *
- * `null` means "leave the property out" and never "write something wrong". It is reachable
- * for `TypeRef.Dimension`, which `SchemaPass.acceptsValue` refuses every value on by name,
- * and for a `TypeRef.Ref(RefKind.Resource)`, which this module never declares — and both are
- * cases where a placeholder would produce `prop.type_mismatch` or `ref.dangling` instead.
- */
+     * A constant that fits [declared], or `null` when this generator writes none.
+     *
+     * `null` means "leave the property out" and never "write something wrong". It is reachable
+     * for `TypeRef.Dimension`, which `SchemaPass.acceptsValue` refuses every value on by name,
+     * and for a `TypeRef.Ref(RefKind.Resource)`, which this module never declares — and both are
+     * cases where a placeholder would produce `prop.type_mismatch` or `ref.dangling` instead.
+     */
     private fun constantFor(
         declared: TypeRef,
         scope: Scope,
         bounds: NumberBounds? = null,
-    ): Value? = when (declared) {
-        TypeRef.Bool -> Value.Bool(random.nextBoolean())
-        TypeRef.Int32 -> Value.Int32(bounded(bounds, smallInt().toDouble()).toInt())
-        TypeRef.Int64 -> Value.Int64(bounded(bounds, smallInt().toDouble()).toLong())
-        TypeRef.Float32 -> Value.Float32(bounded(bounds, smallUnit().toDouble()).toFloat())
-        TypeRef.Float64 -> Value.Float64(bounded(bounds, smallUnit().toDouble()))
-        TypeRef.Str -> Value.Str("gen-" + smallInt(100000))
-        TypeRef.Url -> Value.Url("https://example.com/gen/" + smallInt(100000))
-        TypeRef.Color -> Value.Color(ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)))
-        TypeRef.Dp -> Value.Dp(bounded(bounds, smallUnit().toDouble()).toFloat())
-        TypeRef.Sp -> Value.Sp(bounded(bounds, smallUnit().toDouble()).toFloat())
+    ): Value? =
+        when (declared) {
+            TypeRef.Bool -> {
+                Value.Bool(random.nextBoolean())
+            }
 
-        TypeRef.Dimension -> null
-        is TypeRef.Nullable ->
-            if (random.nextInt(4) == 0) Value.Null else constantFor(declared.inner, scope, bounds)
-        is TypeRef.Enum -> enumValueFor(declared.id)
-        is TypeRef.Ref -> referenceFor(declared.kind)
-        is TypeRef.Token ->
-            Value.Token(declared.kind, tokenVocabulary[random.nextInt(tokenVocabulary.size)])
-        is TypeRef.Icon -> Value.Icon(declared.set ?: PROBE_ICON_SET, "gen-icon-" + smallInt(16))
-        is TypeRef.ListOf -> listValueFor(declared.element, scope, bounds)
-        is TypeRef.MapOf -> mapValueFor(declared.value, scope, bounds)
-        is TypeRef.Object -> objectValueFor(declared.id, scope, bounds)
-    }
+            TypeRef.Int32 -> {
+                Value.Int32(bounded(bounds, smallInt().toDouble()).toInt())
+            }
 
-    private fun bounded(bounds: NumberBounds?, value: Double): Double = bounds?.clamp(value) ?: value
+            TypeRef.Int64 -> {
+                Value.Int64(bounded(bounds, smallInt().toDouble()).toLong())
+            }
+
+            TypeRef.Float32 -> {
+                Value.Float32(bounded(bounds, smallUnit().toDouble()).toFloat())
+            }
+
+            TypeRef.Float64 -> {
+                Value.Float64(bounded(bounds, smallUnit().toDouble()))
+            }
+
+            TypeRef.Str -> {
+                Value.Str("gen-" + smallInt(100000))
+            }
+
+            TypeRef.Url -> {
+                Value.Url("https://example.com/gen/" + smallInt(100000))
+            }
+
+            TypeRef.Color -> {
+                Value.Color(ColorArgb.of(255, smallInt(256), smallInt(256), smallInt(256)))
+            }
+
+            TypeRef.Dp -> {
+                Value.Dp(bounded(bounds, smallUnit().toDouble()).toFloat())
+            }
+
+            TypeRef.Sp -> {
+                Value.Sp(bounded(bounds, smallUnit().toDouble()).toFloat())
+            }
+
+            TypeRef.Dimension -> {
+                null
+            }
+
+            is TypeRef.Nullable -> {
+                if (random.nextInt(4) == 0) Value.Null else constantFor(declared.inner, scope, bounds)
+            }
+
+            is TypeRef.Enum -> {
+                enumValueFor(declared.id)
+            }
+
+            is TypeRef.Ref -> {
+                referenceFor(declared.kind)
+            }
+
+            is TypeRef.Token -> {
+                Value.Token(declared.kind, tokenVocabulary[random.nextInt(tokenVocabulary.size)])
+            }
+
+            is TypeRef.Icon -> {
+                Value.Icon(declared.set ?: PROBE_ICON_SET, "gen-icon-" + smallInt(16))
+            }
+
+            is TypeRef.ListOf -> {
+                listValueFor(declared.element, scope, bounds)
+            }
+
+            is TypeRef.MapOf -> {
+                mapValueFor(declared.value, scope, bounds)
+            }
+
+            is TypeRef.Object -> {
+                objectValueFor(declared.id, scope, bounds)
+            }
+        }
+
+    private fun bounded(
+        bounds: NumberBounds?,
+        value: Double,
+    ): Double = bounds?.clamp(value) ?: value
 
     /**
- * An enum entry the schema's or the document's enum declares.
- *
- * `SchemaPass.enumEntries` reads the schema's `EnumTypeSpec` first and falls back to
- * `document.enums` only for a `TypeId` the schema declared nothing for. `gen.Probe.grade` is
- * the second case and `Alignment`, `Shape` and the two arrangements are the first, which is
- * why both arms are here rather than one.
- */
+     * An enum entry the schema's or the document's enum declares.
+     *
+     * `SchemaPass.enumEntries` reads the schema's `EnumTypeSpec` first and falls back to
+     * `document.enums` only for a `TypeId` the schema declared nothing for. `gen.Probe.grade` is
+     * the second case and `Alignment`, `Shape` and the two arrangements are the first, which is
+     * why both arms are here rather than one.
+     */
     private fun enumValueFor(id: TypeId): Value? {
-        val entries = (view.types[id] as? EnumTypeSpec)?.entries?.map { it.name }
-            ?: declaredEnums[id]?.entries?.map { it.name }
-            ?: return null
+        val entries =
+            (view.types[id] as? EnumTypeSpec)?.entries?.map { it.name }
+                ?: declaredEnums[id]?.entries?.map { it.name }
+                ?: return null
         if (entries.isEmpty()) return null
         return Value.Enum(entries[random.nextInt(entries.size)])
     }
 
     /**
- * A reference to something this document actually declares.
- *
- * Every arm that can name a live target does, because `ReferencePass.checkRef` compares the
- * bare string against the document's four maps and reports `ref.dangling` for anything
- * missing. The resource arm answers `null` rather than a fabricated id: this module declares
- * no `ResourceDecl`, so the property is left out entirely, which is a smaller lie than a
- * reference to a resource nobody wrote.
- */
-    private fun referenceFor(kind: RefKind): Value? = when (kind) {
-        RefKind.Page -> pagePlans.firstOrNull()?.let { Value.Ref(kind, it.id.value) }
-        RefKind.Component -> componentPlans.firstOrNull()?.let { Value.Ref(kind, it.id.value) }
-        RefKind.DataModel -> Value.Ref(kind, PROBE_MODEL_DATA.id.value)
-        RefKind.Resource -> null
-    }
+     * A reference to something this document actually declares.
+     *
+     * Every arm that can name a live target does, because `ReferencePass.checkRef` compares the
+     * bare string against the document's four maps and reports `ref.dangling` for anything
+     * missing. The resource arm answers `null` rather than a fabricated id: this module declares
+     * no `ResourceDecl`, so the property is left out entirely, which is a smaller lie than a
+     * reference to a resource nobody wrote.
+     */
+    private fun referenceFor(kind: RefKind): Value? =
+        when (kind) {
+            RefKind.Page -> pagePlans.firstOrNull()?.let { Value.Ref(kind, it.id.value) }
+            RefKind.Component -> componentPlans.firstOrNull()?.let { Value.Ref(kind, it.id.value) }
+            RefKind.DataModel -> Value.Ref(kind, PROBE_MODEL_DATA.id.value)
+            RefKind.Resource -> null
+        }
 
-    private fun listValueFor(element: TypeRef, scope: Scope, bounds: NumberBounds?): Value? {
+    private fun listValueFor(
+        element: TypeRef,
+        scope: Scope,
+        bounds: NumberBounds?,
+    ): Value? {
         val items = mutableListOf<Value>()
         repeat(random.nextInt(3)) {
             items += (constantFor(element, scope, bounds) ?: return null)
@@ -1016,7 +1158,11 @@ public class DocumentGenerator(
         return Value.ListOf(items)
     }
 
-    private fun mapValueFor(value: TypeRef, scope: Scope, bounds: NumberBounds?): Value? {
+    private fun mapValueFor(
+        value: TypeRef,
+        scope: Scope,
+        bounds: NumberBounds?,
+    ): Value? {
         val entries = mutableMapOf<PropertyKey, Value>()
         repeat(random.nextInt(3)) { position ->
             entries[PropertyKey("entry$position")] =
@@ -1026,13 +1172,17 @@ public class DocumentGenerator(
     }
 
     /**
- * A `Value.Obj` over a declared data model.
- *
- * `ReferencePass.checkObj` accepts an object type the document declares as a model or an
- * enum, and the comparison is on `TypeId.value` because the two maps are one value space
- *, so the model is found by its id's string whatever type the map was keyed with.
- */
-    private fun objectValueFor(id: TypeId, scope: Scope, bounds: NumberBounds?): Value? {
+     * A `Value.Obj` over a declared data model.
+     *
+     * `ReferencePass.checkObj` accepts an object type the document declares as a model or an
+     * enum, and the comparison is on `TypeId.value` because the two maps are one value space
+     *, so the model is found by its id's string whatever type the map was keyed with.
+     */
+    private fun objectValueFor(
+        id: TypeId,
+        scope: Scope,
+        bounds: NumberBounds?,
+    ): Value? {
         val model = declaredModels.entries.firstOrNull { it.key.value == id.value }?.value ?: return null
         val fields = mutableMapOf<PropertyKey, Value>()
         for (field in model.fields) {
@@ -1042,61 +1192,98 @@ public class DocumentGenerator(
     }
 
     /**
- * An expression of the declared type, or `null` when this generator writes none for it.
- *
- * Every shape below is one settles outright, and the reasons are at the branches:
- * `+` over two `i32` answers `i32` because `OperatorRules.SAME_NUMERIC` demands the operands
- * agree and `Assignability` never widens; `str.trim` answers `Str` because that is its
- * signature; a template is `Str` because admits exactly `str`, `i32`, `i64` and `bool`
- * as parts and every part written here is a `Str`.
- */
-    private fun computedFor(declared: TypeRef, scope: Scope): PropertyValue? = when (declared) {
-        TypeRef.Str -> PropertyValue.Computed(strExpression(scope, 2))
-        TypeRef.Int32 -> PropertyValue.Computed(intExpression(scope, 2))
-        TypeRef.Bool -> PropertyValue.Computed(boolExpression(scope, 2, null))
-        is TypeRef.ListOf -> if (declared.element == TypeRef.Str) {
-            PropertyValue.Computed(
-                Expr.ListLiteral(List(random.nextInt(3)) { strExpression(scope, 1) }),
-            )
-        } else {
-            null
+     * An expression of the declared type, or `null` when this generator writes none for it.
+     *
+     * Every shape below is one settles outright, and the reasons are at the branches:
+     * `+` over two `i32` answers `i32` because `OperatorRules.SAME_NUMERIC` demands the operands
+     * agree and `Assignability` never widens; `str.trim` answers `Str` because that is its
+     * signature; a template is `Str` because admits exactly `str`, `i32`, `i64` and `bool`
+     * as parts and every part written here is a `Str`.
+     */
+    private fun computedFor(
+        declared: TypeRef,
+        scope: Scope,
+    ): PropertyValue? =
+        when (declared) {
+            TypeRef.Str -> {
+                PropertyValue.Computed(strExpression(scope, 2))
+            }
+
+            TypeRef.Int32 -> {
+                PropertyValue.Computed(intExpression(scope, 2))
+            }
+
+            TypeRef.Bool -> {
+                PropertyValue.Computed(boolExpression(scope, 2, null))
+            }
+
+            is TypeRef.ListOf -> {
+                if (declared.element == TypeRef.Str) {
+                    PropertyValue.Computed(
+                        Expr.ListLiteral(List(random.nextInt(3)) { strExpression(scope, 1) }),
+                    )
+                } else {
+                    null
+                }
+            }
+
+            else -> {
+                null
+            }
         }
-        else -> null
-    }
 
     /**
- * A `Str` expression.
- *
- * Reads a `Str` state whenever the scope has one, because a property depending on nothing in
- * the document is a weaker document than one that reads it, and `expr.unresolved_ref`
- * is a diagnostic this generator can only produce on purpose. The `if` arm is there because
- * counts conditionals among the nine variants: both branches answer `Str`, so the
- * checker settles it without a schema.
- */
-    private fun strExpression(scope: Scope, depth: Int): Expr {
+     * A `Str` expression.
+     *
+     * Reads a `Str` state whenever the scope has one, because a property depending on nothing in
+     * the document is a weaker document than one that reads it, and `expr.unresolved_ref`
+     * is a diagnostic this generator can only produce on purpose. The `if` arm is there because
+     * counts conditionals among the nine variants: both branches answer `Str`, so the
+     * checker settles it without a schema.
+     */
+    private fun strExpression(
+        scope: Scope,
+        depth: Int,
+    ): Expr {
         val declared = scope.stateOf(TypeRef.Str)
-        val base: Expr = declared
-            ?.let { Expr.Ref(RefTarget.State(it.id)) }
-            ?: Expr.Const(Value.Str("gen-" + smallInt(100000)))
+        val base: Expr =
+            declared
+                ?.let { Expr.Ref(RefTarget.State(it.id)) }
+                ?: Expr.Const(Value.Str("gen-" + smallInt(100000)))
         if (depth <= 0) return base
         return when (random.nextInt(4)) {
-            0 -> base
-            1 -> Expr.Call(STR_TRIM, listOf(base))
-            2 -> Expr.Template(listOf(Expr.Const(Value.Str("[")), base, Expr.Const(Value.Str("]"))))
-            else -> Expr.If(
-                cond = Expr.Const(Value.Bool(random.nextBoolean())),
-                then = base,
-                otherwise = Expr.Const(Value.Str("-")),
-            )
+            0 -> {
+                base
+            }
+
+            1 -> {
+                Expr.Call(STR_TRIM, listOf(base))
+            }
+
+            2 -> {
+                Expr.Template(listOf(Expr.Const(Value.Str("[")), base, Expr.Const(Value.Str("]"))))
+            }
+
+            else -> {
+                Expr.If(
+                    cond = Expr.Const(Value.Bool(random.nextBoolean())),
+                    then = base,
+                    otherwise = Expr.Const(Value.Str("-")),
+                )
+            }
         }
     }
 
     /** An `i32` expression: a state read, a sum, or a `str.length` over a `Str`. */
-    private fun intExpression(scope: Scope, depth: Int): Expr {
+    private fun intExpression(
+        scope: Scope,
+        depth: Int,
+    ): Expr {
         val declared = scope.stateOf(TypeRef.Int32)
-        val base: Expr = declared
-            ?.let { Expr.Ref(RefTarget.State(it.id)) }
-            ?: Expr.Const(Value.Int32(smallInt()))
+        val base: Expr =
+            declared
+                ?.let { Expr.Ref(RefTarget.State(it.id)) }
+                ?: Expr.Const(Value.Int32(smallInt()))
         if (depth <= 0) return base
         return when (random.nextInt(3)) {
             0 -> base
@@ -1106,67 +1293,94 @@ public class DocumentGenerator(
     }
 
     /**
- * A `Bool` expression.
- *
- * [event] is `null` everywhere a property is written and non-null inside a handler, and the
- * difference is load-bearing rather than a convenience: `ExprScope.eventArgs` is filled by
- * pass 6 alone (`AnalysisPass.scopeOf` defaults it to empty), so a property reading an event
- * argument would be `expr.unresolved_ref` on every document that carried it. The read is
- * therefore guarded on the event actually declaring one, and on its type being `Str` — the
- * only type the `Eq` arm below settles without a conversion.
- */
-    private fun boolExpression(scope: Scope, depth: Int, event: EventSpec?): Expr {
+     * A `Bool` expression.
+     *
+     * [event] is `null` everywhere a property is written and non-null inside a handler, and the
+     * difference is load-bearing rather than a convenience: `ExprScope.eventArgs` is filled by
+     * pass 6 alone (`AnalysisPass.scopeOf` defaults it to empty), so a property reading an event
+     * argument would be `expr.unresolved_ref` on every document that carried it. The read is
+     * therefore guarded on the event actually declaring one, and on its type being `Str` — the
+     * only type the `Eq` arm below settles without a conversion.
+     */
+    private fun boolExpression(
+        scope: Scope,
+        depth: Int,
+        event: EventSpec?,
+    ): Expr {
         val declared = scope.stateOf(TypeRef.Bool)
-        val base: Expr = declared
-            ?.let { Expr.Ref(RefTarget.State(it.id)) }
-            ?: Expr.Const(Value.Bool(random.nextBoolean()))
+        val base: Expr =
+            declared
+                ?.let { Expr.Ref(RefTarget.State(it.id)) }
+                ?: Expr.Const(Value.Bool(random.nextBoolean()))
         if (depth <= 0) return base
         val argument = event?.args?.firstOrNull { it.type == TypeRef.Str }
         return when {
-            argument != null && random.nextInt(2) == 0 -> Expr.Binary(
-                op = BinaryOp.Eq,
-                left = Expr.Ref(RefTarget.EventArg(argument.name)),
-                right = Expr.Const(Value.Str("gen")),
-            )
+            argument != null && random.nextInt(2) == 0 -> {
+                Expr.Binary(
+                    op = BinaryOp.Eq,
+                    left = Expr.Ref(RefTarget.EventArg(argument.name)),
+                    right = Expr.Const(Value.Str("gen")),
+                )
+            }
 
-            random.nextInt(4) == 0 -> base
-            random.nextInt(3) == 0 -> Expr.Unary(UnaryOp.Not, base)
-            random.nextInt(2) == 0 -> Expr.Call(STR_IS_BLANK, listOf(Expr.Const(Value.Str(" "))))
-            else -> base
+            random.nextInt(4) == 0 -> {
+                base
+            }
+
+            random.nextInt(3) == 0 -> {
+                Expr.Unary(UnaryOp.Not, base)
+            }
+
+            random.nextInt(2) == 0 -> {
+                Expr.Call(STR_IS_BLANK, listOf(Expr.Const(Value.Str(" "))))
+            }
+
+            else -> {
+                base
+            }
         }
     }
 
     /**
- * The modifier chain, chosen from what [available] allows.
- *
- * [available] is the scope set of the slot this node was placed in rather than the full set
- * `ScopeAnalysis` computes for it, and that is a deliberate under-approximation: the
- * analysis unions the `provides` of every ancestor slot, so the immediate slot's contribution
- * is always a subset of what the node will end up with, and a modifier applied against it can
- * never be `modifier.scope_missing`. Losing the outer scopes costs coverage of modifiers
- * nested three levels down and buys a chain that is correct by construction at every depth.
- *
- * [atRoot] closes a second, independent gate: `SchemaPass` enforces only `requiresScope`,
- * while `KotlinGenerator.emitModifier` refuses any spec with a non-empty `emit.scopeEntries`
- * outside a scope it declares, and a root has no ancestor to open one. Gating on
- * `available.isEmpty` instead would delete live coverage, because an outlet and an instance
- * also pass an empty set and both sit inside the root Column's `children`.
- */
-    private fun buildModifiers(available: Set<ScopeId>, atRoot: Boolean, policy: ModifierPolicy): List<ModifierEntry> {
+     * The modifier chain, chosen from what [available] allows.
+     *
+     * [available] is the scope set of the slot this node was placed in rather than the full set
+     * `ScopeAnalysis` computes for it, and that is a deliberate under-approximation: the
+     * analysis unions the `provides` of every ancestor slot, so the immediate slot's contribution
+     * is always a subset of what the node will end up with, and a modifier applied against it can
+     * never be `modifier.scope_missing`. Losing the outer scopes costs coverage of modifiers
+     * nested three levels down and buys a chain that is correct by construction at every depth.
+     *
+     * [atRoot] closes a second, independent gate: `SchemaPass` enforces only `requiresScope`,
+     * while `KotlinGenerator.emitModifier` refuses any spec with a non-empty `emit.scopeEntries`
+     * outside a scope it declares, and a root has no ancestor to open one. Gating on
+     * `available.isEmpty` instead would delete live coverage, because an outlet and an instance
+     * also pass an empty set and both sit inside the root Column's `children`.
+     */
+    private fun buildModifiers(
+        available: Set<ScopeId>,
+        atRoot: Boolean,
+        policy: ModifierPolicy,
+    ): List<ModifierEntry> {
+        val policyAllows: (ModifierType) -> Boolean =
+            when (policy) {
+                ModifierPolicy.All -> { _ -> true }
+                ModifierPolicy.None -> { _ -> false }
+                is ModifierPolicy.Only -> { type -> type in policy.types }
+                is ModifierPolicy.Except -> { type -> type !in policy.types }
+            }
+        val usable =
+            modifierSpecs.filter { spec ->
 
-        val policyAllows: (ModifierType) -> Boolean = when (policy) {
-            ModifierPolicy.All -> { _ -> true }
-            ModifierPolicy.None -> { _ -> false }
-            is ModifierPolicy.Only -> { type -> type in policy.types }
-            is ModifierPolicy.Except -> { type -> type !in policy.types }
-        }
-        val usable = modifierSpecs.filter { spec ->
-
-            val scopeFits: Boolean = spec.emit.scopeEntries.isEmpty() ||
-                spec.emit.scopeEntries.keys.any { it in available }
-            policyAllows(spec.type) && scopeFits &&
-                spec.requiresScope.all { it in available } && (!atRoot || spec.emit.scopeEntries.isEmpty())
-        }
+                val scopeFits: Boolean =
+                    spec.emit.scopeEntries.isEmpty() ||
+                        spec.emit.scopeEntries.keys
+                            .any { it in available }
+                policyAllows(spec.type) &&
+                    scopeFits &&
+                    (spec.requiresScope.isEmpty() || spec.requiresScope.any { it in available }) &&
+                    (!atRoot || spec.emit.scopeEntries.isEmpty())
+            }
         if (usable.isEmpty() || random.nextInt(100) >= MODIFIER_PERCENT) return emptyList()
         val entries = mutableListOf<ModifierEntry>()
         repeat(1 + random.nextInt(2)) {
@@ -1178,22 +1392,22 @@ public class DocumentGenerator(
     }
 
     /**
- * One modifier's arguments.
- *
- * A spec declaring `emit.cases` draws its arguments from one case rather than independently:
- * `KotlinGenerator.emitModifier` takes the first case whose `whenPresent` is a subset of the
- * keys written, so drawing each optional argument on its own reaches every arm and also
- * reaches the one set no arm covers — the empty entry, whenever no optional is drawn and none
- * is required — which is `codegen.strategy_unsupported`. Writing a case's own keys keeps every
- * arm reachable and makes the match true by construction rather than by luck.
- *
- * The rejected alternative is keeping the independent draw and special-casing the empty set:
- * it repairs one symptom and leaves the correspondence between the draw and the spec implicit,
- * for the next case-bearing spec to break.
- *
- * A spec with no cases is unchanged: an unconditional call takes whatever optional arguments
- * are drawn, and codegen's `emit.cases.isEmpty` branch reads every key it is given.
- */
+     * One modifier's arguments.
+     *
+     * A spec declaring `emit.cases` draws its arguments from one case rather than independently:
+     * `KotlinGenerator.emitModifier` takes the first case whose `whenPresent` is a subset of the
+     * keys written, so drawing each optional argument on its own reaches every arm and also
+     * reaches the one set no arm covers — the empty entry, whenever no optional is drawn and none
+     * is required — which is `codegen.strategy_unsupported`. Writing a case's own keys keeps every
+     * arm reachable and makes the match true by construction rather than by luck.
+     *
+     * The rejected alternative is keeping the independent draw and special-casing the empty set:
+     * it repairs one symptom and leaves the correspondence between the draw and the spec implicit,
+     * for the next case-bearing spec to break.
+     *
+     * A spec with no cases is unchanged: an unconditional call takes whatever optional arguments
+     * are drawn, and codegen's `emit.cases.isEmpty` branch reads every key it is given.
+     */
     private fun buildArgs(spec: ModifierSpec): Map<PropertyKey, PropertyValue> {
         val args = linkedMapOf<PropertyKey, PropertyValue>()
         val cases = spec.emit.cases
@@ -1218,16 +1432,21 @@ public class DocumentGenerator(
     }
 
     /**
- * The failure for a parameter the spec requires, or the chosen case names, over a type this
- * generator writes nothing for — `constantFor`'s two null arms, `TypeRef.Dimension` and a
- * resource reference. A schema fault rather than a document to build without: an entry missing
- * that key refuses under `codegen.strategy_unsupported` or `prop.required_missing`.
- */
-    private fun unwritable(spec: ModifierSpec, param: PropertySpec<*>): Nothing =
-        error("Modifier '${spec.type}' declares '${param.key.value}' over a type this generator cannot write")
+     * The failure for a parameter the spec requires, or the chosen case names, over a type this
+     * generator writes nothing for — `constantFor`'s two null arms, `TypeRef.Dimension` and a
+     * resource reference. A schema fault rather than a document to build without: an entry missing
+     * that key refuses under `codegen.strategy_unsupported` or `prop.required_missing`.
+     */
+    private fun unwritable(
+        spec: ModifierSpec,
+        param: PropertySpec<*>,
+    ): Nothing = error("Modifier '${spec.type}' declares '${param.key.value}' over a type this generator cannot write")
 
     /** Handlers for every event [spec] declares, some of the time. */
-    private fun buildEvents(spec: ComponentSpec?, scope: Scope): Map<EventKey, ActionSequence> {
+    private fun buildEvents(
+        spec: ComponentSpec?,
+        scope: Scope,
+    ): Map<EventKey, ActionSequence> {
         if (spec == null || spec.events.isEmpty()) return emptyMap()
         if (random.nextInt(100) >= HANDLER_PERCENT) return emptyMap()
         val events = linkedMapOf<EventKey, ActionSequence>()
@@ -1238,76 +1457,92 @@ public class DocumentGenerator(
         return events
     }
 
-    private fun handler(event: EventSpec, scope: Scope): ActionSequence {
+    private fun handler(
+        event: EventSpec,
+        scope: Scope,
+    ): ActionSequence {
         val steps = mutableListOf<ActionStep>()
         repeat(1 + random.nextInt(2)) { steps += step(event, scope) }
         return ActionSequence(steps)
     }
 
     /**
- * One action step, drawn from the twelve registers analysis can check without a runtime.
- *
- * Every arm is written out in full rather than half: the schema registers twelve actions —
- * six, wave-two five and await — and all twelve are here, because an action a
- * generator never writes is an action `RoundTripPropertyTest` and `PatchInversePropertyTest`
- * would only ever meet in a hand-written fixture. `nav.navigate` is the constrained one —
- * makes the target's `ParamDecl`s the step's arguments, so it may only name a page
- * with none, which is what `parameterlessPages` holds. `state.set` is the other: its
- * `target` must be a computed read of a *writable* declaration in the handler's own scope,
- * and refuses a derived one as `action.state_not_writable`. The wave-two three are
- * constrained the same way — `state.toggle` only over a writable `Bool`, the two list
- * actions only over a writable list whose element a constant can spell — and the two
- * dialog actions draw two strings, which is all their v1 contract carries.
- */
-    private fun step(event: EventSpec, scope: Scope): ActionStep {
+     * One action step, drawn from the twelve registers analysis can check without a runtime.
+     *
+     * Every arm is written out in full rather than half: the schema registers twelve actions —
+     * six, wave-two five and await — and all twelve are here, because an action a
+     * generator never writes is an action `RoundTripPropertyTest` and `PatchInversePropertyTest`
+     * would only ever meet in a hand-written fixture. `nav.navigate` is the constrained one —
+     * makes the target's `ParamDecl`s the step's arguments, so it may only name a page
+     * with none, which is what `parameterlessPages` holds. `state.set` is the other: its
+     * `target` must be a computed read of a *writable* declaration in the handler's own scope,
+     * and refuses a derived one as `action.state_not_writable`. The wave-two three are
+     * constrained the same way — `state.toggle` only over a writable `Bool`, the two list
+     * actions only over a writable list whose element a constant can spell — and the two
+     * dialog actions draw two strings, which is all their v1 contract carries.
+     */
+    private fun step(
+        event: EventSpec,
+        scope: Scope,
+    ): ActionStep {
         val options: MutableList<ActionStep> = mutableListOf()
 
         options += ActionStep(NAV_BACK)
 
-        options += ActionStep(
-            action = SHOW_SNACKBAR,
-            args = mapOf(PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1))),
-        )
+        options +=
+            ActionStep(
+                action = SHOW_SNACKBAR,
+                args = mapOf(PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1))),
+            )
 
-        options += ActionStep(
-            action = CONDITIONAL,
-            args = mapOf(PropertyKey("cond") to PropertyValue.Computed(boolExpression(scope, 1, event))),
-            branches = mapOf(
-                BranchName("then") to ActionSequence(listOf(ActionStep(NAV_BACK))),
-                BranchName("else") to ActionSequence(
-                    listOf(
-                        ActionStep(
-                            action = SHOW_SNACKBAR,
-                            args = mapOf(
-                                PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 0)),
+        options +=
+            ActionStep(
+                action = CONDITIONAL,
+                args = mapOf(PropertyKey("cond") to PropertyValue.Computed(boolExpression(scope, 1, event))),
+                branches =
+                    mapOf(
+                        BranchName("then") to ActionSequence(listOf(ActionStep(NAV_BACK))),
+                        BranchName("else") to
+                            ActionSequence(
+                                listOf(
+                                    ActionStep(
+                                        action = SHOW_SNACKBAR,
+                                        args =
+                                            mapOf(
+                                                PropertyKey("message") to
+                                                    PropertyValue.Computed(strExpression(scope, 0)),
+                                            ),
+                                    ),
+                                ),
                             ),
-                        ),
                     ),
-                ),
-            ),
-        )
+            )
 
         val writable = scope.writable()
         if (writable.isNotEmpty()) {
             val target = writable[random.nextInt(writable.size)]
-            options += ActionStep(
-                action = SET_STATE,
-                args = mapOf(
-                    PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
-                    PropertyKey("value") to writtenValueFor(target, scope),
-                ),
-            )
+            options +=
+                ActionStep(
+                    action = SET_STATE,
+                    args =
+                        mapOf(
+                            PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
+                            PropertyKey("value") to writtenValueFor(target, scope),
+                        ),
+                )
         }
 
         val booleans = writable.filter { it.type == TypeRef.Bool }
         if (booleans.isNotEmpty()) {
             val target = booleans[random.nextInt(booleans.size)]
-            options += ActionStep(
-                action = TOGGLE,
-                args = mapOf(
-                    PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
-                ),
-            )
+            options +=
+                ActionStep(
+                    action = TOGGLE,
+                    args =
+                        mapOf(
+                            PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
+                        ),
+                )
         }
 
         val lists = writable.filter { it.type is TypeRef.ListOf }
@@ -1315,81 +1550,98 @@ public class DocumentGenerator(
             val target = lists[random.nextInt(lists.size)]
             val value = constantFor((target.type as TypeRef.ListOf).element, scope)
             if (value != null) {
-                options += ActionStep(
-                    action = APPEND,
-                    args = mapOf(
-                        PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
-                        PropertyKey("value") to PropertyValue.Const(value),
-                    ),
-                )
-                options += ActionStep(
-                    action = REMOVE,
-                    args = mapOf(
-                        PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
-                        PropertyKey("value") to PropertyValue.Const(value),
-                    ),
-                )
+                options +=
+                    ActionStep(
+                        action = APPEND,
+                        args =
+                            mapOf(
+                                PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
+                                PropertyKey("value") to PropertyValue.Const(value),
+                            ),
+                    )
+                options +=
+                    ActionStep(
+                        action = REMOVE,
+                        args =
+                            mapOf(
+                                PropertyKey("target") to PropertyValue.Computed(Expr.Ref(RefTarget.State(target.id))),
+                                PropertyKey("value") to PropertyValue.Const(value),
+                            ),
+                    )
             }
         }
 
-        options += ActionStep(
-            action = SHOW_DIALOG,
-            args = mapOf(
-                PropertyKey("title") to PropertyValue.Computed(strExpression(scope, 1)),
-                PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1)),
-            ),
-        )
+        options +=
+            ActionStep(
+                action = SHOW_DIALOG,
+                args =
+                    mapOf(
+                        PropertyKey("title") to PropertyValue.Computed(strExpression(scope, 1)),
+                        PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1)),
+                    ),
+            )
 
-        options += ActionStep(
-            action = SHOW_SHEET,
-            args = mapOf(
-                PropertyKey("title") to PropertyValue.Computed(strExpression(scope, 1)),
-                PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1)),
-            ),
-        )
+        options +=
+            ActionStep(
+                action = SHOW_SHEET,
+                args =
+                    mapOf(
+                        PropertyKey("title") to PropertyValue.Computed(strExpression(scope, 1)),
+                        PropertyKey("message") to PropertyValue.Computed(strExpression(scope, 1)),
+                    ),
+            )
 
         if (hosts.isNotEmpty()) {
             val host = hosts[random.nextInt(hosts.size)]
 
-            val hostCall = ActionStep(
-                action = HOST_CALL,
-                args = mapOf(
-                    PropertyKey("name") to PropertyValue.Const(Value.Str(host.name)),
-                    PropertyKey("args") to PropertyValue.Const(
-                        Value.ListOf(host.params.map { Value.Str("gen") }),
-                    ),
-                ),
-            )
+            val hostCall =
+                ActionStep(
+                    action = HOST_CALL,
+                    args =
+                        mapOf(
+                            PropertyKey("name") to PropertyValue.Const(Value.Str(host.name)),
+                            PropertyKey("args") to
+                                PropertyValue.Const(
+                                    Value.ListOf(host.params.map { Value.Str("gen") }),
+                                ),
+                        ),
+                )
             options += hostCall
 
-            options += ActionStep(
-                action = AWAIT,
-                branches = mapOf(
-                    BranchName("call") to ActionSequence(listOf(hostCall)),
-                    BranchName("then") to ActionSequence(
-                        listOf(
-                            ActionStep(
-                                action = SHOW_SNACKBAR,
-                                args = mapOf(
-                                    PropertyKey("message") to
-                                        PropertyValue.Computed(strExpression(scope, 0)),
+            options +=
+                ActionStep(
+                    action = AWAIT,
+                    branches =
+                        mapOf(
+                            BranchName("call") to ActionSequence(listOf(hostCall)),
+                            BranchName("then") to
+                                ActionSequence(
+                                    listOf(
+                                        ActionStep(
+                                            action = SHOW_SNACKBAR,
+                                            args =
+                                                mapOf(
+                                                    PropertyKey("message") to
+                                                        PropertyValue.Computed(strExpression(scope, 0)),
+                                                ),
+                                        ),
+                                    ),
                                 ),
-                            ),
+                            BranchName("error") to ActionSequence(listOf(ActionStep(NAV_BACK))),
                         ),
-                    ),
-                    BranchName("error") to ActionSequence(listOf(ActionStep(NAV_BACK))),
-                ),
-            )
+                )
         }
 
         val destination = drawFrom(parameterlessPages)
         if (destination != null) {
-            options += ActionStep(
-                action = NAVIGATE,
-                args = mapOf(
-                    PropertyKey("page") to PropertyValue.Const(Value.Ref(RefKind.Page, destination.id.value)),
-                ),
-            )
+            options +=
+                ActionStep(
+                    action = NAVIGATE,
+                    args =
+                        mapOf(
+                            PropertyKey("page") to PropertyValue.Const(Value.Ref(RefKind.Page, destination.id.value)),
+                        ),
+                )
         }
 
         val chosen = options[random.nextInt(options.size)]
@@ -1398,9 +1650,13 @@ public class DocumentGenerator(
     }
 
     /** What `state.set` writes: a constant, or an expression of the declaration's own type. */
-    private fun writtenValueFor(state: StateDecl, scope: Scope): PropertyValue {
-        val constant: Value = constantFor(state.type, scope)
-            ?: error("State '${state.id}' is declared over a type this generator cannot write")
+    private fun writtenValueFor(
+        state: StateDecl,
+        scope: Scope,
+    ): PropertyValue {
+        val constant: Value =
+            constantFor(state.type, scope)
+                ?: error("State '${state.id}' is declared over a type this generator cannot write")
         if (random.nextInt(100) < WRITTEN_CONSTANT_PERCENT) return PropertyValue.Const(constant)
         return computedFor(state.type, scope) ?: PropertyValue.Const(constant)
     }
@@ -1419,16 +1675,25 @@ public class DocumentGenerator(
         for (arm in step.branches.values) for (inner in arm.steps) record(inner)
     }
 
-    private fun heldState(label: String, declared: TypeRef, initial: Value): StateDecl = StateDecl(
-        id = mint.state(),
-        name = label,
-        type = declared,
-        initial = initial,
-        derived = null,
-        persistence = Persistence.None,
-    )
+    private fun heldState(
+        label: String,
+        declared: TypeRef,
+        initial: Value,
+    ): StateDecl =
+        StateDecl(
+            id = mint.state(),
+            name = label,
+            type = declared,
+            initial = initial,
+            derived = null,
+            persistence = Persistence.None,
+        )
 
-    private fun derivedState(label: String, declared: TypeRef, body: Expr): StateDecl {
+    private fun derivedState(
+        label: String,
+        declared: TypeRef,
+        body: Expr,
+    ): StateDecl {
         val id = mint.state()
         derivedUsage += id
         return StateDecl(
@@ -1447,14 +1712,14 @@ public class DocumentGenerator(
     }
 
     /**
- * D9's contract versions, for the types the document actually placed.
- *
- * `SchemaOverlay.documentComponentSpec` reads this map for a synthesized spec's version and
- * falls back to one when the document says nothing, so writing the static types' versions is
- * inert today and is the first thing an older engine would consult. It is written from
- * [componentUsage] rather than from the whole registry so the document never claims a
- * contract for a component it does not use.
- */
+     * D9's contract versions, for the types the document actually placed.
+     *
+     * `SchemaOverlay.documentComponentSpec` reads this map for a synthesized spec's version and
+     * falls back to one when the document says nothing, so writing the static types' versions is
+     * inert today and is the first thing an older engine would consult. It is written from
+     * [componentUsage] rather than from the whole registry so the document never claims a
+     * contract for a component it does not use.
+     */
     private fun recordedVersions(): Map<ComponentType, Int> {
         val versions = linkedMapOf<ComponentType, Int>()
         for (entry in componentUsage) {
@@ -1464,23 +1729,24 @@ public class DocumentGenerator(
         return versions
     }
 
-    private fun planFor(mode: ThemeSelection): GenerationPlan = GenerationPlan(
-        componentUsage = componentUsage.toMap(),
-        slotShapes = slotShapes.toList(),
-        filledSlots = filledSlots.toList(),
-        modifiers = modifierUsage.toList(),
-        declaredComponents = declaredComponents.toList(),
-        instantiatedComponents = instantiatedComponents.toList(),
-        theme = mode,
-        stateDeclarations = stateCount,
-        derivedStates = derivedUsage.toList(),
-        computedProperties = computedProperties,
-        handlers = handlerCount,
-        actions = actionUsage.toList(),
-        branchedActions = branchedUsage.toList(),
-        hostCalls = hostUsage.toList(),
-        navigations = navigationUsage.toList(),
-    )
+    private fun planFor(mode: ThemeSelection): GenerationPlan =
+        GenerationPlan(
+            componentUsage = componentUsage.toMap(),
+            slotShapes = slotShapes.toList(),
+            filledSlots = filledSlots.toList(),
+            modifiers = modifierUsage.toList(),
+            declaredComponents = declaredComponents.toList(),
+            instantiatedComponents = instantiatedComponents.toList(),
+            theme = mode,
+            stateDeclarations = stateCount,
+            derivedStates = derivedUsage.toList(),
+            computedProperties = computedProperties,
+            handlers = handlerCount,
+            actions = actionUsage.toList(),
+            branchedActions = branchedUsage.toList(),
+            hostCalls = hostUsage.toList(),
+            navigations = navigationUsage.toList(),
+        )
 
     private fun smallInt(bound: Int = 64): Int = random.nextInt(bound.coerceAtLeast(1))
 
@@ -1488,28 +1754,27 @@ public class DocumentGenerator(
     private fun smallUnit(): Float = random.nextInt(2000) / 2f
 
     /**
- * An element of [pool] drawn off this generator's seeded stream, or null when it is empty.
- *
- * ### Why this is written out rather than `pool.randomOrNull`
- *
- * Because the stdlib's no-argument `Collection.random`, `randomOrNull` and `shuffled`
- * read **`kotlin.random.Random.Default`** — the platform's global generator — and not any
- * source the caller supplies. There are overloads that take a `Random` precisely because the
- * no-argument ones do not, and a `List.randomOrNull` reads exactly like one of them at a
- * call site.
- *
- * The cost is invisible in every test that builds one document and invisible in any test that
- * reuses one generator instance, because `Random.Default` advances in step with both. It shows
- * up only where wants it: two generators built from the *same* seed, which differ in one
- * `nav.navigate` step's `page` argument and agree everywhere else, because that was the only
- * draw in this class not taken from [random].
- *
- * Every other collection choice in this file is already an explicit `pool[random.nextInt(...)]`
- * for the same reason, and this helper is the one place that pattern is named — so the next
- * reader has one thing to grep for rather than forty call sites to remember.
- */
-    private fun <T> drawFrom(pool: List<T>): T? =
-        if (pool.isEmpty()) null else pool[random.nextInt(pool.size)]
+     * An element of [pool] drawn off this generator's seeded stream, or null when it is empty.
+     *
+     * ### Why this is written out rather than `pool.randomOrNull`
+     *
+     * Because the stdlib's no-argument `Collection.random`, `randomOrNull` and `shuffled`
+     * read **`kotlin.random.Random.Default`** — the platform's global generator — and not any
+     * source the caller supplies. There are overloads that take a `Random` precisely because the
+     * no-argument ones do not, and a `List.randomOrNull` reads exactly like one of them at a
+     * call site.
+     *
+     * The cost is invisible in every test that builds one document and invisible in any test that
+     * reuses one generator instance, because `Random.Default` advances in step with both. It shows
+     * up only where wants it: two generators built from the *same* seed, which differ in one
+     * `nav.navigate` step's `page` argument and agree everywhere else, because that was the only
+     * draw in this class not taken from [random].
+     *
+     * Every other collection choice in this file is already an explicit `pool[random.nextInt(...)]`
+     * for the same reason, and this helper is the one place that pattern is named — so the next
+     * reader has one thing to grep for rather than forty call sites to remember.
+     */
+    private fun <T> drawFrom(pool: List<T>): T? = if (pool.isEmpty()) null else pool[random.nextInt(pool.size)]
 
     /** A page the generator decided to declare, before its tree exists. */
     private class PagePlan(
@@ -1530,7 +1795,6 @@ public class DocumentGenerator(
     )
 
     private companion object {
-
         /** Subtree levels below a root. Four `Many` levels is a few dozen nodes. */
         const val MAX_DEPTH: Int = 3
 
@@ -1541,14 +1805,16 @@ public class DocumentGenerator(
         val SLOT_OUTLET: ComponentType = ComponentType("core.SlotOutlet")
 
         /**
- * The children the pool draws only under a named host, keyed by the child and valued by
- * the host its binding requires. V1 holds one pair: the navigation item composes through
- * Compose's `RowScope.NavigationBarItem` extension, so only the bar's row makes its
- * generated call legal (see [hostAllows]).
- */
-        val HOST_BOUND: Map<ComponentType, ComponentType> = mapOf(
-            ComponentType("m3.NavigationItem") to ComponentType("m3.NavigationBar"),
-        )
+         * The children the pool draws only under a named host, keyed by the child and valued by
+         * the host its binding requires. V1 holds one pair: the navigation item composes through
+         * Compose's `RowScope.NavigationBarItem` extension, so only the bar's row makes its
+         * generated call legal (see [hostAllows]).
+         */
+        val HOST_BOUND: Map<ComponentType, ComponentType> =
+            mapOf(
+                ComponentType("m3.NavigationItem") to ComponentType("m3.NavigationBar"),
+                ComponentType("m3.SegmentedButton") to ComponentType("m3.SegmentedButtonRow"),
+            )
 
         /** six MVP actions, by id. */
         val NAVIGATE: ActionId = ActionId("nav.navigate")
@@ -1570,18 +1836,19 @@ public class DocumentGenerator(
         val STR_IS_BLANK: FunctionId = FunctionId("str.isBlank")
 
         /**
- * The vocabulary a document with no selected theme may write.
- *
- * MVP rule: with nothing resolved, `isMaterialToken` accepts any name under
- * `md.`, and one name per token kind is enough to keep all four `Value.Token` kinds
- * reachable.
- */
-        val MATERIAL_TOKENS: List<String> = listOf(
-            "md.color.primary",
-            "md.typography.bodyLarge",
-            "md.shape.medium",
-            "md.dimension.gap",
-        )
+         * The vocabulary a document with no selected theme may write.
+         *
+         * MVP rule: with nothing resolved, `isMaterialToken` accepts any name under
+         * `md.`, and one name per token kind is enough to keep all four `Value.Token` kinds
+         * reachable.
+         */
+        val MATERIAL_TOKENS: List<String> =
+            listOf(
+                "md.color.primary",
+                "md.typography.bodyLarge",
+                "md.shape.medium",
+                "md.dimension.gap",
+            )
 
         const val OPTIONAL_PROPERTY_PERCENT: Int = 40
         const val COMPUTED_PROPERTY_PERCENT: Int = 25
@@ -1593,31 +1860,35 @@ public class DocumentGenerator(
         const val WRITTEN_CONSTANT_PERCENT: Int = 50
 
         /**
- * The model `gen.Probe.record` names, and the enum `gen.Probe.grade` names.
- *
- * Fixed ids rather than minted ones, and the reason is that a `TypeRef` in a registered
- * spec has to agree with what the document declares: `gen.Probe` is built once, when
- * [generatorSchema] runs, and a document that minted its model id afterwards would name a
- * type nothing declares, which is `ref.dangling` on every `Value.Obj` written for it.
- */
-        val PROBE_MODEL_DATA: DataModelDecl = DataModelDecl(
-            id = DataModelId(PROBE_MODEL.value),
-            name = "GenProbe",
-            fields = listOf(
-                FieldDecl(PropertyKey("label"), TypeRef.Str),
-                FieldDecl(PropertyKey("count"), TypeRef.Int32),
-            ),
-        )
+         * The model `gen.Probe.record` names, and the enum `gen.Probe.grade` names.
+         *
+         * Fixed ids rather than minted ones, and the reason is that a `TypeRef` in a registered
+         * spec has to agree with what the document declares: `gen.Probe` is built once, when
+         * [generatorSchema] runs, and a document that minted its model id afterwards would name a
+         * type nothing declares, which is `ref.dangling` on every `Value.Obj` written for it.
+         */
+        val PROBE_MODEL_DATA: DataModelDecl =
+            DataModelDecl(
+                id = DataModelId(PROBE_MODEL.value),
+                name = "GenProbe",
+                fields =
+                    listOf(
+                        FieldDecl(PropertyKey("label"), TypeRef.Str),
+                        FieldDecl(PropertyKey("count"), TypeRef.Int32),
+                    ),
+            )
 
-        val PROBE_GRADE_DATA: EnumTypeDecl = EnumTypeDecl(
-            id = PROBE_GRADE,
-            name = "GenGrade",
-            entries = listOf(
-                EnumEntryDecl("Low"),
-                EnumEntryDecl("Medium"),
-                EnumEntryDecl("High"),
-            ),
-        )
+        val PROBE_GRADE_DATA: EnumTypeDecl =
+            EnumTypeDecl(
+                id = PROBE_GRADE,
+                name = "GenGrade",
+                entries =
+                    listOf(
+                        EnumEntryDecl("Low"),
+                        EnumEntryDecl("Medium"),
+                        EnumEntryDecl("High"),
+                    ),
+            )
 
         /** A scope with nothing in it, for the writes whose values reference no document. */
         val NO_SCOPE: Scope = Scope(emptyList(), emptyList(), emptyList())
@@ -1651,12 +1922,15 @@ private class Scope(
 }
 
 /** A numeric bound at one or both ends, read off a `PropertyRule.Range`. */
-private class NumberBounds(private val low: Double?, private val high: Double?) {
-
+private class NumberBounds(
+    private val low: Double?,
+    private val high: Double?,
+) {
     /** [value] moved inside the bounds; an absent end leaves that side open. */
-    fun clamp(value: Double): Double = when {
-        low != null && value < low -> low
-        high != null && value > high -> high
-        else -> value
-    }
+    fun clamp(value: Double): Double =
+        when {
+            low != null && value < low -> low
+            high != null && value > high -> high
+            else -> value
+        }
 }

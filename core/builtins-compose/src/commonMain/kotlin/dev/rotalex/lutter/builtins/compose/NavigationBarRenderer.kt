@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.NavigationBarSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The navigation bar renderer: Material's bottom bar around the row of items.
@@ -20,8 +21,19 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object NavigationBarRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
-        NavigationBar(modifier = scope.modifierFor(node)) {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
+        NavigationBar(
+            modifier = scope.modifierFor(node),
+            containerColor =
+                scope.props(node)[NavigationBarSpec.containerColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer,
+            contentColor =
+                scope.props(node)[NavigationBarSpec.contentColor]?.toCompose()
+                    ?: androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
+        ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, NavigationBarSpec.content.name) }
         }
     }

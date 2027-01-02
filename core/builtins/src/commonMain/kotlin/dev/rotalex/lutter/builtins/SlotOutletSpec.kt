@@ -33,7 +33,7 @@ public object SlotOutletSpec {
             doc = "The name of the slot this outlet draws",
         )
 
-    /** The spec the renderer, validation and codegen share. */
+    /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("core.SlotOutlet"), version = 1) {
             metadata(displayName = "Slot outlet", category = Category.Layout)

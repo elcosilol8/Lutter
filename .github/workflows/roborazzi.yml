@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: recursive
           ref: ${{ inputs.ref }}
 
       - name: Apply the CI-only Gradle properties
@@ -39,13 +40,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
       - name: Record the golden
-        run: gradle :apps:editor:recordRoborazziDesktop --rerun-tasks
+        run: gradle :shared:recordRoborazziDesktop --rerun-tasks
 
       - name: Commit the recorded golden
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
-          file_pattern: apps/editor/src/desktopTest/snapshots/**
+          file_pattern: shared/src/desktopTest/snapshots/**
           commit_message: "chore(test): record the desktop editor shell golden"

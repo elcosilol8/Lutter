@@ -48,7 +48,6 @@ import kotlin.test.assertTrue
  * only appears on odd seeds would be a defect worth finding rather than one worth missing.
  */
 class DocumentGeneratorValidityTest {
-
     @Test
     fun `every generated document analyses without an error`() {
         val refused = mutableListOf<String>()
@@ -75,7 +74,6 @@ class DocumentGeneratorValidityTest {
 
     @Test
     fun `analysis resolves rather than merely reporting`() {
-
         val unresolved = mutableListOf<String>()
 
         for (seed in seeds(VALIDITY_SEED_COUNT)) {
@@ -95,7 +93,6 @@ class DocumentGeneratorValidityTest {
 
     @Test
     fun `a document with declared components is analysed through the overlay`() {
-
         var withInstance = 0
         val failures = mutableListOf<String>()
 
@@ -122,17 +119,19 @@ class DocumentGeneratorValidityTest {
 
     @Test
     fun `a root carries no modifier the codegen stage refuses`() {
-
-        val scoped: Set<ModifierType> = generatorTestSchema.modifiers.all()
-            .filter { it.emit.scopeEntries.isNotEmpty() }
-            .map { it.type }
-            .toSet()
+        val scoped: Set<ModifierType> =
+            generatorTestSchema.modifiers
+                .all()
+                .filter { it.emit.scopeEntries.isNotEmpty() }
+                .map { it.type }
+                .toSet()
         val failures = mutableListOf<String>()
 
         for (seed in seeds(VALIDITY_SEED_COUNT)) {
             val document = generatedDocument(seed).document
-            val roots = document.pages.values.map { "page '${it.id}'" to it.root } +
-                document.components.values.map { "component '${it.id}'" to it.root }
+            val roots =
+                document.pages.values.map { "page '${it.id}'" to it.root } +
+                    document.components.values.map { "component '${it.id}'" to it.root }
             for ((label, root) in roots) {
                 for (entry in document.nodes.require(root).modifiers) {
                     if (entry.type !in scoped) continue
@@ -151,15 +150,15 @@ class DocumentGeneratorValidityTest {
     }
 
     /**
- * Every outlet writes a name codegen can turn into a slot.
- *
- * Analysis cannot see this: `SlotOutletSpec.slot` is a `TypeRef.Str`, so `gen-19134` is a
- * legal string to every pass and only codegen's `SlotName(named.v)` refuses it. Asserting
- * that construction rather than restating `IdSyntax`, which is `internal` to `:core:model`
- * and could drift. That the name resolves to a slot the declaration actually has is NOT
- * asserted: nothing in the corpus can break it, and a row claiming it would claim more than
- * it proves.
- */
+     * Every outlet writes a name codegen can turn into a slot.
+     *
+     * Analysis cannot see this: `SlotOutletSpec.slot` is a `TypeRef.Str`, so `gen-19134` is a
+     * legal string to every pass and only codegen's `SlotName(named.v)` refuses it. Asserting
+     * that construction rather than restating `IdSyntax`, which is `internal` to `:core:model`
+     * and could drift. That the name resolves to a slot the declaration actually has is NOT
+     * asserted: nothing in the corpus can break it, and a row claiming it would claim more than
+     * it proves.
+     */
     @Test
     fun `a slot outlet writes a name codegen can turn into a slot`() {
         val outlet = SlotOutletSpec.spec.type
@@ -194,23 +193,25 @@ class DocumentGeneratorValidityTest {
     }
 
     /**
- * Every modifier entry with declared emission cases matches one of them.
- *
- * The analysis rows read `ModifierSpec.params`, so a `layout.padding` written with no argument
- * at all satisfied every pass there, and the root row reads the other half of `emit` again —
- * `scopeEntries`. `KotlinGenerator.emitModifier` matches a case by *subset*, taking the first
- * whose `whenPresent` the entry carries, and refuses the entry when none matches, so this is
- * the only row standing between the corpus and a wholesale `codegen.strategy_unsupported`.
- *
- * The predicate below is deliberately codegen's: nothing in the schema exposes it —
- * `EmitCase` carries `whenPresent`, `pattern` and imports, and no matcher — so a second
- * reading of it would pass over a corpus codegen still refuses, and this one moves with
- * codegen's rather than ahead of it.
- */
+     * Every modifier entry with declared emission cases matches one of them.
+     *
+     * The analysis rows read `ModifierSpec.params`, so a `layout.padding` written with no argument
+     * at all satisfied every pass there, and the root row reads the other half of `emit` again —
+     * `scopeEntries`. `KotlinGenerator.emitModifier` matches a case by *subset*, taking the first
+     * whose `whenPresent` the entry carries, and refuses the entry when none matches, so this is
+     * the only row standing between the corpus and a wholesale `codegen.strategy_unsupported`.
+     *
+     * The predicate below is deliberately codegen's: nothing in the schema exposes it —
+     * `EmitCase` carries `whenPresent`, `pattern` and imports, and no matcher — so a second
+     * reading of it would pass over a corpus codegen still refuses, and this one moves with
+     * codegen's rather than ahead of it.
+     */
     @Test
     fun `every modifier entry matches a declared emission case`() {
-        val specs: Map<ModifierType, ModifierSpec> = generatorTestSchema.modifiers.all()
-            .associateBy { it.type }
+        val specs: Map<ModifierType, ModifierSpec> =
+            generatorTestSchema.modifiers
+                .all()
+                .associateBy { it.type }
         val failures = mutableListOf<String>()
         var checked = 0
 
@@ -244,7 +245,57 @@ class DocumentGeneratorValidityTest {
         )
     }
 
-    private fun render(seed: Long, generated: GeneratedDocument, diagnostic: Diagnostic): String =
+    /**
+     * No property its spec declares `bindable = false` is written computed.
+     *
+     * Analysis would refuse it (`prop.not_bindable`), so the first row above already
+     * covers the diagnostic; this row names the generator rule behind it, because the
+     * pager and carousel counts are spelled inside a non-composable count lambda in
+     * generated code, where a computed state read does not compile at all. A corpus
+     * that computes one is not a weaker corpus, it is a document no backend accepts.
+     */
+    @Test
+    fun `no generated document computes a property its spec declares not bindable`() {
+        val failures = mutableListOf<String>()
+        var checked = 0
+
+        for (seed in seeds(VALIDITY_SEED_COUNT)) {
+            val document = generatedDocument(seed).document
+            for (id in document.nodes.ids()) {
+                val node = document.nodes.require(id)
+                val spec = generatorTestSchema.components[node.type] ?: continue
+                for (property in spec.properties) {
+                    if (property.bindable) continue
+                    val written = node.props[property.key] ?: continue
+                    checked += 1
+                    if (written !is PropertyValue.Computed) continue
+                    failures +=
+                        "seed $seed: node $id (${node.type}) computes '${property.key.value}', " +
+                        "which its spec declares not bindable"
+                    if (failures.size >= REPORT_LIMIT) break
+                }
+                if (failures.size >= REPORT_LIMIT) break
+            }
+            if (failures.size >= REPORT_LIMIT) break
+        }
+
+        assertTrue(
+            checked > 0,
+            "no generated document placed a component with a not-bindable property, so " +
+                "this row and the rule behind it had nothing to check",
+        )
+        assertTrue(
+            failures.isEmpty(),
+            "${failures.size} computed value(s) on not-bindable properties.\n" +
+                failures.joinToString("\n"),
+        )
+    }
+
+    private fun render(
+        seed: Long,
+        generated: GeneratedDocument,
+        diagnostic: Diagnostic,
+    ): String =
         buildString {
             append("seed ").append(seed)
             append(" [").append(diagnostic.code).append("] ")

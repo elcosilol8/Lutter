@@ -23,6 +23,17 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # The editor library's Android native core is built with CMake against
+      # this NDK (the version its own CI pins); without it the Android
+      # packaging of :core:ui's editor dependency cannot run.
+      - name: Install Android NDK for the editor native core
+        run: |
+          SDK=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.14904198" >/dev/null
+          ls "$SDK/ndk"
 
       - name: Apply the CI-only Gradle properties
         run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
@@ -34,10 +45,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
+          gradle-version: '9.9.4'
 
-      - name: Assemble the debug APK
-        run: gradle :apps:android:assembleDebug
+      # The minified x86_64 release APK, not debug: the smoke taps into
+      # the Code tab, which renders through the editor's name-based JNI
+      # surface, so this is the runtime proof that R8 kept it (the
+      # apk-size workflow proves the mapping; this proves it loads).
+      # Release is debug-signed for sideload, so it installs as-is.
+      - name: Assemble the release APK
+        run: gradle :androidApp:assembleRelease -Plutter.abi=x86_64
 
       - name: Enable KVM for the emulator
         run: |
@@ -64,7 +80,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            adb install -r "$(find apps/android/build/outputs/apk/debug -name '*.apk' | head -1)"
+            adb install -r "$(find androidApp/build/outputs/apk/release -name '*.apk' | head -1)"
             maestro test .maestro/smoke.yaml
 
       - name: Upload Maestro artifacts on failure

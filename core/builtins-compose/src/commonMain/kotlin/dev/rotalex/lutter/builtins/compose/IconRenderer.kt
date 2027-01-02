@@ -12,6 +12,7 @@ import dev.rotalex.lutter.model.type.RefKind
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -25,23 +26,38 @@ import kotlinx.coroutines.withContext
  */
 internal object IconRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val name: String = resolveName(node, scope) ?: return
         val vector: ImageVector = MaterialIconImages.images[name] ?: return
-        Icon(imageVector = vector, contentDescription = null, modifier = scope.modifierFor(node))
+        Icon(
+            imageVector = vector,
+            contentDescription = null,
+            modifier = scope.modifierFor(node),
+            tint =
+                scope.props(node)[IconSpec.tint]?.toCompose()
+                    ?: androidx.compose.material3.LocalContentColor.current,
+        )
     }
 
     /** The icon name [node] carries: a literal, or the name part of a resource alias. */
     @Composable
-    private fun resolveName(node: ResolvedNode, scope: RenderScope): String? {
+    private fun resolveName(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ): String? {
         val ref: ResourceId? = resourceRef(node)
         if (ref == null) return scope.props(node).get(IconSpec.name)
         val locale: String = scope.environment.locale
-        val alias = produceState<String?>(null, ref, locale) {
-            value = withContext(Dispatchers.Default) {
-                scope.environment.resources.stringFor(ref, locale)
-            }
-        }.value ?: return null
+        val alias =
+            produceState<String?>(null, ref, locale) {
+                value =
+                    withContext(Dispatchers.Default) {
+                        scope.environment.resources.stringFor(ref, locale)
+                    }
+            }.value ?: return null
         return alias.substringAfter('/', "").takeIf { it.isNotBlank() }
     }
 

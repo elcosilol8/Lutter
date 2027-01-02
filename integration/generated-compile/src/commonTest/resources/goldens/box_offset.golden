@@ -74,7 +74,7 @@ import androidx.compose.ui.unit.dp
 public fun HomeScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(height = 120.0.dp, width = 200.0.dp),
+            .size(width = 200.0.dp, height = 120.0.dp),
     ) {
         Text("Anchored")
         Text(

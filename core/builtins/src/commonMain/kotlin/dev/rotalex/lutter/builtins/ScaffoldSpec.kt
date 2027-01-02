@@ -2,11 +2,13 @@ package dev.rotalex.lutter.builtins
 
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
+import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
 
@@ -34,17 +36,28 @@ public object ScaffoldSpec {
     /** The body, last so the trailing lambda is it; no receiver, and v1 reads no `PaddingValues`. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
-    /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.Scaffold"), version = 1) {
-        metadata(displayName = "Scaffold", category = Category.Layout)
-        slot(topBar)
-        slot(fab)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.material3", "Scaffold")) {
-            slot("topBar", LambdaTarget.NamedParam("topBar"))
+    /** The container colour. */
+    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
 
-            slot("fab", LambdaTarget.NamedParam("floatingActionButton"))
-            slot("content", LambdaTarget.Trailing)
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The spec renderers, validation and codegen share. */
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.Scaffold"), version = 1) {
+            metadata(displayName = "Scaffold", category = Category.Layout)
+            property(containerColor)
+            property(contentColor)
+            slot(topBar)
+            slot(fab)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "Scaffold")) {
+                param("containerColor", from = containerColor)
+                param("contentColor", from = contentColor)
+                slot("topBar", LambdaTarget.NamedParam("topBar"))
+
+                slot("fab", LambdaTarget.NamedParam("floatingActionButton"))
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

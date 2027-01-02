@@ -127,9 +127,6 @@ public class KotlinGenerator<A : Any, T : Any>(
     private val cancelSymbol: KotlinSymbol = KotlinSymbol("kotlinx.coroutines", "cancel")
     private val dispatchersSymbol: KotlinSymbol = KotlinSymbol("kotlinx.coroutines", "Dispatchers")
 
-    private val lazyItems: KotlinSymbol =
-        KotlinSymbol("androidx.compose.foundation.lazy", "items")
-
     private val boxWithConstraints: KotlinSymbol =
         KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")
 
@@ -1505,6 +1502,11 @@ public class KotlinGenerator<A : Any, T : Any>(
             ?.let { args += it }
         var trailing: KtExpr.Lambda? = null
         for (slot in binding.slots) {
+            val declaredSlot = spec.slots.firstOrNull { it.name == slot.slot }
+            val emptyOptional: Boolean =
+                declaredSlot?.cardinality == dev.rotalex.lutter.schema.component.Cardinality.ZeroOrOne &&
+                    node.slots[slot.slot].isNullOrEmpty()
+            if (emptyOptional && slot.target is LambdaTarget.NamedParam) continue
             val lambda: KtExpr.Lambda = slotLambda(slot, node, spec, scopes) ?: return null
             val target = slot.target
             if (target is LambdaTarget.Trailing && trailing == null) {
@@ -1670,13 +1672,31 @@ public class KotlinGenerator<A : Any, T : Any>(
         return KtExpr.Call(KtExpr.Name(name.value), emptyList())
     }
 
+    /**
+     * The parameters worth spelling, with the properties that feed each one.
+     *
+     * A cases parameter whose written properties match no case is omitted, the
+     * same reading a modifier entry gets when no case matches: half a border
+     * (width without colour) keeps the component default on both backends
+     * instead of refusing the document.
+     *
+     * A property sitting at its declared default does not count as present
+     * unless the binding says to spell defaults: modifier cases already read
+     * presence that way, and a component case keyed on a defaulted flag
+     * (`asAnnotated = false`) otherwise matches on every node and selects the
+     * variant nobody wrote.
+     */
     private fun keptParams(
         binding: CodegenBinding.ComposeCall,
         node: ResolvedNode,
     ): List<KeptParam> {
         val kept: MutableList<KeptParam> = mutableListOf()
         for (param in binding.params) {
-            val present: List<PropertyKey> = param.from.filter { key -> valueful(node, key) }
+            val present: List<PropertyKey> =
+                param.from.filter { key ->
+                    valueful(node, key) &&
+                        (param.omitWhenDefault.not() || isDefault(node, key).not())
+                }
             if (present.isEmpty()) {
                 val catchAll: Boolean =
                     (param.emit as? ValueEmit.Cases)
@@ -1686,6 +1706,12 @@ public class KotlinGenerator<A : Any, T : Any>(
                 continue
             }
             if (param.omitWhenDefault && present.all { isDefault(node, it) }) continue
+            val cases = param.emit as? ValueEmit.Cases
+            if (cases != null &&
+                cases.cases.none { kase -> kase.whenPresent.all { key -> key in present } }
+            ) {
+                continue
+            }
             kept += KeptParam(param, present)
         }
         return kept
@@ -1753,6 +1779,26 @@ public class KotlinGenerator<A : Any, T : Any>(
             if (match == null) {
                 refuse(DiagnosticCodes.CodegenStrategyUnsupported, node, "No emission case matches")
                 return null
+            }
+            val soleKey: PropertyKey? =
+                match.pattern
+                    .takeIf { it.startsWith("{") && it.endsWith("}") }
+                    ?.removeSurrounding("{", "}")
+                    ?.takeIf { raw -> raw.none { it == '{' || it == '}' } }
+                    ?.let { raw ->
+                        try {
+                            PropertyKey(raw)
+                        } catch (_: IllegalArgumentException) {
+                            null
+                        }
+                    }
+            if (soleKey != null && soleKey in kept.present) {
+                val prop: ResolvedProp =
+                    checkNotNull(node.props[soleKey]) {
+                        "Present property '${soleKey.value}' left the node"
+                    }
+                val base: KtExpr = valueOf(prop, spec.properties, node) ?: return null
+                return withOverrides(binding, spec, node, soleKey, base)
             }
             val filled = fillPattern(match.pattern, node.props, spec.properties, node) ?: return null
             return KtExpr.Snippet(filled.first, match.imports + filled.second)
@@ -1988,6 +2034,19 @@ public class KotlinGenerator<A : Any, T : Any>(
         return symbol
     }
 
+    /**
+     * A spec pattern with its `{key}` holes filled from [values], or a refusal.
+     *
+     * A literal fills its hole as its own text, byte for byte as it always has. Anything
+     * else — a computed property above all, which is how a pager or carousel count arrives
+     * when the document binds it to state — is rendered by the printer and spliced in
+     * parenthesised, with the symbols it names carried beside the text for the snippet's
+     * imports. The parentheses are unconditional because the pattern's own text decides
+     * what binds to the hole: `{spacing}.dp` reads a member off whatever fills it, and
+     * only a parenthesised splice keeps `a + b` from spelling `a + b.dp`. Refusing the
+     * computed case instead made a document the interpreter runs a document codegen
+     * would not emit, which is the parity break the fuzz batch caught.
+     */
     private fun fillPattern(
         pattern: String,
         values: Map<PropertyKey, ResolvedProp>,
@@ -2027,16 +2086,13 @@ public class KotlinGenerator<A : Any, T : Any>(
             val value: KtExpr? = valueOf(prop, declared, node, entries)
             if (value == null) return null
 
-            if (value !is KtExpr.Literal) {
-                refuse(
-                    DiagnosticCodes.CodegenStrategyUnsupported,
-                    node,
-                    "Pattern key '{$raw}' holds a computed value, and a pattern is text",
-                )
-                return null
+            if (value is KtExpr.Literal) {
+                filled.append(value.text)
+                symbols.addAll(value.imports)
+            } else {
+                filled.append('(').append(printer.renderStandalone(value)).append(')')
+                symbols.addAll(printer.symbolsOf(value))
             }
-            filled.append(value.text)
-            symbols.addAll(value.imports)
             index = close + 1
         }
         return filled.toString().replace(ESCAPED_OPEN, "{").replace(ESCAPED_CLOSE, "}") to symbols
@@ -2049,6 +2105,11 @@ public class KotlinGenerator<A : Any, T : Any>(
      * against the [StateRead] for the site the read appears in. A constant emits exactly as it
      * did before either arm existed, which is what keeps a document with no computed property
      * byte-identical.
+     *
+     * A resource reference on a property declaring a `resourceKind` spells through
+     * [resourceValue] here, not only in the direct arm, so a cases pattern that embeds
+     * the property (`AnnotatedString({text})`) resolves the same reference a direct
+     * binding would instead of refusing the value kind.
      *
      * A constant token is the one place [LiteralPrinter] is handed anything but the value, and
      * it is handed it from [ResolvedProp.token]: pass 7 resolved that token against the selected
@@ -2068,6 +2129,17 @@ public class KotlinGenerator<A : Any, T : Any>(
             }
         if (constant is Value.Enum) return enumLiteral(constant.entry, declared, prop.key, node, entries)
         if (constant is Value.Plural) return pluralValue(constant, node)
+        if (constant is Value.Ref && constant.kind == RefKind.Resource) {
+            val resourceKind: ResourceKind? =
+                declared.firstOrNull { it.key == prop.key }?.resourceKind
+            if (resourceKind != null) {
+                return resourceValue(
+                    ParamBinding(prop.key.value, listOf(prop.key)),
+                    node,
+                    constant,
+                )
+            }
+        }
 
         if (constant is Value.ListOf && constant.items.isEmpty()) {
             val declaredElement: TypeRef? =
@@ -2231,9 +2303,11 @@ public class KotlinGenerator<A : Any, T : Any>(
         entries: Map<String, KotlinSymbol>,
     ): KtExpr.Literal? {
         val id: TypeId? = enumIdOf(declared.firstOrNull { it.key == key }?.type)
+        val entrySpec: EnumEntrySpec? =
+            id?.let { typeId -> enumEntries(typeId).firstOrNull { it.name == entry } }
         val symbol: KotlinSymbol? =
             entries[entry] ?: id?.let { typeId ->
-                enumEntries(typeId).firstOrNull { it.name == entry }?.kotlin
+                entrySpec?.kotlin
                     ?: documentEnums[typeId]
                         ?.takeIf { decl -> decl.entries.any { it.name == entry } }
                         ?.let { decl ->
@@ -2253,7 +2327,7 @@ public class KotlinGenerator<A : Any, T : Any>(
         }
 
         val owner: KotlinSymbol = KotlinSymbol(symbol.packageName, symbol.name.substringBeforeLast('.'))
-        return KtExpr.Literal(symbol.name, listOf(owner))
+        return KtExpr.Literal(symbol.name, listOf(owner) + (entrySpec?.imports ?: emptyList()))
     }
 
     private fun enumIdOf(declared: TypeRef?): TypeId? {
@@ -2349,7 +2423,7 @@ public class KotlinGenerator<A : Any, T : Any>(
 
                 val frame: KtExpr.Call =
                     KtExpr.Call(
-                        callee = KtExpr.Ref(KtSymbolRef(lazyItems)),
+                        callee = KtExpr.Ref(KtSymbolRef(iteration.itemsSymbol)),
                         args = listOf(KtArg(null, source)),
                         trailing = KtExpr.Lambda(listOf(iteration.itemName), body),
                     )
@@ -2449,7 +2523,9 @@ public class KotlinGenerator<A : Any, T : Any>(
 
     /**
      * [base] under the breakpoint overrides for [key] of [node], outermost row first,
-     * or [base] itself when no row overrides it. Only the Direct arm reaches here.
+     * or [base] itself when no row overrides it. The Direct arm and a cases pattern
+     * that is one placeholder reach here; a compound pattern cannot take an override
+     * for one of its fields yet.
      */
     private fun withOverrides(
         binding: ParamBinding,
@@ -2607,7 +2683,9 @@ public class KotlinGenerator<A : Any, T : Any>(
 
         val match: EmitCase? =
             emit.cases.firstOrNull { cased ->
-                cased.whenPresent.all { key -> entry.args[key]?.let { carriesValue(it) } == true }
+                cased.whenPresent.all { key ->
+                    entry.args[key]?.let { it.origin != PropOrigin.Default && carriesValue(it) } == true
+                }
             }
         if (match == null) return ModifierFrag.Dropped
         val filled = fillPattern(match.pattern, entry.args, spec.params, node, entries) ?: return null

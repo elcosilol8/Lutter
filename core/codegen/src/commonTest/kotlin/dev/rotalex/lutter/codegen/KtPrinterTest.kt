@@ -17,21 +17,21 @@ import kotlin.test.assertTrue
  * cannot see a missing blank line.
  */
 class KtPrinterTest {
-
     /** A function type is a type: its return symbol is imported and nothing is called. */
     @Test
     fun `a function type prints its parameters and its return type`() {
-        val printed: String = KtPrinter().print(
-            ktFile(
-                property(
-                    "builder",
-                    KtExpr.FunctionType(
-                        emptyList(),
-                        KtExpr.Ref(KtSymbolRef(KotlinSymbol("com.example.screens", "HomeViewModel"))),
+        val printed: String =
+            KtPrinter().print(
+                ktFile(
+                    property(
+                        "builder",
+                        KtExpr.FunctionType(
+                            emptyList(),
+                            KtExpr.Ref(KtSymbolRef(KotlinSymbol("com.example.screens", "HomeViewModel"))),
+                        ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertContains(printed, "() -> HomeViewModel")
         assertContains(printed, "import com.example.screens.HomeViewModel")
@@ -41,22 +41,23 @@ class KtPrinterTest {
     @Test
     fun `an annotation prints the argument it was given`() {
         val holder: KotlinSymbol = KotlinSymbol("com.example.screens", "HomeViewModel")
-        val printed: String = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Function(
-                    "provideHome",
-                    listOf(
-                        KtAnnotation(
-                            KotlinSymbol("com.example.di", "ViewModelKey"),
-                            listOf(KtExpr.Snippet("HomeViewModel::class", listOf(holder))),
+        val printed: String =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Function(
+                        "provideHome",
+                        listOf(
+                            KtAnnotation(
+                                KotlinSymbol("com.example.di", "ViewModelKey"),
+                                listOf(KtExpr.Snippet("HomeViewModel::class", listOf(holder))),
+                            ),
                         ),
+                        null,
+                        emptyList(),
+                        emptyList(),
                     ),
-                    null,
-                    emptyList(),
-                    emptyList(),
                 ),
-            ),
-        )
+            )
 
         assertContains(printed, "@ViewModelKey(HomeViewModel::class)")
         assertContains(printed, "import com.example.screens.HomeViewModel")
@@ -65,22 +66,23 @@ class KtPrinterTest {
     /** A projected argument keeps its variance and still imports what it projects. */
     @Test
     fun `a type projection prints its variance and imports its argument`() {
-        val printed: String = KtPrinter().print(
-            ktFile(
-                property(
-                    "owners",
-                    KtExpr.TypeApplication(
-                        KtExpr.Ref(KtSymbolRef(KotlinSymbol("kotlin.reflect", "KClass"))),
-                        listOf(
-                            KtExpr.TypeProjection(
-                                TypeVariance.Out,
-                                KtExpr.Ref(KtSymbolRef(KotlinSymbol("com.example.screens", "HomeViewModel"))),
+        val printed: String =
+            KtPrinter().print(
+                ktFile(
+                    property(
+                        "owners",
+                        KtExpr.TypeApplication(
+                            KtExpr.Ref(KtSymbolRef(KotlinSymbol("kotlin.reflect", "KClass"))),
+                            listOf(
+                                KtExpr.TypeProjection(
+                                    TypeVariance.Out,
+                                    KtExpr.Ref(KtSymbolRef(KotlinSymbol("com.example.screens", "HomeViewModel"))),
+                                ),
                             ),
                         ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertContains(printed, "KClass<out HomeViewModel>")
         assertContains(printed, "import com.example.screens.HomeViewModel")
@@ -88,22 +90,25 @@ class KtPrinterTest {
 
     @Test
     fun `an object prints the members it declares`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Object(
-                    "Route",
-                    emptyList(),
-                    data = false,
-                    supertypes = emptyList(),
-                    members = listOf(
-                        property("Home", KtExpr.Name("String"), initializer = KtExpr.Literal("\"home\"")),
-                        property("Profile", KtExpr.Name("String"), initializer = KtExpr.Literal("\"profile\"")),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Object(
+                        "Route",
+                        emptyList(),
+                        data = false,
+                        supertypes = emptyList(),
+                        members =
+                            listOf(
+                                property("Home", KtExpr.Name("String"), initializer = KtExpr.Literal("\"home\"")),
+                                property("Profile", KtExpr.Name("String"), initializer = KtExpr.Literal("\"profile\"")),
+                            ),
                     ),
                 ),
-            ),
-        )
+            )
 
-        val expected = """
+        val expected =
+            """
             package com.example.app
 
             public object Route {
@@ -111,36 +116,38 @@ class KtPrinterTest {
 
                 public val Profile: String = "profile"
             }
-        """.trimIndent() + "\n"
+            """.trimIndent() + "\n"
         assertEquals(expected, printed)
     }
 
     @Test
     fun `a class prints its members with a blank line between them`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Class(
-                    "HomeState",
-                    emptyList(),
-                    listOf(
-                        property(
-                            "count",
-                            KtExpr.Name("Int"),
-                            mutable = true,
-                            initializer = KtExpr.Literal("0"),
-                        ),
-                        property(
-                            "doubled",
-                            KtExpr.Name("Int"),
-                            getter = KtExpr.Call(
-                                KtExpr.Member(KtExpr.Name("count"), "toString"),
-                                emptyList(),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Class(
+                        "HomeState",
+                        emptyList(),
+                        listOf(
+                            property(
+                                "count",
+                                KtExpr.Name("Int"),
+                                mutable = true,
+                                initializer = KtExpr.Literal("0"),
+                            ),
+                            property(
+                                "doubled",
+                                KtExpr.Name("Int"),
+                                getter =
+                                    KtExpr.Call(
+                                        KtExpr.Member(KtExpr.Name("count"), "toString"),
+                                        emptyList(),
+                                    ),
                             ),
                         ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -160,12 +167,13 @@ class KtPrinterTest {
 
     @Test
     fun `a class with no members still emits braces`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Function("Alpha", emptyList(), null, emptyList(), emptyList()),
-                KtDeclaration.Class("Beta", emptyList(), emptyList()),
-            ),
-        )
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Function("Alpha", emptyList(), null, emptyList(), emptyList()),
+                    KtDeclaration.Class("Beta", emptyList(), emptyList()),
+                ),
+            )
 
         assertEquals(
             """
@@ -182,10 +190,10 @@ class KtPrinterTest {
 
     @Test
     fun `a declared return type prints between the parameter list and the brace`() {
-
-        val printed = KtPrinter().print(
-            ktFile(KtDeclaration.Function("make", emptyList(), KtExpr.Name("Home"), emptyList(), emptyList())),
-        )
+        val printed =
+            KtPrinter().print(
+                ktFile(KtDeclaration.Function("make", emptyList(), KtExpr.Name("Home"), emptyList(), emptyList())),
+            )
 
         assertEquals(
             """
@@ -200,21 +208,21 @@ class KtPrinterTest {
 
     @Test
     fun `a declared return type records its import`() {
-
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Function(
-                    "clock",
-                    emptyList(),
-                    KtExpr.TypeApplication(
-                        reference("kotlinx.coroutines.flow", "Flow"),
-                        listOf(KtExpr.Name("String")),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Function(
+                        "clock",
+                        emptyList(),
+                        KtExpr.TypeApplication(
+                            reference("kotlinx.coroutines.flow", "Flow"),
+                            listOf(KtExpr.Name("String")),
+                        ),
+                        emptyList(),
+                        emptyList(),
                     ),
-                    emptyList(),
-                    emptyList(),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -231,21 +239,22 @@ class KtPrinterTest {
 
     @Test
     fun `a nested class indents its own members`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Class(
-                    "Models",
-                    emptyList(),
-                    listOf(
-                        KtDeclaration.Class(
-                            "User",
-                            emptyList(),
-                            listOf(property("name", KtExpr.Name("String"), initializer = KtExpr.Literal("\"a\""))),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Class(
+                        "Models",
+                        emptyList(),
+                        listOf(
+                            KtDeclaration.Class(
+                                "User",
+                                emptyList(),
+                                listOf(property("name", KtExpr.Name("String"), initializer = KtExpr.Literal("\"a\""))),
+                            ),
                         ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -264,20 +273,21 @@ class KtPrinterTest {
 
     @Test
     fun `a local property and an assignment print without a visibility modifier`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Function(
-                    "draw",
-                    emptyList(),
-                    null,
-                    emptyList(),
-                    listOf(
-                        KtStmt.LocalProperty("count", KtExpr.Name("Int"), true, KtExpr.Literal("0"), null),
-                        KtStmt.Assign(KtExpr.Name("count"), KtExpr.Literal("1")),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Function(
+                        "draw",
+                        emptyList(),
+                        null,
+                        emptyList(),
+                        listOf(
+                            KtStmt.LocalProperty("count", KtExpr.Name("Int"), true, KtExpr.Literal("0"), null),
+                            KtStmt.Assign(KtExpr.Name("count"), KtExpr.Literal("1")),
+                        ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -311,17 +321,18 @@ class KtPrinterTest {
 
     @Test
     fun `a delegate names the operators its by resolves through`() {
-
-        val delegate = KtExpr.Delegate(
-            KtExpr.Call(reference("androidx.compose.runtime", "mutableStateOf"), emptyList()),
-            listOf(
-                KotlinSymbol("androidx.compose.runtime", "getValue"),
-                KotlinSymbol("androidx.compose.runtime", "setValue"),
-            ),
-        )
-        val printed = KtPrinter().print(
-            ktFile(property("count", KtExpr.Name("Int"), mutable = true, delegate = delegate)),
-        )
+        val delegate =
+            KtExpr.Delegate(
+                KtExpr.Call(reference("androidx.compose.runtime", "mutableStateOf"), emptyList()),
+                listOf(
+                    KotlinSymbol("androidx.compose.runtime", "getValue"),
+                    KotlinSymbol("androidx.compose.runtime", "setValue"),
+                ),
+            )
+        val printed =
+            KtPrinter().print(
+                ktFile(property("count", KtExpr.Name("Int"), mutable = true, delegate = delegate)),
+            )
 
         assertEquals(
             """
@@ -341,9 +352,10 @@ class KtPrinterTest {
     @Test
     fun `a declared class name beats a conflicting import`() {
         val drawn = KtDeclaration.Function("Draw", emptyList(), null, emptyList(), listOf(KtStmt.Expr(badgeCall())))
-        val printed = KtPrinter().print(
-            ktFile(KtDeclaration.Class("Badge", emptyList(), emptyList()), drawn),
-        )
+        val printed =
+            KtPrinter().print(
+                ktFile(KtDeclaration.Class("Badge", emptyList(), emptyList()), drawn),
+            )
 
         assertEquals(
             """
@@ -386,25 +398,27 @@ class KtPrinterTest {
 
     @Test
     fun `a property's type, initializer and getter all record their imports`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Class(
-                    "HomeState",
-                    emptyList(),
-                    listOf(
-                        property(
-                            "tint",
-                            reference("com.example.ui", "Tint"),
-                            initializer = reference("com.example.ui", "DefaultTint"),
-                            getter = KtExpr.Call(
-                                KtExpr.Member(reference("com.example.ui", "Tokens"), "brand"),
-                                emptyList(),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Class(
+                        "HomeState",
+                        emptyList(),
+                        listOf(
+                            property(
+                                "tint",
+                                reference("com.example.ui", "Tint"),
+                                initializer = reference("com.example.ui", "DefaultTint"),
+                                getter =
+                                    KtExpr.Call(
+                                        KtExpr.Member(reference("com.example.ui", "Tokens"), "brand"),
+                                        emptyList(),
+                                    ),
                             ),
                         ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -435,18 +449,20 @@ class KtPrinterTest {
 
     @Test
     fun `an annotation prints above the declaration it belongs to`() {
-        val annotated = KtDeclaration.Property(
-            "count",
-            listOf(KotlinSymbol("kotlin.jvm", "JvmField").toAnnotation()),
-            KtExpr.Name("Int"),
-            true,
-            KtExpr.Literal("0"),
-            null,
-            null,
-        )
-        val printed = KtPrinter().print(
-            ktFile(KtDeclaration.Class("HomeState", emptyList(), listOf(annotated))),
-        )
+        val annotated =
+            KtDeclaration.Property(
+                "count",
+                listOf(KotlinSymbol("kotlin.jvm", "JvmField").toAnnotation()),
+                KtExpr.Name("Int"),
+                true,
+                KtExpr.Literal("0"),
+                null,
+                null,
+            )
+        val printed =
+            KtPrinter().print(
+                ktFile(KtDeclaration.Class("HomeState", emptyList(), listOf(annotated))),
+            )
 
         assertEquals(
             """
@@ -466,13 +482,14 @@ class KtPrinterTest {
 
     @Test
     fun `a property with an initializer and a delegate is refused`() {
-        val broken = property(
-            "count",
-            KtExpr.Name("Int"),
-            mutable = true,
-            initializer = KtExpr.Literal("0"),
-            delegate = KtExpr.Name("lazy"),
-        )
+        val broken =
+            property(
+                "count",
+                KtExpr.Name("Int"),
+                mutable = true,
+                initializer = KtExpr.Literal("0"),
+                delegate = KtExpr.Name("lazy"),
+            )
 
         val failure = assertFailsWith<CodegenBug> { KtPrinter().print(ktFile(broken)) }
 
@@ -484,13 +501,14 @@ class KtPrinterTest {
 
     @Test
     fun `a local with an initializer and a delegate is refused`() {
-        val broken = KtStmt.LocalProperty(
-            "count",
-            KtExpr.Name("Int"),
-            true,
-            KtExpr.Literal("0"),
-            KtExpr.Name("lazy"),
-        )
+        val broken =
+            KtStmt.LocalProperty(
+                "count",
+                KtExpr.Name("Int"),
+                true,
+                KtExpr.Literal("0"),
+                KtExpr.Name("lazy"),
+            )
         val body = KtDeclaration.Function("draw", emptyList(), null, emptyList(), listOf(broken))
 
         val failure = assertFailsWith<CodegenBug> { KtPrinter().print(ktFile(body)) }
@@ -503,22 +521,24 @@ class KtPrinterTest {
 
     @Test
     fun `a binary operator parenthesises a right operand that binds as loosely as itself`() {
-
-        val right = KtExpr.Binary(
-            KtOp.Sub,
-            KtExpr.Name("a"),
-            KtExpr.Binary(KtOp.Sub, KtExpr.Name("b"), KtExpr.Name("c")),
-        )
-        val left = KtExpr.Binary(
-            KtOp.Sub,
-            KtExpr.Binary(KtOp.Sub, KtExpr.Name("a"), KtExpr.Name("b")),
-            KtExpr.Name("c"),
-        )
-        val tighter = KtExpr.Binary(
-            KtOp.Add,
-            KtExpr.Name("a"),
-            KtExpr.Binary(KtOp.Mul, KtExpr.Name("b"), KtExpr.Name("c")),
-        )
+        val right =
+            KtExpr.Binary(
+                KtOp.Sub,
+                KtExpr.Name("a"),
+                KtExpr.Binary(KtOp.Sub, KtExpr.Name("b"), KtExpr.Name("c")),
+            )
+        val left =
+            KtExpr.Binary(
+                KtOp.Sub,
+                KtExpr.Binary(KtOp.Sub, KtExpr.Name("a"), KtExpr.Name("b")),
+                KtExpr.Name("c"),
+            )
+        val tighter =
+            KtExpr.Binary(
+                KtOp.Add,
+                KtExpr.Name("a"),
+                KtExpr.Binary(KtOp.Mul, KtExpr.Name("b"), KtExpr.Name("c")),
+            )
 
         assertTrue(KtPrinter().print(ktFile(drawn(right))).contains("a - (b - c)"))
         assertTrue(KtPrinter().print(ktFile(drawn(left))).contains("a - b - c"))
@@ -527,15 +547,18 @@ class KtPrinterTest {
 
     @Test
     fun `a comparison template parenthesises only where its level binds tighter`() {
-        val negated = KtPrinter().print(
-            ktFile(drawn(KtExpr.Unary(KtOp.Not, isNullOf("a")))),
-        )
-        val conjunction = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.And, isNullOf("a"), isNullOf("b")))),
-        )
-        val argument = KtPrinter().print(
-            ktFile(drawn(KtExpr.Call(KtExpr.Name("check"), listOf(KtArg(null, isNullOf("a")))))),
-        )
+        val negated =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Unary(KtOp.Not, isNullOf("a")))),
+            )
+        val conjunction =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.And, isNullOf("a"), isNullOf("b")))),
+            )
+        val argument =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Call(KtExpr.Name("check"), listOf(KtArg(null, isNullOf("a")))))),
+            )
 
         assertTrue(negated.contains("!(a == null)"), negated)
         assertTrue(conjunction.contains("a == null && b == null"), conjunction)
@@ -544,26 +567,28 @@ class KtPrinterTest {
 
     @Test
     fun `an equality template is parenthesised on the right of another equality`() {
-
-        val printed = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.Eq, isNullOf("a"), isNullOf("b")))),
-        )
+        val printed =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.Eq, isNullOf("a"), isNullOf("b")))),
+            )
 
         assertTrue(printed.contains("a == null == (b == null)"), printed)
     }
 
     @Test
     fun `an elvis template needs no parentheses under equality, comparison or conjunction`() {
-
-        val equality = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.Eq, coalesceOf("a", "b"), KtExpr.Name("c")))),
-        )
-        val comparison = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.Lt, coalesceOf("a", "b"), KtExpr.Name("c")))),
-        )
-        val conjunction = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.And, coalesceOf("a", "b"), KtExpr.Name("c")))),
-        )
+        val equality =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.Eq, coalesceOf("a", "b"), KtExpr.Name("c")))),
+            )
+        val comparison =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.Lt, coalesceOf("a", "b"), KtExpr.Name("c")))),
+            )
+        val conjunction =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.And, coalesceOf("a", "b"), KtExpr.Name("c")))),
+            )
 
         assertTrue(equality.contains("a ?: b == c"), equality)
         assertTrue(comparison.contains("a ?: b < c"), comparison)
@@ -572,19 +597,38 @@ class KtPrinterTest {
 
     @Test
     fun `an elvis template parenthesises under addition`() {
-
-        val sum = KtPrinter().print(
-            ktFile(drawn(KtExpr.Binary(KtOp.Add, coalesceOf("a", "b"), KtExpr.Name("c")))),
-        )
+        val sum =
+            KtPrinter().print(
+                ktFile(drawn(KtExpr.Binary(KtOp.Add, coalesceOf("a", "b"), KtExpr.Name("c")))),
+            )
 
         assertTrue(sum.contains("(a ?: b) + c"), sum)
     }
 
     @Test
+    fun `a standalone expression renders alone and names every symbol it uses`() {
+        val dp = KotlinSymbol("androidx.compose.ui.unit", "dp")
+        val spacedBy = KotlinSymbol("androidx.compose.foundation.layout", "Arrangement")
+        val expr =
+            KtExpr.Binary(
+                KtOp.Add,
+                KtExpr.Call(
+                    KtExpr.Member(KtExpr.Ref(KtSymbolRef(spacedBy)), "spacedBy"),
+                    listOf(KtArg(null, KtExpr.Literal("8.0.dp", listOf(dp)))),
+                ),
+                KtExpr.Ref(KtSymbolRef(KotlinSymbol("kotlin.collections", "listOf"))),
+            )
+
+        assertEquals("Arrangement.spacedBy(8.0.dp) + listOf", KtPrinter().renderStandalone(expr))
+        assertEquals(listOf(spacedBy, dp), KtPrinter().symbolsOf(expr))
+    }
+
+    @Test
     fun `a pattern binds exactly the arguments it names`() {
-        val failure = assertFailsWith<CodegenBug> {
-            KtPrinter().print(ktFile(drawn(KtExpr.PatternCall("{0} == {1}", listOf(KtExpr.Name("a"))))))
-        }
+        val failure =
+            assertFailsWith<CodegenBug> {
+                KtPrinter().print(ktFile(drawn(KtExpr.PatternCall("{0} == {1}", listOf(KtExpr.Name("a"))))))
+            }
 
         assertEquals(
             "Pattern '{0} == {1}' binds arguments [0, 1] and the call carries [0]",
@@ -594,11 +638,11 @@ class KtPrinterTest {
 
     @Test
     fun `a string template refuses an interpolation that spans lines`() {
-
-        val expanded = KtExpr.Call(
-            KtExpr.Name("row"),
-            listOf(KtArg(null, KtExpr.Name("a")), KtArg(null, KtExpr.Name("b"))),
-        )
+        val expanded =
+            KtExpr.Call(
+                KtExpr.Name("row"),
+                listOf(KtArg(null, KtExpr.Name("a")), KtArg(null, KtExpr.Name("b"))),
+            )
         val over = KtExpr.StringTemplate(listOf(KtTemplatePart.Interpolation(expanded)))
 
         val failure = assertFailsWith<CodegenBug> { KtPrinter().print(ktFile(drawn(over))) }
@@ -626,7 +670,6 @@ class KtPrinterTest {
 
     @Test
     fun `two type arguments separate with a comma and a space`() {
-
         val printed = KtPrinter().print(ktFile(property("ages", typeApplied("Map", "String", "Int"))))
 
         assertEquals(
@@ -642,18 +685,18 @@ class KtPrinterTest {
 
     @Test
     fun `a nullable type composes inside a type argument`() {
-
-        val printed = KtPrinter().print(
-            ktFile(
-                property(
-                    "byName",
-                    KtExpr.TypeApplication(
-                        KtExpr.Name("Map"),
-                        listOf(KtExpr.Name("String"), KtExpr.Nullable(KtExpr.Name("Int"))),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    property(
+                        "byName",
+                        KtExpr.TypeApplication(
+                            KtExpr.Name("Map"),
+                            listOf(KtExpr.Name("String"), KtExpr.Nullable(KtExpr.Name("Int"))),
+                        ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -686,18 +729,19 @@ class KtPrinterTest {
 
     @Test
     fun `a nullable type prints tight against its inner type`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Class(
-                    "HomeState",
-                    emptyList(),
-                    listOf(
-                        property("picked", KtExpr.Nullable(KtExpr.Name("Int"))),
-                        property("names", KtExpr.Nullable(typeApplied("List", "String"))),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Class(
+                        "HomeState",
+                        emptyList(),
+                        listOf(
+                            property("picked", KtExpr.Nullable(KtExpr.Name("Int"))),
+                            property("names", KtExpr.Nullable(typeApplied("List", "String"))),
+                        ),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -716,12 +760,12 @@ class KtPrinterTest {
 
     @Test
     fun `a type application and a nullable bind as atoms inside a binary operator`() {
-
-        val sum = KtExpr.Binary(
-            KtOp.Add,
-            typeApplied("Map", "String", "Int"),
-            KtExpr.Nullable(KtExpr.Name("count")),
-        )
+        val sum =
+            KtExpr.Binary(
+                KtOp.Add,
+                typeApplied("Map", "String", "Int"),
+                KtExpr.Nullable(KtExpr.Name("count")),
+            )
         val printed = KtPrinter().print(ktFile(drawn(sum)))
 
         assertEquals(
@@ -739,27 +783,28 @@ class KtPrinterTest {
 
     @Test
     fun `a symbol in a type base, a type argument and a nullable records its import`() {
-        val printed = KtPrinter().print(
-            ktFile(
-                KtDeclaration.Class(
-                    "HomeState",
-                    emptyList(),
-                    listOf(
-                        property(
-                            "themed",
-                            KtExpr.TypeApplication(
-                                reference("com.example.ui", "Theme"),
-                                listOf(
-                                    reference("com.example.ui", "Tint"),
-                                    reference("com.example.ui", "Spacing"),
+        val printed =
+            KtPrinter().print(
+                ktFile(
+                    KtDeclaration.Class(
+                        "HomeState",
+                        emptyList(),
+                        listOf(
+                            property(
+                                "themed",
+                                KtExpr.TypeApplication(
+                                    reference("com.example.ui", "Theme"),
+                                    listOf(
+                                        reference("com.example.ui", "Tint"),
+                                        reference("com.example.ui", "Spacing"),
+                                    ),
                                 ),
                             ),
+                            property("picked", KtExpr.Nullable(reference("com.example.ui", "Tint"))),
                         ),
-                        property("picked", KtExpr.Nullable(reference("com.example.ui", "Tint"))),
                     ),
                 ),
-            ),
-        )
+            )
 
         assertEquals(
             """
@@ -782,18 +827,19 @@ class KtPrinterTest {
 
     @Test
     fun `an if statement prints its condition and its body with no else`() {
-        val drawn = KtDeclaration.Function(
-            "Draw",
-            emptyList(),
-            null,
-            emptyList(),
-            listOf(
-                KtStmt.If(
-                    KtExpr.Member(KtExpr.Name("state"), "open"),
-                    listOf(KtStmt.Expr(badgeCall())),
+        val drawn =
+            KtDeclaration.Function(
+                "Draw",
+                emptyList(),
+                null,
+                emptyList(),
+                listOf(
+                    KtStmt.If(
+                        KtExpr.Member(KtExpr.Name("state"), "open"),
+                        listOf(KtStmt.Expr(badgeCall())),
+                    ),
                 ),
-            ),
-        )
+            )
         val printed = KtPrinter().print(ktFile(drawn))
 
         assertEquals(
@@ -814,18 +860,23 @@ class KtPrinterTest {
     }
 
     /** `name == null` as the `core.isNull` template spells it: a comparison, not a call. */
-    private fun isNullOf(name: String): KtExpr = KtExpr.PatternCall(
-        pattern = "{0} == null",
-        args = listOf(KtExpr.Name(name)),
-        precedence = FunctionPrecedence.Comparison,
-    )
+    private fun isNullOf(name: String): KtExpr =
+        KtExpr.PatternCall(
+            pattern = "{0} == null",
+            args = listOf(KtExpr.Name(name)),
+            precedence = FunctionPrecedence.Comparison,
+        )
 
     /** `a?: b` as the `core.coalesce` template spells it, which binds tighter than `==` and `<`. */
-    private fun coalesceOf(left: String, right: String): KtExpr = KtExpr.PatternCall(
-        pattern = "{0} ?: {1}",
-        args = listOf(KtExpr.Name(left), KtExpr.Name(right)),
-        precedence = FunctionPrecedence.Elvis,
-    )
+    private fun coalesceOf(
+        left: String,
+        right: String,
+    ): KtExpr =
+        KtExpr.PatternCall(
+            pattern = "{0} ?: {1}",
+            args = listOf(KtExpr.Name(left), KtExpr.Name(right)),
+            precedence = FunctionPrecedence.Elvis,
+        )
 
     /** A function whose body is one expression, which is where precedence shows up. */
     private fun drawn(value: KtExpr): KtDeclaration.Function =
@@ -841,16 +892,19 @@ class KtPrinterTest {
         initializer: KtExpr? = null,
         delegate: KtExpr? = null,
         getter: KtExpr? = null,
-    ): KtDeclaration.Property =
-        KtDeclaration.Property(name, emptyList(), type, mutable, initializer, delegate, getter)
+    ): KtDeclaration.Property = KtDeclaration.Property(name, emptyList(), type, mutable, initializer, delegate, getter)
 
-    private fun reference(packageName: String, name: String): KtExpr =
-        KtExpr.Ref(KtSymbolRef(KotlinSymbol(packageName, name)))
+    private fun reference(
+        packageName: String,
+        name: String,
+    ): KtExpr = KtExpr.Ref(KtSymbolRef(KotlinSymbol(packageName, name)))
 
     /** A call to the library's `Badge`, so a declared `Badge` collides with it. */
     private fun badgeCall(): KtExpr = KtExpr.Call(reference("androidx.compose.material", "Badge"), emptyList())
 
     /** `base<arg…>` for bare-named arguments; a nested one is built as nested IR, not as text. */
-    private fun typeApplied(base: String, vararg args: String): KtExpr =
-        KtExpr.TypeApplication(KtExpr.Name(base), args.map { KtExpr.Name(it) })
+    private fun typeApplied(
+        base: String,
+        vararg args: String,
+    ): KtExpr = KtExpr.TypeApplication(KtExpr.Name(base), args.map { KtExpr.Name(it) })
 }

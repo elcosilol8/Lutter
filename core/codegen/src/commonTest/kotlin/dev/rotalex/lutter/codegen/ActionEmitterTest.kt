@@ -55,7 +55,6 @@ import kotlin.test.assertTrue
  * both are decided from the spec and the resolved document rather than from an analyzer.
  */
 class ActionEmitterTest {
-
     private val basePackage: String = "com.example.app"
 
     private val count: StateId = StateId("s_count")
@@ -76,10 +75,11 @@ class ActionEmitterTest {
 
     @Test
     fun `a navigation step names the generated route`() {
-        val step = ActionStep(
-            action = ActionId("nav.navigate"),
-            args = mapOf(pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, profile.value))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("nav.navigate"),
+                args = mapOf(pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, profile.value))),
+            )
 
         assertEquals(
             """
@@ -98,13 +98,15 @@ class ActionEmitterTest {
 
     @Test
     fun `a navigation step carrying route arguments is refused`() {
-        val step = ActionStep(
-            action = ActionId("nav.navigate"),
-            args = mapOf(
-                pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, profile.value)),
-                PropertyKey("id") to PropertyValue.Const(Value.Str("42")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("nav.navigate"),
+                args =
+                    mapOf(
+                        pageKey to PropertyValue.Const(Value.Ref(RefKind.Page, profile.value)),
+                        PropertyKey("id") to PropertyValue.Const(Value.Str("42")),
+                    ),
+            )
 
         assertEquals(
             listOf("codegen.strategy_unsupported"),
@@ -121,79 +123,81 @@ class ActionEmitterTest {
 
     @Test
     fun `a state write emits a direct assignment through the screen's own spelling`() {
-        val step = ActionStep(
-            action = ActionId("state.set"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Computed(
-                    Expr.Binary(BinaryOp.Add, Expr.Ref(RefTarget.State(count)), Expr.Const(Value.Int32(1))),
-                ),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("state.set"),
+                args =
+                    mapOf(
+                        targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
+                        valueKey to
+                            PropertyValue.Computed(
+                                Expr.Binary(BinaryOp.Add, Expr.Ref(RefTarget.State(count)), Expr.Const(Value.Int32(1))),
+                            ),
+                    ),
+            )
 
         assertEquals("state.count = state.count + 1", body(sequenceOf(step)))
     }
 
     @Test
     fun `a snackbar step hands its message to the presentation host`() {
-        val step = ActionStep(
-            action = ActionId("ui.showSnackbar"),
-            args = mapOf(messageKey to PropertyValue.Const(Value.Str("Saved"))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("ui.showSnackbar"),
+                args = mapOf(messageKey to PropertyValue.Const(Value.Str("Saved"))),
+            )
 
         assertEquals("snackbars.show(\"Saved\")", body(sequenceOf(step)))
     }
 
     @Test
     fun `a toggle step emits the negated read as the write`() {
-        val step = ActionStep(
-            action = ActionId("state.toggle"),
-            args = mapOf(targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("state.toggle"),
+                args = mapOf(targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))),
+            )
 
         assertEquals("state.count = !state.count", body(sequenceOf(step)))
     }
 
     @Test
     fun `an append step emits collection plus`() {
-        val step = ActionStep(
-            action = ActionId("list.append"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(Value.Str("row")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("list.append"),
+                args =
+                    mapOf(
+                        targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
+                        valueKey to PropertyValue.Const(Value.Str("row")),
+                    ),
+            )
 
         assertEquals("state.count = state.count + \"row\"", body(sequenceOf(step)))
     }
 
     @Test
     fun `a remove step emits collection minus`() {
-        val step = ActionStep(
-            action = ActionId("list.remove"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(Value.Str("row")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("list.remove"),
+                args =
+                    mapOf(
+                        targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
+                        valueKey to PropertyValue.Const(Value.Str("row")),
+                    ),
+            )
 
         assertEquals("state.count = state.count - \"row\"", body(sequenceOf(step)))
     }
 
     @Test
     fun `an append step spells a record argument as its constructor call`() {
-        val step = ActionStep(
-            action = ActionId("list.append"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(
-                    Value.Obj(
-                        TypeId("dm_user"),
-                        mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
-                    ),
-                ),
-            ),
-        )
+        val fields = mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36))
+        val record = Value.Obj(TypeId("dm_user"), fields)
+        val target = PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))
+        val args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record))
+        val step = ActionStep(action = ActionId("list.append"), args = args)
 
         assertEquals(
             "state.count = state.count + User(name = \"Ada\", age = 36)",
@@ -203,13 +207,14 @@ class ActionEmitterTest {
 
     @Test
     fun `an append step refuses a record argument when no declaration is in reach`() {
-        val step = ActionStep(
-            action = ActionId("list.append"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(Value.Obj(TypeId("dm_user"), mapOf(PropertyKey("name") to Value.Str("Ada")))),
-            ),
-        )
+        val record =
+            Value.Obj(
+                TypeId("dm_user"),
+                mapOf(PropertyKey("name") to Value.Str("Ada")),
+            )
+        val target = PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))
+        val args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record))
+        val step = ActionStep(action = ActionId("list.append"), args = args)
 
         val found = mutableListOf<Diagnostic>()
         emitter(intrinsic, HostDecl { null }, found).emit(sequenceOf(step), DiagnosticLocation())
@@ -218,13 +223,15 @@ class ActionEmitterTest {
 
     @Test
     fun `a dialog step hands its title and message to the presentation host`() {
-        val step = ActionStep(
-            action = ActionId("ui.showDialog"),
-            args = mapOf(
-                titleKey to PropertyValue.Const(Value.Str("Save")),
-                messageKey to PropertyValue.Const(Value.Str("Are you sure")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("ui.showDialog"),
+                args =
+                    mapOf(
+                        titleKey to PropertyValue.Const(Value.Str("Save")),
+                        messageKey to PropertyValue.Const(Value.Str("Are you sure")),
+                    ),
+            )
 
         assertEquals(
             """
@@ -239,13 +246,15 @@ class ActionEmitterTest {
 
     @Test
     fun `a sheet step hands its title and message to the same presentation host`() {
-        val step = ActionStep(
-            action = ActionId("ui.showBottomSheet"),
-            args = mapOf(
-                titleKey to PropertyValue.Const(Value.Str("Save")),
-                messageKey to PropertyValue.Const(Value.Str("Are you sure")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("ui.showBottomSheet"),
+                args =
+                    mapOf(
+                        titleKey to PropertyValue.Const(Value.Str("Save")),
+                        messageKey to PropertyValue.Const(Value.Str("Are you sure")),
+                    ),
+            )
 
         assertEquals(
             """
@@ -260,10 +269,11 @@ class ActionEmitterTest {
 
     @Test
     fun `a dialog step with no title is refused before anything is emitted`() {
-        val step = ActionStep(
-            action = ActionId("ui.showDialog"),
-            args = mapOf(messageKey to PropertyValue.Const(Value.Str("Are you sure"))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("ui.showDialog"),
+                args = mapOf(messageKey to PropertyValue.Const(Value.Str("Are you sure"))),
+            )
 
         assertEquals(
             listOf("action.arg_invalid"),
@@ -301,10 +311,10 @@ class ActionEmitterTest {
 
     @Test
     fun `a sequence mixing a suspending step wraps every step in one block`() {
-
-        val sequence = ActionSequence(
-            listOf(ActionStep(action = ActionId("nav.back")), hostStep(Value.Str("42"))),
-        )
+        val sequence =
+            ActionSequence(
+                listOf(ActionStep(action = ActionId("nav.back")), hostStep(Value.Str("42"))),
+            )
 
         assertEquals(
             """
@@ -336,14 +346,16 @@ class ActionEmitterTest {
 
     @Test
     fun `a conditional emits an if with both arms`() {
-        val step = ActionStep(
-            action = ActionId("flow.if"),
-            args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
-            branches = mapOf(
-                thenArm to sequenceOf(ActionStep(action = ActionId("nav.back"))),
-                elseArm to sequenceOf(snackbar("Empty")),
-            ),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("flow.if"),
+                args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
+                branches =
+                    mapOf(
+                        thenArm to sequenceOf(ActionStep(action = ActionId("nav.back"))),
+                        elseArm to sequenceOf(snackbar("Empty")),
+                    ),
+            )
 
         assertEquals(
             """
@@ -359,12 +371,12 @@ class ActionEmitterTest {
 
     @Test
     fun `a conditional without an alternative emits an empty one`() {
-
-        val step = ActionStep(
-            action = ActionId("flow.if"),
-            args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
-            branches = mapOf(thenArm to sequenceOf(ActionStep(action = ActionId("nav.back")))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("flow.if"),
+                args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
+                branches = mapOf(thenArm to sequenceOf(ActionStep(action = ActionId("nav.back")))),
+            )
 
         assertEquals(
             """
@@ -378,16 +390,18 @@ class ActionEmitterTest {
 
     @Test
     fun `an arm nests its own conditional`() {
-        val inner = ActionStep(
-            action = ActionId("flow.if"),
-            args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
-            branches = mapOf(thenArm to sequenceOf(ActionStep(action = ActionId("nav.back")))),
-        )
-        val step = ActionStep(
-            action = ActionId("flow.if"),
-            args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
-            branches = mapOf(thenArm to sequenceOf(inner)),
-        )
+        val inner =
+            ActionStep(
+                action = ActionId("flow.if"),
+                args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
+                branches = mapOf(thenArm to sequenceOf(ActionStep(action = ActionId("nav.back")))),
+            )
+        val step =
+            ActionStep(
+                action = ActionId("flow.if"),
+                args = mapOf(conditionKey to PropertyValue.Computed(readsMoreThanZero())),
+                branches = mapOf(thenArm to sequenceOf(inner)),
+            )
 
         assertEquals(
             """
@@ -403,10 +417,11 @@ class ActionEmitterTest {
 
     @Test
     fun `a template action fills its placeholders from the step`() {
-        val step = ActionStep(
-            action = ActionId("analytics.log"),
-            args = mapOf(eventKey to PropertyValue.Const(Value.Str("open"))),
-        )
+        val step =
+            ActionStep(
+                action = ActionId("analytics.log"),
+                args = mapOf(eventKey to PropertyValue.Const(Value.Str("open"))),
+            )
 
         assertEquals(
             """
@@ -422,6 +437,40 @@ class ActionEmitterTest {
             source(sequenceOf(step), specs = intrinsic + analytics),
         )
     }
+
+    @Test
+    fun `a template action fills its placeholders from a computed argument parenthesised`() {
+        val step =
+            ActionStep(
+                action = ActionId("analytics.log"),
+                args =
+                    mapOf(
+                        eventKey to
+                            PropertyValue.Computed(
+                                Expr.Binary(
+                                    BinaryOp.Add,
+                                    Expr.Ref(RefTarget.State(count)),
+                                    Expr.Const(Value.Int32(1)),
+                                ),
+                            ),
+                    ),
+            )
+
+        assertEquals(
+            """
+            package com.example.app.screens
+
+            import com.example.analytics.Analytics
+
+            public fun onClick() {
+                Analytics.track((state.count + 1))
+            }
+
+            """.trimIndent(),
+            source(sequenceOf(step), specs = intrinsic + analytics),
+        )
+    }
+
     @Test
     fun `a template action refuses a placeholder no argument fills`() {
         val step = ActionStep(action = ActionId("analytics.log"))
@@ -448,31 +497,39 @@ class ActionEmitterTest {
         assertEquals(listOf("codegen.no_binding"), refusals(sequence).map { it.code.value })
     }
 
-    private fun snackbar(message: String): ActionStep = ActionStep(
-        action = ActionId("ui.showSnackbar"),
-        args = mapOf(messageKey to PropertyValue.Const(Value.Str(message))),
-    )
+    private fun snackbar(message: String): ActionStep =
+        ActionStep(
+            action = ActionId("ui.showSnackbar"),
+            args = mapOf(messageKey to PropertyValue.Const(Value.Str(message))),
+        )
 
-    private fun hostStep(argument: Value): ActionStep = ActionStep(
-        action = ActionId("host.call"),
-        args = mapOf(
-            nameKey to PropertyValue.Const(Value.Str("submit")),
-            argsKey to PropertyValue.Const(Value.ListOf(listOf(argument))),
-        ),
-    )
+    private fun hostStep(argument: Value): ActionStep =
+        ActionStep(
+            action = ActionId("host.call"),
+            args =
+                mapOf(
+                    nameKey to PropertyValue.Const(Value.Str("submit")),
+                    argsKey to PropertyValue.Const(Value.ListOf(listOf(argument))),
+                ),
+        )
 
-    private fun hostReading(expr: Expr): ActionStep = ActionStep(
-        action = ActionId("host.call"),
-        args = mapOf(
-            nameKey to PropertyValue.Const(Value.Str("submit")),
-            argsKey to PropertyValue.Computed(Expr.ListLiteral(listOf(expr))),
-        ),
-    )
+    private fun hostReading(expr: Expr): ActionStep =
+        ActionStep(
+            action = ActionId("host.call"),
+            args =
+                mapOf(
+                    nameKey to PropertyValue.Const(Value.Str("submit")),
+                    argsKey to PropertyValue.Computed(Expr.ListLiteral(listOf(expr))),
+                ),
+        )
 
     private fun readsMoreThanZero(): Expr =
         Expr.Binary(BinaryOp.Gt, Expr.Ref(RefTarget.State(count)), Expr.Const(Value.Int32(0)))
 
-    private fun declaring(name: String, suspending: Boolean): HostDecl {
+    private fun declaring(
+        name: String,
+        suspending: Boolean,
+    ): HostDecl {
         val declaration = HostFunctionDecl(name, emptyList(), null, suspending)
         return HostDecl { asked -> if (asked == name) declaration else null }
     }
@@ -503,10 +560,11 @@ class ActionEmitterTest {
         host: HostDecl = HostDecl { null },
         specs: List<ActionSpec> = intrinsic,
         models: Map<TypeId, DataModelDecl> = emptyMap(),
-    ): String = source(sequence, host, specs, models)
-        .substringAfter("public fun onClick() {\n")
-        .removeSuffix("}\n")
-        .trimIndent()
+    ): String =
+        source(sequence, host, specs, models)
+            .substringAfter("public fun onClick() {\n")
+            .removeSuffix("}\n")
+            .trimIndent()
 
     /** What [sequence] was refused for; the statements are not what a test reads here. */
     private fun refusals(
@@ -538,16 +596,18 @@ class ActionEmitterTest {
     }
 
     /** The `User(name, age)` declaration a record argument names, as the document carries it. */
-    private fun declaredModels(): Map<TypeId, DataModelDecl> = mapOf(
-        TypeId("dm_user") to DataModelDecl(
-            DataModelId("dm_user"),
-            "User",
-            listOf(
-                FieldDecl(PropertyKey("name"), TypeRef.Str),
-                FieldDecl(PropertyKey("age"), TypeRef.Int32),
-            ),
-        ),
-    )
+    private fun declaredModels(): Map<TypeId, DataModelDecl> =
+        mapOf(
+            TypeId("dm_user") to
+                DataModelDecl(
+                    DataModelId("dm_user"),
+                    "User",
+                    listOf(
+                        FieldDecl(PropertyKey("name"), TypeRef.Str),
+                        FieldDecl(PropertyKey("age"), TypeRef.Int32),
+                    ),
+                ),
+        )
 
     /** The reader a screen site gets: the real state emitter answering the reads. */
     private fun reader(): ExprEmitter {
@@ -557,142 +617,174 @@ class ActionEmitterTest {
     }
 
     private fun document(): ResolvedDocument {
-        val pages = mapOf(
-            home to ResolvedPage(home, "Home", "home", node(), listOf(held)),
-            profile to ResolvedPage(profile, "Profile", "profile", node()),
-        )
+        val pages =
+            mapOf(
+                home to ResolvedPage(home, "Home", "home", node(), listOf(held)),
+                profile to ResolvedPage(profile, "Profile", "profile", node()),
+            )
         return ResolvedDocument(pages, emptyMap(), emptyMap(), ResolvedTheme(null))
     }
 
-    private fun node(): ResolvedNode = ResolvedNode(
-        NodeId("n_root"),
-        ComponentType("test.Text"),
-        emptyMap(),
-        emptyList(),
-        emptyMap(),
-        emptySet(),
-    )
+    private fun node(): ResolvedNode =
+        ResolvedNode(
+            NodeId("n_root"),
+            ComponentType("test.Text"),
+            emptyMap(),
+            emptyList(),
+            emptyMap(),
+            emptySet(),
+        )
 
     private val held: ResolvedState =
         ResolvedState(StateDecl(count, "count", TypeRef.Int32, Value.Int32(0)), null)
 
-    private val navigate: ActionSpec = ActionSpec(
-        id = ActionId("nav.navigate"),
-        metadata = ActionMetadata("Navigate"),
-        params = listOf(prop<String>("page", TypeRef.Ref(RefKind.Page), required = true)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val navigate: ActionSpec =
+        ActionSpec(
+            id = ActionId("nav.navigate"),
+            metadata = ActionMetadata("Navigate"),
+            params = listOf(prop<String>("page", TypeRef.Ref(RefKind.Page), required = true)),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val back: ActionSpec = ActionSpec(
-        id = ActionId("nav.back"),
-        metadata = ActionMetadata("Back"),
-        params = emptyList(),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val back: ActionSpec =
+        ActionSpec(
+            id = ActionId("nav.back"),
+            metadata = ActionMetadata("Back"),
+            params = emptyList(),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val setState: ActionSpec = ActionSpec(
-        id = ActionId("state.set"),
-        metadata = ActionMetadata("Set state"),
-        params = emptyList(),
-        argRules = listOf(
-            ArgRule(targetKey, ArgShape.StateRef, required = true),
-            ArgRule(valueKey, ArgShape.TargetValue, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val setState: ActionSpec =
+        ActionSpec(
+            id = ActionId("state.set"),
+            metadata = ActionMetadata("Set state"),
+            params = emptyList(),
+            argRules =
+                listOf(
+                    ArgRule(targetKey, ArgShape.StateRef, required = true),
+                    ArgRule(valueKey, ArgShape.TargetValue, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val conditional: ActionSpec = ActionSpec(
-        id = ActionId("flow.if"),
-        metadata = ActionMetadata("If"),
-        params = listOf(prop<String>("cond", TypeRef.Bool, required = true)),
-        branches = listOf(BranchSpec(thenArm, required = true), BranchSpec(elseArm)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val conditional: ActionSpec =
+        ActionSpec(
+            id = ActionId("flow.if"),
+            metadata = ActionMetadata("If"),
+            params = listOf(prop<String>("cond", TypeRef.Bool, required = true)),
+            branches = listOf(BranchSpec(thenArm, required = true), BranchSpec(elseArm)),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val callHost: ActionSpec = ActionSpec(
-        id = ActionId("host.call"),
-        metadata = ActionMetadata("Call host function"),
-        params = listOf(prop<String>("name", TypeRef.Str, required = true)),
-        argRules = listOf(ArgRule(argsKey, ArgShape.Positional(nameKey))),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val callHost: ActionSpec =
+        ActionSpec(
+            id = ActionId("host.call"),
+            metadata = ActionMetadata("Call host function"),
+            params = listOf(prop<String>("name", TypeRef.Str, required = true)),
+            argRules = listOf(ArgRule(argsKey, ArgShape.Positional(nameKey))),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val showSnackbar: ActionSpec = ActionSpec(
-        id = ActionId("ui.showSnackbar"),
-        metadata = ActionMetadata("Show snackbar"),
-        params = listOf(prop<String>("message", TypeRef.Str, required = true)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val showSnackbar: ActionSpec =
+        ActionSpec(
+            id = ActionId("ui.showSnackbar"),
+            metadata = ActionMetadata("Show snackbar"),
+            params = listOf(prop<String>("message", TypeRef.Str, required = true)),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val toggle: ActionSpec = ActionSpec(
-        id = ActionId("state.toggle"),
-        metadata = ActionMetadata("Toggle state"),
-        params = emptyList(),
-        argRules = listOf(ArgRule(targetKey, ArgShape.StateRef, required = true)),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val toggle: ActionSpec =
+        ActionSpec(
+            id = ActionId("state.toggle"),
+            metadata = ActionMetadata("Toggle state"),
+            params = emptyList(),
+            argRules = listOf(ArgRule(targetKey, ArgShape.StateRef, required = true)),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val append: ActionSpec = ActionSpec(
-        id = ActionId("list.append"),
-        metadata = ActionMetadata("Append to list"),
-        params = emptyList(),
-        argRules = listOf(
-            ArgRule(targetKey, ArgShape.StateRef, required = true),
-            ArgRule(valueKey, ArgShape.ElementValue, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val append: ActionSpec =
+        ActionSpec(
+            id = ActionId("list.append"),
+            metadata = ActionMetadata("Append to list"),
+            params = emptyList(),
+            argRules =
+                listOf(
+                    ArgRule(targetKey, ArgShape.StateRef, required = true),
+                    ArgRule(valueKey, ArgShape.ElementValue, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val remove: ActionSpec = ActionSpec(
-        id = ActionId("list.remove"),
-        metadata = ActionMetadata("Remove from list"),
-        params = emptyList(),
-        argRules = listOf(
-            ArgRule(targetKey, ArgShape.StateRef, required = true),
-            ArgRule(valueKey, ArgShape.ElementValue, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val remove: ActionSpec =
+        ActionSpec(
+            id = ActionId("list.remove"),
+            metadata = ActionMetadata("Remove from list"),
+            params = emptyList(),
+            argRules =
+                listOf(
+                    ArgRule(targetKey, ArgShape.StateRef, required = true),
+                    ArgRule(valueKey, ArgShape.ElementValue, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val showDialog: ActionSpec = ActionSpec(
-        id = ActionId("ui.showDialog"),
-        metadata = ActionMetadata("Show dialog"),
-        params = listOf(
-            prop<String>("title", TypeRef.Str, required = true),
-            prop<String>("message", TypeRef.Str, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val showDialog: ActionSpec =
+        ActionSpec(
+            id = ActionId("ui.showDialog"),
+            metadata = ActionMetadata("Show dialog"),
+            params =
+                listOf(
+                    prop<String>("title", TypeRef.Str, required = true),
+                    prop<String>("message", TypeRef.Str, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val showSheet: ActionSpec = ActionSpec(
-        id = ActionId("ui.showBottomSheet"),
-        metadata = ActionMetadata("Show bottom sheet"),
-        params = listOf(
-            prop<String>("title", TypeRef.Str, required = true),
-            prop<String>("message", TypeRef.Str, required = true),
-        ),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val showSheet: ActionSpec =
+        ActionSpec(
+            id = ActionId("ui.showBottomSheet"),
+            metadata = ActionMetadata("Show bottom sheet"),
+            params =
+                listOf(
+                    prop<String>("title", TypeRef.Str, required = true),
+                    prop<String>("message", TypeRef.Str, required = true),
+                ),
+            emit = ActionEmit.Intrinsic,
+        )
 
     private val intrinsic: List<ActionSpec> =
-        listOf(navigate, back, setState, conditional, callHost, showSnackbar, toggle, append, remove, showDialog, showSheet)
+        listOf(
+            navigate,
+            back,
+            setState,
+            conditional,
+            callHost,
+            showSnackbar,
+            toggle,
+            append,
+            remove,
+            showDialog,
+            showSheet,
+        )
 
     /** An action the engine has no emitter for: the shape a spec gets wrong, not a document. */
-    private val goto: ActionSpec = ActionSpec(
-        id = ActionId("nav.goto"),
-        metadata = ActionMetadata("Goto"),
-        params = emptyList(),
-        emit = ActionEmit.Intrinsic,
-    )
+    private val goto: ActionSpec =
+        ActionSpec(
+            id = ActionId("nav.goto"),
+            metadata = ActionMetadata("Goto"),
+            params = emptyList(),
+            emit = ActionEmit.Intrinsic,
+        )
 
-    private val analytics: ActionSpec = ActionSpec(
-        id = ActionId("analytics.log"),
-        metadata = ActionMetadata("Log"),
-        params = emptyList(),
-        emit = ActionEmit.Template(
-
-            "Analytics.track({event})",
-            listOf(KotlinSymbol("com.example.analytics", "Analytics")),
-        ),
-    )
+    private val analytics: ActionSpec =
+        ActionSpec(
+            id = ActionId("analytics.log"),
+            metadata = ActionMetadata("Log"),
+            params = emptyList(),
+            emit =
+                ActionEmit.Template(
+                    "Analytics.track({event})",
+                    listOf(KotlinSymbol("com.example.analytics", "Analytics")),
+                ),
+        )
 }

@@ -21,9 +21,10 @@ public object CodegenCoverage {
     public fun check(
         schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>,
         extensions: CodegenExtensions = CodegenExtensions.None,
-    ): Unit {
-        val missing = schema.components.all().mapNotNull { spec -> problem(spec, extensions) } +
-            actionProblems(schema)
+    ) {
+        val missing =
+            schema.components.all().mapNotNull { spec -> problem(spec, extensions) } +
+                actionProblems(schema)
         if (missing.isNotEmpty()) {
             throw IllegalStateException(
                 "Codegen has no binding for " + missing.joinToString { "'${it.first}': ${it.second}" },
@@ -32,16 +33,15 @@ public object CodegenCoverage {
     }
 
     /**
- * An action that claims engine-owned emission must find an emitter for its id.
- *
- * The same lift to build time the component rules make, over the one gap they cannot: the
- * generator throws for an intrinsic action nothing emits, so a schema carrying one would fail
- * on its first document instead of on its construction.
- */
+     * An action that claims engine-owned emission must find an emitter for its id.
+     *
+     * The same lift to build time the component rules make, over the one gap they cannot: the
+     * generator throws for an intrinsic action nothing emits, so a schema carrying one would fail
+     * on its first document instead of on its construction.
+     */
     private fun actionProblems(schema: SchemaView<ComponentSpec, ModifierSpec, *, *, *>): List<Pair<String, String>> {
         val missing = mutableListOf<Pair<String, String>>()
         for (registered in schema.actions.all()) {
-
             val spec = registered as? ActionSpec ?: continue
             if (spec.emit !is ActionEmit.Intrinsic) continue
             if (IntrinsicActions.kindOf(spec.id) != null) continue
@@ -74,7 +74,10 @@ public object CodegenCoverage {
         return null
     }
 
-    private fun callProblem(spec: ComponentSpec, binding: CodegenBinding.ComposeCall): String? {
+    private fun callProblem(
+        spec: ComponentSpec,
+        binding: CodegenBinding.ComposeCall,
+    ): String? {
         for (param in binding.params) {
             paramProblem(spec, param.param, param.from, param.emit)?.let { return it }
             when (val emit = param.emit) {
@@ -89,19 +92,20 @@ public object CodegenCoverage {
                         patternProblem(spec, param.param, cased.pattern)?.let { return it }
                     }
                 }
-                is ValueEmit.Icon -> {
 
+                is ValueEmit.Icon -> {
                     for (key in listOf(emit.setKey, emit.nameKey)) {
                         if (spec.properties.none { it.key == key }) {
                             return "param '${param.param}' resolves undeclared '${key.value}'"
                         }
                     }
                 }
+
                 is ValueEmit.Literal -> {
                     if (emit.text.isBlank()) return "param '${param.param}' emits a blank literal"
                 }
-                is ValueEmit.Resource -> {
 
+                is ValueEmit.Resource -> {
                     if (param.from.size != 1) {
                         return "param '${param.param}' emits a resource reference from " +
                             "${param.from.size} properties"
@@ -112,6 +116,7 @@ public object CodegenCoverage {
                             "that declares no resource kind"
                     }
                 }
+
                 is ValueEmit.Direct -> {}
             }
         }
@@ -136,8 +141,9 @@ public object CodegenCoverage {
         from: List<PropertyKey>,
         emit: ValueEmit? = null,
     ): String? {
-
-        if (from.isEmpty() && emit !is ValueEmit.Literal) return "param '$param' binds no property"
+        if (from.isEmpty() && emit !is ValueEmit.Literal && emit !is ValueEmit.Cases) {
+            return "param '$param' binds no property"
+        }
         for (key in from) {
             if (spec.properties.none { it.key == key }) {
                 return "param '$param' reads undeclared '${key.value}'"
@@ -146,19 +152,25 @@ public object CodegenCoverage {
         return null
     }
 
-    private fun patternProblem(spec: ComponentSpec, param: String, pattern: String): String? {
+    private fun patternProblem(
+        spec: ComponentSpec,
+        param: String,
+        pattern: String,
+    ): String? {
+        val spelled: String = pattern.replace("{{", "\uE050").replace("}}", "\uE051")
         var index = 0
-        while (index < pattern.length) {
-            val open = pattern.indexOf('{', index)
+        while (index < spelled.length) {
+            val open = spelled.indexOf('{', index)
             if (open < 0) return null
-            val close = pattern.indexOf('}', open)
+            val close = spelled.indexOf('}', open)
             if (close < 0) return null
-            val raw = pattern.substring(open + 1, close)
-            val key = try {
-                PropertyKey(raw)
-            } catch (_: IllegalArgumentException) {
-                return "param '$param' has a bad pattern key '{$raw}'"
-            }
+            val raw = spelled.substring(open + 1, close)
+            val key =
+                try {
+                    PropertyKey(raw)
+                } catch (_: IllegalArgumentException) {
+                    return "param '$param' has a bad pattern key '{$raw}'"
+                }
             if (spec.properties.none { it.key == key }) {
                 return "param '$param' fills undeclared '{$raw}'"
             }

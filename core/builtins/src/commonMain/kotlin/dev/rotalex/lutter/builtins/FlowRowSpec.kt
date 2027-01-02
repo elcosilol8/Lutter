@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins
 
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
+import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.model.ids.TypeId
@@ -56,7 +57,25 @@ public object FlowRowSpec {
             doc = "One of Start, End, Center, SpaceBetween, SpaceAround, SpaceEvenly",
         )
 
-    /** The children, providing the row scope to gated modifiers. */
+    /** How rows stack on the vertical axis. */
+    public val verticalArrangement: PropertySpec<String?> =
+        prop(
+            "verticalArrangement",
+            TypeRef.Nullable(VerticalArrangementSpec.Type),
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
+    /** Most items allowed in one row before wrapping. */
+    public val maxItemsInEachRow: PropertySpec<Int?> = intProp("maxItemsInEachRow", max = 20.0)
+
+    /** Where items sit inside their row. */
+    public val itemVerticalAlignment: PropertySpec<String> =
+        prop(
+            "itemVerticalAlignment",
+            VerticalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
     public val children: SlotSpec =
         SlotSpec(
             SlotName("children"),
@@ -70,6 +89,9 @@ public object FlowRowSpec {
             metadata(displayName = "FlowRow", category = Category.Layout)
             property(spacing)
             property(horizontalArrangement)
+            property(verticalArrangement)
+            property(maxItemsInEachRow)
+            property(itemVerticalAlignment)
             rule(PropertyRule.MutuallyExclusive(setOf(spacing.key, horizontalArrangement.key)))
             slot(children)
             composeCall(KotlinSymbol("androidx.compose.foundation.layout", "FlowRow")) {
@@ -88,6 +110,9 @@ public object FlowRowSpec {
                             ),
                         ),
                 )
+                param("verticalArrangement", from = verticalArrangement)
+                param("maxItemsInEachRow", from = maxItemsInEachRow)
+                param("itemVerticalAlignment", from = itemVerticalAlignment)
                 slot("children", LambdaTarget.Trailing)
             }
         }

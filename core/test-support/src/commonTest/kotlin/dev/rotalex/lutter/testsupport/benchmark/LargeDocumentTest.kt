@@ -38,25 +38,26 @@ private val workload: BenchmarkWorkload by lazy { BenchmarkWorkload(composed) }
  *
  * A bound and not an equality, because the base document is whatever seed [BENCHMARK_BASE_SEED]
  * draws and the point is the **order of magnitude**, not the draw. At the target this admits
- * anything from a thousand pages upward, which is the claim `LargeDocuments.kt` and `refusalOf`
- * make in prose; the "~330 copies" that prose used to assert would need a copy of about thirty
- * nodes and is excluded outright.
+ * anything from four hundred pages upward, which is the claim `LargeDocuments.kt` and
+ * `refusalOf` make in prose.
  *
- * Widen it only alongside the prose it backs, and only with the reason — a bound that drifts
- * upward without a reason is how the next reader learns to skip it.
+ * Widened from ten alongside that prose, with the reason: the Wave A registry growth
+ * (seventy-six component specs to ninety-two, with deeper slots) changed what seed 1 draws,
+ * and its source page is now a twenty-one-node screen, so ten thousand nodes is hundreds of
+ * pages rather than thousands. A bound that drifts upward without a reason is how the next
+ * reader learns to skip it.
  */
-private const val MAX_NODES_PER_COPY: Int = 10
+private const val MAX_NODES_PER_COPY: Int = 25
 
 class LargeDocumentTest {
-
     /**
- * The committed baseline's workload keys agree with the code that builds the document.
- *
- * The one part of a performance baseline that can be asserted without a machine, and the
- * part that makes a later comparison mean anything: a regression report has to be able to
- * say *what was measured*. If a baseline can claim ten thousand nodes while the composer
- * builds two hundred, every number derived from it is a number about a different document.
- */
+     * The committed baseline's workload keys agree with the code that builds the document.
+     *
+     * The one part of a performance baseline that can be asserted without a machine, and the
+     * part that makes a later comparison mean anything: a regression report has to be able to
+     * say *what was measured*. If a baseline can claim ten thousand nodes while the composer
+     * builds two hundred, every number derived from it is a number about a different document.
+     */
     @Test
     fun `the committed baseline describes the workload the composer builds`() {
         val text = Golden.read(BenchmarkBaseline.RESOURCE, classpathGoldenSource())
@@ -96,42 +97,42 @@ class LargeDocumentTest {
     }
 
     /**
- * The corpus is the schema minus exactly the components codegen cannot spell.
- *
- * ### What this row is really for
- *
- * The three exclusions are named in `CodegenCorpus.kt` and cannot surprise anybody. The rule
- * — a component whose spec declares an event its `CodegenBinding.ComposeCall` does not bind —
- * can widen on its own the next time the schema gains a component. That is what it is for,
- * and it is also how a benchmark goes quietly blind: eight components become seven, the
- * corpus gets a little easier, and the table keeps its shape and its milliseconds.
- *
- * So the rule is not allowed to be silent. This row is the whole of its accountability, and
- * it is worth being blunt about what a failure means: **an unexpected exclusion is not a
- * defect in the filter, it is information about `:core:codegen`** — another component whose
- * event nothing can spell. The right response is to report it, in whatever row it deserves,
- * and then to write its name down here. Excluding a component because codegen cannot emit it
- * is correct once and corrosive twice; a pile of them is a corpus that stopped testing
- * anything while continuing to produce numbers.
- *
- * ### What the rule filters now that `m3.TextField` binds its edit
- *
- * `m3.TextField` used to be the rule's one member: its spec declared `onValueChange` and its
- * compose call bound only `value`. The binding now carries the event
- * (`event(onValueChange, param = "onValueChange", lambdaParams = listOf("value"))`), closing
- * the gap this ledger's row recorded, so the pool is nine components and
- * the rule currently filters nobody. It stays because an honestly-named ledger beats a silent
- * pool: the next spec that declares an event and binds none of it lands here with its name.
- *
- * ### What codegen row means over nine components
- *
- * `codegen < 300 ms` is a real measurement over the corpus, not over the schema. It covers
- * value params, `ValueEmit.Cases` arrivals, trailing slot lambdas, the intrinsic slot outlet,
- * `doc.*` instances, the modifier set, the six actions and — where the draw puts a handler on
- * a `m3.TextField` — a handler whose condition reads the declared argument it is emitted with
- * (`value == "…"` in the generated lambda). `m3.Button`'s `onClick` still declares no
- * argument, so `RefTarget.EventArg` reaches codegen only through that one draw.
- */
+     * The corpus is the schema minus exactly the components codegen cannot spell.
+     *
+     * ### What this row is really for
+     *
+     * The three exclusions are named in `CodegenCorpus.kt` and cannot surprise anybody. The rule
+     * — a component whose spec declares an event its `CodegenBinding.ComposeCall` does not bind —
+     * can widen on its own the next time the schema gains a component. That is what it is for,
+     * and it is also how a benchmark goes quietly blind: eight components become seven, the
+     * corpus gets a little easier, and the table keeps its shape and its milliseconds.
+     *
+     * So the rule is not allowed to be silent. This row is the whole of its accountability, and
+     * it is worth being blunt about what a failure means: **an unexpected exclusion is not a
+     * defect in the filter, it is information about `:core:codegen`** — another component whose
+     * event nothing can spell. The right response is to report it, in whatever row it deserves,
+     * and then to write its name down here. Excluding a component because codegen cannot emit it
+     * is correct once and corrosive twice; a pile of them is a corpus that stopped testing
+     * anything while continuing to produce numbers.
+     *
+     * ### What the rule filters now that `m3.TextField` binds its edit
+     *
+     * `m3.TextField` used to be the rule's one member: its spec declared `onValueChange` and its
+     * compose call bound only `value`. The binding now carries the event
+     * (`event(onValueChange, param = "onValueChange", lambdaParams = listOf("value"))`), closing
+     * the gap this ledger's row recorded, so the pool is nine components and
+     * the rule currently filters nobody. It stays because an honestly-named ledger beats a silent
+     * pool: the next spec that declares an event and binds none of it lands here with its name.
+     *
+     * ### What codegen row means over nine components
+     *
+     * `codegen < 300 ms` is a real measurement over the corpus, not over the schema. It covers
+     * value params, `ValueEmit.Cases` arrivals, trailing slot lambdas, the intrinsic slot outlet,
+     * `doc.*` instances, the modifier set, the six actions and — where the draw puts a handler on
+     * a `m3.TextField` — a handler whose condition reads the declared argument it is emitted with
+     * (`value == "…"` in the generated lambda). `m3.Button`'s `onClick` still declares no
+     * argument, so `RefTarget.EventArg` reaches codegen only through that one draw.
+     */
     @Test
     fun `the corpus excludes exactly the components codegen cannot spell`() {
         assertEquals(
@@ -151,10 +152,10 @@ class LargeDocumentTest {
     }
 
     /**
- * A document of size is built, and the building is the composition this suite claims.
- *
- * The assertion that fails is the finding, if it ever stops being true.
- */
+     * A document of size is built, and the building is the composition this suite claims.
+     *
+     * The assertion that fails is the finding, if it ever stops being true.
+     */
     @Test
     fun `the composition reaches the node count and was a composition`() {
         assertTrue(
@@ -170,13 +171,15 @@ class LargeDocumentTest {
         assertTrue(
             composed.nodesPerCopy in 1..MAX_NODES_PER_COPY,
             "each of the ${composed.addedPages} copies contributed ${composed.nodesPerCopy} node(s) " +
-                "to a ${composed.baseNodes}-node base, and 'a handful of nodes per copy' — which " +
-                "is what makes §29's ${BENCHMARK_TARGET_NODES} nodes a document of thousands of " +
-                "pages rather than hundreds — is no longer what the composer does",
+                "to a ${composed.baseNodes}-node base, and 'a screen of nodes per copy' — which " +
+                "is what makes §29's ${BENCHMARK_TARGET_NODES} nodes a document of hundreds of " +
+                "pages — is no longer what the composer does",
         )
         assertEquals(
             composed.nodes,
-            composed.document.nodes.ids().count(),
+            composed.document.nodes
+                .ids()
+                .count(),
             "NodeTable.ids() and NodeTable.size disagree, which is §6.2's ordering contract broken",
         )
     }
@@ -208,25 +211,27 @@ class LargeDocumentTest {
     }
 
     /**
- * codegen row is a row about a document of this size, so it is answered here rather
- * than only on a clock.
- *
- * The file list is compared against own planner rather than against a count a
- * person wrote down, which is `CodegenCorpus`'s argument applied: a check that shares the
- * implementation's data shares its bugs, and `planDocument` is the specification here.
- */
+     * codegen row is a row about a document of this size, so it is answered here rather
+     * than only on a clock.
+     *
+     * The file list is compared against own planner rather than against a count a
+     * person wrote down, which is `CodegenCorpus`'s argument applied: a check that shares the
+     * implementation's data shares its bugs, and `planDocument` is the specification here.
+     */
     @Test
     fun `a document of this size emits the files its own plan names`() {
-        val resolved = workload.resolved
-            ?: fail(
-                "analysis produced no ResolvedDocument, so there is nothing to generate:\n" +
-                    workload.analysis.diagnostics.joinToString("\n") { it.code.value + " " + it.message },
-            )
+        val resolved =
+            workload.resolved
+                ?: fail(
+                    "analysis produced no ResolvedDocument, so there is nothing to generate:\n" +
+                        workload.analysis.diagnostics.joinToString("\n") { it.code.value + " " + it.message },
+                )
 
-        val options = CodegenOptions(
-            BENCHMARK_BASE_PACKAGE,
-            resources = ComposeResourceStrategy("dev.rotalex.lutter.testsupport.resources"),
-        )
+        val options =
+            CodegenOptions(
+                BENCHMARK_BASE_PACKAGE,
+                resources = ComposeResourceStrategy("dev.rotalex.lutter.testsupport.resources"),
+            )
         val planned = planDocument(resolved, BENCHMARK_BASE_PACKAGE)
         val emitted = KotlinGenerator(codegenCorpusView, options).generate(resolved, workload.analysis.diagnostics)
 
@@ -249,19 +254,19 @@ class LargeDocumentTest {
     }
 
     /**
- * Every row of table runs to completion **on this target**.
- *
- * The one thing the split of this suite across `commonTest` and `desktopTest` buys, and it
- * is worth stating precisely because it is narrower than it sounds. The clock is JVM-only
- * and always was; what this test does is run the five bodies themselves on the Android
- * host test too, over the same ten-thousand-node document. So the claim is not "Android is
- * fast" — it is "** five rows are the same work on both targets**", which is the half
- * of promise that is inside a test's reach and the half that a JVM-only harness
- * would have left untested.
- *
- * Each body is run once and nothing is asserted about its cost, which is the point: a test
- * with no millisecond in it cannot be red because a runner was busy.
- */
+     * Every row of table runs to completion **on this target**.
+     *
+     * The one thing the split of this suite across `commonTest` and `desktopTest` buys, and it
+     * is worth stating precisely because it is narrower than it sounds. The clock is JVM-only
+     * and always was; what this test does is run the five bodies themselves on the Android
+     * host test too, over the same ten-thousand-node document. So the claim is not "Android is
+     * fast" — it is "** five rows are the same work on both targets**", which is the half
+     * of promise that is inside a test's reach and the half that a JVM-only harness
+     * would have left untested.
+     *
+     * Each body is run once and nothing is asserted about its cost, which is the point: a test
+     * with no millisecond in it cannot be red because a runner was busy.
+     */
     @Test
     fun `every row of the performance table runs to completion on this target`() {
         val bodies = scenarioBodies(workload)
@@ -294,15 +299,18 @@ class LargeDocumentTest {
  * findings are not what refused. `CodegenCorpus` drops the same prefix for the same reason.
  *
  * One example per code rather than one per finding, because the composer copies a single page
- * until the table holds ten thousand rows, and one copy is a screen and whatever is under it — a
- * handful of nodes, so the loop runs **over a thousand times** and a refusal that page already
+ * until the table holds ten thousand rows, and one copy is a screen and whatever is under it, so
+ * the loop runs **hundreds of times** and a refusal that page already
  * carried arrives once per copy. This comment said "three hundred", which was wrong by more than
  * an order of magnitude and which nothing in the build was able to contradict; `the composition
  * reaches the node count and was a composition` now asserts the divisor that decides it. A
  * message is not a dump either way. The per-code count beside each example is what keeps a
  * one-example line from reading as a single occurrence.
  */
-private fun refusalOf(diagnostics: List<Diagnostic>, incoming: Int): String {
+private fun refusalOf(
+    diagnostics: List<Diagnostic>,
+    incoming: Int,
+): String {
     val errors: List<Diagnostic> = diagnostics.drop(incoming).filter { it.severity == Severity.Error }
     if (errors.isEmpty()) {
         return "codegen recorded no error of its own and still wrote nothing; §16.7 leaves no " +
@@ -316,7 +324,11 @@ private fun refusalOf(diagnostics: List<Diagnostic>, incoming: Int): String {
         append(errors.size)
         append(" finding(s):\n")
         for ((code, found) in byCode) {
-            append("  ").append(code).append(" x").append(found.size).append('\n')
+            append("  ")
+                .append(code)
+                .append(" x")
+                .append(found.size)
+                .append('\n')
             append("    ").append(renderDiagnostic(found.first())).append('\n')
         }
     }

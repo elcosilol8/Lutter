@@ -17,8 +17,18 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object BoxWithConstraintsRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
-        BoxWithConstraints(modifier = scope.modifierFor(node)) {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
+        BoxWithConstraints(
+            modifier = scope.modifierFor(node),
+            contentAlignment =
+                scope
+                    .props(node)[BoxWithConstraintsSpec.contentAlignment]
+                    ?.let { AlignmentMaps.box(it) }
+                    ?: androidx.compose.ui.Alignment.TopStart,
+        ) {
             scope.withScope(ScopeHandle.BoxWithConstraints(this)) {
                 RenderSlot(node, BoxWithConstraintsSpec.content.name)
             }

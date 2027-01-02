@@ -2,11 +2,13 @@ package dev.rotalex.lutter.builtins
 
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
+import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
 
@@ -33,14 +35,25 @@ public object NavigationDrawerSpec {
     /** The body behind the drawer; no receiver, and v1 reads no drawer state. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
+    /** Whether edge swipes open and close the drawer. */
+    public val gesturesEnabled: PropertySpec<Boolean> = boolProp("gesturesEnabled", default = true)
+
+    /** The colour dimming the body behind the drawer. */
+    public val scrimColor: PropertySpec<ColorArgb?> = colorProp("scrimColor")
+
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.NavigationDrawer"), version = 1) {
-        metadata(displayName = "NavigationDrawer", category = Category.Layout)
-        slot(drawerContent)
-        slot(content)
-        composeCall(KotlinSymbol("androidx.compose.material3", "ModalNavigationDrawer")) {
-            slot("drawerContent", LambdaTarget.NamedParam("drawerContent"))
-            slot("content", LambdaTarget.Trailing)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.NavigationDrawer"), version = 1) {
+            metadata(displayName = "NavigationDrawer", category = Category.Layout)
+            property(gesturesEnabled)
+            property(scrimColor)
+            slot(drawerContent)
+            slot(content)
+            composeCall(KotlinSymbol("androidx.compose.material3", "ModalNavigationDrawer")) {
+                param("gesturesEnabled", from = gesturesEnabled)
+                param("scrimColor", from = scrimColor)
+                slot("drawerContent", LambdaTarget.NamedParam("drawerContent"))
+                slot("content", LambdaTarget.Trailing)
+            }
         }
-    }
 }

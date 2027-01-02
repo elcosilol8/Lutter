@@ -17,9 +17,11 @@ import dev.rotalex.lutter.runtime.RenderScope
  * than renders an empty column that reads on screen as a component that drew nothing.
  */
 internal object SlotOutletRenderer : ComponentRenderer {
-
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val name = scope.props(node)[SlotOutletSpec.slot] ?: return
         val instance = scope.instance
         if (instance == null) {
@@ -28,14 +30,15 @@ internal object SlotOutletRenderer : ComponentRenderer {
             )
             return
         }
-        val slot = try {
-            SlotName(name)
-        } catch (_: IllegalArgumentException) {
-            scope.environment.diagnostics(
-                RuntimeDiagnostic("core.SlotOutlet names '$name', which is not a slot name", node.id),
-            )
-            return
-        }
+        val slot =
+            try {
+                SlotName(name)
+            } catch (_: IllegalArgumentException) {
+                scope.environment.diagnostics(
+                    RuntimeDiagnostic("core.SlotOutlet names '$name', which is not a slot name", node.id),
+                )
+                return
+            }
         scope.RenderSlot(instance, slot)
     }
 }

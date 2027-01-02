@@ -65,11 +65,31 @@ public object SurfaceSpec {
     /** The content, one child deep: a surface is a container, not a layout. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.ExactlyOne)
 
+    /** The outline shape. */
+    public val shape: PropertySpec<String> = TransversalProps.shape()
+
+    /** Corner radius; written, it rounds the shape. */
+    public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
+
+    /** The content colour. */
+    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+
+    /** The border width. */
+    public val borderWidth: PropertySpec<Float?> = TransversalProps.borderWidth()
+
+    /** The border colour. */
+    public val borderColor: PropertySpec<ColorArgb?> = TransversalProps.borderColor()
+
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.Surface"), version = 1) {
             metadata(displayName = "Surface", category = Category.Layout)
             property(color)
+            property(shape)
+            property(cornerRadius)
+            property(contentColor)
+            property(borderWidth)
+            property(borderColor)
             property(tonalElevation)
             property(shadowElevation)
             slot(content)
@@ -77,6 +97,17 @@ public object SurfaceSpec {
                 param("color", from = color)
                 param("tonalElevation", from = tonalElevation)
                 param("shadowElevation", from = shadowElevation)
+                param(
+                    "shape",
+                    from = listOf(shape.key, cornerRadius.key),
+                    emit = shapeEmit(shape, cornerRadius),
+                )
+                param("contentColor", from = contentColor)
+                param(
+                    "border",
+                    from = listOf(borderWidth.key, borderColor.key),
+                    emit = borderEmit(borderWidth, borderColor),
+                )
                 slot("content", LambdaTarget.Trailing)
             }
         }
