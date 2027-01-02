@@ -118,7 +118,7 @@ class ThirdPartyComponentTest {
         assertEquals(
             BUILTIN_COUNT + 1,
             schema.components.all().size,
-            "the pack has forty-five components and the plugin added a forty-sixth",
+            "the pack has seventy-seven components and the plugin added a seventy-eighth",
         )
 
         assertEquals(
@@ -532,10 +532,10 @@ class ThirdPartyComponentTest {
         const val SCREEN: String = "screens/HomeScreen.kt"
 
         /**
-         * `registerBuiltinSpecs` registers forty-five components: the layout row, the leaves,
+         * `registerBuiltinSpecs` registers seventy-seven components: the layout row, the leaves,
          * the containers, the windows, the frame, navigation, chips, tabs and the grid.
          */
-        const val BUILTIN_COUNT: Int = 45
+        const val BUILTIN_COUNT: Int = 77
 
         val HOME: PageId = PageId("p_home")
         val TEXT: ComponentType = ComponentType("m3.Text")

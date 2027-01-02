@@ -38,7 +38,7 @@ public object BackgroundModifier {
                             setOf(color.key, shape.key),
                             "background(color = {color}, shape = {shape})",
                         ),
-                        EmitCase(setOf(color.key), "background({color})"),
+                        EmitCase(setOf(color.key), "background(color = {color})"),
                     ),
                 ),
         )
@@ -108,7 +108,7 @@ public object BorderModifier {
                         ),
                         EmitCase(
                             setOf(width.key, color.key),
-                            "border(width = {width}, color = {color})",
+                            "border(color = {color}, width = {width})",
                         ),
                     ),
                 ),

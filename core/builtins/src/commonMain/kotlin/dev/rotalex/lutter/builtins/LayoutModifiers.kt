@@ -333,7 +333,7 @@ public object WeightModifier {
                             setOf(weight.key, fill.key),
                             "weight(weight = {weight}, fill = {fill})",
                         ),
-                        EmitCase(setOf(weight.key), "weight({weight})"),
+                        EmitCase(setOf(weight.key), "weight(weight = {weight})"),
                         EmitCase(emptySet(), "weight(1f)"),
                     ),
                     scopeMember = true,
@@ -525,7 +525,7 @@ public object AspectRatioModifier {
                                 "ratio = {ratio}, " +
                                 "matchHeightConstraintsFirst = {matchHeightConstraintsFirst})",
                         ),
-                        EmitCase(setOf(ratio.key), "aspectRatio({ratio})"),
+                        EmitCase(setOf(ratio.key), "aspectRatio(ratio = {ratio})"),
                     ),
                 ),
         )

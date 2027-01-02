@@ -2609,7 +2609,9 @@ public class KotlinGenerator<A : Any, T : Any>(
 
         val match: EmitCase? =
             emit.cases.firstOrNull { cased ->
-                cased.whenPresent.all { key -> entry.args[key]?.let { carriesValue(it) } == true }
+                cased.whenPresent.all { key ->
+                    entry.args[key]?.let { it.origin != PropOrigin.Default && carriesValue(it) } == true
+                }
             }
         if (match == null) return ModifierFrag.Dropped
         val filled = fillPattern(match.pattern, entry.args, spec.params, node, entries) ?: return null
