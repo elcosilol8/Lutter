@@ -16,13 +16,14 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  * Compose's `Button` introduces and the one a gated modifier on the label resolves against.
  */
 internal object ButtonRenderer : ComponentRenderer {
-
     /** The key [ButtonSpec] binds; read from the spec rather than repeated here. */
     private val ON_CLICK: EventKey = ButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
-
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Button(
             onClick = { scope.Dispatch(node, ON_CLICK) },

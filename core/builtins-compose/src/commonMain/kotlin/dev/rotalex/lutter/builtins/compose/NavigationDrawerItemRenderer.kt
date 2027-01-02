@@ -21,7 +21,10 @@ internal object NavigationDrawerItemRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = NavigationDrawerItemSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         NavigationDrawerItem(
             label = { scope.RenderSlot(node, NavigationDrawerItemSpec.label.name) },

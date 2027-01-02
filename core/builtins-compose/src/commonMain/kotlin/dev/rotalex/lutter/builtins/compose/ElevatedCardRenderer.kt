@@ -18,7 +18,10 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object ElevatedCardRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         ElevatedCard(modifier = scope.modifierFor(node)) {
             scope.withScope(ScopeHandle.Column(this)) { RenderSlot(node, ElevatedCardSpec.content.name) }
         }

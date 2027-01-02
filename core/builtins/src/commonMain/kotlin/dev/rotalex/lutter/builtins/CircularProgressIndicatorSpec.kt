@@ -23,7 +23,8 @@ public object CircularProgressIndicatorSpec {
     /** How thick the ring is; absent reads Material’s default. */
     public val strokeWidth: PropertySpec<Float> =
         prop(
-            "strokeWidth", TypeRef.Dp,
+            "strokeWidth",
+            TypeRef.Dp,
             editor =
                 EditorHints.Numeric(
                     min = 0.0,

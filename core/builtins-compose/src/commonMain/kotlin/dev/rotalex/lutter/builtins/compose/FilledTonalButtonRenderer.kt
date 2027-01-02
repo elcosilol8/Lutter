@@ -22,7 +22,10 @@ internal object FilledTonalButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = FilledTonalButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         FilledTonalButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },

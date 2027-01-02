@@ -22,7 +22,10 @@ internal object TextButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = TextButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         TextButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },

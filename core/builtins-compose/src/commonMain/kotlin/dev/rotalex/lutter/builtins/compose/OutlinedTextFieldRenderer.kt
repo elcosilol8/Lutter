@@ -22,7 +22,10 @@ internal object OutlinedTextFieldRenderer : ComponentRenderer {
     private val ON_VALUE_CHANGE: EventKey = OutlinedTextFieldSpec.onValueChange.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         OutlinedTextField(
             value = props[OutlinedTextFieldSpec.value] ?: "",

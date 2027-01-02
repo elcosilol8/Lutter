@@ -18,8 +18,8 @@ import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
 /**
-  * The `m3.ElevatedButton` spec: a filled button lifted on a shadow, for an action that needs separation from its
-  * background.
+ * The `m3.ElevatedButton` spec: a filled button lifted on a shadow, for an action that needs separation from its
+ * background.
  *
  * The shape follows the specs beside it: state the document owns is a typed property, a press
  * or change Material hands back is an event, and colours, shapes and elevations the theme owns
@@ -49,8 +49,9 @@ public object ElevatedButtonSpec {
             metadata(
                 displayName = "Elevated button",
                 category = Category.Basic,
-                description = "A filled button lifted on a shadow, for an action that needs " +
-                    "separation from its background.",
+                description =
+                    "A filled button lifted on a shadow, for an action that needs " +
+                        "separation from its background.",
                 keywords = listOf("button", "elevated", "shadow", "tap"),
             )
             property(enabled)

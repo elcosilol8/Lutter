@@ -15,9 +15,6 @@ import dev.rotalex.lutter.builtins.BorderModifier
 import dev.rotalex.lutter.builtins.ClipModifier
 import dev.rotalex.lutter.builtins.DecorationModifiers
 import dev.rotalex.lutter.builtins.DefaultMinSizeModifier
-import dev.rotalex.lutter.builtins.FillMaxHeightModifier
-import dev.rotalex.lutter.builtins.FillMaxSizeModifier
-import dev.rotalex.lutter.builtins.FillMaxWidthModifier
 import dev.rotalex.lutter.builtins.HeightModifier
 import dev.rotalex.lutter.builtins.InteractionModifiers
 import dev.rotalex.lutter.builtins.LayoutModifiers
@@ -58,10 +55,10 @@ import kotlin.test.assertSame
  * a laid-out tree is W4's conformance work, which has a composition to measure.
  */
 class ModifierAppliersTest {
-
-    private val registry = ModifierApplierRegistryBuilder()
-        .apply { registerBuiltinModifierAppliers() }
-        .build()
+    private val registry =
+        ModifierApplierRegistryBuilder()
+            .apply { registerBuiltinModifierAppliers() }
+            .build()
 
     @Test
     fun `every builtin modifier resolves to an applier`() {
@@ -122,7 +119,6 @@ class ModifierAppliersTest {
 
     @Test
     fun `an alignment entry projects onto the axis its own name states`() {
-
         assertEquals(Alignment.Top, AlignmentMaps.vertical("TopLeft"))
         assertEquals(Alignment.Bottom, AlignmentMaps.vertical("BottomRight"))
         assertEquals(AbsoluteAlignment.Left, AlignmentMaps.horizontal("TopLeft"))
@@ -147,30 +143,34 @@ class ModifierAppliersTest {
     @Test
     fun `an applier with its arguments folds something onto the chain`() {
         val bare = ScopeBag(emptySet(), null)
-        val folds = listOf<Pair<ModifierApplier, ResolvedArgs>>(
-            FillMaxSizeApplier to emptyMap(),
-            FillMaxWidthApplier to emptyMap(),
-            FillMaxHeightApplier to emptyMap(),
-            PaddingApplier to argsOf(PaddingModifier.all.key to Value.Dp(8f)),
-            SizeApplier to argsOf(
-                SizeModifier.width.key to Value.Dp(10f),
-                SizeModifier.height.key to Value.Dp(20f),
-            ),
-            WidthApplier to argsOf(WidthModifier.value.key to Value.Dp(10f)),
-            HeightApplier to argsOf(HeightModifier.value.key to Value.Dp(10f)),
-            OffsetApplier to argsOf(
-                OffsetModifier.x.key to Value.Dp(8f),
-                OffsetModifier.y.key to Value.Dp(4f),
-            ),
-            BackgroundApplier to argsOf(BackgroundModifier.color.key to Value.Color(RED)),
-            ClipApplier to argsOf(ClipModifier.shape.key to Value.Enum("Circle")),
-            BorderApplier to argsOf(
-                BorderModifier.width.key to Value.Dp(1f),
-                BorderModifier.color.key to Value.Color(RED),
-            ),
-            AlphaApplier to argsOf(AlphaModifier.alpha.key to Value.Float32(0.5f)),
-            ClickableApplier to emptyMap(),
-        )
+        val folds =
+            listOf<Pair<ModifierApplier, ResolvedArgs>>(
+                FillMaxSizeApplier to emptyMap(),
+                FillMaxWidthApplier to emptyMap(),
+                FillMaxHeightApplier to emptyMap(),
+                PaddingApplier to argsOf(PaddingModifier.all.key to Value.Dp(8f)),
+                SizeApplier to
+                    argsOf(
+                        SizeModifier.width.key to Value.Dp(10f),
+                        SizeModifier.height.key to Value.Dp(20f),
+                    ),
+                WidthApplier to argsOf(WidthModifier.value.key to Value.Dp(10f)),
+                HeightApplier to argsOf(HeightModifier.value.key to Value.Dp(10f)),
+                OffsetApplier to
+                    argsOf(
+                        OffsetModifier.x.key to Value.Dp(8f),
+                        OffsetModifier.y.key to Value.Dp(4f),
+                    ),
+                BackgroundApplier to argsOf(BackgroundModifier.color.key to Value.Color(RED)),
+                ClipApplier to argsOf(ClipModifier.shape.key to Value.Enum("Circle")),
+                BorderApplier to
+                    argsOf(
+                        BorderModifier.width.key to Value.Dp(1f),
+                        BorderModifier.color.key to Value.Color(RED),
+                    ),
+                AlphaApplier to argsOf(AlphaModifier.alpha.key to Value.Float32(0.5f)),
+                ClickableApplier to emptyMap(),
+            )
 
         for ((applier, args) in folds) {
             assertNotSame(Modifier, applier.apply(Modifier, args, bare), "$applier folded nothing")
@@ -182,10 +182,11 @@ class ModifierAppliersTest {
         val bare = ScopeBag(emptySet(), null)
         val horizontal = argsOf(PaddingModifier.horizontal.key to Value.Dp(8f))
         val vertical = argsOf(PaddingModifier.vertical.key to Value.Dp(8f))
-        val both = argsOf(
-            PaddingModifier.horizontal.key to Value.Dp(8f),
-            PaddingModifier.vertical.key to Value.Dp(4f),
-        )
+        val both =
+            argsOf(
+                PaddingModifier.horizontal.key to Value.Dp(8f),
+                PaddingModifier.vertical.key to Value.Dp(4f),
+            )
 
         assertNotSame(Modifier, PaddingApplier.apply(Modifier, horizontal, bare))
         assertNotSame(Modifier, PaddingApplier.apply(Modifier, vertical, bare))
@@ -195,35 +196,39 @@ class ModifierAppliersTest {
     @Test
     fun `the coverage wave appliers fold with arguments and rest without them`() {
         val bare = ScopeBag(emptySet(), null)
-        val folds = listOf<Pair<ModifierApplier, ResolvedArgs>>(
-            RequiredWidthApplier to argsOf(RequiredWidthModifier.width.key to Value.Dp(10f)),
-            RequiredSizeApplier to argsOf(
-                RequiredSizeModifier.width.key to Value.Dp(10f),
-                RequiredSizeModifier.height.key to Value.Dp(20f),
-            ),
-            SizeInApplier to argsOf(SizeInModifier.minWidth.key to Value.Dp(10f)),
-            DefaultMinSizeApplier to argsOf(DefaultMinSizeModifier.minHeight.key to Value.Dp(10f)),
-            StatusBarsPaddingApplier to emptyMap(),
-            NavigationBarsPaddingApplier to emptyMap(),
-            ImePaddingApplier to emptyMap(),
-            SystemBarsPaddingApplier to emptyMap(),
-            SafeDrawingPaddingApplier to emptyMap(),
-            AnimateContentSizeApplier to emptyMap(),
-            BlurApplier to argsOf(BlurModifier.radius.key to Value.Dp(4f)),
-            SelectableApplier to argsOf(SelectableModifier.selected.key to Value.Bool(true)),
-            ToggleableApplier to argsOf(ToggleableModifier.value.key to Value.Bool(true)),
-            FocusableApplier to emptyMap(),
-            TestTagApplier to argsOf(TestTagModifier.tag.key to Value.Str("hero")),
-            BackgroundApplier to argsOf(
-                BackgroundModifier.color.key to Value.Color(RED),
-                BackgroundModifier.shape.key to Value.Enum("Circle"),
-            ),
-            BorderApplier to argsOf(
-                BorderModifier.width.key to Value.Dp(1f),
-                BorderModifier.color.key to Value.Color(RED),
-                BorderModifier.shape.key to Value.Enum("Circle"),
-            ),
-        )
+        val folds =
+            listOf<Pair<ModifierApplier, ResolvedArgs>>(
+                RequiredWidthApplier to argsOf(RequiredWidthModifier.width.key to Value.Dp(10f)),
+                RequiredSizeApplier to
+                    argsOf(
+                        RequiredSizeModifier.width.key to Value.Dp(10f),
+                        RequiredSizeModifier.height.key to Value.Dp(20f),
+                    ),
+                SizeInApplier to argsOf(SizeInModifier.minWidth.key to Value.Dp(10f)),
+                DefaultMinSizeApplier to argsOf(DefaultMinSizeModifier.minHeight.key to Value.Dp(10f)),
+                StatusBarsPaddingApplier to emptyMap(),
+                NavigationBarsPaddingApplier to emptyMap(),
+                ImePaddingApplier to emptyMap(),
+                SystemBarsPaddingApplier to emptyMap(),
+                SafeDrawingPaddingApplier to emptyMap(),
+                AnimateContentSizeApplier to emptyMap(),
+                BlurApplier to argsOf(BlurModifier.radius.key to Value.Dp(4f)),
+                SelectableApplier to argsOf(SelectableModifier.selected.key to Value.Bool(true)),
+                ToggleableApplier to argsOf(ToggleableModifier.value.key to Value.Bool(true)),
+                FocusableApplier to emptyMap(),
+                TestTagApplier to argsOf(TestTagModifier.tag.key to Value.Str("hero")),
+                BackgroundApplier to
+                    argsOf(
+                        BackgroundModifier.color.key to Value.Color(RED),
+                        BackgroundModifier.shape.key to Value.Enum("Circle"),
+                    ),
+                BorderApplier to
+                    argsOf(
+                        BorderModifier.width.key to Value.Dp(1f),
+                        BorderModifier.color.key to Value.Color(RED),
+                        BorderModifier.shape.key to Value.Enum("Circle"),
+                    ),
+            )
         for ((applier, args) in folds) {
             assertNotSame(Modifier, applier.apply(Modifier, args, bare), "$applier folded nothing")
         }

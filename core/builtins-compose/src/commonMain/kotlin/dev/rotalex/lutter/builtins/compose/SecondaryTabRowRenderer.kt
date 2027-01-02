@@ -17,7 +17,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object SecondaryTabRowRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         SecondaryTabRow(
             selectedTabIndex = props[SecondaryTabRowSpec.selectedTabIndex] ?: 0,

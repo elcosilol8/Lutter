@@ -21,7 +21,10 @@ internal object SwitchRenderer : ComponentRenderer {
     private val ON_CHECKED_CHANGE: EventKey = SwitchSpec.onCheckedChange.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Switch(
             checked = props[SwitchSpec.checked] ?: false,

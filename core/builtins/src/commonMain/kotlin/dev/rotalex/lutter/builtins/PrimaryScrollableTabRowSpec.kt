@@ -16,8 +16,8 @@ import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
 /**
-  * The `m3.PrimaryScrollableTabRow` spec: the primary strip of tabs that scrolls sideways when the tabs outgrow the
-  * width.
+ * The `m3.PrimaryScrollableTabRow` spec: the primary strip of tabs that scrolls sideways when the tabs outgrow the
+ * width.
  *
  * The shape follows the specs beside it: state the document owns is a typed property, a press
  * or change Material hands back is an event, and colours, shapes and elevations the theme owns
@@ -29,7 +29,9 @@ public object PrimaryScrollableTabRowSpec {
     /** Position of the selected tab, counting from zero. */
     public val selectedTabIndex: PropertySpec<Int> =
         prop(
-            "selectedTabIndex", TypeRef.Int32, default = Value.Int32(0),
+            "selectedTabIndex",
+            TypeRef.Int32,
+            default = Value.Int32(0),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,

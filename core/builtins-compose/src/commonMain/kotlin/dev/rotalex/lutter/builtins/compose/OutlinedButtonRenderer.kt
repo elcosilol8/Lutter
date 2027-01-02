@@ -22,7 +22,10 @@ internal object OutlinedButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = OutlinedButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         OutlinedButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },

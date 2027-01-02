@@ -17,7 +17,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object SnackbarRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Snackbar(
             modifier = scope.modifierFor(node),

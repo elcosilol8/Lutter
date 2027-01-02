@@ -35,7 +35,6 @@ public object ButtonSpec {
             doc = "Whether the control answers taps.",
         )
 
-
     /** The label. Exactly one, per; the row scope is what `Button` puts there. */
     public val content: SlotSpec =
         SlotSpec(

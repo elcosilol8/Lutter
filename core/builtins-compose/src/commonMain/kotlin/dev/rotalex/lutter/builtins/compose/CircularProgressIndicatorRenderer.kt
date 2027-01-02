@@ -19,12 +19,16 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object CircularProgressIndicatorRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         CircularProgressIndicator(
             modifier = scope.modifierFor(node),
-            strokeWidth = props[CircularProgressIndicatorSpec.strokeWidth]?.dp
-                ?: ProgressIndicatorDefaults.CircularStrokeWidth,
+            strokeWidth =
+                props[CircularProgressIndicatorSpec.strokeWidth]?.dp
+                    ?: ProgressIndicatorDefaults.CircularStrokeWidth,
         )
     }
 }

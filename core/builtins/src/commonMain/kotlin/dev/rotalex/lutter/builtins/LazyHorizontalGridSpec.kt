@@ -35,7 +35,9 @@ public object LazyHorizontalGridSpec {
     /** How many rows the grid has. */
     public val rows: PropertySpec<Int> =
         prop(
-            "rows", TypeRef.Int32, default = Value.Int32(2),
+            "rows",
+            TypeRef.Int32,
+            default = Value.Int32(2),
             editor =
                 EditorHints.Numeric(
                     min = 1.0,
@@ -49,7 +51,8 @@ public object LazyHorizontalGridSpec {
     /** Gap between cells, on both axes. */
     public val spacing: PropertySpec<Float?> =
         prop(
-            "spacing", TypeRef.Nullable(TypeRef.Dp),
+            "spacing",
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,

@@ -22,7 +22,10 @@ internal object DropdownMenuRenderer : ComponentRenderer {
     private val ON_DISMISS: EventKey = DropdownMenuSpec.onDismiss.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         DropdownMenu(
             expanded = props[DropdownMenuSpec.expanded] ?: false,

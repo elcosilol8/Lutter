@@ -694,7 +694,6 @@ public object ZIndexModifier {
         )
 }
 
-
 /** `layout.requiredWidth`: an exact width the parent may not shrink or stretch. */
 public object RequiredWidthModifier {
     public val width: PropertySpec<Float> =

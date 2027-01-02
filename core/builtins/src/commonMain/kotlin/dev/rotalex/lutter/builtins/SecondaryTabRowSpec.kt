@@ -28,7 +28,9 @@ public object SecondaryTabRowSpec {
     /** Position of the selected tab, counting from zero. */
     public val selectedTabIndex: PropertySpec<Int> =
         prop(
-            "selectedTabIndex", TypeRef.Int32, default = Value.Int32(0),
+            "selectedTabIndex",
+            TypeRef.Int32,
+            default = Value.Int32(0),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,

@@ -21,7 +21,10 @@ internal object NavigationRailItemRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = NavigationRailItemSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         NavigationRailItem(
             selected = props[NavigationRailItemSpec.selected] ?: false,

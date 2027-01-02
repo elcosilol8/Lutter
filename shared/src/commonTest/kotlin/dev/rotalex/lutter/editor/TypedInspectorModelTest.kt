@@ -79,7 +79,11 @@ class TypedInspectorModelTest {
             listOf(
                 "bool" to TypeRef.Bool,
                 "colour" to TypeRef.Color,
-                "choice" to TypeRef.Enum(dev.rotalex.lutter.model.ids.TypeId("t")),
+                "choice" to
+                    TypeRef.Enum(
+                        dev.rotalex.lutter.model.ids
+                            .TypeId("t"),
+                    ),
                 "int" to TypeRef.Int32,
                 "long" to TypeRef.Int64,
                 "float" to TypeRef.Float32,
@@ -93,7 +97,11 @@ class TypedInspectorModelTest {
                 "texts" to TypeRef.ListOf(TypeRef.Str),
                 "numbers" to TypeRef.ListOf(TypeRef.Int32),
                 "map" to TypeRef.MapOf(TypeRef.Str),
-                "object" to TypeRef.Object(dev.rotalex.lutter.model.ids.TypeId("t")),
+                "object" to
+                    TypeRef.Object(
+                        dev.rotalex.lutter.model.ids
+                            .TypeId("t"),
+                    ),
                 "ref" to TypeRef.Ref(RefKind.Page),
                 "dimension" to TypeRef.Dimension,
                 "maybeDp" to TypeRef.Nullable(TypeRef.Dp),
@@ -225,7 +233,8 @@ class TypedInspectorModelTest {
         val arrangementRow =
             model.properties.single { it.key == PropertyKey("verticalArrangement") }
         assertEquals(
-            (arrangementChoice.control as PropertyControl.Choice).options
+            (arrangementChoice.control as PropertyControl.Choice)
+                .options
                 .mapNotNull { (it.value as? Value.Enum)?.name },
             arrangementRow.enumOptions.map { it.name },
         )

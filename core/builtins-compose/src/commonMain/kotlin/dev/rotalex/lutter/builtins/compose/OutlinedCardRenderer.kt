@@ -18,7 +18,10 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object OutlinedCardRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         OutlinedCard(modifier = scope.modifierFor(node)) {
             scope.withScope(ScopeHandle.Column(this)) { RenderSlot(node, OutlinedCardSpec.content.name) }
         }

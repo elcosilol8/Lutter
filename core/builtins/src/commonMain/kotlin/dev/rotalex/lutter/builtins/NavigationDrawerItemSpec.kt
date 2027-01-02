@@ -17,8 +17,8 @@ import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
 /**
-  * The `m3.NavigationDrawerItem` spec: one destination in a navigation drawer: a label, an optional icon and badge, and
-  * a selection.
+ * The `m3.NavigationDrawerItem` spec: one destination in a navigation drawer: a label, an optional icon and badge, and
+ * a selection.
  *
  * The shape follows the specs beside it: state the document owns is a typed property, a press
  * or change Material hands back is an event, and colours, shapes and elevations the theme owns
@@ -49,8 +49,9 @@ public object NavigationDrawerItemSpec {
             metadata(
                 displayName = "Navigation drawer item",
                 category = Category.Basic,
-                description = "One destination in a navigation drawer: a label, an optional icon and " +
-                    "badge, and a selection.",
+                description =
+                    "One destination in a navigation drawer: a label, an optional icon and " +
+                        "badge, and a selection.",
                 keywords = listOf("navigation", "drawer", "item", "destination"),
             )
             property(selected)

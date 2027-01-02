@@ -19,8 +19,8 @@ import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
 /**
-  * The `core.LazyVerticalStaggeredGrid` spec: a scrolling staggered grid that only draws the cells on screen, columns
-  * of uneven heights.
+ * The `core.LazyVerticalStaggeredGrid` spec: a scrolling staggered grid that only draws the cells on screen, columns
+ * of uneven heights.
  *
  * The shape follows the specs beside it: state the document owns is a typed property, a press
  * or change Material hands back is an event, and colours, shapes and elevations the theme owns
@@ -36,7 +36,9 @@ public object LazyVerticalStaggeredGridSpec {
     /** How many columns the grid has. */
     public val columns: PropertySpec<Int> =
         prop(
-            "columns", TypeRef.Int32, default = Value.Int32(2),
+            "columns",
+            TypeRef.Int32,
+            default = Value.Int32(2),
             editor =
                 EditorHints.Numeric(
                     min = 1.0,
@@ -50,7 +52,8 @@ public object LazyVerticalStaggeredGridSpec {
     /** Gap between cells, on both axes. */
     public val spacing: PropertySpec<Float?> =
         prop(
-            "spacing", TypeRef.Nullable(TypeRef.Dp),
+            "spacing",
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -81,8 +84,9 @@ public object LazyVerticalStaggeredGridSpec {
             metadata(
                 displayName = "Lazy vertical staggered grid",
                 category = Category.Layout,
-                description = "A scrolling staggered grid that only draws the cells on screen, " +
-                    "columns of uneven heights.",
+                description =
+                    "A scrolling staggered grid that only draws the cells on screen, " +
+                        "columns of uneven heights.",
                 keywords = listOf("grid", "staggered", "masonry", "gallery", "scrolling list"),
             )
             property(items)

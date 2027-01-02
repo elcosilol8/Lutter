@@ -18,7 +18,10 @@ import dev.rotalex.lutter.runtime.ScopeHandle
  */
 internal object BottomAppBarRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         BottomAppBar(
             actions = {
                 scope.withScope(ScopeHandle.Row(this)) {

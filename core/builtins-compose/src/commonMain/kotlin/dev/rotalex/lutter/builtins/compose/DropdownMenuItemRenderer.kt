@@ -21,7 +21,10 @@ internal object DropdownMenuItemRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = DropdownMenuItemSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         DropdownMenuItem(
             text = { scope.RenderSlot(node, DropdownMenuItemSpec.text.name) },

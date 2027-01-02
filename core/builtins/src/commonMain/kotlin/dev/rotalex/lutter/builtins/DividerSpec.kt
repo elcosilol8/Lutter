@@ -41,13 +41,14 @@ public object DividerSpec {
         prop("color", TypeRef.Color, editor = EditorHints.Color())
 
     /** The spec renderers, validation and codegen share. */
-    public val spec: ComponentSpec = componentSpec(ComponentType("m3.Divider"), version = 1) {
-        metadata(displayName = "Divider", category = Category.Layout)
-        property(thickness)
-        property(color)
-        composeCall(KotlinSymbol("androidx.compose.material3", "HorizontalDivider")) {
-            param("thickness", from = thickness)
-            param("color", from = color)
+    public val spec: ComponentSpec =
+        componentSpec(ComponentType("m3.Divider"), version = 1) {
+            metadata(displayName = "Divider", category = Category.Layout)
+            property(thickness)
+            property(color)
+            composeCall(KotlinSymbol("androidx.compose.material3", "HorizontalDivider")) {
+                param("thickness", from = thickness)
+                param("color", from = color)
+            }
         }
-    }
 }

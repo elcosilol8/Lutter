@@ -17,7 +17,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object BadgedBoxRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         BadgedBox(
             badge = { scope.RenderSlot(node, BadgedBoxSpec.badge.name) },
             modifier = scope.modifierFor(node),

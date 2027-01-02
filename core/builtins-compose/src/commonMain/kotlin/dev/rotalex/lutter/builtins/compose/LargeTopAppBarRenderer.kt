@@ -20,7 +20,10 @@ import dev.rotalex.lutter.runtime.ScopeHandle
 internal object LargeTopAppBarRenderer : ComponentRenderer {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         LargeTopAppBar(
             title = { scope.RenderSlot(node, LargeTopAppBarSpec.title.name) },
             modifier = scope.modifierFor(node),

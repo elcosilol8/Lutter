@@ -25,7 +25,10 @@ import dev.rotalex.lutter.schema.component.PropertySpec
  */
 internal object LazyHorizontalGridRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[LazyHorizontalGridSpec.spacing]
         LazyHorizontalGrid(

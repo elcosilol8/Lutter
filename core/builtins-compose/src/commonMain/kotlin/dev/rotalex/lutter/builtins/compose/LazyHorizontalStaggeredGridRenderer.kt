@@ -25,13 +25,17 @@ import dev.rotalex.lutter.schema.component.PropertySpec
  */
 internal object LazyHorizontalStaggeredGridRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         val spacing = props[LazyHorizontalStaggeredGridSpec.spacing]
         LazyHorizontalStaggeredGrid(
-            rows = StaggeredGridCells.Fixed(
-                (props[LazyHorizontalStaggeredGridSpec.rows] ?: 2).coerceAtLeast(1),
-            ),
+            rows =
+                StaggeredGridCells.Fixed(
+                    (props[LazyHorizontalStaggeredGridSpec.rows] ?: 2).coerceAtLeast(1),
+                ),
             modifier = scope.modifierFor(node),
             horizontalItemSpacing = spacing?.dp ?: 0.dp,
             verticalArrangement =

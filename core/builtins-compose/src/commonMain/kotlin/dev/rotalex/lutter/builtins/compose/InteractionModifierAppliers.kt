@@ -22,8 +22,11 @@ import dev.rotalex.lutter.runtime.reader
  * that takes presses is already tappable before it does anything.
  */
 internal object ClickableApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.clickable { }
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.clickable { }
 }
 
 /**
@@ -33,7 +36,11 @@ internal object ClickableApplier : ModifierApplier {
  * draws, and the press that would change it arrives with events.
  */
 internal object SelectableApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val selected = args.reader()[SelectableModifier.selected] ?: return modifier
         return modifier.selectable(selected = selected) { }
     }
@@ -41,7 +48,11 @@ internal object SelectableApplier : ModifierApplier {
 
 /** The toggle affordance, [SelectableApplier]'s shape on the toggle axis. */
 internal object ToggleableApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val value = args.reader()[ToggleableModifier.value] ?: return modifier
         return modifier.toggleable(value = value) { }
     }
@@ -49,13 +60,20 @@ internal object ToggleableApplier : ModifierApplier {
 
 /** Focus lands here unless the document turned it off, which is Compose's own default. */
 internal object FocusableApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier =
-        modifier.focusable(enabled = args.reader()[FocusableModifier.enabled] ?: true)
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.focusable(enabled = args.reader()[FocusableModifier.enabled] ?: true)
 }
 
 /** The tag applies only when written; an unnamed node stays unnamed. */
 internal object TestTagApplier : ModifierApplier {
-    override fun apply(modifier: Modifier, args: ResolvedArgs, scopes: ScopeBag): Modifier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
         val tag = args.reader()[TestTagModifier.tag] ?: return modifier
         return modifier.testTag(tag)
     }

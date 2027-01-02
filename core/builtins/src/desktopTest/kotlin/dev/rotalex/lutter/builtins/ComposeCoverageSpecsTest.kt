@@ -158,7 +158,9 @@ class ComposeCoverageSpecsTest :
                     LazyHorizontalStaggeredGridSpec.spec,
                 )
             for (spec in grids) {
-                spec.slots.single().name.value shouldBe "children"
+                spec.slots
+                    .single()
+                    .name.value shouldBe "children"
                 (spec.slots.single().iteration != null) shouldBe true
                 val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
                 call.slots.map { it.slot.value } shouldBe listOf("children")
@@ -188,7 +190,8 @@ class ComposeCoverageSpecsTest :
 
         test("sizeIn derives one emission case per non-empty bound subset") {
             SizeInModifier.spec.emit.cases.size shouldBe 15
-            SizeInModifier.spec.emit.cases.map { it.whenPresent.size } shouldBe
+            SizeInModifier.spec.emit.cases
+                .map { it.whenPresent.size } shouldBe
                 listOf(4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1)
             DefaultMinSizeModifier.spec.emit.cases.size shouldBe 3
             MatchParentSizeModifier.spec.requiresScope shouldBe setOf(LayoutScopes.Box)

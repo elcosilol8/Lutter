@@ -19,8 +19,8 @@ import dev.rotalex.lutter.schema.component.componentSpec
 import dev.rotalex.lutter.schema.component.prop
 
 /**
-  * The `core.LazyHorizontalStaggeredGrid` spec: a scrolling staggered grid that only draws the cells on screen, rows of
-  * uneven widths.
+ * The `core.LazyHorizontalStaggeredGrid` spec: a scrolling staggered grid that only draws the cells on screen, rows of
+ * uneven widths.
  *
  * The shape follows the specs beside it: state the document owns is a typed property, a press
  * or change Material hands back is an event, and colours, shapes and elevations the theme owns
@@ -36,7 +36,9 @@ public object LazyHorizontalStaggeredGridSpec {
     /** How many rows the grid has. */
     public val rows: PropertySpec<Int> =
         prop(
-            "rows", TypeRef.Int32, default = Value.Int32(2),
+            "rows",
+            TypeRef.Int32,
+            default = Value.Int32(2),
             editor =
                 EditorHints.Numeric(
                     min = 1.0,
@@ -50,7 +52,8 @@ public object LazyHorizontalStaggeredGridSpec {
     /** Gap between cells, on both axes. */
     public val spacing: PropertySpec<Float?> =
         prop(
-            "spacing", TypeRef.Nullable(TypeRef.Dp),
+            "spacing",
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,

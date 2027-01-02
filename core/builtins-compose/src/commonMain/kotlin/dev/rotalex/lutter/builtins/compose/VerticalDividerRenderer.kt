@@ -20,7 +20,10 @@ import dev.rotalex.lutter.runtime.toCompose
  */
 internal object VerticalDividerRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         VerticalDivider(
             modifier = scope.modifierFor(node),

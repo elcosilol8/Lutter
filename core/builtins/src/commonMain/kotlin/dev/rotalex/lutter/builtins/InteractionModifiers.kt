@@ -29,15 +29,17 @@ import dev.rotalex.lutter.schema.modifier.ModifierSpec
  * ends with the literal `{ }`.
  */
 public object ClickableModifier {
-    public val spec: ModifierSpec = ModifierSpec(
-        type = ModifierType("interaction.clickable"),
-        metadata = ModifierMetadata("Clickable", "Takes presses; the handler arrives with events"),
-        params = emptyList(),
-        emit = ModifierEmit(
-            KotlinSymbol("androidx.compose.foundation", "clickable"),
-            listOf(EmitCase(emptySet(), "clickable {{ }}")),
-        ),
-    )
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("interaction.clickable"),
+            metadata = ModifierMetadata("Clickable", "Takes presses; the handler arrives with events"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation", "clickable"),
+                    listOf(EmitCase(emptySet(), "clickable {{ }}")),
+                ),
+        )
 }
 
 /**

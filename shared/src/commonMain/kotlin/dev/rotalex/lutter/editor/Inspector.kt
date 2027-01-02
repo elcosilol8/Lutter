@@ -599,7 +599,7 @@ public object Inspector {
                         ?: (
                             propertyChoice(document, schema, param.withEditor(EditorHints.Choice()), null)
                                 .control as? PropertyControl.Choice
-                            )?.options.orEmpty()
+                        )?.options.orEmpty()
                 val entries = asked.mapNotNull { (it.value as? Value.Enum)?.entry }
                 val pick = if ("Center" in entries) "Center" else entries.firstOrNull()
                 pick?.let { Value.Enum(it) }
@@ -956,8 +956,7 @@ public object Inspector {
 
     private fun <A : Any, F : Any> singleIconSet(
         schema: SchemaView<ComponentSpec, ModifierSpec, A, F, TypeSpec>,
-    ): String? =
-        schema.icons.all().let { sets -> if (sets.size == 1) sets[0].name else null }
+    ): String? = schema.icons.all().let { sets -> if (sets.size == 1) sets[0].name else null }
 
     /** The same spec under another declared hint, for asking the core a narrower question. */
     private fun PropertySpec<*>.withEditor(editor: EditorHints): PropertySpec<*> =
@@ -973,8 +972,7 @@ public object Inspector {
         )
 
     /** The type under any nullable wrappers, which is the type a control edits. */
-    private fun innerType(type: TypeRef): TypeRef =
-        if (type is TypeRef.Nullable) innerType(type.inner) else type
+    private fun innerType(type: TypeRef): TypeRef = if (type is TypeRef.Nullable) innerType(type.inner) else type
 
     private fun enclosingSlotNames(
         document: UiDocument,

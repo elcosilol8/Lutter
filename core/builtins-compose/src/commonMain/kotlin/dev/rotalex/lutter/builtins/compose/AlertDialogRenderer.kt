@@ -21,7 +21,10 @@ internal object AlertDialogRenderer : ComponentRenderer {
     private val ON_DISMISS: EventKey = AlertDialogSpec.onDismiss.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         if (props[AlertDialogSpec.visible] != true) return
         AlertDialog(

@@ -21,7 +21,10 @@ internal object LargeFloatingActionButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = LargeFloatingActionButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         LargeFloatingActionButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),

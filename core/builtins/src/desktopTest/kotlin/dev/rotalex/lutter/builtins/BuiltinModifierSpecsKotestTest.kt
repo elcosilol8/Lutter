@@ -35,10 +35,11 @@ class BuiltinModifierSpecsKotestTest :
             WeightModifier.spec.requiresScope shouldBe setOf(LayoutScopes.Row)
             WeightModifier.spec.emit.function shouldBe
                 KotlinSymbol("androidx.compose.foundation.layout", "weight")
-            WeightModifier.spec.emit.cases.map { it.pattern } shouldBe
+            WeightModifier.spec.emit.cases
+                .map { it.pattern } shouldBe
                 listOf(
                     "weight(weight = {weight}, fill = {fill})",
-                    "weight({weight})",
+                    "weight(weight = {weight})",
                     "weight(1f)",
                 )
             WeightModifier.spec.params.map { it.key } shouldBe
@@ -105,7 +106,7 @@ class BuiltinModifierSpecsKotestTest :
             specs.size shouldBe 42
             specs.map { it.type }.toSet().size shouldBe specs.size
             specs.map { it.type.value }.sorted() shouldBe
-listOf(
+                listOf(
                     "decoration.alpha",
                     "decoration.background",
                     "decoration.blur",

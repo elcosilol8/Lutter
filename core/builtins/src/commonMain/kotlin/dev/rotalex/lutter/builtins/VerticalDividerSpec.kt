@@ -24,7 +24,8 @@ public object VerticalDividerSpec {
     /** How thick the line is; absent reads Material’s default. */
     public val thickness: PropertySpec<Float> =
         prop(
-            "thickness", TypeRef.Dp,
+            "thickness",
+            TypeRef.Dp,
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
