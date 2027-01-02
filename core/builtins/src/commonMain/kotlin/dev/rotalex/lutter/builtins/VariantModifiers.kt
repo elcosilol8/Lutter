@@ -429,29 +429,14 @@ public object DropShadowModifier {
     /** The shadow colour. */
     public val color: PropertySpec<ColorArgb?> = colorProp("color")
 
-    /** How far right the shadow falls, in pixels. */
-    public val offsetX: PropertySpec<Float?> =
-        prop(
-            "offsetX",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = -64.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How far right the shadow falls, in dp. */
+    public val offsetX: PropertySpec<Float?> = dpProp("offsetX", max = 64.0, min = -64.0)
 
-    /** How far down the shadow falls, in pixels. */
-    public val offsetY: PropertySpec<Float?> =
-        prop(
-            "offsetY",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = -64.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How far down the shadow falls, in dp. */
+    public val offsetY: PropertySpec<Float?> = dpProp("offsetY", max = 64.0, min = -64.0)
 
-    /** How soft the shadow edge is, in pixels. */
-    public val blurRadius: PropertySpec<Float?> =
-        prop(
-            "blurRadius",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = 0.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How soft the shadow edge is, in dp. */
+    public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
 
     public val spec: ModifierSpec =
         ModifierSpec(
@@ -479,29 +464,14 @@ public object InnerShadowModifier {
     /** The shadow colour. */
     public val color: PropertySpec<ColorArgb?> = colorProp("color")
 
-    /** How far right the shadow falls, in pixels. */
-    public val offsetX: PropertySpec<Float?> =
-        prop(
-            "offsetX",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = -64.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How far right the shadow falls, in dp. */
+    public val offsetX: PropertySpec<Float?> = dpProp("offsetX", max = 64.0, min = -64.0)
 
-    /** How far down the shadow falls, in pixels. */
-    public val offsetY: PropertySpec<Float?> =
-        prop(
-            "offsetY",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = -64.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How far down the shadow falls, in dp. */
+    public val offsetY: PropertySpec<Float?> = dpProp("offsetY", max = 64.0, min = -64.0)
 
-    /** How soft the shadow edge is, in pixels. */
-    public val blurRadius: PropertySpec<Float?> =
-        prop(
-            "blurRadius",
-            TypeRef.Nullable(TypeRef.Float32),
-            editor = EditorHints.Numeric(min = 0.0, max = 64.0, step = 1.0, slider = true),
-        )
+    /** How soft the shadow edge is, in dp. */
+    public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
 
     public val spec: ModifierSpec =
         ModifierSpec(
@@ -531,9 +501,10 @@ internal fun shadowCases(
             .sortedByDescending { it.size }
     val imports =
         listOf(
-            KotlinSymbol("androidx.compose.ui.graphics", "Shadow"),
-            KotlinSymbol("androidx.compose.ui.geometry", "Offset"),
+            KotlinSymbol("androidx.compose.ui.graphics.shadow", "Shadow"),
+            KotlinSymbol("androidx.compose.ui.unit", "DpOffset"),
             KotlinSymbol("androidx.compose.ui.graphics", "RectangleShape"),
+            KotlinSymbol("androidx.compose.ui.unit", "dp"),
         )
     return subsets.map { subset ->
         val shadowArgs =
@@ -541,15 +512,22 @@ internal fun shadowCases(
                 .map { param ->
                     when (param.key.value) {
                         "offsetX", "offsetY" -> null
-                        else -> "${param.key.value} = {${param.key.value}}"
+                        else ->
+                            if (param.key.value ==
+                                "blurRadius"
+                            ) {
+                                "radius = {blurRadius}"
+                            } else {
+                                "${param.key.value} = {${param.key.value}}"
+                            }
                     }
                 }.filterNotNull()
                 .toMutableList()
         val hasOffset = subset.any { it.key.value == "offsetX" || it.key.value == "offsetY" }
         if (hasOffset) {
-            val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0f"
-            val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0f"
-            shadowArgs += "offset = Offset($x, $y)"
+            val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0.dp"
+            val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0.dp"
+            shadowArgs += "offset = DpOffset(x = $x, y = $y)"
         }
         val shadow =
             if (shadowArgs.isEmpty()) {
@@ -569,15 +547,22 @@ internal fun shadowCases(
                     .map { param ->
                         when (param.key.value) {
                             "offsetX", "offsetY" -> null
-                            else -> "${param.key.value} = {${param.key.value}}"
+                            else ->
+                                if (param.key.value ==
+                                    "blurRadius"
+                                ) {
+                                    "radius = {blurRadius}"
+                                } else {
+                                    "${param.key.value} = {${param.key.value}}"
+                                }
                         }
                     }.filterNotNull()
                     .toMutableList()
             val hasOffset = subset.any { it.key.value == "offsetX" || it.key.value == "offsetY" }
             if (hasOffset) {
-                val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0f"
-                val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0f"
-                shadowArgs += "offset = Offset($x, $y)"
+                val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0.dp"
+                val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0.dp"
+                shadowArgs += "offset = DpOffset(x = $x, y = $y)"
             }
             val shadow =
                 if (shadowArgs.isEmpty()) {

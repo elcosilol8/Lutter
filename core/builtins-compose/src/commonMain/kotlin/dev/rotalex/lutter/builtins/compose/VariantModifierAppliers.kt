@@ -42,9 +42,8 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.focus.focusTarget
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.layoutId
@@ -314,8 +313,10 @@ internal object DropShadowApplier : ModifierApplier {
             shadow =
                 Shadow(
                     color = color?.toCompose() ?: Shadow().color,
-                    offset = Offset(offsetX ?: 0f, offsetY ?: 0f),
-                    blurRadius = blur ?: 0f,
+                    offset =
+                        androidx.compose.ui.unit
+                            .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
+                    radius = (blur ?: 0f).dp,
                 ),
         )
     }
@@ -338,8 +339,10 @@ internal object InnerShadowApplier : ModifierApplier {
             shadow =
                 Shadow(
                     color = color?.toCompose() ?: Shadow().color,
-                    offset = Offset(offsetX ?: 0f, offsetY ?: 0f),
-                    blurRadius = blur ?: 0f,
+                    offset =
+                        androidx.compose.ui.unit
+                            .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
+                    radius = (blur ?: 0f).dp,
                 ),
         )
     }
