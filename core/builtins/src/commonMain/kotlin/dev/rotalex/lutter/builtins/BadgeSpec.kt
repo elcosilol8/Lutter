@@ -2,11 +2,13 @@ package dev.rotalex.lutter.builtins
 
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
+import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.LambdaTarget
+import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
 

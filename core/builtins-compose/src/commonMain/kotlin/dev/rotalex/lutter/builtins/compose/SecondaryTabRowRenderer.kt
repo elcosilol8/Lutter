@@ -6,6 +6,7 @@ import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SecondaryTabRowSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The secondary tab row renderer: the document's state drawn, its events dispatched.

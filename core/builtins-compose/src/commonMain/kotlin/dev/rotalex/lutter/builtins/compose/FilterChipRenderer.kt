@@ -9,6 +9,7 @@ import dev.rotalex.lutter.builtins.FilterChipSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The filter chip renderer: the document's selection drawn, the press dispatched bare.

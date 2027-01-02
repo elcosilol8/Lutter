@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.TabSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The tab renderer: the document's selection drawn, the press dispatched with no argument,

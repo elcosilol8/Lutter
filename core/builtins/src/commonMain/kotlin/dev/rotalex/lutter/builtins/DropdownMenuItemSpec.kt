@@ -4,6 +4,7 @@ import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
@@ -49,11 +50,11 @@ public object DropdownMenuItemSpec {
     /** Corner radius; written, it rounds the shape. */
     public val cornerRadius: PropertySpec<Float?> = TransversalProps.cornerRadius()
 
-    /** The container colour. */
-    public val containerColor: PropertySpec<ColorArgb?> = TransversalProps.containerColor()
+    /** The text colour. */
+    public val textColor: PropertySpec<ColorArgb?> = colorProp("textColor")
 
-    /** The content colour. */
-    public val contentColor: PropertySpec<ColorArgb?> = TransversalProps.contentColor()
+    /** The leading icon colour. */
+    public val leadingIconColor: PropertySpec<ColorArgb?> = colorProp("leadingIconColor")
 
     /** Content padding at the start. */
     public val paddingStart: PropertySpec<Float?> = TransversalProps.paddingStart()
@@ -79,8 +80,8 @@ public object DropdownMenuItemSpec {
             property(enabled)
             property(shape)
             property(cornerRadius)
-            property(containerColor)
-            property(contentColor)
+            property(textColor)
+            property(leadingIconColor)
             property(paddingStart)
             property(paddingTop)
             property(paddingEnd)
@@ -103,13 +104,13 @@ public object DropdownMenuItemSpec {
                 )
                 param(
                     "colors",
-                    from = listOf(containerColor.key, contentColor.key),
+                    from = listOf(textColor.key, leadingIconColor.key),
                     emit =
                         colorsEmit(
                             KotlinSymbol("androidx.compose.material3", "MenuDefaults.itemColors"),
                             listOf(
-                                containerColor to "textColor",
-                                contentColor to "leadingIconColor",
+                                textColor to "textColor",
+                                leadingIconColor to "leadingIconColor",
                             ),
                         ),
                 )

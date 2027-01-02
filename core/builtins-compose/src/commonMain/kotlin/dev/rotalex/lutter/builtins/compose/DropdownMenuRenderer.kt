@@ -9,6 +9,7 @@ import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The dropdown menu renderer: the document's state drawn, its events dispatched.

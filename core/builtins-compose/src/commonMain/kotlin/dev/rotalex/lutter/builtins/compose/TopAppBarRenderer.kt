@@ -9,6 +9,7 @@ import dev.rotalex.lutter.builtins.TopAppBarSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The top app bar renderer: Material's bar around its title, navigation icon and actions.
@@ -36,9 +37,9 @@ internal object TopAppBarRenderer : ComponentRenderer {
                 TopAppBarDefaults.topAppBarColors().let { base ->
                     base.copy(
                         containerColor =
-                            props[TopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
+                            scope.props(node)[TopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
                         titleContentColor =
-                            props[TopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
+                            scope.props(node)[TopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
                     )
                 },
             navigationIcon = { scope.RenderSlot(node, TopAppBarSpec.navigationIcon.name) },

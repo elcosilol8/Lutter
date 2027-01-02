@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.BottomAppBarSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The bottom app bar renderer: the document's state drawn, its events dispatched.

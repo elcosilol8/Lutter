@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.AlertDialogSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The alert dialog renderer: the document's state drawn, its events dispatched.

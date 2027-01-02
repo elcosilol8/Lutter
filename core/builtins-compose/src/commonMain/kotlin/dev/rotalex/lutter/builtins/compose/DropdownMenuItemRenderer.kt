@@ -8,6 +8,7 @@ import dev.rotalex.lutter.builtins.DropdownMenuItemSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The dropdown menu item renderer: the document's state drawn, its events dispatched.
@@ -39,9 +40,9 @@ internal object DropdownMenuItemRenderer : ComponentRenderer {
                 MenuDefaults.itemColors().let { base ->
                     base.copy(
                         textColor =
-                            props[DropdownMenuItemSpec.containerColor]?.toCompose() ?: base.textColor,
+                            props[DropdownMenuItemSpec.textColor]?.toCompose() ?: base.textColor,
                         leadingIconColor =
-                            props[DropdownMenuItemSpec.contentColor]?.toCompose() ?: base.leadingIconColor,
+                            props[DropdownMenuItemSpec.leadingIconColor]?.toCompose() ?: base.leadingIconColor,
                     )
                 },
             contentPadding =

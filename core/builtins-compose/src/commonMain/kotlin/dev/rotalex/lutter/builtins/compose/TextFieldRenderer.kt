@@ -5,8 +5,11 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.TextFieldSpec
+import dev.rotalex.lutter.model.ids.EventKey
+import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The text field renderer: the document's text and nothing else.
@@ -15,6 +18,9 @@ import dev.rotalex.lutter.runtime.RenderScope
  * a codegen binding would have to carry it too.
  */
 internal object TextFieldRenderer : ComponentRenderer {
+    /** The key [TextFieldSpec] binds; read from the spec rather than repeated here. */
+    private val ON_VALUE_CHANGE: EventKey = TextFieldSpec.onValueChange.key
+
     @Composable
     override fun Render(
         node: ResolvedNode,
@@ -23,7 +29,9 @@ internal object TextFieldRenderer : ComponentRenderer {
         val props = scope.props(node)
         TextField(
             value = props[TextFieldSpec.value] ?: "",
-            onValueChange = { },
+            onValueChange = { value ->
+                scope.Dispatch(node, ON_VALUE_CHANGE, mapOf("value" to Value.Str(value)))
+            },
             modifier = scope.modifierFor(node),
             enabled = props[TextFieldSpec.enabled] ?: true,
             readOnly = props[TextFieldSpec.readOnly] ?: false,

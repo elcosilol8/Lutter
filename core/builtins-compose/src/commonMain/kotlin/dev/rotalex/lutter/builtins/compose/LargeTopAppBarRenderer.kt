@@ -9,6 +9,7 @@ import dev.rotalex.lutter.builtins.LargeTopAppBarSpec
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
 import dev.rotalex.lutter.runtime.ScopeHandle
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The large top app bar renderer: the document's state drawn, its events dispatched.
@@ -32,9 +33,9 @@ internal object LargeTopAppBarRenderer : ComponentRenderer {
                 TopAppBarDefaults.topAppBarColors().let { base ->
                     base.copy(
                         containerColor =
-                            props[LargeTopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
+                            scope.props(node)[LargeTopAppBarSpec.containerColor]?.toCompose() ?: base.containerColor,
                         titleContentColor =
-                            props[LargeTopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
+                            scope.props(node)[LargeTopAppBarSpec.contentColor]?.toCompose() ?: base.titleContentColor,
                     )
                 },
             navigationIcon = { scope.RenderSlot(node, LargeTopAppBarSpec.navigationIcon.name) },

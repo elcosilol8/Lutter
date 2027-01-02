@@ -9,6 +9,7 @@ import dev.rotalex.lutter.builtins.ExtendedFloatingActionButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The extended floating action button renderer: words and icon beside one declared press.

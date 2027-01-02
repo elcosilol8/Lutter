@@ -9,6 +9,7 @@ import dev.rotalex.lutter.builtins.LargeFloatingActionButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The large floating action button renderer: the document's state drawn, its events dispatched.
@@ -32,17 +33,17 @@ internal object LargeFloatingActionButtonRenderer : ComponentRenderer {
             modifier = scope.modifierFor(node),
             shape =
                 shapeOf(
-                    props[LargeFloatingActionButtonSpec.shape],
-                    props[LargeFloatingActionButtonSpec.cornerRadius],
+                    scope.props(node)[LargeFloatingActionButtonSpec.shape],
+                    scope.props(node)[LargeFloatingActionButtonSpec.cornerRadius],
                 ),
             containerColor =
-                props[LargeFloatingActionButtonSpec.containerColor]?.toCompose()
+                scope.props(node)[LargeFloatingActionButtonSpec.containerColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer,
             contentColor =
-                props[LargeFloatingActionButtonSpec.contentColor]?.toCompose()
+                scope.props(node)[LargeFloatingActionButtonSpec.contentColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.onPrimaryContainer,
             elevation =
-                props[LargeFloatingActionButtonSpec.elevation]?.let {
+                scope.props(node)[LargeFloatingActionButtonSpec.elevation]?.let {
                     FloatingActionButtonDefaults.elevation(defaultElevation = it.dp)
                 } ?: FloatingActionButtonDefaults.elevation(),
         ) {

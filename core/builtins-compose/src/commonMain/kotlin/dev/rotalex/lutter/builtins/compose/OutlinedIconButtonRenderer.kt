@@ -8,6 +8,7 @@ import dev.rotalex.lutter.builtins.OutlinedIconButtonSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
+import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The outlined icon button renderer: the document's state drawn, its events dispatched.
