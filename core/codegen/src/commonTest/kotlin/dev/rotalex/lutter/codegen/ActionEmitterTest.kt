@@ -707,7 +707,10 @@ class ActionEmitterTest {
     )
 
     private val intrinsic: List<ActionSpec> =
-        listOf(navigate, back, setState, conditional, callHost, showSnackbar, toggle, append, remove, showDialog, showSheet)
+        listOf(
+            navigate, back, setState, conditional, callHost, showSnackbar,
+            toggle, append, remove, showDialog, showSheet,
+        )
 
     /** An action the engine has no emitter for: the shape a spec gets wrong, not a document. */
     private val goto: ActionSpec = ActionSpec(
