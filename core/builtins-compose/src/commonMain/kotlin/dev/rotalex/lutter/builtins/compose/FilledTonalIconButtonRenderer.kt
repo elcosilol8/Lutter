@@ -35,7 +35,7 @@ internal object FilledTonalIconButtonRenderer : ComponentRenderer {
                 shapeOf(
                     props[FilledTonalIconButtonSpec.shape],
                     props[FilledTonalIconButtonSpec.cornerRadius],
-                    IconButtonDefaults.filledTonalShape,
+                    IconButtonDefaults.filledShape,
                 ),
             colors =
                 IconButtonDefaults.filledTonalIconButtonColors().let { base ->

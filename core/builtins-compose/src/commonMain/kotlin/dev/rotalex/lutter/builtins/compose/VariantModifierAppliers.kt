@@ -43,7 +43,6 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.layoutId
@@ -312,19 +311,17 @@ internal object DropShadowApplier : ModifierApplier {
         val alpha = props[DropShadowModifier.alpha]
         return modifier.dropShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
-            shadow =
-                Shadow(
-                    radius = (blur ?: 0f).dp,
-                    spread = (spread ?: 0f).dp,
-                    offset =
-                        androidx.compose.ui.unit
-                            .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
-                    color = color?.toCompose() ?: androidx.compose.ui.graphics.Color.Black,
-                    brush = null,
-                    alpha = alpha ?: 1f,
-                    blendMode = androidx.compose.ui.graphics.BlendMode.SrcOver,
-                ),
-        )
+        ) {
+            blur?.let { radius = it.dp }
+            spread?.let { this.spread = it.dp }
+            if (offsetX != null || offsetY != null) {
+                offset =
+                    androidx.compose.ui.unit
+                        .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp)
+            }
+            color?.let { this.color = it.toCompose() }
+            alpha?.let { this.alpha = it }
+        }
     }
 }
 
@@ -344,19 +341,17 @@ internal object InnerShadowApplier : ModifierApplier {
         val alpha = props[InnerShadowModifier.alpha]
         return modifier.innerShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
-            shadow =
-                Shadow(
-                    radius = (blur ?: 0f).dp,
-                    spread = (spread ?: 0f).dp,
-                    offset =
-                        androidx.compose.ui.unit
-                            .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
-                    color = color?.toCompose() ?: androidx.compose.ui.graphics.Color.Black,
-                    brush = null,
-                    alpha = alpha ?: 1f,
-                    blendMode = androidx.compose.ui.graphics.BlendMode.SrcOver,
-                ),
-        )
+        ) {
+            blur?.let { radius = it.dp }
+            spread?.let { this.spread = it.dp }
+            if (offsetX != null || offsetY != null) {
+                offset =
+                    androidx.compose.ui.unit
+                        .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp)
+            }
+            color?.let { this.color = it.toCompose() }
+            alpha?.let { this.alpha = it }
+        }
     }
 }
 

@@ -39,7 +39,7 @@ internal object DropdownMenuItemRenderer : ComponentRenderer {
                 shapeOf(
                     props[DropdownMenuItemSpec.shape],
                     props[DropdownMenuItemSpec.cornerRadius],
-                    MenuDefaults.itemShape,
+                    androidx.compose.material3.MaterialTheme.shapes.extraSmall,
                 ),
             colors =
                 MenuDefaults.itemColors().let { base ->

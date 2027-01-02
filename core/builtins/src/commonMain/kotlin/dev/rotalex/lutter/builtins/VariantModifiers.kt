@@ -527,14 +527,12 @@ public object InnerShadowModifier {
 /**
  * Emission for a shadow modifier.
  *
- * Compose's `Shadow` constructor takes every field with no defaults, so each
- * case spells the whole value: written fields take the document's answer and
- * unwritten fields take the plain shadow (black, no offset, no softening, no
- * spread, full strength, source-over). The appliers build the same value from
- * the same defaults, so preview and generated code agree field for field.
- * Brush and blend mode have no document spelling yet and stay at those
- * defaults; the denominator row records the modifier covered for the fields
- * a document can write.
+ * Compose's `Shadow` value has an internal constructor, so the value overload
+ * cannot be spelled from generated code; the block overload is the public
+ * spelling and the one both backends use. Each case assigns exactly the
+ * written fields inside the block, so an unwritten field keeps the scope's
+ * own default in preview and generated code alike. Brush and blend mode have
+ * no document spelling yet and stay at the scope defaults.
  */
 internal fun shadowCases(
     function: String,
@@ -553,43 +551,36 @@ internal fun shadowCases(
             .sortedByDescending { it.size }
     val imports =
         listOf(
-            KotlinSymbol("androidx.compose.ui.graphics.shadow", "Shadow"),
             KotlinSymbol("androidx.compose.ui.unit", "DpOffset"),
             KotlinSymbol("androidx.compose.ui.graphics", "RectangleShape"),
-            KotlinSymbol("androidx.compose.ui.graphics", "Color"),
-            KotlinSymbol("androidx.compose.ui.graphics", "BlendMode"),
             KotlinSymbol("androidx.compose.ui.unit", "dp"),
         )
 
-    fun shadow(subset: List<PropertySpec<*>>): String {
+    fun block(subset: List<PropertySpec<*>>): String {
         fun written(key: String): Boolean = subset.any { it.key.value == key }
-
-        fun field(
-            key: String,
-            fallback: String,
-        ): String = if (written(key)) "{$key}" else fallback
-        val x = field("offsetX", "0.dp")
-        val y = field("offsetY", "0.dp")
-        return "Shadow(" +
-            "radius = " + field("blurRadius", "0.dp") + ", " +
-            "spread = " + field("spread", "0.dp") + ", " +
-            "offset = DpOffset(x = $x, y = $y), " +
-            "color = " + field("color", "Color.Black") + ", " +
-            "brush = null, " +
-            "alpha = " + field("alpha", "1f") + ", " +
-            "blendMode = BlendMode.SrcOver)"
+        val assignments = mutableListOf<String>()
+        if (written("blurRadius")) assignments += "radius = {blurRadius}"
+        if (written("spread")) assignments += "spread = {spread}"
+        if (written("offsetX") || written("offsetY")) {
+            val x = if (written("offsetX")) "{offsetX}" else "0.dp"
+            val y = if (written("offsetY")) "{offsetY}" else "0.dp"
+            assignments += "offset = DpOffset(x = $x, y = $y)"
+        }
+        if (written("color")) assignments += "color = {color}"
+        if (written("alpha")) assignments += "alpha = {alpha}"
+        return "{ " + assignments.joinToString("; ") + " }"
     }
     return subsets.map { subset ->
         EmitCase(
             subset.map { it.key }.toSet() + shape.key,
-            "$function(shape = {shape}, shadow = ${shadow(subset)})",
+            "$function(shape = {shape}) ${block(subset)}",
             imports,
         )
     } +
         subsets.map { subset ->
             EmitCase(
                 subset.map { it.key }.toSet(),
-                "$function(shape = RectangleShape, shadow = ${shadow(subset)})",
+                "$function(shape = RectangleShape) ${block(subset)}",
                 imports,
             )
         }

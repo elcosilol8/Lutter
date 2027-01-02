@@ -37,7 +37,7 @@ internal object NavigationDrawerItemRenderer : ComponentRenderer {
                 shapeOf(
                     props[NavigationDrawerItemSpec.shape],
                     props[NavigationDrawerItemSpec.cornerRadius],
-                    NavigationDrawerItemDefaults.ItemShape,
+                    androidx.compose.material3.MaterialTheme.shapes.extraLarge,
                 ),
             colors =
                 when {
