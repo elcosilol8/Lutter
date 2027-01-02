@@ -33,7 +33,12 @@ internal object OutlinedButtonRenderer : ComponentRenderer {
         OutlinedButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[OutlinedButtonSpec.shape], props[OutlinedButtonSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[OutlinedButtonSpec.shape],
+                    props[OutlinedButtonSpec.cornerRadius],
+                    ButtonDefaults.shape,
+                ),
             colors =
                 ButtonDefaults.outlinedButtonColors().let { base ->
                     base.copy(

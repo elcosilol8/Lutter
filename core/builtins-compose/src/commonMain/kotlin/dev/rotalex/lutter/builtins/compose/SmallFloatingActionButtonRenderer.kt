@@ -35,6 +35,7 @@ internal object SmallFloatingActionButtonRenderer : ComponentRenderer {
                 shapeOf(
                     scope.props(node)[SmallFloatingActionButtonSpec.shape],
                     scope.props(node)[SmallFloatingActionButtonSpec.cornerRadius],
+                    FloatingActionButtonDefaults.smallShape,
                 ),
             containerColor =
                 scope.props(node)[SmallFloatingActionButtonSpec.containerColor]?.toCompose()

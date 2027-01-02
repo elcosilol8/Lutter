@@ -35,6 +35,7 @@ internal object LargeFloatingActionButtonRenderer : ComponentRenderer {
                 shapeOf(
                     scope.props(node)[LargeFloatingActionButtonSpec.shape],
                     scope.props(node)[LargeFloatingActionButtonSpec.cornerRadius],
+                    FloatingActionButtonDefaults.largeShape,
                 ),
             containerColor =
                 scope.props(node)[LargeFloatingActionButtonSpec.containerColor]?.toCompose()

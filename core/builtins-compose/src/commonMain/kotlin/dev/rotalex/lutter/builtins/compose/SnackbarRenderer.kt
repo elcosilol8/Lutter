@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SnackbarSpec
@@ -28,7 +29,7 @@ internal object SnackbarRenderer : ComponentRenderer {
             action = optionalSlot(node, scope, SnackbarSpec.action.name),
             dismissAction = optionalSlot(node, scope, SnackbarSpec.dismissAction.name),
             actionOnNewLine = props[SnackbarSpec.actionOnNewLine] ?: false,
-            shape = shapeOf(props[SnackbarSpec.shape], props[SnackbarSpec.cornerRadius]),
+            shape = shapeOf(props[SnackbarSpec.shape], props[SnackbarSpec.cornerRadius], SnackbarDefaults.shape),
             containerColor =
                 props[SnackbarSpec.containerColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.inverseSurface,

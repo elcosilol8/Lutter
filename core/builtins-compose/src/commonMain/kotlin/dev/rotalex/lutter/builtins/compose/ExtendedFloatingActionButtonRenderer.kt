@@ -42,6 +42,7 @@ internal object ExtendedFloatingActionButtonRenderer : ComponentRenderer {
                 shapeOf(
                     props[ExtendedFloatingActionButtonSpec.shape],
                     props[ExtendedFloatingActionButtonSpec.cornerRadius],
+                    FloatingActionButtonDefaults.extendedFabShape,
                 ),
             containerColor =
                 props[ExtendedFloatingActionButtonSpec.containerColor]?.toCompose()

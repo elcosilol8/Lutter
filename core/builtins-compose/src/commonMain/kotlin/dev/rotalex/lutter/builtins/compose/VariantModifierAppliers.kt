@@ -308,15 +308,21 @@ internal object DropShadowApplier : ModifierApplier {
         val offsetX = props[DropShadowModifier.offsetX]
         val offsetY = props[DropShadowModifier.offsetY]
         val blur = props[DropShadowModifier.blurRadius]
+        val spread = props[DropShadowModifier.spread]
+        val alpha = props[DropShadowModifier.alpha]
         return modifier.dropShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
             shadow =
                 Shadow(
-                    color = color?.toCompose() ?: Shadow().color,
+                    radius = (blur ?: 0f).dp,
+                    spread = (spread ?: 0f).dp,
                     offset =
                         androidx.compose.ui.unit
                             .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
-                    radius = (blur ?: 0f).dp,
+                    color = color?.toCompose() ?: androidx.compose.ui.graphics.Color.Black,
+                    brush = null,
+                    alpha = alpha ?: 1f,
+                    blendMode = androidx.compose.ui.graphics.BlendMode.SrcOver,
                 ),
         )
     }
@@ -334,15 +340,21 @@ internal object InnerShadowApplier : ModifierApplier {
         val offsetX = props[InnerShadowModifier.offsetX]
         val offsetY = props[InnerShadowModifier.offsetY]
         val blur = props[InnerShadowModifier.blurRadius]
+        val spread = props[InnerShadowModifier.spread]
+        val alpha = props[InnerShadowModifier.alpha]
         return modifier.innerShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
             shadow =
                 Shadow(
-                    color = color?.toCompose() ?: Shadow().color,
+                    radius = (blur ?: 0f).dp,
+                    spread = (spread ?: 0f).dp,
                     offset =
                         androidx.compose.ui.unit
                             .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp),
-                    radius = (blur ?: 0f).dp,
+                    color = color?.toCompose() ?: androidx.compose.ui.graphics.Color.Black,
+                    brush = null,
+                    alpha = alpha ?: 1f,
+                    blendMode = androidx.compose.ui.graphics.BlendMode.SrcOver,
                 ),
         )
     }

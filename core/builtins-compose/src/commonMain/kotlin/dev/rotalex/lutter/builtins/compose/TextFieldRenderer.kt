@@ -41,7 +41,7 @@ internal object TextFieldRenderer : ComponentRenderer {
             leadingIcon = optionalSlot(node, scope, TextFieldSpec.leadingIcon.name),
             trailingIcon = optionalSlot(node, scope, TextFieldSpec.trailingIcon.name),
             supportingText = optionalSlot(node, scope, TextFieldSpec.supportingText.name),
-            shape = shapeOf(props[TextFieldSpec.shape], props[TextFieldSpec.cornerRadius]),
+            shape = shapeOf(props[TextFieldSpec.shape], props[TextFieldSpec.cornerRadius], TextFieldDefaults.shape),
             colors =
                 TextFieldDefaults.colors().let { base ->
                     base.copy(

@@ -35,7 +35,12 @@ internal object OutlinedTextFieldRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_VALUE_CHANGE, mapOf("value" to Value.Str(value)))
             },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[OutlinedTextFieldSpec.shape], props[OutlinedTextFieldSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[OutlinedTextFieldSpec.shape],
+                    props[OutlinedTextFieldSpec.cornerRadius],
+                    OutlinedTextFieldDefaults.shape,
+                ),
             colors =
                 OutlinedTextFieldDefaults.colors().let { base ->
                     base.copy(

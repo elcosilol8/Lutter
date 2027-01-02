@@ -35,7 +35,12 @@ internal object DropdownMenuItemRenderer : ComponentRenderer {
             leadingIcon = optionalSlot(node, scope, DropdownMenuItemSpec.leadingIcon.name),
             trailingIcon = optionalSlot(node, scope, DropdownMenuItemSpec.trailingIcon.name),
             enabled = props[DropdownMenuItemSpec.enabled] ?: true,
-            shape = shapeOf(props[DropdownMenuItemSpec.shape], props[DropdownMenuItemSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[DropdownMenuItemSpec.shape],
+                    props[DropdownMenuItemSpec.cornerRadius],
+                    MenuDefaults.itemShape,
+                ),
             colors =
                 MenuDefaults.itemColors().let { base ->
                     base.copy(

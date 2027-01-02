@@ -25,6 +25,7 @@ internal fun dpProp(
     key: String,
     max: Double = 512.0,
     min: Double = 0.0,
+    doc: String = "",
 ): PropertySpec<Float?> =
     prop(
         key,
@@ -38,6 +39,7 @@ internal fun dpProp(
                 unit = EditorHints.Numeric.Unit.Dp,
                 hardRange = false,
             ),
+        doc = doc,
     )
 
 internal fun intProp(
@@ -73,8 +75,10 @@ internal fun choiceProp(
     type: TypeRef,
 ): PropertySpec<String> = prop(key, type, editor = EditorHints.Choice())
 
-internal fun colorProp(key: String): PropertySpec<ColorArgb?> =
-    prop(key, TypeRef.Nullable(TypeRef.Color), editor = EditorHints.Color())
+internal fun colorProp(
+    key: String,
+    doc: String = "",
+): PropertySpec<ColorArgb?> = prop(key, TypeRef.Nullable(TypeRef.Color), editor = EditorHints.Color(), doc = doc)
 
 internal fun textProp(key: String): PropertySpec<String> =
     prop(key, TypeRef.Nullable(TypeRef.Str), editor = EditorHints.Text())
@@ -438,15 +442,32 @@ public object DropShadowModifier {
     /** How soft the shadow edge is, in dp. */
     public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
 
+    /** How far the shadow grows before it softens, in dp. */
+    public val spread: PropertySpec<Float?> = dpProp("spread", max = 64.0)
+
+    /** How strong the shadow is, from none to full. */
+    public val alpha: PropertySpec<Float?> =
+        prop(
+            "alpha",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.05,
+                    slider = true,
+                ),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("decoration.dropShadow"),
             metadata = ModifierMetadata("Drop shadow", "A shadow cast below the shape"),
-            params = listOf(shape, color, offsetX, offsetY, blurRadius),
+            params = listOf(shape, color, offsetX, offsetY, blurRadius, spread, alpha),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.ui.draw", "dropShadow"),
-                    shadowCases("dropShadow", shape, color, offsetX, offsetY, blurRadius),
+                    shadowCases("dropShadow", shape, color, offsetX, offsetY, blurRadius, spread, alpha),
                 ),
         )
 }
@@ -473,19 +494,48 @@ public object InnerShadowModifier {
     /** How soft the shadow edge is, in dp. */
     public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
 
+    /** How far the shadow grows before it softens, in dp. */
+    public val spread: PropertySpec<Float?> = dpProp("spread", max = 64.0)
+
+    /** How strong the shadow is, from none to full. */
+    public val alpha: PropertySpec<Float?> =
+        prop(
+            "alpha",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.05,
+                    slider = true,
+                ),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("decoration.innerShadow"),
             metadata = ModifierMetadata("Inner shadow", "A shadow inside the shape"),
-            params = listOf(shape, color, offsetX, offsetY, blurRadius),
+            params = listOf(shape, color, offsetX, offsetY, blurRadius, spread, alpha),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.ui.draw", "innerShadow"),
-                    shadowCases("innerShadow", shape, color, offsetX, offsetY, blurRadius),
+                    shadowCases("innerShadow", shape, color, offsetX, offsetY, blurRadius, spread, alpha),
                 ),
         )
 }
 
+/**
+ * Emission for a shadow modifier.
+ *
+ * Compose's `Shadow` constructor takes every field with no defaults, so each
+ * case spells the whole value: written fields take the document's answer and
+ * unwritten fields take the plain shadow (black, no offset, no softening, no
+ * spread, full strength, source-over). The appliers build the same value from
+ * the same defaults, so preview and generated code agree field for field.
+ * Brush and blend mode have no document spelling yet and stay at those
+ * defaults; the denominator row records the modifier covered for the fields
+ * a document can write.
+ */
 internal fun shadowCases(
     function: String,
     shape: PropertySpec<String>,
@@ -493,8 +543,10 @@ internal fun shadowCases(
     offsetX: PropertySpec<Float?>,
     offsetY: PropertySpec<Float?>,
     blurRadius: PropertySpec<Float?>,
+    spread: PropertySpec<Float?>,
+    alpha: PropertySpec<Float?>,
 ): List<EmitCase> {
-    val shadowParams = listOf(color, offsetX, offsetY, blurRadius)
+    val shadowParams = listOf(color, offsetX, offsetY, blurRadius, spread, alpha)
     val subsets =
         (0 until (1 shl shadowParams.size))
             .map { mask -> shadowParams.filterIndexed { index, _ -> mask and (1 shl index) != 0 } }
@@ -504,75 +556,40 @@ internal fun shadowCases(
             KotlinSymbol("androidx.compose.ui.graphics.shadow", "Shadow"),
             KotlinSymbol("androidx.compose.ui.unit", "DpOffset"),
             KotlinSymbol("androidx.compose.ui.graphics", "RectangleShape"),
+            KotlinSymbol("androidx.compose.ui.graphics", "Color"),
+            KotlinSymbol("androidx.compose.ui.graphics", "BlendMode"),
             KotlinSymbol("androidx.compose.ui.unit", "dp"),
         )
+
+    fun shadow(subset: List<PropertySpec<*>>): String {
+        fun written(key: String): Boolean = subset.any { it.key.value == key }
+
+        fun field(
+            key: String,
+            fallback: String,
+        ): String = if (written(key)) "{$key}" else fallback
+        val x = field("offsetX", "0.dp")
+        val y = field("offsetY", "0.dp")
+        return "Shadow(" +
+            "radius = " + field("blurRadius", "0.dp") + ", " +
+            "spread = " + field("spread", "0.dp") + ", " +
+            "offset = DpOffset(x = $x, y = $y), " +
+            "color = " + field("color", "Color.Black") + ", " +
+            "brush = null, " +
+            "alpha = " + field("alpha", "1f") + ", " +
+            "blendMode = BlendMode.SrcOver)"
+    }
     return subsets.map { subset ->
-        val shadowArgs =
-            subset
-                .map { param ->
-                    when (param.key.value) {
-                        "offsetX", "offsetY" -> null
-                        else ->
-                            if (param.key.value ==
-                                "blurRadius"
-                            ) {
-                                "radius = {blurRadius}"
-                            } else {
-                                "${param.key.value} = {${param.key.value}}"
-                            }
-                    }
-                }.filterNotNull()
-                .toMutableList()
-        val hasOffset = subset.any { it.key.value == "offsetX" || it.key.value == "offsetY" }
-        if (hasOffset) {
-            val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0.dp"
-            val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0.dp"
-            shadowArgs += "offset = DpOffset(x = $x, y = $y)"
-        }
-        val shadow =
-            if (shadowArgs.isEmpty()) {
-                "Shadow()"
-            } else {
-                "Shadow(" + shadowArgs.joinToString(", ") + ")"
-            }
         EmitCase(
             subset.map { it.key }.toSet() + shape.key,
-            "$function(shape = {shape}, shadow = $shadow)",
+            "$function(shape = {shape}, shadow = ${shadow(subset)})",
             imports,
         )
     } +
         subsets.map { subset ->
-            val shadowArgs =
-                subset
-                    .map { param ->
-                        when (param.key.value) {
-                            "offsetX", "offsetY" -> null
-                            else ->
-                                if (param.key.value ==
-                                    "blurRadius"
-                                ) {
-                                    "radius = {blurRadius}"
-                                } else {
-                                    "${param.key.value} = {${param.key.value}}"
-                                }
-                        }
-                    }.filterNotNull()
-                    .toMutableList()
-            val hasOffset = subset.any { it.key.value == "offsetX" || it.key.value == "offsetY" }
-            if (hasOffset) {
-                val x = if (subset.any { it.key.value == "offsetX" }) "{offsetX}" else "0.dp"
-                val y = if (subset.any { it.key.value == "offsetY" }) "{offsetY}" else "0.dp"
-                shadowArgs += "offset = DpOffset(x = $x, y = $y)"
-            }
-            val shadow =
-                if (shadowArgs.isEmpty()) {
-                    "Shadow()"
-                } else {
-                    "Shadow(" + shadowArgs.joinToString(", ") + ")"
-                }
             EmitCase(
                 subset.map { it.key }.toSet(),
-                "$function(shape = RectangleShape, shadow = $shadow)",
+                "$function(shape = RectangleShape, shadow = ${shadow(subset)})",
                 imports,
             )
         }

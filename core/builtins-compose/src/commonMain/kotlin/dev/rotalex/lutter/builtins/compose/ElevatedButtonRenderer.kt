@@ -33,7 +33,12 @@ internal object ElevatedButtonRenderer : ComponentRenderer {
         ElevatedButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[ElevatedButtonSpec.shape], props[ElevatedButtonSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[ElevatedButtonSpec.shape],
+                    props[ElevatedButtonSpec.cornerRadius],
+                    ButtonDefaults.shape,
+                ),
             colors =
                 ButtonDefaults.elevatedButtonColors().let { base ->
                     base.copy(

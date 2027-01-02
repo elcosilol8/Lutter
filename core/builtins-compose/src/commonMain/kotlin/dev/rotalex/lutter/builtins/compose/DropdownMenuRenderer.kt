@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
@@ -33,7 +34,7 @@ internal object DropdownMenuRenderer : ComponentRenderer {
             expanded = props[DropdownMenuSpec.expanded] ?: false,
             onDismissRequest = { scope.Dispatch(node, ON_DISMISS) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[DropdownMenuSpec.shape], props[DropdownMenuSpec.cornerRadius]),
+            shape = shapeOf(props[DropdownMenuSpec.shape], props[DropdownMenuSpec.cornerRadius], MenuDefaults.shape),
             containerColor =
                 props[DropdownMenuSpec.containerColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.surface,

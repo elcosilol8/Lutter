@@ -32,7 +32,7 @@ internal object TextButtonRenderer : ComponentRenderer {
         TextButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[TextButtonSpec.shape], props[TextButtonSpec.cornerRadius]),
+            shape = shapeOf(props[TextButtonSpec.shape], props[TextButtonSpec.cornerRadius], ButtonDefaults.shape),
             colors =
                 ButtonDefaults.textButtonColors().let { base ->
                     base.copy(

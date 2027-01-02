@@ -14,7 +14,10 @@ import dev.rotalex.lutter.runtime.RenderScope
  */
 internal object SpacerRenderer : ComponentRenderer {
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         Spacer(modifier = scope.modifierFor(node))
     }
 }

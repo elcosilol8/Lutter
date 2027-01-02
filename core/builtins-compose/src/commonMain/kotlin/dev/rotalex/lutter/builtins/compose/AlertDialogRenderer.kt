@@ -1,6 +1,7 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.AlertDialogSpec
@@ -32,7 +33,12 @@ internal object AlertDialogRenderer : ComponentRenderer {
             onDismissRequest = { scope.Dispatch(node, ON_DISMISS) },
             confirmButton = { scope.RenderSlot(node, AlertDialogSpec.confirmButton.name) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[AlertDialogSpec.shape], props[AlertDialogSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[AlertDialogSpec.shape],
+                    props[AlertDialogSpec.cornerRadius],
+                    AlertDialogDefaults.shape,
+                ),
             containerColor =
                 props[AlertDialogSpec.containerColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerHigh,

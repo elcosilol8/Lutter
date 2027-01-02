@@ -35,7 +35,12 @@ internal object SuggestionChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, SuggestionChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[SuggestionChipSpec.enabled] ?: true,
-            shape = shapeOf(props[SuggestionChipSpec.shape], props[SuggestionChipSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[SuggestionChipSpec.shape],
+                    props[SuggestionChipSpec.cornerRadius],
+                    SuggestionChipDefaults.shape,
+                ),
             colors =
                 SuggestionChipDefaults.suggestionChipColors().let { base ->
                     base.copy(

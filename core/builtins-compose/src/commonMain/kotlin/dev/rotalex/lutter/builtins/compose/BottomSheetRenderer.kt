@@ -1,5 +1,6 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -42,7 +43,12 @@ internal object BottomSheetRenderer : ComponentRenderer {
                 rememberModalBottomSheetState(
                     skipPartiallyExpanded = props[BottomSheetSpec.skipPartiallyExpanded] ?: false,
                 ),
-            shape = shapeOf(props[BottomSheetSpec.shape], props[BottomSheetSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[BottomSheetSpec.shape],
+                    props[BottomSheetSpec.cornerRadius],
+                    BottomSheetDefaults.ExpandedShape,
+                ),
             containerColor =
                 props[BottomSheetSpec.containerColor]?.toCompose()
                     ?: androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLow,

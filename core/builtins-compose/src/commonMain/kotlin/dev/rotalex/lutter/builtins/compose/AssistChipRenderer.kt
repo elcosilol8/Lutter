@@ -34,7 +34,7 @@ internal object AssistChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, AssistChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[AssistChipSpec.enabled] ?: true,
-            shape = shapeOf(props[AssistChipSpec.shape], props[AssistChipSpec.cornerRadius]),
+            shape = shapeOf(props[AssistChipSpec.shape], props[AssistChipSpec.cornerRadius], AssistChipDefaults.shape),
             colors =
                 AssistChipDefaults.assistChipColors().let { base ->
                     base.copy(

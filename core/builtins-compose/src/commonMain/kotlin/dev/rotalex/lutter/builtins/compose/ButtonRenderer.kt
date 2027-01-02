@@ -31,7 +31,7 @@ internal object ButtonRenderer : ComponentRenderer {
         Button(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[ButtonSpec.shape], props[ButtonSpec.cornerRadius]),
+            shape = shapeOf(props[ButtonSpec.shape], props[ButtonSpec.cornerRadius], ButtonDefaults.shape),
             colors =
                 ButtonDefaults.buttonColors().let { base ->
                     base.copy(

@@ -33,7 +33,12 @@ internal object IconButtonRenderer : ComponentRenderer {
         IconButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[IconButtonSpec.shape], props[IconButtonSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[IconButtonSpec.shape],
+                    props[IconButtonSpec.cornerRadius],
+                    IconButtonDefaults.standardShape,
+                ),
             colors =
                 IconButtonDefaults.iconButtonColors().let { base ->
                     base.copy(

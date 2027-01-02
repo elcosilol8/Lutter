@@ -33,7 +33,12 @@ internal object FilledTonalButtonRenderer : ComponentRenderer {
         FilledTonalButton(
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[FilledTonalButtonSpec.shape], props[FilledTonalButtonSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[FilledTonalButtonSpec.shape],
+                    props[FilledTonalButtonSpec.cornerRadius],
+                    ButtonDefaults.shape,
+                ),
             colors =
                 ButtonDefaults.filledTonalButtonColors().let { base ->
                     base.copy(

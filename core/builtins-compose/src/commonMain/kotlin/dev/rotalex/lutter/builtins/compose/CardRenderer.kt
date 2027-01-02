@@ -30,7 +30,12 @@ internal object CardRenderer : ComponentRenderer {
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
             enabled = scope.props(node)[CardSpec.enabled] ?: true,
-            shape = shapeOf(scope.props(node)[CardSpec.shape], scope.props(node)[CardSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    scope.props(node)[CardSpec.shape],
+                    scope.props(node)[CardSpec.cornerRadius],
+                    CardDefaults.shape,
+                ),
             colors =
                 CardDefaults.cardColors().let { base ->
                     base.copy(

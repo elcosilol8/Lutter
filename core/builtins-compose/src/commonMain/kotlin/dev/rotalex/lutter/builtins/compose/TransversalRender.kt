@@ -9,15 +9,22 @@ import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.runtime.toCompose
 
-/** The shape a shape choice and corner radius name; a radius wins, as in emission. */
+/**
+ * The shape a shape choice and corner radius name; a radius wins, as in emission.
+ *
+ * Unwritten means [defaultShape], the same default codegen keeps by omitting the
+ * parameter, so the preview and the generated code agree on the usual shape
+ * instead of the preview forcing a rectangle the code never spells.
+ */
 internal fun shapeOf(
     shape: String?,
     cornerRadius: Float?,
+    defaultShape: Shape = RectangleShape,
 ): Shape =
     when {
         cornerRadius != null -> RoundedCornerShape(cornerRadius.dp)
         shape != null -> ShapeMaps.of(shape)
-        else -> RectangleShape
+        else -> defaultShape
     }
 
 /** The border a width and colour name, or null when either is unwritten. */
@@ -31,19 +38,24 @@ internal fun borderOf(
         null
     }
 
-/** The padding four edge fields name, or null until all four are written. */
+/**
+ * The padding four edge fields name, or null when none is written.
+ *
+ * An unwritten edge is zero once any edge is written, matching the emission
+ * cases, so one written edge means exactly that edge on both sides.
+ */
 internal fun paddingOf(
     start: Float?,
     top: Float?,
     end: Float?,
     bottom: Float?,
 ): PaddingValues? =
-    if (start != null && top != null && end != null && bottom != null) {
+    if (start != null || top != null || end != null || bottom != null) {
         PaddingValues(
-            start = start.dp,
-            top = top.dp,
-            end = end.dp,
-            bottom = bottom.dp,
+            start = (start ?: 0f).dp,
+            top = (top ?: 0f).dp,
+            end = (end ?: 0f).dp,
+            bottom = (bottom ?: 0f).dp,
         )
     } else {
         null

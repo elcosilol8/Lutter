@@ -36,7 +36,7 @@ internal object InputChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, InputChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[InputChipSpec.enabled] ?: true,
-            shape = shapeOf(props[InputChipSpec.shape], props[InputChipSpec.cornerRadius]),
+            shape = shapeOf(props[InputChipSpec.shape], props[InputChipSpec.cornerRadius], InputChipDefaults.shape),
             colors =
                 InputChipDefaults.inputChipColors().let { base ->
                     base.copy(

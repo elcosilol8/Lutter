@@ -36,6 +36,7 @@ internal object ElevatedCardRenderer : ComponentRenderer {
                 shapeOf(
                     scope.props(node)[ElevatedCardSpec.shape],
                     scope.props(node)[ElevatedCardSpec.cornerRadius],
+                    CardDefaults.elevatedShape,
                 ),
             colors =
                 CardDefaults.elevatedCardColors().let { base ->

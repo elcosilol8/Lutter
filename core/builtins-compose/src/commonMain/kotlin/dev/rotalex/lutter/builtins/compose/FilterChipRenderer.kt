@@ -36,7 +36,7 @@ internal object FilterChipRenderer : ComponentRenderer {
             label = { scope.RenderSlot(node, FilterChipSpec.label.name) },
             modifier = scope.modifierFor(node),
             enabled = props[FilterChipSpec.enabled] ?: true,
-            shape = shapeOf(props[FilterChipSpec.shape], props[FilterChipSpec.cornerRadius]),
+            shape = shapeOf(props[FilterChipSpec.shape], props[FilterChipSpec.cornerRadius], FilterChipDefaults.shape),
             colors =
                 FilterChipDefaults.filterChipColors().let { base ->
                     base.copy(

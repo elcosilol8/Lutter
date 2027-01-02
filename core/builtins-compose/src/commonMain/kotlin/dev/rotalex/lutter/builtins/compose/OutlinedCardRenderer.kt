@@ -38,6 +38,7 @@ internal object OutlinedCardRenderer : ComponentRenderer {
                 shapeOf(
                     scope.props(node)[OutlinedCardSpec.shape],
                     scope.props(node)[OutlinedCardSpec.cornerRadius],
+                    CardDefaults.outlinedShape,
                 ),
             colors =
                 CardDefaults.outlinedCardColors().let { base ->

@@ -33,7 +33,12 @@ internal object NavigationDrawerItemRenderer : ComponentRenderer {
             selected = props[NavigationDrawerItemSpec.selected] ?: false,
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
-            shape = shapeOf(props[NavigationDrawerItemSpec.shape], props[NavigationDrawerItemSpec.cornerRadius]),
+            shape =
+                shapeOf(
+                    props[NavigationDrawerItemSpec.shape],
+                    props[NavigationDrawerItemSpec.cornerRadius],
+                    NavigationDrawerItemDefaults.ItemShape,
+                ),
             colors =
                 when {
                     props[NavigationDrawerItemSpec.containerColor] != null &&
