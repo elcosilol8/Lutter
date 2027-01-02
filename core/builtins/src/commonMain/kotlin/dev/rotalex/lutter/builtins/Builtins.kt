@@ -36,6 +36,11 @@ import dev.rotalex.lutter.schema.types.type
  * its components to a stub cannot also bind modifiers to [ModifierSpec]. The runtime halves
  * are `registerBuiltinRenderers` and `registerBuiltinModifierAppliers` in
  * `:core:builtins-compose`.
+ *
+ * Plain and rich tooltips are deliberately absent: Material 3 declares them on a
+ * `TooltipScope` receiver, so they are not standalone placeables — neither the renderer nor
+ * the generated call can name them outside a `TooltipBox`. They return only with a
+ * `TooltipBox` design that carries the anchor both backends need.
  */
 public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, A, F, T>.registerBuiltinSpecs() {
     component(ColumnSpec.spec)
@@ -121,8 +126,6 @@ public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, 
     component(SelectionContainerSpec.spec)
     component(DisableSelectionSpec.spec)
     component(PullToRefreshBoxSpec.spec)
-    component(PlainTooltipSpec.spec)
-    component(RichTooltipSpec.spec)
     component(DatePickerSpec.spec)
     component(DateRangePickerSpec.spec)
     component(TimePickerSpec.spec)

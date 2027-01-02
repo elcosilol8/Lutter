@@ -268,7 +268,6 @@ class ModifierAppliersTest {
                 SafeGesturesPaddingApplier to emptyMap(),
                 SystemGesturesPaddingApplier to emptyMap(),
                 MandatorySystemGesturesPaddingApplier to emptyMap(),
-                ImeNestedScrollApplier to emptyMap(),
                 GraphicsLayerApplier to
                     argsOf(GraphicsLayerModifier.rotationZ.key to Value.Float32(45f)),
                 SelectableGroupApplier to emptyMap(),

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imeNestedScroll
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.mandatorySystemGesturesPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -542,13 +541,4 @@ internal object MandatorySystemGesturesPaddingApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier = modifier.mandatorySystemGesturesPadding()
-}
-
-/** The keyboard follows nested scroll; Compose reads the insets, so nothing to read here. */
-internal object ImeNestedScrollApplier : ModifierApplier {
-    override fun apply(
-        modifier: Modifier,
-        args: ResolvedArgs,
-        scopes: ScopeBag,
-    ): Modifier = modifier.imeNestedScroll()
 }

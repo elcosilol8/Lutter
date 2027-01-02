@@ -23,6 +23,10 @@ import io.kotest.matchers.types.shouldBeInstanceOf
  * Compose call the binding names, and the exact property, event and slot surface both backends
  * read. A spec whose binding wires a property, event or slot it does not declare fails here
  * rather than in generated code.
+ *
+ * Plain and rich tooltips are not in either wave: they are `TooltipScope` receivers, not
+ * standalone placeables, so a spec for them alone would emit an invalid call in both
+ * backends. They need a `TooltipBox` design with its anchor first.
  */
 class ComposeCoverageSpecsTest :
     FunSpec({
@@ -63,7 +67,7 @@ class ComposeCoverageSpecsTest :
                 LazyHorizontalStaggeredGridSpec.spec,
             )
 
-        test("the wave is thirty-two components and the registry holds seventy-seven") {
+        test("the wave is thirty-two components and the registry holds ninety-two") {
             wave.size shouldBe 32
             wave.map { it.type }.toSet().size shouldBe wave.size
 
@@ -71,7 +75,7 @@ class ComposeCoverageSpecsTest :
                 Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
                     registerBuiltinSpecs()
                 }
-            schema.components.all().size shouldBe 94
+            schema.components.all().size shouldBe 92
             for (spec in wave) {
                 schema.components[spec.type] shouldBe spec
             }
@@ -198,8 +202,6 @@ class ComposeCoverageSpecsTest :
                 SelectionContainerSpec.spec,
                 DisableSelectionSpec.spec,
                 PullToRefreshBoxSpec.spec,
-                PlainTooltipSpec.spec,
-                RichTooltipSpec.spec,
                 DatePickerSpec.spec,
                 DateRangePickerSpec.spec,
                 TimePickerSpec.spec,
@@ -211,8 +213,8 @@ class ComposeCoverageSpecsTest :
                 HorizontalCenteredHeroCarouselSpec.spec,
             )
 
-        test("the second wave is seventeen components, registered like the first") {
-            waveTwo.size shouldBe 17
+        test("the second wave is fifteen components, registered like the first") {
+            waveTwo.size shouldBe 15
             waveTwo.map { it.type }.toSet().size shouldBe waveTwo.size
             (wave.map { it.type }.toSet() intersect waveTwo.map { it.type }.toSet()) shouldBe
                 emptySet()
@@ -221,7 +223,7 @@ class ComposeCoverageSpecsTest :
                 Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
                     registerBuiltinSpecs()
                 }
-            schema.components.all().size shouldBe 94
+            schema.components.all().size shouldBe 92
             for (spec in waveTwo) {
                 schema.components[spec.type] shouldBe spec
             }
@@ -317,7 +319,6 @@ class ComposeCoverageSpecsTest :
             GraphicsLayerModifier.spec.emit.cases.first().whenPresent.size shouldBe 8
             GraphicsLayerModifier.spec.emit.cases.last().whenPresent.size shouldBe 1
             SelectableGroupModifier.spec.params shouldBe emptyList()
-            ImeNestedScrollModifier.spec.params shouldBe emptyList()
         }
 
         test("sizeIn derives one emission case per non-empty bound subset") {

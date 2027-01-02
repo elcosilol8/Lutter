@@ -18,7 +18,6 @@ import dev.rotalex.lutter.builtins.FocusableModifier
 import dev.rotalex.lutter.builtins.GraphicsLayerModifier
 import dev.rotalex.lutter.builtins.HeightInModifier
 import dev.rotalex.lutter.builtins.HeightModifier
-import dev.rotalex.lutter.builtins.ImeNestedScrollModifier
 import dev.rotalex.lutter.builtins.ImePaddingModifier
 import dev.rotalex.lutter.builtins.MandatorySystemGesturesPaddingModifier
 import dev.rotalex.lutter.builtins.MatchParentSizeModifier
@@ -113,7 +112,6 @@ public fun ModifierApplierRegistryBuilder.registerBuiltinModifierAppliers() {
     register(SafeGesturesPaddingModifier.spec.type, SafeGesturesPaddingApplier)
     register(SystemGesturesPaddingModifier.spec.type, SystemGesturesPaddingApplier)
     register(MandatorySystemGesturesPaddingModifier.spec.type, MandatorySystemGesturesPaddingApplier)
-    register(ImeNestedScrollModifier.spec.type, ImeNestedScrollApplier)
     register(GraphicsLayerModifier.spec.type, GraphicsLayerApplier)
     register(SelectableGroupModifier.spec.type, SelectableGroupApplier)
 }

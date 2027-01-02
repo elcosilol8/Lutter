@@ -1208,31 +1208,15 @@ public object MandatorySystemGesturesPaddingModifier {
 }
 
 /**
- * `layout.imeNestedScroll`: the keyboard follows nested scroll instead of jumping. No
- * arguments, and no state: Compose reads the window insets itself.
- */
-public object ImeNestedScrollModifier {
-    public val spec: ModifierSpec =
-        ModifierSpec(
-            type = ModifierType("layout.imeNestedScroll"),
-            metadata =
-                ModifierMetadata(
-                    "Keyboard nested scroll",
-                    "The keyboard follows nested scroll",
-                ),
-            params = emptyList(),
-            emit =
-                ModifierEmit(
-                    KotlinSymbol("androidx.compose.foundation.layout", "imeNestedScroll"),
-                ),
-        )
-}
-
-/**
  * The layout family, in the order the schema registers it.
  *
  * Named after the objects above rather than beside them: a registry is a list of what the
  * module declares, so it reads last.
+ *
+ * `layout.imeNestedScroll` is deliberately absent: `imeNestedScroll` does not resolve in
+ * Compose Multiplatform `commonMain` (unresolved on desktop and Android in CI), so neither
+ * the applier nor the generated call can name it from shared code. It returns only with a
+ * common API or a platform-split design both backends can emit.
  */
 public object LayoutModifiers {
     public val all: List<ModifierSpec> =
@@ -1274,6 +1258,5 @@ public object LayoutModifiers {
             SafeGesturesPaddingModifier.spec,
             SystemGesturesPaddingModifier.spec,
             MandatorySystemGesturesPaddingModifier.spec,
-            ImeNestedScrollModifier.spec,
         )
 }

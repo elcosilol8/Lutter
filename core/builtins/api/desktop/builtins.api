@@ -460,11 +460,6 @@ public final class dev/rotalex/lutter/builtins/ImageSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
-public final class dev/rotalex/lutter/builtins/ImeNestedScrollModifier {
-	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ImeNestedScrollModifier;
-	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
-}
-
 public final class dev/rotalex/lutter/builtins/ImePaddingModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/ImePaddingModifier;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
@@ -724,12 +719,6 @@ public final class dev/rotalex/lutter/builtins/PermanentNavigationDrawerSpec {
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
 }
 
-public final class dev/rotalex/lutter/builtins/PlainTooltipSpec {
-	public static final field INSTANCE Ldev/rotalex/lutter/builtins/PlainTooltipSpec;
-	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
-	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
-}
-
 public final class dev/rotalex/lutter/builtins/PrimaryScrollableTabRowSpec {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/PrimaryScrollableTabRowSpec;
 	public final fun getContent ()Ldev/rotalex/lutter/schema/component/SlotSpec;
@@ -805,14 +794,6 @@ public final class dev/rotalex/lutter/builtins/RequiredWidthModifier {
 	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RequiredWidthModifier;
 	public final fun getSpec ()Ldev/rotalex/lutter/schema/modifier/ModifierSpec;
 	public final fun getWidth ()Ldev/rotalex/lutter/schema/component/PropertySpec;
-}
-
-public final class dev/rotalex/lutter/builtins/RichTooltipSpec {
-	public static final field INSTANCE Ldev/rotalex/lutter/builtins/RichTooltipSpec;
-	public final fun getAction ()Ldev/rotalex/lutter/schema/component/SlotSpec;
-	public final fun getSpec ()Ldev/rotalex/lutter/schema/component/ComponentSpec;
-	public final fun getText ()Ldev/rotalex/lutter/schema/component/SlotSpec;
-	public final fun getTitle ()Ldev/rotalex/lutter/schema/component/SlotSpec;
 }
 
 public final class dev/rotalex/lutter/builtins/RotateModifier {

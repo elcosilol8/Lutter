@@ -61,13 +61,11 @@ import dev.rotalex.lutter.builtins.OutlinedCardSpec
 import dev.rotalex.lutter.builtins.OutlinedIconButtonSpec
 import dev.rotalex.lutter.builtins.OutlinedTextFieldSpec
 import dev.rotalex.lutter.builtins.PermanentNavigationDrawerSpec
-import dev.rotalex.lutter.builtins.PlainTooltipSpec
 import dev.rotalex.lutter.builtins.PrimaryScrollableTabRowSpec
 import dev.rotalex.lutter.builtins.PrimaryTabRowSpec
 import dev.rotalex.lutter.builtins.ProgressIndicatorSpec
 import dev.rotalex.lutter.builtins.PullToRefreshBoxSpec
 import dev.rotalex.lutter.builtins.RadioButtonSpec
-import dev.rotalex.lutter.builtins.RichTooltipSpec
 import dev.rotalex.lutter.builtins.RowSpec
 import dev.rotalex.lutter.builtins.ScaffoldSpec
 import dev.rotalex.lutter.builtins.SecondaryScrollableTabRowSpec
@@ -188,8 +186,6 @@ public fun RendererRegistryBuilder.registerBuiltinRenderers() {
     register(SelectionContainerSpec.spec.type, SelectionContainerRenderer)
     register(DisableSelectionSpec.spec.type, DisableSelectionRenderer)
     register(PullToRefreshBoxSpec.spec.type, PullToRefreshBoxRenderer)
-    register(PlainTooltipSpec.spec.type, PlainTooltipRenderer)
-    register(RichTooltipSpec.spec.type, RichTooltipRenderer)
     register(DatePickerSpec.spec.type, DatePickerRenderer)
     register(DateRangePickerSpec.spec.type, DateRangePickerRenderer)
     register(TimePickerSpec.spec.type, TimePickerRenderer)

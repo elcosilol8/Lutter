@@ -102,8 +102,8 @@ class BuiltinModifierSpecsKotestTest :
             ClipModifier.spec.emit.function.packageName shouldBe "androidx.compose.ui.draw"
         }
 
-        test("the set is the forty-two, and no type is claimed twice") {
-            specs.size shouldBe 53
+        test("the set is the fifty-two, and no type is claimed twice") {
+            specs.size shouldBe 52
             specs.map { it.type }.toSet().size shouldBe specs.size
             specs.map { it.type.value }.sorted() shouldBe
                 listOf(
@@ -132,7 +132,6 @@ class BuiltinModifierSpecsKotestTest :
                     "layout.fillMaxWidth",
                     "layout.height",
                     "layout.heightIn",
-                    "layout.imeNestedScroll",
                     "layout.imePadding",
                     "layout.mandatorySystemGesturesPadding",
                     "layout.matchParentSize",
@@ -182,7 +181,7 @@ class BuiltinModifierSpecsKotestTest :
             specs.forEach { spec ->
                 schema.modifiers[spec.type] shouldBeSameInstanceAs spec
             }
-            schema.modifiers.all().size shouldBe 53
+            schema.modifiers.all().size shouldBe 52
             schema.types[AlignmentSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
             schema.types[ShapeSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
         }
