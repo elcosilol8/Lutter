@@ -157,6 +157,13 @@ internal object ShadowApplier : ModifierApplier {
         val props = args.reader()
         val elevation = props[ShadowModifier.elevation] ?: return modifier
         val shape = props[ShadowModifier.shape]
+        if (shape == null &&
+            props[ShadowModifier.clip] == null &&
+            props[ShadowModifier.ambientColor] == null &&
+            props[ShadowModifier.spotColor] == null
+        ) {
+            return modifier.shadow(elevation = elevation.dp)
+        }
         return modifier.shadow(
             elevation = elevation.dp,
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
