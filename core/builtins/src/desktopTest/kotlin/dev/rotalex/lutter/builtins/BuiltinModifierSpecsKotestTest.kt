@@ -103,7 +103,7 @@ class BuiltinModifierSpecsKotestTest :
         }
 
         test("the set is the forty-two, and no type is claimed twice") {
-            specs.size shouldBe 42
+            specs.size shouldBe 53
             specs.map { it.type }.toSet().size shouldBe specs.size
             specs.map { it.type.value }.sorted() shouldBe
                 listOf(
@@ -112,36 +112,47 @@ class BuiltinModifierSpecsKotestTest :
                     "decoration.blur",
                     "decoration.border",
                     "decoration.clip",
+                    "decoration.graphicsLayer",
                     "decoration.rotate",
                     "decoration.scale",
                     "decoration.shadow",
                     "interaction.clickable",
                     "interaction.focusable",
                     "interaction.selectable",
+                    "interaction.selectableGroup",
                     "interaction.testTag",
                     "interaction.toggleable",
                     "layout.align",
                     "layout.animateContentSize",
                     "layout.aspectRatio",
                     "layout.defaultMinSize",
+                    "layout.displayCutoutPadding",
                     "layout.fillMaxHeight",
                     "layout.fillMaxSize",
                     "layout.fillMaxWidth",
                     "layout.height",
                     "layout.heightIn",
+                    "layout.imeNestedScroll",
                     "layout.imePadding",
+                    "layout.mandatorySystemGesturesPadding",
                     "layout.matchParentSize",
                     "layout.navigationBarsPadding",
                     "layout.offset",
                     "layout.padding",
                     "layout.requiredHeight",
+                    "layout.requiredHeightIn",
                     "layout.requiredSize",
+                    "layout.requiredSizeIn",
                     "layout.requiredWidth",
+                    "layout.requiredWidthIn",
+                    "layout.safeContentPadding",
                     "layout.safeDrawingPadding",
+                    "layout.safeGesturesPadding",
                     "layout.size",
                     "layout.sizeIn",
                     "layout.statusBarsPadding",
                     "layout.systemBarsPadding",
+                    "layout.systemGesturesPadding",
                     "layout.weight",
                     "layout.width",
                     "layout.widthIn",
@@ -171,7 +182,7 @@ class BuiltinModifierSpecsKotestTest :
             specs.forEach { spec ->
                 schema.modifiers[spec.type] shouldBeSameInstanceAs spec
             }
-            schema.modifiers.all().size shouldBe 42
+            schema.modifiers.all().size shouldBe 53
             schema.types[AlignmentSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
             schema.types[ShapeSpec.Id].shouldBeInstanceOf<EnumTypeSpec>()
         }

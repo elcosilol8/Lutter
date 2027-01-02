@@ -3,23 +3,32 @@ package dev.rotalex.lutter.builtins.compose
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imeNestedScroll
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.mandatorySystemGesturesPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.requiredWidthIn
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeGesturesPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.systemGesturesPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -39,8 +48,11 @@ import dev.rotalex.lutter.builtins.HeightInModifier
 import dev.rotalex.lutter.builtins.HeightModifier
 import dev.rotalex.lutter.builtins.OffsetModifier
 import dev.rotalex.lutter.builtins.PaddingModifier
+import dev.rotalex.lutter.builtins.RequiredHeightInModifier
 import dev.rotalex.lutter.builtins.RequiredHeightModifier
+import dev.rotalex.lutter.builtins.RequiredSizeInModifier
 import dev.rotalex.lutter.builtins.RequiredSizeModifier
+import dev.rotalex.lutter.builtins.RequiredWidthInModifier
 import dev.rotalex.lutter.builtins.RequiredWidthModifier
 import dev.rotalex.lutter.builtins.SizeInModifier
 import dev.rotalex.lutter.builtins.SizeModifier
@@ -425,4 +437,118 @@ internal object AnimateContentSizeApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier = modifier.animateContentSize()
+}
+
+/** An unwritten bound is no bound, as [SizeInApplier] reads; the parent's offer is ignored. */
+internal object RequiredWidthInApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
+        val props = args.reader()
+        val min = props[RequiredWidthInModifier.min]
+        val max = props[RequiredWidthInModifier.max]
+        if (min == null && max == null) return modifier
+        return modifier.requiredWidthIn(
+            min = min?.dp ?: Dp.Unspecified,
+            max = max?.dp ?: Dp.Infinity,
+        )
+    }
+}
+
+/** The vertical counterpart of [RequiredWidthInApplier]. */
+internal object RequiredHeightInApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
+        val props = args.reader()
+        val min = props[RequiredHeightInModifier.min]
+        val max = props[RequiredHeightInModifier.max]
+        if (min == null && max == null) return modifier
+        return modifier.requiredHeightIn(
+            min = min?.dp ?: Dp.Unspecified,
+            max = max?.dp ?: Dp.Infinity,
+        )
+    }
+}
+
+/** Four bounds, unwritten ones unbounded, the parent's offer ignored on both axes. */
+internal object RequiredSizeInApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
+        val props = args.reader()
+        val minWidth = props[RequiredSizeInModifier.minWidth]
+        val maxWidth = props[RequiredSizeInModifier.maxWidth]
+        val minHeight = props[RequiredSizeInModifier.minHeight]
+        val maxHeight = props[RequiredSizeInModifier.maxHeight]
+        if (minWidth == null && maxWidth == null && minHeight == null && maxHeight == null) {
+            return modifier
+        }
+        return modifier.requiredSizeIn(
+            minWidth = minWidth?.dp ?: Dp.Unspecified,
+            maxWidth = maxWidth?.dp ?: Dp.Infinity,
+            minHeight = minHeight?.dp ?: Dp.Unspecified,
+            maxHeight = maxHeight?.dp ?: Dp.Infinity,
+        )
+    }
+}
+
+/** The cutout inset is unconditional: the spec carries no arguments to read. */
+internal object DisplayCutoutPaddingApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.displayCutoutPadding()
+}
+
+/** Every safe-content inset, unconditional like [DisplayCutoutPaddingApplier]. */
+internal object SafeContentPaddingApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.safeContentPadding()
+}
+
+/** The safe gesture insets, unconditional like [DisplayCutoutPaddingApplier]. */
+internal object SafeGesturesPaddingApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.safeGesturesPadding()
+}
+
+/** The system gesture insets, unconditional like [DisplayCutoutPaddingApplier]. */
+internal object SystemGesturesPaddingApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.systemGesturesPadding()
+}
+
+/** The mandatory gesture insets, unconditional like [DisplayCutoutPaddingApplier]. */
+internal object MandatorySystemGesturesPaddingApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.mandatorySystemGesturesPadding()
+}
+
+/** The keyboard follows nested scroll; Compose reads the insets, so nothing to read here. */
+internal object ImeNestedScrollApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.imeNestedScroll()
 }

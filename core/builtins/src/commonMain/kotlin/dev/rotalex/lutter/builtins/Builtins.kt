@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.actions.StateActions
 import dev.rotalex.lutter.builtins.actions.UiActions
 import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
+import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.builtins.functions.CoreFunctions
 import dev.rotalex.lutter.builtins.functions.ListFunctions
@@ -114,6 +115,23 @@ public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, 
     component(LazyHorizontalGridSpec.spec)
     component(LazyVerticalStaggeredGridSpec.spec)
     component(LazyHorizontalStaggeredGridSpec.spec)
+    component(TriStateCheckboxSpec.spec)
+    component(DismissibleNavigationDrawerSpec.spec)
+    component(PermanentNavigationDrawerSpec.spec)
+    component(SelectionContainerSpec.spec)
+    component(DisableSelectionSpec.spec)
+    component(PullToRefreshBoxSpec.spec)
+    component(PlainTooltipSpec.spec)
+    component(RichTooltipSpec.spec)
+    component(DatePickerSpec.spec)
+    component(DateRangePickerSpec.spec)
+    component(TimePickerSpec.spec)
+    component(HorizontalPagerSpec.spec)
+    component(VerticalPagerSpec.spec)
+    component(SwipeToDismissBoxSpec.spec)
+    component(HorizontalMultiBrowseCarouselSpec.spec)
+    component(HorizontalUncontainedCarouselSpec.spec)
+    component(HorizontalCenteredHeroCarouselSpec.spec)
 }
 
 /** Registers every builtin modifier. The applier half is `registerBuiltinModifierAppliers`. */
@@ -130,6 +148,7 @@ public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSp
     type(VerticalArrangementSpec.spec)
     type(HorizontalArrangementSpec.spec)
     type(ContentScaleSpec.spec)
+    type(ToggleableStateSpec.spec)
 }
 
 /** Registers builtin icon set. The runtime resolver half is `MaterialIconImages`. */

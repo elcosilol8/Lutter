@@ -26,7 +26,7 @@ public final class dev/rotalex/lutter/ui/CodeEditorSurface$DefaultImpls {
 }
 
 public final class dev/rotalex/lutter/ui/CodeEditorViewKt {
-	public static final fun CodeEditorView (Ldev/rotalex/lutter/ui/CodeDocument;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+	public static final fun CodeEditorView (Ldev/rotalex/lutter/ui/CodeDocument;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FLjava/lang/Integer;ILandroidx/compose/runtime/Composer;II)V
 }
 
 public final class dev/rotalex/lutter/ui/CodeFramework : java/lang/Enum {

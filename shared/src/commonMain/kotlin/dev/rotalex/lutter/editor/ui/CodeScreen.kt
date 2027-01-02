@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -32,6 +33,7 @@ import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.PreviewState
 import dev.rotalex.lutter.editor.codeFileShortName
 import dev.rotalex.lutter.editor.codeLineNodes
+import dev.rotalex.lutter.editor.codeLines
 import dev.rotalex.lutter.editor.generatedCode
 import dev.rotalex.lutter.model.ids.NodeId
 import dev.rotalex.lutter.ui.CodeDocument
@@ -53,9 +55,12 @@ import dev.rotalex.lutter.ui.CodeFramework
  * anything a matter of luck, so each file has its own tab. The file itself is rendered by
  * the project's own editor library through `:core:ui`'s read-only code surface: syntax
  * highlighting, folding, selection and the library's built-in search, instead of a
- * hand-rolled line list. The outline/search model in `CodeOutline.kt` is no longer wired
- * here: the library exposes no scroll-to-line for a host to jump with yet, and a jump
- * button that cannot jump would be a lie.
+ * hand-rolled line list. Outline and search are wired above the file ([CodeNavBar], over
+ * the `CodeOutline.kt` model): picking a declaration or stepping through matches jumps
+ * the code view to the line through the library's host goto
+ * (`SweetEditorState.requestGoto`, forwarded by `:core:ui`) and selects the node that
+ * owns the line, so the canvas and inspector follow the same jump. The library's own
+ * Ctrl/Cmd+F search stays available inside the code as well.
  *
  * ### What it is not
  *
@@ -249,6 +254,9 @@ private fun CodeFileView(
     val theme = MaterialTheme.colorScheme
     val lineOwners: List<NodeId?> =
         remember(trace) { trace?.let { codeLineNodes(it) } ?: emptyList() }
+    var jumpedLine by remember(file.path) { mutableStateOf<Int?>(null) }
+    var gotoNonce by remember { mutableIntStateOf(0) }
+    val lines: List<String> = remember(file.content) { codeLines(file.content) }
     Column(
         modifier =
             modifier
@@ -258,6 +266,33 @@ private fun CodeFileView(
                 .padding(10.dp)
                 .testTag("code:${file.path}"),
     ) {
+        if (file.content.isNotEmpty()) {
+            CodeNavBar(
+                fileKey = file.path,
+                content = file.content,
+                lines = lines,
+                onJump = { line ->
+                    jumpedLine = line
+                    gotoNonce += 1
+                    lineOwners.getOrNull(line)?.let(onSelectNode)
+                },
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+            jumpedLine?.let { line ->
+                Text(
+                    text =
+                        "Line ${line + 1}" +
+                            if (lineOwners.getOrNull(line) != null) {
+                                ": its node is selected on the canvas."
+                            } else {
+                                ": no node owns this line."
+                            },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp).testTag("code-nav-jumped"),
+                )
+            }
+        }
         if (file.content.isEmpty()) {
             Text(
                 text = "This file has no text to show.",
@@ -281,6 +316,8 @@ private fun CodeFileView(
                 },
                 modifier = Modifier.weight(1f).testTag("code"),
                 fontSizeSp = codeStyle.fontSize.value.takeIf { it.isFinite() && it > 0f } ?: 14f,
+                gotoLine = jumpedLine,
+                gotoNonce = gotoNonce,
             )
         }
     }

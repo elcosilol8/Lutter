@@ -121,6 +121,28 @@ public object TestTagModifier {
         )
 }
 
+
+/**
+ * `interaction.selectableGroup`: the selectable children below form one group, so
+ * accessibility and keyboard traversal treat them as a single choice. No arguments.
+ */
+public object SelectableGroupModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("interaction.selectableGroup"),
+            metadata =
+                ModifierMetadata(
+                    "Selectable group",
+                    "Groups the selectable children into one choice",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.selection", "selectableGroup"),
+                ),
+        )
+}
+
 /** The interaction family, in registration order. */
 public object InteractionModifiers {
     public val all: List<ModifierSpec> =
@@ -130,5 +152,6 @@ public object InteractionModifiers {
             ToggleableModifier.spec,
             FocusableModifier.spec,
             TestTagModifier.spec,
+            SelectableGroupModifier.spec,
         )
 }

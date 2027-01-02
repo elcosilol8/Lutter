@@ -5,6 +5,7 @@ import dev.rotalex.lutter.schema.Schema
 import dev.rotalex.lutter.schema.component.CodegenBinding
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
+import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.modifier.ModifierSpec
 import dev.rotalex.lutter.schema.types.TypeSpec
 import io.kotest.core.spec.style.FunSpec
@@ -70,7 +71,7 @@ class ComposeCoverageSpecsTest :
                 Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
                     registerBuiltinSpecs()
                 }
-            schema.components.all().size shouldBe 77
+            schema.components.all().size shouldBe 94
             for (spec in wave) {
                 schema.components[spec.type] shouldBe spec
             }
@@ -186,6 +187,137 @@ class ComposeCoverageSpecsTest :
                 spec.slots.map { it.name.value } shouldBe
                     listOf("title", "navigationIcon", "actions")
             }
+        }
+
+
+        val waveTwo: List<ComponentSpec> =
+            listOf(
+                TriStateCheckboxSpec.spec,
+                DismissibleNavigationDrawerSpec.spec,
+                PermanentNavigationDrawerSpec.spec,
+                SelectionContainerSpec.spec,
+                DisableSelectionSpec.spec,
+                PullToRefreshBoxSpec.spec,
+                PlainTooltipSpec.spec,
+                RichTooltipSpec.spec,
+                DatePickerSpec.spec,
+                DateRangePickerSpec.spec,
+                TimePickerSpec.spec,
+                HorizontalPagerSpec.spec,
+                VerticalPagerSpec.spec,
+                SwipeToDismissBoxSpec.spec,
+                HorizontalMultiBrowseCarouselSpec.spec,
+                HorizontalUncontainedCarouselSpec.spec,
+                HorizontalCenteredHeroCarouselSpec.spec,
+            )
+
+        test("the second wave is seventeen components, registered like the first") {
+            waveTwo.size shouldBe 17
+            waveTwo.map { it.type }.toSet().size shouldBe waveTwo.size
+            (wave.map { it.type }.toSet() intersect waveTwo.map { it.type }.toSet()) shouldBe
+                emptySet()
+
+            val schema: Schema<ComponentSpec, ModifierSpec, String, String, TypeSpec> =
+                Schema.build<ComponentSpec, ModifierSpec, String, String, TypeSpec> {
+                    registerBuiltinSpecs()
+                }
+            schema.components.all().size shouldBe 94
+            for (spec in waveTwo) {
+                schema.components[spec.type] shouldBe spec
+            }
+        }
+
+        test("every second-wave spec names its Compose call and wires only what it declares") {
+            for (spec in waveTwo) {
+                spec.version shouldBe 1
+                spec.metadata.displayName.shouldNotBeBlank()
+                spec.metadata.description.shouldNotBeBlank()
+                spec.metadata.keywords.shouldNotBeEmpty()
+
+                val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+                val declaredProps = spec.properties.map { it.key }.toSet()
+                val declaredEvents = spec.events.map { it.key }.toSet()
+                val declaredSlots = spec.slots.map { it.name }.toSet()
+                for (param in call.params) {
+                    for (key in param.from) {
+                        (key in declaredProps) shouldBe true
+                    }
+                }
+                for (event in call.events) {
+                    (event.event in declaredEvents) shouldBe true
+                }
+                for (slot in call.slots) {
+                    (slot.slot in declaredSlots) shouldBe true
+                }
+                call.slots.map { it.slot }.toSet() shouldBe declaredSlots
+                for (property in spec.properties) {
+                    (property.editor != EditorHints.None) shouldBe true
+                }
+            }
+        }
+
+        test("the tri-state checkbox carries the enum and a bare press") {
+            TriStateCheckboxSpec.state.required shouldBe true
+            TriStateCheckboxSpec.spec.events.map { it.key.value } shouldBe listOf("onClick")
+            val call =
+                TriStateCheckboxSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+            call.function shouldBe
+                KotlinSymbol(
+                    "androidx.compose.material3",
+                    "TriStateCheckbox",
+                )
+            call.params.map { it.param } shouldBe listOf("state", "enabled")
+        }
+
+        test("the pickers seed their state through the emission case") {
+            val dateCall =
+                DatePickerSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+            dateCall.params.map { it.param } shouldBe listOf("state", "showModeToggle")
+            dateCall.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
+            DatePickerSpec.spec.slots.map { it.name.value } shouldBe listOf("title", "headline")
+
+            val timeCall =
+                TimePickerSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+            timeCall.params.map { it.param } shouldBe listOf("state")
+            timeCall.params.single().from.map { it.value } shouldBe
+                listOf("initialHour", "initialMinute", "is24Hour")
+            timeCall.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
+        }
+
+        test("the pagers and carousels seed their count through the state case") {
+            val pagers = listOf(HorizontalPagerSpec.spec, VerticalPagerSpec.spec)
+            for (spec in pagers) {
+                val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+                call.function.packageName shouldBe "androidx.compose.foundation.pager"
+                call.params.first().param shouldBe "state"
+                call.params.first().from.map { it.value } shouldBe
+                    listOf("pageCount", "initialPage")
+                spec.slots.map { it.name.value } shouldBe listOf("content")
+            }
+            val carousels =
+                listOf(
+                    HorizontalMultiBrowseCarouselSpec.spec,
+                    HorizontalUncontainedCarouselSpec.spec,
+                    HorizontalCenteredHeroCarouselSpec.spec,
+                )
+            for (spec in carousels) {
+                val call = spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
+                call.function.packageName shouldBe "androidx.compose.material3.carousel"
+                call.params.first().param shouldBe "state"
+                call.params.first().from.map { it.value } shouldBe listOf("itemCount")
+                call.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
+            }
+        }
+
+        test("the required bounds and the graphics layer derive their subset cases") {
+            RequiredWidthInModifier.spec.emit.cases.size shouldBe 3
+            RequiredHeightInModifier.spec.emit.cases.size shouldBe 3
+            RequiredSizeInModifier.spec.emit.cases.size shouldBe 15
+            GraphicsLayerModifier.spec.emit.cases.size shouldBe 255
+            GraphicsLayerModifier.spec.emit.cases.first().whenPresent.size shouldBe 8
+            GraphicsLayerModifier.spec.emit.cases.last().whenPresent.size shouldBe 1
+            SelectableGroupModifier.spec.params shouldBe emptyList()
+            ImeNestedScrollModifier.spec.params shouldBe emptyList()
         }
 
         test("sizeIn derives one emission case per non-empty bound subset") {

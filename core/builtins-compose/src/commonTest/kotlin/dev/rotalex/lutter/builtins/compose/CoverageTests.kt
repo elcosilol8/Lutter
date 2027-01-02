@@ -4,6 +4,7 @@ import dev.rotalex.lutter.builtins.AlignmentSpec
 import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.ShapeSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
+import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.interpreter.action.IntrinsicHandlers
 import dev.rotalex.lutter.interpreter.eval.Evaluator
@@ -87,9 +88,10 @@ class CoverageTests {
                 VerticalArrangementSpec.Id,
                 HorizontalArrangementSpec.Id,
                 ContentScaleSpec.Id,
+                ToggleableStateSpec.Id,
             ),
             registered,
-            "a sixth enum registered without a runtime mapping, or a spec declared without registration",
+            "a seventh enum registered without a runtime mapping, or a spec declared without registration",
         )
     }
 
@@ -122,6 +124,15 @@ class CoverageTests {
             HorizontalArrangementSpec.entries.map { it.name }.toSet(),
             ArrangementMaps.horizontalEntries,
             "the horizontal arrangement axis is missing an entry",
+        )
+    }
+
+    @Test
+    fun `every toggleable state entry is mapped explicitly`() {
+        assertEquals(
+            ToggleableStateSpec.entries.map { it.name }.toSet(),
+            ToggleableStateMaps.entries,
+            "`ToggleableStateMaps` is missing an entry `ToggleableStateSpec` declares",
         )
     }
 }

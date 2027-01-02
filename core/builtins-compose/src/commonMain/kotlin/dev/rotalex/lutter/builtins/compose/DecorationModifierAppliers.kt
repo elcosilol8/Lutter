@@ -9,12 +9,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.builtins.AlphaModifier
 import dev.rotalex.lutter.builtins.BackgroundModifier
 import dev.rotalex.lutter.builtins.BlurModifier
 import dev.rotalex.lutter.builtins.BorderModifier
 import dev.rotalex.lutter.builtins.ClipModifier
+import dev.rotalex.lutter.builtins.GraphicsLayerModifier
 import dev.rotalex.lutter.builtins.RotateModifier
 import dev.rotalex.lutter.builtins.ScaleModifier
 import dev.rotalex.lutter.builtins.ShadowModifier
@@ -129,5 +131,44 @@ internal object BlurApplier : ModifierApplier {
     ): Modifier {
         val radius = args.reader()[BlurModifier.radius] ?: return modifier
         return modifier.blur(radius.dp)
+    }
+}
+
+/**
+ * The layer transform: an unwritten parameter is Compose's own default, and a layer with
+ * nothing written leaves the modifier untouched, as the generated chain drops the entry.
+ */
+internal object GraphicsLayerApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier {
+        val props = args.reader()
+        val scaleX = props[GraphicsLayerModifier.scaleX]
+        val scaleY = props[GraphicsLayerModifier.scaleY]
+        val alpha = props[GraphicsLayerModifier.alpha]
+        val rotationX = props[GraphicsLayerModifier.rotationX]
+        val rotationY = props[GraphicsLayerModifier.rotationY]
+        val rotationZ = props[GraphicsLayerModifier.rotationZ]
+        val translationX = props[GraphicsLayerModifier.translationX]
+        val translationY = props[GraphicsLayerModifier.translationY]
+        if (
+            scaleX == null && scaleY == null && alpha == null && rotationX == null &&
+            rotationY == null && rotationZ == null && translationX == null &&
+            translationY == null
+        ) {
+            return modifier
+        }
+        return modifier.graphicsLayer(
+            scaleX = scaleX ?: 1f,
+            scaleY = scaleY ?: 1f,
+            alpha = alpha ?: 1f,
+            rotationX = rotationX ?: 0f,
+            rotationY = rotationY ?: 0f,
+            rotationZ = rotationZ ?: 0f,
+            translationX = translationX ?: 0f,
+            translationY = translationY ?: 0f,
+        )
     }
 }

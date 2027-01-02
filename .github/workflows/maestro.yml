@@ -47,8 +47,13 @@ jobs:
         with:
           gradle-version: '9.9.4'
 
-      - name: Assemble the debug APK
-        run: gradle :androidApp:assembleDebug
+      # The minified x86_64 release APK, not debug: the smoke taps into
+      # the Code tab, which renders through the editor's name-based JNI
+      # surface, so this is the runtime proof that R8 kept it (the
+      # apk-size workflow proves the mapping; this proves it loads).
+      # Release is debug-signed for sideload, so it installs as-is.
+      - name: Assemble the release APK
+        run: gradle :androidApp:assembleRelease -Plutter.abi=x86_64
 
       - name: Enable KVM for the emulator
         run: |
@@ -75,7 +80,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            adb install -r "$(find androidApp/build/outputs/apk/debug -name '*.apk' | head -1)"
+            adb install -r "$(find androidApp/build/outputs/apk/release -name '*.apk' | head -1)"
             maestro test .maestro/smoke.yaml
 
       - name: Upload Maestro artifacts on failure

@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -30,6 +32,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
@@ -42,6 +45,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -81,12 +85,15 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.editing.choice.BindingChoice
 import dev.rotalex.lutter.editor.IconOption
 import dev.rotalex.lutter.editor.PropertyEdit
 import dev.rotalex.lutter.editor.PropertyRow
 import dev.rotalex.lutter.editor.PropertyRowState
 import dev.rotalex.lutter.editor.PropertyText
 import dev.rotalex.lutter.editor.PropertyWrite
+import dev.rotalex.lutter.editor.bindingSupportingLabel
+import dev.rotalex.lutter.editor.boundChoice
 import dev.rotalex.lutter.editor.friendlyLabel
 import dev.rotalex.lutter.editor.isCompatibleWith
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -120,6 +127,7 @@ internal fun TypedRowField(
         { value, _ -> commitValue(value) },
     commitResourceClearing: (ResourceId, List<PropertyKey>) -> PropertyWrite =
         { id, _ -> pickResource(id) },
+    bindings: List<BindingChoice> = emptyList(),
 ) {
     val effectiveTagPrefix =
         if (rootTag != "inspector:${row.key.value}") {
@@ -132,6 +140,7 @@ internal fun TypedRowField(
     var menuOpen by remember(row.key) { mutableStateOf(false) }
     var replacing by remember(row.key) { mutableStateOf(false) }
     var expressionForced by remember(row.key) { mutableStateOf(false) }
+    var bindingOpen by remember(row.key) { mutableStateOf(false) }
     var pendingConflict by remember(row.key) { mutableStateOf<PropertyValue?>(null) }
     var pendingWrite by remember(row.key) { mutableStateOf<((List<PropertyKey>) -> PropertyWrite)?>(null) }
 
@@ -162,6 +171,10 @@ internal fun TypedRowField(
         if (propertyValue is PropertyValue.Const) {
             val current = explicitLiteral()
             if (current != null && current == propertyValue.value) return
+        }
+        if (propertyValue is PropertyValue.Computed) {
+            val current = (row.state as? PropertyRowState.Computed)?.expressionText
+            if (current != null && current == PropertyText.of(propertyValue)) return
         }
         if (propertyValue != null && row.presentConflicts.isNotEmpty()) {
             pendingConflict = propertyValue
@@ -254,6 +267,17 @@ internal fun TypedRowField(
                     Icon(Icons.Filled.MoreVert, contentDescription = "Row actions for ${row.key.value}")
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    if (row.bindable && bindings.isNotEmpty()) {
+                        DropdownMenuItem(
+                            text = { Text("Use a remembered value…") },
+                            leadingIcon = { Icon(Icons.Filled.Link, contentDescription = null) },
+                            onClick = {
+                                menuOpen = false
+                                bindingOpen = true
+                            },
+                            modifier = Modifier.testTag("$effectiveTagPrefix-bind:${row.key.value}"),
+                        )
+                    }
                     if (row.bindable && !showExpression) {
                         DropdownMenuItem(
                             text = { Text("Edit as expression") },
@@ -324,6 +348,24 @@ internal fun TypedRowField(
             )
         }
         val computedState = row.state as? PropertyRowState.Computed
+        val bound = boundChoice(bindings, computedState?.expressionText)
+        if (bound != null) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Filled.Link,
+                    contentDescription = null,
+                    tint = theme.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "Reading from ${bound.label} · ${bindingSupportingLabel(bound)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.testTag("$effectiveTagPrefix-bound:${row.key.value}"),
+                )
+            }
+        }
         if (computedState != null && !row.bindable && !replacing) {
             Text(
                 computedState.expressionText,
@@ -389,6 +431,87 @@ internal fun TypedRowField(
             Text(it, color = theme.error, style = MaterialTheme.typography.labelSmall)
         }
     }
+    if (bindingOpen) {
+        BindingPickerDialog(
+            row = row,
+            bindings = bindings,
+            current = boundChoice(
+                bindings,
+                (row.state as? PropertyRowState.Computed)?.expressionText,
+            ),
+            tagPrefix = effectiveTagPrefix,
+            onDismiss = { bindingOpen = false },
+            onPick = { choice ->
+                bindingOpen = false
+                replacing = false
+                expressionForced = false
+                commitWithConflicts(choice.value) { clear ->
+                    if (clear.isEmpty()) {
+                        commitValue(choice.value)
+                    } else {
+                        commitClearing(choice.value, clear)
+                    }
+                }
+            },
+        )
+    }
+}
+
+/**
+ * Picking which remembered value this property reads, from the core's binding choices.
+ *
+ * The list is the core's answer, not this dialog's: only values whose type fits are offered,
+ * each carrying the exact computed value picking it writes, so a pick here and the same
+ * reference typed as an expression are the same document fact. Nothing is written while the
+ * dialog is open; cancelling, or picking the value already bound, dispatches nothing. The
+ * current link is marked with a check rather than hidden, so re-picking it reads as the
+ * no-op it is.
+ */
+@Composable
+private fun BindingPickerDialog(
+    row: PropertyRow,
+    bindings: List<BindingChoice>,
+    current: BindingChoice?,
+    tagPrefix: String,
+    onDismiss: () -> Unit,
+    onPick: (BindingChoice) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Filled.Link, contentDescription = null) },
+        title = { Text("Use a remembered value") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    "${friendlyLabel(row.key.value)} will read its value from the one you pick, " +
+                        "and follow it when it changes.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                    items(bindings) { choice ->
+                        ListItem(
+                            headlineContent = { Text(choice.label) },
+                            supportingContent = { Text(bindingSupportingLabel(choice)) },
+                            trailingContent = {
+                                if (choice === current) {
+                                    Icon(Icons.Filled.Check, contentDescription = "Currently linked")
+                                }
+                            },
+                            modifier =
+                                Modifier
+                                    .clickable { onPick(choice) }
+                                    .testTag("$tagPrefix-binding:${row.key.value}:${choice.label}"),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
 }
 
 private fun stateChip(state: PropertyRowState): String =

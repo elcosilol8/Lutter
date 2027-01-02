@@ -15,11 +15,16 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.WebAsset
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -35,6 +40,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.editing.choice.ActionChoice as CoreActionChoice
+import dev.rotalex.lutter.editing.choice.ActionFieldChoice
+import dev.rotalex.lutter.editing.choice.ActionFieldKind
+import dev.rotalex.lutter.editing.choice.ValueOption
+import dev.rotalex.lutter.editing.choice.WindowActionChoice
+import dev.rotalex.lutter.editing.choice.WindowChoice
+import dev.rotalex.lutter.editing.choice.actionChoices as coreActionChoices
+import dev.rotalex.lutter.editing.choice.bindWindowCommands
+import dev.rotalex.lutter.editing.choice.rememberedValueArg
+import dev.rotalex.lutter.editing.choice.windowActionChoices
+import dev.rotalex.lutter.editing.choice.windowChoices
 import dev.rotalex.lutter.editing.command.Command
 import dev.rotalex.lutter.editing.command.CommandResult
 import dev.rotalex.lutter.editor.ActionChoice
@@ -68,6 +84,7 @@ import dev.rotalex.lutter.editor.rows
 import dev.rotalex.lutter.editor.stateNamed
 import dev.rotalex.lutter.editor.stateReference
 import dev.rotalex.lutter.editor.valueText
+import dev.rotalex.lutter.editor.windowStatusLabel
 import dev.rotalex.lutter.model.action.ActionSequence
 import dev.rotalex.lutter.model.action.ActionStep
 import dev.rotalex.lutter.model.diagnostic.Diagnostic
@@ -162,6 +179,10 @@ internal fun ActionPane(
 
     val findings: Map<String, List<Diagnostic>> = graph.findings(previewState.findings(), node.id)
     val choices: List<ActionChoice> = remember(session.schema) { actionChoices(session.schema) }
+    val coreChoices: List<CoreActionChoice> =
+        remember(document, session.schema, node.id) {
+            coreActionChoices(document, session.schema, node.id)
+        }
     var failure by remember(node.id, event) { mutableStateOf<String?>(null) }
 
     Column(
@@ -199,7 +220,7 @@ internal fun ActionPane(
                 is ActionRow.Slot -> {
                     SlotRow(
                         slot = row,
-                        choices = choices,
+                        choices = coreChoices,
                         onInsert = { choice ->
                             dispatch(
                                 session,
@@ -208,9 +229,9 @@ internal fun ActionPane(
                                     event,
                                     row.slot.path,
                                     row.slot.index,
-                                    ActionStep(choice.id),
+                                    choice.seedStep,
                                 ),
-                                "Insert ${choice.title}",
+                                "Insert ${choice.label}",
                             ) { failure = it }
                         },
                     )
@@ -221,6 +242,9 @@ internal fun ActionPane(
                         row = row,
                         graph = graph,
                         choices = choices,
+                        label =
+                            coreChoices.firstOrNull { it.id == row.node.action }?.label
+                                ?: row.node.action.value,
                         findings = findings[row.node.address].orEmpty(),
                         selected = graph.selection == row.node.address,
                         onSelect = { picked = if (picked == row.node.address) null else row.node.address },
@@ -260,10 +284,19 @@ internal fun ActionPane(
                     step = step,
                     spec = spec,
                     states = statesInScope(document, node.id),
+                    coreChoice = coreChoices.firstOrNull { it.id == step.action },
                     onFailure = { failure = it },
                 )
             }
         }
+
+        WindowSection(
+            session = session,
+            document = document,
+            node = node,
+            event = event,
+            onFailure = { failure = it },
+        )
 
         RecipeSection(
             owner = node.id,
@@ -316,6 +349,7 @@ private fun ArgumentSection(
     step: ActionNode,
     spec: ActionSpec,
     states: List<StateDecl>,
+    coreChoice: CoreActionChoice?,
     onFailure: (String) -> Unit,
 ) {
     val theme = MaterialTheme.colorScheme
@@ -364,11 +398,41 @@ private fun ArgumentSection(
     fields.forEach { field ->
         val address = step.address
         val tag = "action-arg:$address:${field.key.value}"
-        when (field.kind) {
+        val coreField: ActionFieldChoice? =
+            coreChoice?.fields?.firstOrNull { it.key == field.key }
+        val friendlyLabel: String =
+            (coreField?.label ?: field.key.value) + if (field.required) " *" else ""
+        if (coreField != null &&
+            (coreField.kind == ActionFieldKind.Page ||
+                coreField.kind == ActionFieldKind.RememberedValue)
+        ) {
+            ChoiceArg(
+                tag = tag,
+                label = friendlyLabel,
+                field = coreField,
+                current = field.value,
+                onPick = { option ->
+                    val written: PropertyValue? =
+                        when (coreField.kind) {
+                            ActionFieldKind.Page -> PropertyValue.Const(option.value)
+                            ActionFieldKind.RememberedValue ->
+                                rememberedValueArg(coreField, option)
+                            else -> null
+                        }
+                    if (written != null && written != field.value) {
+                        dispatch(
+                            session,
+                            Command.SetStepArg(node.id, event, step.path, field.key, written),
+                            "Set ${coreField.label}",
+                        ) { onFailure(it) }
+                    }
+                },
+            )
+        } else when (field.kind) {
             ArgKind.Literal -> {
                 LiteralArg(
                     tag = tag,
-                    label = field.label(),
+                    label = friendlyLabel,
                     value = field.value,
                     clearable = !field.required && field.value != null,
                     onClear = {
@@ -387,7 +451,7 @@ private fun ArgumentSection(
             ArgKind.State -> {
                 StateArg(
                     tag = tag,
-                    label = field.label(),
+                    label = friendlyLabel,
                     states = states,
                     current = stateNamed(field.value),
                     onPick = { id ->
@@ -413,11 +477,15 @@ private fun ArgumentSection(
                 )
             }
         }
+        coreField?.doc?.takeIf { it.isNotBlank() }?.let { doc ->
+            Text(
+                text = doc,
+                style = MaterialTheme.typography.bodySmall,
+                color = theme.onSurfaceVariant,
+            )
+        }
     }
 }
-
-/** A field's label: its key, and a star when the step is invalid without it. */
-private fun ArgField.label(): String = key.value + if (required) " *" else ""
 
 /** One literal argument: a text field, and a clear button when the argument is optional. */
 @Composable
@@ -598,8 +666,8 @@ private fun statesInScope(
 @Composable
 private fun SlotRow(
     slot: ActionRow.Slot,
-    choices: List<ActionChoice>,
-    onInsert: (ActionChoice) -> Unit,
+    choices: List<CoreActionChoice>,
+    onInsert: (CoreActionChoice) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     Row(
@@ -619,7 +687,18 @@ private fun SlotRow(
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             choices.forEach { choice ->
                 DropdownMenuItem(
-                    text = { Text(choice.title) },
+                    text = {
+                        Column {
+                            Text(choice.label)
+                            if (choice.description.isNotBlank()) {
+                                Text(
+                                    choice.description,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    },
                     onClick = {
                         open = false
                         onInsert(choice)
@@ -643,6 +722,7 @@ private fun StepRow(
     row: ActionRow.Step,
     graph: ActionGraph,
     choices: List<ActionChoice>,
+    label: String,
     findings: List<Diagnostic>,
     selected: Boolean,
     onSelect: () -> Unit,
@@ -684,7 +764,7 @@ private fun StepRow(
                     .testTag("action-step:${row.node.address}"),
         ) {
             Text(
-                text = row.node.action.value,
+                text = label,
                 style = MaterialTheme.typography.bodyMedium,
                 color =
                     when {
@@ -738,6 +818,187 @@ private fun StepRow(
                         .padding(start = (12 * row.node.depth + 12).dp, bottom = 4.dp)
                         .testTag("action-step-finding:${row.node.address}"),
             )
+        }
+    }
+}
+
+/**
+ * One argument picked from the core's options: a page by name, or a remembered value.
+ *
+ * The options and the exact value each writes come from the core choice, so this picker
+ * cannot offer a page that does not exist or a remembered value an action may not write.
+ * The current pick is read back from the step's own argument — a page reference, or the
+ * state reference [stateNamed] recognises — never from local state that could drift.
+ */
+@Composable
+private fun ChoiceArg(
+    tag: String,
+    label: String,
+    field: ActionFieldChoice,
+    current: PropertyValue?,
+    onPick: (ValueOption) -> Unit,
+) {
+    val theme = MaterialTheme.colorScheme
+    var open by remember(tag) { mutableStateOf(false) }
+    val chosen: ValueOption? =
+        field.options.firstOrNull { option ->
+            when (field.kind) {
+                ActionFieldKind.Page -> {
+                    (current as? PropertyValue.Const)?.value == option.value
+                }
+
+                ActionFieldKind.RememberedValue -> {
+                    stateNamed(current)?.value == (option.value as? Value.Str)?.v
+                }
+
+                else -> {
+                    false
+                }
+            }
+        }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        TextButton(
+            onClick = { open = true },
+            modifier = Modifier.weight(1f).testTag(tag),
+        ) {
+            Text(
+                text = "$label: ${chosen?.label ?: "choose one"}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (chosen == null && field.required) theme.error else theme.onSurface,
+            )
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            if (field.options.isEmpty()) {
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            when (field.kind) {
+                                ActionFieldKind.Page -> "This app has no pages yet"
+                                else -> "No remembered values can be changed here yet"
+                            },
+                        )
+                    },
+                    onClick = { open = false },
+                )
+            }
+            field.options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option.label) },
+                    onClick = {
+                        open = false
+                        onPick(option)
+                    },
+                    modifier = Modifier.testTag("$tag:option:${option.label}"),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Dialogs and sheets, linked to this handler in plain words.
+ *
+ * ### What the core decides and what this draws
+ *
+ * Which nodes are windows, whether each is already linked to a remembered on/off value,
+ * and the exact step that shows, dismisses or toggles one are the core's answers
+ * (`windowChoices`, `windowActionChoices`); no component type or action id is named here.
+ * This section only draws them: a linked window offers its three actions as chips that
+ * append one ordinary step to the chosen handler, and an unlinked one offers the single
+ * link action, whose planned commands (declare the value, bind the guard, wire dismissal)
+ * dispatch as one transaction — one tap, one undo. A window the core cannot link from
+ * here says why instead of offering a button that would fail.
+ */
+@Composable
+private fun WindowSection(
+    session: EditorSession,
+    document: UiDocument,
+    node: Node,
+    event: EventKey,
+    onFailure: (String) -> Unit,
+) {
+    val theme = MaterialTheme.colorScheme
+    val windows: List<WindowChoice> =
+        remember(document, session.schema) { windowChoices(document, session.schema) }
+    val actions: List<WindowActionChoice> =
+        remember(document, session.schema) { windowActionChoices(document, session.schema) }
+
+    Text(
+        text = "Dialogs and sheets",
+        style = MaterialTheme.typography.labelLarge,
+        color = theme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 12.dp),
+    )
+    if (windows.isEmpty()) {
+        Text(
+            text = "None in this app yet. Add a dialog or sheet from the palette, " +
+                "then link it here so this can show it.",
+            style = MaterialTheme.typography.bodySmall,
+            color = theme.onSurfaceVariant,
+            modifier = Modifier.testTag("window-none"),
+        )
+        return
+    }
+    windows.forEach { window ->
+        ListItem(
+            headlineContent = { Text(window.label) },
+            supportingContent = { Text(windowStatusLabel(window)) },
+            leadingContent = {
+                Icon(Icons.Filled.WebAsset, contentDescription = null, tint = theme.primary)
+            },
+            modifier = Modifier.testTag("window:${window.node.value}"),
+        )
+        val mine: List<WindowActionChoice> = actions.filter { it.window.node == window.node }
+        if (window.linked && mine.isNotEmpty()) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(start = 16.dp, bottom = 4.dp),
+            ) {
+                mine.forEach { choice ->
+                    AssistChip(
+                        onClick = {
+                            val at = node.events[event]?.steps?.size ?: 0
+                            dispatch(
+                                session,
+                                Command.InsertStep(node.id, event, emptyList(), at, choice.step),
+                                choice.label,
+                            ) { onFailure(it) }
+                        },
+                        label = { Text(choice.action.name.replace("Toggle", "Show or dismiss")) },
+                        modifier =
+                            Modifier.testTag(
+                                "window-action:${window.node.value}:${choice.action.name}",
+                            ),
+                    )
+                }
+            }
+        } else if (!window.linked) {
+            val plan: List<Command> = bindWindowCommands(document, session.schema, window)
+            if (plan.isEmpty()) {
+                Text(
+                    text = "It cannot be linked from here yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = theme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 16.dp, bottom = 4.dp),
+                )
+            } else {
+                FilledTonalButton(
+                    onClick = {
+                        when (val result = session.dispatchAll(plan, "Link ${window.label}")) {
+                            is CommandResult.Ok -> Unit
+                            is CommandResult.Rejected ->
+                                onFailure(result.reasons.joinToString("; ") { it.message })
+                        }
+                    },
+                    modifier =
+                        Modifier
+                            .padding(start = 16.dp, bottom = 4.dp)
+                            .testTag("window-link:${window.node.value}"),
+                ) {
+                    Icon(Icons.Filled.Link, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text("Link it")
+                }
+            }
         }
     }
 }

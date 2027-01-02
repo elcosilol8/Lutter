@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
@@ -20,8 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,6 +46,7 @@ import dev.rotalex.lutter.editor.codeMirrorFor
 import dev.rotalex.lutter.editor.generatedCode
 import dev.rotalex.lutter.editor.ui.theme.LutterSpacing
 import dev.rotalex.lutter.model.ids.NodeId
+import kotlinx.coroutines.launch
 
 /**
  * The Kotlin the selected node produces, beside the node: read-only, scrolled to its lines.
@@ -80,6 +84,10 @@ import dev.rotalex.lutter.model.ids.NodeId
  * the canvas and inspector follow — the inverse of the tint, from the same spans, so the two
  * directions cannot disagree. Lines no node owns (package, imports) are not clickable at all:
  * a dead target that silently cleared the canvas selection would punish reading the boilerplate.
+ *
+ * Outline and search sit above the lines ([CodeNavBar]): picking a declaration or stepping
+ * through matches scrolls this list to the line, tints it, and selects its owning node when
+ * it has one — the same three facts a click on the line itself would produce.
  */
 @Composable
 internal fun CodePane(
@@ -177,11 +185,31 @@ internal fun CodePane(
                     }
                 }
                 if (mirror != null) {
-                    CodeLines(
-                        mirror = mirror,
-                        style = style,
-                        onSelectNode = { node -> session.selectNodes(setOf(node)) },
-                    )
+                    key(mirror.path) {
+                        val listState = rememberLazyListState()
+                        val scope = rememberCoroutineScope()
+                        var jumpedLine by remember(mirror.path) { mutableStateOf<Int?>(null) }
+                        CodeNavBar(
+                            fileKey = mirror.path,
+                            content = mirror.lines.joinToString("\n"),
+                            lines = mirror.lines,
+                            onJump = { line ->
+                                jumpedLine = line
+                                scope.launch { listState.scrollToItem(line) }
+                                mirror.lineNodes.getOrNull(line)?.let { node ->
+                                    session.selectNodes(setOf(node))
+                                }
+                            },
+                            tagPrefix = "code-pane-nav",
+                        )
+                        CodeLines(
+                            mirror = mirror,
+                            style = style,
+                            listState = listState,
+                            jumpedLine = jumpedLine,
+                            onSelectNode = { node -> session.selectNodes(setOf(node)) },
+                        )
+                    }
                 }
             }
         }
@@ -193,9 +221,11 @@ internal fun CodePane(
 private fun CodeLines(
     mirror: CodeMirror,
     style: TextStyle,
+    listState: LazyListState,
+    jumpedLine: Int?,
     onSelectNode: (NodeId) -> Unit,
 ) {
-    val list = rememberLazyListState()
+    val list = listState
     var size: IntSize by remember { mutableStateOf(IntSize.Zero) }
     val theme = MaterialTheme.colorScheme
 
@@ -216,7 +246,8 @@ private fun CodeLines(
                 .testTag("code-pane"),
     ) {
         itemsIndexed(mirror.lines, key = { index, _ -> index }) { index, line ->
-            val highlighted: Boolean = mirror.highlight?.contains(index) == true
+            val highlighted: Boolean =
+                mirror.highlight?.contains(index) == true || index == jumpedLine
             val node: NodeId? = mirror.lineNodes.getOrNull(index)
             Row(
                 modifier =

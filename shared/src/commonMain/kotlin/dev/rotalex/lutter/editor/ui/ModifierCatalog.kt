@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import dev.rotalex.lutter.editing.choice.bindingChoices
 import dev.rotalex.lutter.editor.EditorSession
 import dev.rotalex.lutter.editor.Inspector
 import dev.rotalex.lutter.editor.InspectorModel
@@ -531,6 +532,7 @@ private fun ModifierArgField(
         clearSibling = { session.setModifierArgAt(node, index, it, null) },
         rootTag = "modifier:$index:$type:${row.key.value}",
         colorSwatches = theme?.colors?.map { (role, spec) -> role.value to Value.Color(spec.light) }.orEmpty(),
+        bindings = if (row.bindable) bindingChoices(document, node, row.type) else emptyList(),
     )
 }
 
@@ -610,6 +612,8 @@ private fun PaddingRowFields(
                     rootTag = "modifier:${mod.index}:${mod.type.value}:${row.key.value}",
                     colorSwatches =
                         theme?.colors?.map { (role, spec) -> role.value to Value.Color(spec.light) }.orEmpty(),
+                    bindings =
+                        if (row.bindable) bindingChoices(document, node, row.type) else emptyList(),
                 )
             }
     }

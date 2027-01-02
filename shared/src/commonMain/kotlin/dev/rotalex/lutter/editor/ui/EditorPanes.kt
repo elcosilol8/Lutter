@@ -90,6 +90,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.Analyzer
 import dev.rotalex.lutter.analysis.resolved.ResolvedDocument
+import dev.rotalex.lutter.editing.choice.bindingChoices
 import dev.rotalex.lutter.editing.policy.DropTarget
 import dev.rotalex.lutter.editor.CanvasBox
 import dev.rotalex.lutter.editor.CommandRegistry
@@ -1760,6 +1761,7 @@ private fun PropertyField(
         colorSwatches = theme?.colors?.map { (role, spec) -> role.value to Value.Color(spec.light) }.orEmpty(),
         commitClearing = { value, clear -> session.setPropertyValueClearing(node, row.key, value, clear) },
         commitResourceClearing = { id, clear -> session.setResourcePropertyClearing(node, row.key, id, clear) },
+        bindings = if (row.bindable) bindingChoices(document, node, row.type) else emptyList(),
     )
 }
 

@@ -15,13 +15,17 @@ import dev.rotalex.lutter.builtins.BorderModifier
 import dev.rotalex.lutter.builtins.ClipModifier
 import dev.rotalex.lutter.builtins.DecorationModifiers
 import dev.rotalex.lutter.builtins.DefaultMinSizeModifier
+import dev.rotalex.lutter.builtins.GraphicsLayerModifier
 import dev.rotalex.lutter.builtins.HeightModifier
 import dev.rotalex.lutter.builtins.InteractionModifiers
 import dev.rotalex.lutter.builtins.LayoutModifiers
 import dev.rotalex.lutter.builtins.LayoutScopes
 import dev.rotalex.lutter.builtins.OffsetModifier
 import dev.rotalex.lutter.builtins.PaddingModifier
+import dev.rotalex.lutter.builtins.RequiredHeightInModifier
+import dev.rotalex.lutter.builtins.RequiredSizeInModifier
 import dev.rotalex.lutter.builtins.RequiredSizeModifier
+import dev.rotalex.lutter.builtins.RequiredWidthInModifier
 import dev.rotalex.lutter.builtins.RequiredWidthModifier
 import dev.rotalex.lutter.builtins.SelectableModifier
 import dev.rotalex.lutter.builtins.SizeInModifier
@@ -245,6 +249,38 @@ class ModifierAppliersTest {
             MatchParentSizeApplier.apply(Modifier, emptyMap(), ScopeBag(setOf(LayoutScopes.Box), null)),
             "the analyzer proved the box, but no renderer opened a receiver",
         )
+    }
+
+
+    @Test
+    fun `the second coverage wave appliers fold with arguments and rest without them`() {
+        val bare = ScopeBag(emptySet(), null)
+        val folds =
+            listOf<Pair<ModifierApplier, ResolvedArgs>>(
+                RequiredWidthInApplier to
+                    argsOf(RequiredWidthInModifier.min.key to Value.Dp(10f)),
+                RequiredHeightInApplier to
+                    argsOf(RequiredHeightInModifier.max.key to Value.Dp(10f)),
+                RequiredSizeInApplier to
+                    argsOf(RequiredSizeInModifier.minWidth.key to Value.Dp(10f)),
+                DisplayCutoutPaddingApplier to emptyMap(),
+                SafeContentPaddingApplier to emptyMap(),
+                SafeGesturesPaddingApplier to emptyMap(),
+                SystemGesturesPaddingApplier to emptyMap(),
+                MandatorySystemGesturesPaddingApplier to emptyMap(),
+                ImeNestedScrollApplier to emptyMap(),
+                GraphicsLayerApplier to
+                    argsOf(GraphicsLayerModifier.rotationZ.key to Value.Float32(45f)),
+                SelectableGroupApplier to emptyMap(),
+            )
+        for ((applier, args) in folds) {
+            assertNotSame(Modifier, applier.apply(Modifier, args, bare), "$applier folded nothing")
+        }
+
+        assertSame(Modifier, RequiredWidthInApplier.apply(Modifier, emptyMap(), bare))
+        assertSame(Modifier, RequiredHeightInApplier.apply(Modifier, emptyMap(), bare))
+        assertSame(Modifier, RequiredSizeInApplier.apply(Modifier, emptyMap(), bare))
+        assertSame(Modifier, GraphicsLayerApplier.apply(Modifier, emptyMap(), bare))
     }
 
     private fun argsOf(vararg entries: Pair<PropertyKey, Value>): ResolvedArgs =

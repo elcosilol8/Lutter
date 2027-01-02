@@ -3,6 +3,7 @@ package dev.rotalex.lutter.builtins.compose
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -77,4 +78,13 @@ internal object TestTagApplier : ModifierApplier {
         val tag = args.reader()[TestTagModifier.tag] ?: return modifier
         return modifier.testTag(tag)
     }
+}
+
+/** The group is unconditional: the spec carries no arguments to read. */
+internal object SelectableGroupApplier : ModifierApplier {
+    override fun apply(
+        modifier: Modifier,
+        args: ResolvedArgs,
+        scopes: ScopeBag,
+    ): Modifier = modifier.selectableGroup()
 }

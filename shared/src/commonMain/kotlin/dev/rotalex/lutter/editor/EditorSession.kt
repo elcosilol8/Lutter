@@ -865,6 +865,42 @@ public class EditorSession(
     }
 
     /**
+     * Several commands as the one edit a person made: one transaction, one undo step.
+     *
+     * This is the write path for a planned link — linking a dialog declares a remembered
+     * value, binds its guard and wires its dismissal — where applying half the plan would
+     * leave a document that says something nobody asked for. A refusal anywhere therefore
+     * aborts the whole transaction (the controller publishes nothing when its block throws)
+     * and the refusal is returned, instead of the earlier commands landing on their own.
+     * An empty plan is a no-op and dispatches nothing.
+     */
+    internal fun dispatchAll(
+        commands: List<Command>,
+        label: String,
+    ): CommandResult {
+        if (commands.isEmpty()) return CommandResult.Ok(Patch(emptyList()))
+        var refused: CommandResult.Rejected? = null
+        val ops: MutableList<PatchOp> = mutableListOf()
+        try {
+            controller.transaction(label) {
+                for (command in commands) {
+                    when (val result: CommandResult = dispatch(command)) {
+                        is CommandResult.Ok -> ops += result.patch.ops
+                        is CommandResult.Rejected -> {
+                            refused = result
+                            throw DispatchAllAborted()
+                        }
+                    }
+                }
+            }
+        } catch (aborted: DispatchAllAborted) {
+            return refused ?: throw aborted
+        }
+        reconcile()
+        return CommandResult.Ok(Patch(ops))
+    }
+
+    /**
      * Every node [query] names, in document order: by type, by label, or by a string it carries.
      *
      * A blank query finds nothing rather than everything, because the find field submits on
@@ -1617,3 +1653,9 @@ public class EditorSession(
 
 /** A property's dp value, or zero when the entry is absent or not a constant. */
 private fun PropertyValue?.asDp(): Float = ((this as? PropertyValue.Const)?.value as? Value.Dp)?.v ?: 0f
+
+/**
+ * Control flow for [EditorSession.dispatchAll]: throwing is how a transaction block tells
+ * the controller to publish nothing, so a refused command aborts the whole planned link.
+ */
+private class DispatchAllAborted : Exception()

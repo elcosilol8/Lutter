@@ -271,6 +271,136 @@ public object BlurModifier {
         )
 }
 
+
+/**
+ * `decoration.graphicsLayer`: scale, fade, turn and shift the subtree as one layer.
+ *
+ * The scalar half of Compose's `graphicsLayer`: every parameter is optional and absent
+ * reads as Compose's own default, so the emission cases derive one shape per written
+ * subset, as `layout.sizeIn`'s do. The shape, clip and shadow-colour parameters stay
+ * unbound — the decoration family already spells clip and shadow on their own — and the
+ * lambda form of `graphicsLayer` has no document spelling, so this is the parameter form
+ * both backends share.
+ */
+public object GraphicsLayerModifier {
+    /** Horizontal scale. One is natural size. */
+    public val scaleX: PropertySpec<Float?> = factor("scaleX")
+
+    /** Vertical scale. One is natural size. */
+    public val scaleY: PropertySpec<Float?> = factor("scaleY")
+
+    /** Opacity of the whole layer. One is opaque. */
+    public val alpha: PropertySpec<Float?> =
+        prop(
+            "alpha",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
+
+    /** Rotation around the horizontal axis, in degrees. */
+    public val rotationX: PropertySpec<Float?> = degrees("rotationX")
+
+    /** Rotation around the vertical axis, in degrees. */
+    public val rotationY: PropertySpec<Float?> = degrees("rotationY")
+
+    /** Rotation in the plane of the screen, in degrees. */
+    public val rotationZ: PropertySpec<Float?> = degrees("rotationZ")
+
+    /** Horizontal shift of the layer, in pixels. */
+    public val translationX: PropertySpec<Float?> = pixels("translationX")
+
+    /** Vertical shift of the layer, in pixels. */
+    public val translationY: PropertySpec<Float?> = pixels("translationY")
+
+    private fun factor(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 4.0,
+                    step = 0.01,
+                    slider = true,
+                    hardRange = false,
+                ),
+        )
+
+    private fun degrees(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = -360.0,
+                    max = 360.0,
+                    step = 1.0,
+                    slider = true,
+                    hardRange = false,
+                ),
+        )
+
+    private fun pixels(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = -512.0,
+                    max = 512.0,
+                    step = 1.0,
+                    slider = true,
+                    hardRange = false,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("decoration.graphicsLayer"),
+            metadata =
+                ModifierMetadata(
+                    "Graphics layer",
+                    "Scales, fades, turns and shifts the subtree as one layer",
+                ),
+            params =
+                listOf(
+                    scaleX,
+                    scaleY,
+                    alpha,
+                    rotationX,
+                    rotationY,
+                    rotationZ,
+                    translationX,
+                    translationY,
+                ),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.ui.graphics", "graphicsLayer"),
+                    subsetCases(
+                        "graphicsLayer",
+                        listOf(
+                            scaleX,
+                            scaleY,
+                            alpha,
+                            rotationX,
+                            rotationY,
+                            rotationZ,
+                            translationX,
+                            translationY,
+                        ),
+                    ),
+                ),
+        )
+}
+
 /** The decoration family, in registration order. */
 public object DecorationModifiers {
     public val all: List<ModifierSpec> =
@@ -283,5 +413,6 @@ public object DecorationModifiers {
             ScaleModifier.spec,
             ShadowModifier.spec,
             BlurModifier.spec,
+            GraphicsLayerModifier.spec,
         )
 }

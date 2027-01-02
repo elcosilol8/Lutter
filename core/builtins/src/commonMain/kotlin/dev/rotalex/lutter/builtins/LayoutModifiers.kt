@@ -882,7 +882,7 @@ public object DefaultMinSizeModifier {
  * Derived from the declared parameters so the case table can never disagree with the spec:
  * adding a bound adds its shapes, and the pattern names exactly the keys its case requires.
  */
-private fun subsetCases(
+internal fun subsetCases(
     function: String,
     params: List<PropertySpec<*>>,
 ): List<EmitCase> {
@@ -987,6 +987,247 @@ public object AnimateContentSizeModifier {
         )
 }
 
+
+/**
+ * `layout.requiredWidthIn`: [WidthInModifier]'s bounds the parent may not override.
+ *
+ * The required family ignores the incoming constraints, so the node measures between the
+ * bounds whatever space it was offered; the emission cases derive from the declared
+ * bounds, as [SizeInModifier]'s do.
+ */
+public object RequiredWidthInModifier {
+    /** The narrowest the node may become, whatever the parent offers. */
+    public val min: PropertySpec<Float?> = bound("min")
+
+    /** The widest the node may become, whatever the parent offers. */
+    public val max: PropertySpec<Float?> = bound("max")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredWidthIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required width between",
+                    "Bounds the width whatever the parent offers",
+                ),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredWidthIn"),
+                    subsetCases("requiredWidthIn", listOf(min, max)),
+                ),
+        )
+}
+
+/** `layout.requiredHeightIn`: [RequiredWidthInModifier] on the vertical axis. */
+public object RequiredHeightInModifier {
+    /** The shortest the node may become, whatever the parent offers. */
+    public val min: PropertySpec<Float?> = bound("min")
+
+    /** The tallest the node may become, whatever the parent offers. */
+    public val max: PropertySpec<Float?> = bound("max")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredHeightIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required height between",
+                    "Bounds the height whatever the parent offers",
+                ),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredHeightIn"),
+                    subsetCases("requiredHeightIn", listOf(min, max)),
+                ),
+        )
+}
+
+/** `layout.requiredSizeIn`: [SizeInModifier]'s four bounds the parent may not override. */
+public object RequiredSizeInModifier {
+    /** The narrowest the node may become, whatever the parent offers. */
+    public val minWidth: PropertySpec<Float?> = bound("minWidth")
+
+    /** The widest the node may become, whatever the parent offers. */
+    public val maxWidth: PropertySpec<Float?> = bound("maxWidth")
+
+    /** The shortest the node may become, whatever the parent offers. */
+    public val minHeight: PropertySpec<Float?> = bound("minHeight")
+
+    /** The tallest the node may become, whatever the parent offers. */
+    public val maxHeight: PropertySpec<Float?> = bound("maxHeight")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredSizeIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required size between",
+                    "Bounds the size whatever the parent offers",
+                ),
+            params = listOf(minWidth, maxWidth, minHeight, maxHeight),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredSizeIn"),
+                    subsetCases(
+                        "requiredSizeIn",
+                        listOf(minWidth, maxWidth, minHeight, maxHeight),
+                    ),
+                ),
+        )
+}
+
+/** `layout.displayCutoutPadding`: insets the node clear of the display cutout. No arguments. */
+public object DisplayCutoutPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.displayCutoutPadding"),
+            metadata = ModifierMetadata("Cutout padding", "Insets clear of the display cutout"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "displayCutoutPadding"),
+                ),
+        )
+}
+
+/** `layout.safeContentPadding`: insets the node inside every safe-content inset. No arguments. */
+public object SafeContentPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.safeContentPadding"),
+            metadata = ModifierMetadata("Safe content padding", "Insets inside the safe content area"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "safeContentPadding"),
+                ),
+        )
+}
+
+/** `layout.safeGesturesPadding`: insets the node clear of the safe gesture areas. No arguments. */
+public object SafeGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.safeGesturesPadding"),
+            metadata = ModifierMetadata("Safe gestures padding", "Insets clear of the safe gesture areas"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "safeGesturesPadding"),
+                ),
+        )
+}
+
+/** `layout.systemGesturesPadding`: insets the node clear of the system gesture areas. No arguments. */
+public object SystemGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.systemGesturesPadding"),
+            metadata =
+                ModifierMetadata(
+                    "System gestures padding",
+                    "Insets clear of the system gesture areas",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "systemGesturesPadding"),
+                ),
+        )
+}
+
+/**
+ * `layout.mandatorySystemGesturesPadding`: insets the node clear of the gesture areas the
+ * system will not yield. No arguments.
+ */
+public object MandatorySystemGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.mandatorySystemGesturesPadding"),
+            metadata =
+                ModifierMetadata(
+                    "Mandatory gestures padding",
+                    "Insets clear of the mandatory system gesture areas",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol(
+                        "androidx.compose.foundation.layout",
+                        "mandatorySystemGesturesPadding",
+                    ),
+                ),
+        )
+}
+
+/**
+ * `layout.imeNestedScroll`: the keyboard follows nested scroll instead of jumping. No
+ * arguments, and no state: Compose reads the window insets itself.
+ */
+public object ImeNestedScrollModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.imeNestedScroll"),
+            metadata =
+                ModifierMetadata(
+                    "Keyboard nested scroll",
+                    "The keyboard follows nested scroll",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "imeNestedScroll"),
+                ),
+        )
+}
+
 /**
  * The layout family, in the order the schema registers it.
  *
@@ -1025,5 +1266,14 @@ public object LayoutModifiers {
             SystemBarsPaddingModifier.spec,
             SafeDrawingPaddingModifier.spec,
             AnimateContentSizeModifier.spec,
+            RequiredWidthInModifier.spec,
+            RequiredHeightInModifier.spec,
+            RequiredSizeInModifier.spec,
+            DisplayCutoutPaddingModifier.spec,
+            SafeContentPaddingModifier.spec,
+            SafeGesturesPaddingModifier.spec,
+            SystemGesturesPaddingModifier.spec,
+            MandatorySystemGesturesPaddingModifier.spec,
+            ImeNestedScrollModifier.spec,
         )
 }

@@ -6,6 +6,7 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.state.ToggleableState
 
 /**
  * Document enum entry to Compose value, closed over what the enum specs declare.
@@ -119,4 +120,23 @@ internal object ArrangementMaps {
 
     /** The vertical form, for a column. */
     fun vertical(entry: String?): Arrangement.Vertical = vertical[entry] ?: Arrangement.Top
+}
+
+/**
+ * Toggleable-state entry to the Compose value, closed over what `ToggleableStateSpec`
+ * declares. An unknown entry is off, the state a checkbox rests in.
+ */
+internal object ToggleableStateMaps {
+
+    private val states: Map<String, ToggleableState> = mapOf(
+        "On" to ToggleableState.On,
+        "Off" to ToggleableState.Off,
+        "Indeterminate" to ToggleableState.Indeterminate,
+    )
+
+    /** The entries held explicitly, for the coverage gate in `CoverageTests`. */
+    val entries: Set<String> get() = states.keys
+
+    /** The Compose state for [entry], or off when the document named none of them. */
+    fun of(entry: String?): ToggleableState = states[entry] ?: ToggleableState.Off
 }
