@@ -650,6 +650,7 @@ public object Inspector {
     ): Value {
         val hint = param.editor as? EditorHints.Numeric ?: return seed
         if (!hint.hardRange) return seed
+
         fun clamp(amount: Double): Double {
             var clamped = amount
             hint.min?.let { clamped = maxOf(clamped, it) }
