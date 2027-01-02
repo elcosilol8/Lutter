@@ -347,7 +347,7 @@ public object ShadowModifier {
         )
 
     /** Whether the content clips to the shadow shape. */
-    public val clip: PropertySpec<Boolean> = boolProp("clip", default = false)
+    public val clip: PropertySpec<Boolean> = boolProp("clip")
 
     /** The ambient shadow colour. */
     public val ambientColor: PropertySpec<ColorArgb?> = colorProp("ambientColor")
