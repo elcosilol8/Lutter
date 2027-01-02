@@ -21,17 +21,25 @@ import dev.rotalex.lutter.schema.component.prop
  * The `core.VerticalPager` spec: [HorizontalPagerSpec] turned upright.
  *
  * The state rule is the horizontal pager's: the document owns [pageCount] and
- * [initialPage], both backends seed `rememberPagerState` from them, the emission case
- * reads constants, and the content slot repeats on every page without the page index
- * exposed to it yet.
+ * [initialPage], both backends seed `rememberPagerState` from them, the count is
+ * spelled inside its non-composable lambda so [pageCount] is not bindable, and the
+ * content slot repeats on every page without the page index exposed to it yet.
  */
 public object VerticalPagerSpec {
-    /** How many pages the pager holds. Required: a pager without a count has no pages. */
+    /**
+     * How many pages the pager holds. Required: a pager without a count has no pages.
+     *
+     * Not bindable: the count is structural, and codegen spells it inside
+     * `rememberPagerState`'s count lambda, a plain `() -> Int` that is not composable.
+     * A computed count reading state would spell the `@Composable`
+     * `LocalAppState.current` in there, and the generated code would not compile.
+     */
     public val pageCount: PropertySpec<Int> =
         prop(
             "pageCount",
             TypeRef.Int32,
             required = true,
+            bindable = false,
             editor =
                 EditorHints.Numeric(
                     min = 1.0,

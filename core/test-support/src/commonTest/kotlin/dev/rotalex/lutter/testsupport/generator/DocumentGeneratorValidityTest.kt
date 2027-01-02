@@ -244,6 +244,52 @@ class DocumentGeneratorValidityTest {
         )
     }
 
+    /**
+     * No property its spec declares `bindable = false` is written computed.
+     *
+     * Analysis would refuse it (`prop.not_bindable`), so the first row above already
+     * covers the diagnostic; this row names the generator rule behind it, because the
+     * pager and carousel counts are spelled inside a non-composable count lambda in
+     * generated code, where a computed state read does not compile at all. A corpus
+     * that computes one is not a weaker corpus, it is a document no backend accepts.
+     */
+    @Test
+    fun `no generated document computes a property its spec declares not bindable`() {
+        val failures = mutableListOf<String>()
+        var checked = 0
+
+        for (seed in seeds(VALIDITY_SEED_COUNT)) {
+            val document = generatedDocument(seed).document
+            for (id in document.nodes.ids()) {
+                val node = document.nodes.require(id)
+                val spec = generatorTestSchema.components[node.type] ?: continue
+                for (property in spec.properties) {
+                    if (property.bindable) continue
+                    val written = node.props[property.key] ?: continue
+                    checked += 1
+                    if (written !is PropertyValue.Computed) continue
+                    failures +=
+                        "seed $seed: node $id (${node.type}) computes '${property.key.value}', " +
+                        "which its spec declares not bindable"
+                    if (failures.size >= REPORT_LIMIT) break
+                }
+                if (failures.size >= REPORT_LIMIT) break
+            }
+            if (failures.size >= REPORT_LIMIT) break
+        }
+
+        assertTrue(
+            checked > 0,
+            "no generated document placed a component with a not-bindable property, so " +
+                "this row and the rule behind it had nothing to check",
+        )
+        assertTrue(
+            failures.isEmpty(),
+            "${failures.size} computed value(s) on not-bindable properties.\n" +
+                failures.joinToString("\n"),
+        )
+    }
+
     private fun render(seed: Long, generated: GeneratedDocument, diagnostic: Diagnostic): String =
         buildString {
             append("seed ").append(seed)

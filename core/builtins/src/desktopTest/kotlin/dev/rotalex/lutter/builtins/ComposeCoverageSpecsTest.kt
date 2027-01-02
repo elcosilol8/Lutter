@@ -309,6 +309,13 @@ class ComposeCoverageSpecsTest :
                 call.params.first().from.map { it.value } shouldBe listOf("itemCount")
                 call.requiresOptIn?.name shouldBe "ExperimentalMaterial3Api"
             }
+            HorizontalPagerSpec.pageCount.bindable shouldBe false
+            VerticalPagerSpec.pageCount.bindable shouldBe false
+            HorizontalMultiBrowseCarouselSpec.itemCount.bindable shouldBe false
+            HorizontalUncontainedCarouselSpec.itemCount.bindable shouldBe false
+            HorizontalCenteredHeroCarouselSpec.itemCount.bindable shouldBe false
+            HorizontalPagerSpec.initialPage.bindable shouldBe true
+            VerticalPagerSpec.initialPage.bindable shouldBe true
         }
 
         test("the required bounds and the graphics layer derive their subset cases") {

@@ -23,19 +23,28 @@ import dev.rotalex.lutter.schema.component.prop
  * Foundation's pager, so the `core.` prefix. The page count is structural data the
  * document owns: the renderer seeds `rememberPagerState(pageCount = { pageCount })` and
  * the generator spells the same seed through the state parameter's emission case, which
- * reads a constant — a computed count renders faithfully and the generator refuses it,
- * the rule [LazyVerticalGridSpec] declares for its columns. The content slot repeats on
- * every page and the page index is not exposed to it yet, so pages differ only by what
+ * reads a constant, so [pageCount] is not bindable: a computed count renders faithfully
+ * in the interpreter, but spelled inside that non-composable lambda it would not
+ * compile. The content slot repeats on every page and the page index is not exposed
+ * to it yet, so pages differ only by what
  * state they read; that limit is declared rather than faked with an iteration frame the
  * pager lambda cannot spell.
  */
 public object HorizontalPagerSpec {
-    /** How many pages the pager holds. Required: a pager without a count has no pages. */
+    /**
+     * How many pages the pager holds. Required: a pager without a count has no pages.
+     *
+     * Not bindable: the count is structural, and codegen spells it inside
+     * `rememberPagerState`'s count lambda, a plain `() -> Int` that is not composable.
+     * A computed count reading state would spell the `@Composable`
+     * `LocalAppState.current` in there, and the generated code would not compile.
+     */
     public val pageCount: PropertySpec<Int> =
         prop(
             "pageCount",
             TypeRef.Int32,
             required = true,
+            bindable = false,
             editor =
                 EditorHints.Numeric(
                     min = 1.0,

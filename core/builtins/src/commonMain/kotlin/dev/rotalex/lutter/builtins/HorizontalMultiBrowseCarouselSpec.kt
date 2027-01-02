@@ -22,17 +22,26 @@ import dev.rotalex.lutter.schema.component.prop
  * edge ones squeezed to hint at more.
  *
  * The state rule is [HorizontalPagerSpec]'s: the document owns [itemCount], both backends
- * seed `rememberCarouselState` from it, the emission case reads a constant, and the
- * content slot repeats per item without the item index exposed to it yet. The callee is
+ * seed `rememberCarouselState` from it, the count is spelled inside its
+ * non-composable lambda so [itemCount] is not bindable, and the content slot repeats
+ * per item without the item index exposed to it yet. The callee is
  * experimental, so the binding declares the opt-in.
  */
 public object HorizontalMultiBrowseCarouselSpec {
-    /** How many items the carousel holds. Required: without a count there is nothing to browse. */
+    /**
+     * How many items the carousel holds. Required: without a count there is nothing to browse.
+     *
+     * Not bindable: the count is structural, and codegen spells it inside
+     * `rememberCarouselState`'s count lambda, a plain `() -> Int` that is not
+     * composable. A computed count reading state would spell the `@Composable`
+     * `LocalAppState.current` in there, and the generated code would not compile.
+     */
     public val itemCount: PropertySpec<Int> =
         prop(
             "itemCount",
             TypeRef.Int32,
             required = true,
+            bindable = false,
             editor =
                 EditorHints.Numeric(
                     min = 1.0,

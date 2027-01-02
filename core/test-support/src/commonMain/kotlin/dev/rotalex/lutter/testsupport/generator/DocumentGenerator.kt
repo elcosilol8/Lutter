@@ -963,17 +963,22 @@ public class DocumentGenerator(
     /**
      * One property's value, a constant or an expression.
      *
-     * An expression is only ever written for a **required** property, and only for the four
-     * types [computedFor] knows how to produce. The restriction earns its keep: a computed value
-     * is pass 5's to check against the declared type, and each of those four is one it can check
-     * against the same tree. A property typed `TypeRef.Object` or `TypeRef.Icon` has no
-     * expression form the checker settles without a registry, and a generator that guessed would
-     * produce `expr.type_mismatch` on a shape it believed was fine.
+     * An expression is only ever written for a **required**, **bindable** property, and only
+     * for the four types [computedFor] knows how to produce. A property declared
+     * `bindable = false` never gets one: the spec has declared computed values refused there
+     * (`prop.not_bindable`), so writing one would make the document invalid by construction
+     * — the pager and carousel counts are the standing case, spelled inside a
+     * non-composable count lambda where a state read cannot compile. The restriction earns
+     * its keep: a computed value is pass 5's to check against the declared type, and each
+     * of those four is one it can check against the same tree. A property typed
+     * `TypeRef.Object` or `TypeRef.Icon` has no expression form the checker settles
+     * without a registry, and a generator that guessed would produce
+     * `expr.type_mismatch` on a shape it believed was fine.
      *
-     * A required list always prefers its expression form when one exists: a bound list is what
-     * an iterating slot is for, and the corpus documents a lazy list through the binding it was
-     * designed for — a constant list would compile, but it would exercise none of the frame
-     * machinery the corpus exists to pin.
+     * A required bindable list always prefers its expression form when one exists: a
+     * bound list is what an iterating slot is for, and the corpus documents a lazy list
+     * through the binding it was designed for — a constant list would compile, but it
+     * would exercise none of the frame machinery the corpus exists to pin.
      */
     private fun propertyValueFor(
         property: PropertySpec<*>,
@@ -981,7 +986,8 @@ public class DocumentGenerator(
         bounds: NumberBounds?,
     ): PropertyValue? {
         val wantsComputed =
-            property.required &&
+            property.bindable &&
+                property.required &&
                 (property.type is TypeRef.ListOf || random.nextInt(100) < COMPUTED_PROPERTY_PERCENT)
         if (wantsComputed) {
             val computed = computedFor(property.type, scope)
