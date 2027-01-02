@@ -11,6 +11,7 @@ import dev.rotalex.lutter.schema.component.LambdaTarget
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.component.componentSpec
+import dev.rotalex.lutter.schema.component.prop
 
 /**
  * The `core.Box` spec: one stacking scope and nothing else.
