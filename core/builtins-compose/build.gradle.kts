@@ -13,6 +13,7 @@ dependencies {
 
     commonMainImplementation(rootLibs.jetbrains.compose.ui)
     commonMainImplementation(rootLibs.jetbrains.compose.foundation)
+    commonMainImplementation(compose.animation)
     commonMainImplementation(rootLibs.jetbrains.compose.material3)
 
     commonMainImplementation(rootLibs.jetbrains.compose.material.icons.extended)

@@ -13,36 +13,105 @@ import dev.rotalex.lutter.schema.modifier.ModifierEmit
 import dev.rotalex.lutter.schema.modifier.ModifierMetadata
 import dev.rotalex.lutter.schema.modifier.ModifierSpec
 
-/** `layout.fillMaxSize`: both axes take the space the parent offers. No arguments. */
+/** `layout.fillMaxSize`: both axes take the space the parent offers, or a fraction of it. */
 public object FillMaxSizeModifier {
+    /** The fraction of the offered space taken. Absent takes all of it. */
+    public val fraction: PropertySpec<Float> =
+        prop(
+            "fraction",
+            TypeRef.Float32,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.fillMaxSize"),
             metadata = ModifierMetadata("Fill max size", "Takes all the space the parent offers"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "fillMaxSize")),
+            params = listOf(fraction),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "fillMaxSize"),
+                    listOf(
+                        EmitCase(setOf(fraction.key), "fillMaxSize(fraction = {fraction})"),
+                        EmitCase(emptySet(), "fillMaxSize()"),
+                    ),
+                ),
         )
 }
 
-/** `layout.fillMaxWidth`: the horizontal axis only. */
+/** `layout.fillMaxWidth`: the horizontal axis only, or a fraction of it. */
 public object FillMaxWidthModifier {
+    /** The fraction of the offered space taken. Absent takes all of it. */
+    public val fraction: PropertySpec<Float> =
+        prop(
+            "fraction",
+            TypeRef.Float32,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.fillMaxWidth"),
             metadata = ModifierMetadata("Fill max width", "Takes the width the parent offers"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "fillMaxWidth")),
+            params = listOf(fraction),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "fillMaxWidth"),
+                    listOf(
+                        EmitCase(setOf(fraction.key), "fillMaxWidth(fraction = {fraction})"),
+                        EmitCase(emptySet(), "fillMaxWidth()"),
+                    ),
+                ),
         )
 }
 
-/** `layout.fillMaxHeight`: the vertical axis only. */
+/** `layout.fillMaxHeight`: the vertical axis only, or a fraction of it. */
 public object FillMaxHeightModifier {
+    /** The fraction of the offered space taken. Absent takes all of it. */
+    public val fraction: PropertySpec<Float> =
+        prop(
+            "fraction",
+            TypeRef.Float32,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.fillMaxHeight"),
             metadata = ModifierMetadata("Fill max height", "Takes the height the parent offers"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "fillMaxHeight")),
+            params = listOf(fraction),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "fillMaxHeight"),
+                    listOf(
+                        EmitCase(setOf(fraction.key), "fillMaxHeight(fraction = {fraction})"),
+                        EmitCase(emptySet(), "fillMaxHeight()"),
+                    ),
+                ),
         )
 }
 
@@ -246,15 +315,27 @@ public object WeightModifier {
                 ),
         )
 
+    /** Whether the node fills the share it was given. Compose's own default fills. */
+    public val fill: PropertySpec<Boolean> =
+        prop("fill", TypeRef.Bool, default = Value.Bool(true), editor = EditorHints.Toggle)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.weight"),
             metadata = ModifierMetadata("Weight", "The share of the row's free space"),
-            params = listOf(weight),
+            params = listOf(weight, fill),
             requiresScope = setOf(LayoutScopes.Row),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation.layout", "weight"),
+                    listOf(
+                        EmitCase(
+                            setOf(weight.key, fill.key),
+                            "weight(weight = {weight}, fill = {fill})",
+                        ),
+                        EmitCase(setOf(weight.key), "weight(weight = {weight})"),
+                        EmitCase(emptySet(), "weight(1f)"),
+                    ),
                     scopeMember = true,
                 ),
         )
@@ -401,11 +482,741 @@ public object AlignModifier {
     private fun absolute(entry: String): KotlinSymbol = KotlinSymbol("androidx.compose.ui", "AbsoluteAlignment.$entry")
 }
 
+/** `layout.aspectRatio`: keeps width and height in a fixed proportion, like a photo frame. */
+public object AspectRatioModifier {
+    /** Width divided by height. One is square, 1.78 is widescreen. */
+    public val ratio: PropertySpec<Float> =
+        prop(
+            "ratio",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.1,
+                    max = 10.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = true,
+                ),
+        )
+
+    /** Whether the height constraint wins when both axes are bounded. */
+    public val matchHeightConstraintsFirst: PropertySpec<Boolean> =
+        prop(
+            "matchHeightConstraintsFirst",
+            TypeRef.Bool,
+            default = Value.Bool(false),
+            editor = EditorHints.Toggle,
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.aspectRatio"),
+            metadata = ModifierMetadata("Aspect ratio", "Keeps width and height in proportion"),
+            params = listOf(ratio, matchHeightConstraintsFirst),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "aspectRatio"),
+                    listOf(
+                        EmitCase(
+                            setOf(ratio.key, matchHeightConstraintsFirst.key),
+                            "aspectRatio(" +
+                                "ratio = {ratio}, " +
+                                "matchHeightConstraintsFirst = {matchHeightConstraintsFirst})",
+                        ),
+                        EmitCase(setOf(ratio.key), "aspectRatio(ratio = {ratio})"),
+                    ),
+                ),
+        )
+}
+
+/** `layout.widthIn`: the width may grow and shrink, but only between two bounds. */
+public object WidthInModifier {
+    /** The narrowest the node may become. */
+    public val min: PropertySpec<Float?> =
+        prop(
+            "min",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    /** The widest the node may become. */
+    public val max: PropertySpec<Float?> =
+        prop(
+            "max",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.widthIn"),
+            metadata = ModifierMetadata("Width between", "Bounds how narrow or wide the node may be"),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "widthIn"),
+                    listOf(
+                        EmitCase(setOf(min.key, max.key), "widthIn(min = {min}, max = {max})"),
+                        EmitCase(setOf(min.key), "widthIn(min = {min})"),
+                        EmitCase(setOf(max.key), "widthIn(max = {max})"),
+                    ),
+                ),
+        )
+}
+
+/** `layout.heightIn`: the height may grow and shrink, but only between two bounds. */
+public object HeightInModifier {
+    /** The shortest the node may become. */
+    public val min: PropertySpec<Float?> =
+        prop(
+            "min",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    /** The tallest the node may become. */
+    public val max: PropertySpec<Float?> =
+        prop(
+            "max",
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.heightIn"),
+            metadata = ModifierMetadata("Height between", "Bounds how short or tall the node may be"),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "heightIn"),
+                    listOf(
+                        EmitCase(setOf(min.key, max.key), "heightIn(min = {min}, max = {max})"),
+                        EmitCase(setOf(min.key), "heightIn(min = {min})"),
+                        EmitCase(setOf(max.key), "heightIn(max = {max})"),
+                    ),
+                ),
+        )
+}
+
+/** `layout.wrapContentSize`: the node hugs its content instead of stretching. */
+public object WrapContentSizeModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentSize"),
+            metadata = ModifierMetadata("Wrap content", "Hugs the content on both axes"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentSize")),
+        )
+}
+
+/** `layout.wrapContentWidth`: the width hugs its content. */
+public object WrapContentWidthModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentWidth"),
+            metadata = ModifierMetadata("Wrap width", "The width hugs the content"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentWidth")),
+        )
+}
+
+/** `layout.wrapContentHeight`: the height hugs its content. */
+public object WrapContentHeightModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.wrapContentHeight"),
+            metadata = ModifierMetadata("Wrap height", "The height hugs the content"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentHeight")),
+        )
+}
+
+/** `layout.zIndex`: which sibling draws on top when they overlap. Higher wins. */
+public object ZIndexModifier {
+    /** The stacking order against siblings. */
+    public val zIndex: PropertySpec<Float> =
+        prop(
+            "zIndex",
+            TypeRef.Float32,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = -100.0,
+                    max = 100.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Plain,
+                    hardRange = false,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.zIndex"),
+            metadata = ModifierMetadata("Stacking order", "Which sibling draws on top"),
+            params = listOf(zIndex),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui", "zIndex")),
+        )
+}
+
+/** `layout.requiredWidth`: an exact width the parent may not shrink or stretch. */
+public object RequiredWidthModifier {
+    public val width: PropertySpec<Float> =
+        prop(
+            "width",
+            TypeRef.Dp,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredWidth"),
+            metadata = ModifierMetadata("Required width", "An exact width, whatever the parent offers"),
+            params = listOf(width),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredWidth")),
+        )
+}
+
+/** `layout.requiredHeight`: an exact height the parent may not shrink or stretch. */
+public object RequiredHeightModifier {
+    public val height: PropertySpec<Float> =
+        prop(
+            "height",
+            TypeRef.Dp,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredHeight"),
+            metadata = ModifierMetadata("Required height", "An exact height, whatever the parent offers"),
+            params = listOf(height),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredHeight")),
+        )
+}
+
+/** `layout.requiredSize`: an exact width and height the parent may not override. */
+public object RequiredSizeModifier {
+    public val width: PropertySpec<Float> =
+        prop(
+            "width",
+            TypeRef.Dp,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val height: PropertySpec<Float> =
+        prop(
+            "height",
+            TypeRef.Dp,
+            required = true,
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredSize"),
+            metadata = ModifierMetadata("Required size", "An exact size, whatever the parent offers"),
+            params = listOf(width, height),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredSize")),
+        )
+}
+
+/**
+ * `layout.sizeIn`: both axes bounded, each bound optional on its own.
+ *
+ * The cases are derived from the parameter list rather than written out: every non-empty
+ * subset of the four bounds is one call shape, largest first so the first case whose keys are
+ * all present is the exact shape the document wrote, and no subset a document can write falls
+ * through to a dropped modifier in one backend and an applied one in the other.
+ */
+public object SizeInModifier {
+    /** The narrowest the node may become. */
+    public val minWidth: PropertySpec<Float?> = bound("minWidth")
+
+    /** The widest the node may become. */
+    public val maxWidth: PropertySpec<Float?> = bound("maxWidth")
+
+    /** The shortest the node may become. */
+    public val minHeight: PropertySpec<Float?> = bound("minHeight")
+
+    /** The tallest the node may become. */
+    public val maxHeight: PropertySpec<Float?> = bound("maxHeight")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.sizeIn"),
+            metadata = ModifierMetadata("Size between", "Bounds how small or large the node may be"),
+            params = listOf(minWidth, maxWidth, minHeight, maxHeight),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "sizeIn"),
+                    subsetCases("sizeIn", listOf(minWidth, maxWidth, minHeight, maxHeight)),
+                ),
+        )
+}
+
+/** `layout.defaultMinSize`: a floor under each axis, used only when nothing else sizes it. */
+public object DefaultMinSizeModifier {
+    /** The narrowest the node is by default. */
+    public val minWidth: PropertySpec<Float?> = bound("minWidth")
+
+    /** The shortest the node is by default. */
+    public val minHeight: PropertySpec<Float?> = bound("minHeight")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.defaultMinSize"),
+            metadata = ModifierMetadata("Default minimum size", "A floor under each axis"),
+            params = listOf(minWidth, minHeight),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "defaultMinSize"),
+                    subsetCases("defaultMinSize", listOf(minWidth, minHeight)),
+                ),
+        )
+}
+
+/**
+ * One emission case per non-empty subset of [params], largest first.
+ *
+ * Derived from the declared parameters so the case table can never disagree with the spec:
+ * adding a bound adds its shapes, and the pattern names exactly the keys its case requires.
+ */
+internal fun subsetCases(
+    function: String,
+    params: List<PropertySpec<*>>,
+): List<EmitCase> {
+    val subsets: List<List<PropertySpec<*>>> =
+        (1 until (1 shl params.size))
+            .map { mask -> params.filterIndexed { index, _ -> mask and (1 shl index) != 0 } }
+            .sortedByDescending { it.size }
+    return subsets.map { subset ->
+        EmitCase(
+            subset.map { it.key }.toSet(),
+            function + "(" + subset.joinToString(", ") { "${it.key.value} = {${it.key.value}}" } + ")",
+        )
+    }
+}
+
+/**
+ * `layout.matchParentSize`: the node takes the box's size without influencing it.
+ *
+ * Gated on the box scope for the reason `layout.weight` is gated on the row: `matchParentSize`
+ * is a `BoxScope` member, so outside a box it is `scope_missing` rather than generated code
+ * that does not compile.
+ */
+public object MatchParentSizeModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.matchParentSize"),
+            metadata = ModifierMetadata("Match parent size", "Takes the box's size without sizing it"),
+            params = emptyList(),
+            requiresScope = setOf(LayoutScopes.Box),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "matchParentSize"),
+                    scopeMember = true,
+                ),
+        )
+}
+
+/** `layout.statusBarsPadding`: insets the node below the status bar. No arguments. */
+public object StatusBarsPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.statusBarsPadding"),
+            metadata = ModifierMetadata("Status bar padding", "Insets below the status bar"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "statusBarsPadding")),
+        )
+}
+
+/** `layout.navigationBarsPadding`: insets the node above the navigation bar. No arguments. */
+public object NavigationBarsPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.navigationBarsPadding"),
+            metadata = ModifierMetadata("Navigation bar padding", "Insets above the navigation bar"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "navigationBarsPadding")),
+        )
+}
+
+/** `layout.imePadding`: insets the node above the on-screen keyboard. No arguments. */
+public object ImePaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.imePadding"),
+            metadata = ModifierMetadata("Keyboard padding", "Insets above the on-screen keyboard"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "imePadding")),
+        )
+}
+
+/** `layout.systemBarsPadding`: insets the node inside both system bars. No arguments. */
+public object SystemBarsPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.systemBarsPadding"),
+            metadata = ModifierMetadata("System bars padding", "Insets inside both system bars"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "systemBarsPadding")),
+        )
+}
+
+/** `layout.safeDrawingPadding`: insets the node inside every safe-drawing inset. No arguments. */
+public object SafeDrawingPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.safeDrawingPadding"),
+            metadata = ModifierMetadata("Safe drawing padding", "Insets inside the safe drawing area"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "safeDrawingPadding")),
+        )
+}
+
+/** `layout.animateContentSize`: size changes animate instead of jumping. No arguments. */
+public object AnimateContentSizeModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.animateContentSize"),
+            metadata = ModifierMetadata("Animate size", "Size changes animate instead of jumping"),
+            params = emptyList(),
+            emit = ModifierEmit(KotlinSymbol("androidx.compose.animation", "animateContentSize")),
+        )
+}
+
+
+/**
+ * `layout.requiredWidthIn`: [WidthInModifier]'s bounds the parent may not override.
+ *
+ * The required family ignores the incoming constraints, so the node measures between the
+ * bounds whatever space it was offered; the emission cases derive from the declared
+ * bounds, as [SizeInModifier]'s do.
+ */
+public object RequiredWidthInModifier {
+    /** The narrowest the node may become, whatever the parent offers. */
+    public val min: PropertySpec<Float?> = bound("min")
+
+    /** The widest the node may become, whatever the parent offers. */
+    public val max: PropertySpec<Float?> = bound("max")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredWidthIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required width between",
+                    "Bounds the width whatever the parent offers",
+                ),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredWidthIn"),
+                    subsetCases("requiredWidthIn", listOf(min, max)),
+                ),
+        )
+}
+
+/** `layout.requiredHeightIn`: [RequiredWidthInModifier] on the vertical axis. */
+public object RequiredHeightInModifier {
+    /** The shortest the node may become, whatever the parent offers. */
+    public val min: PropertySpec<Float?> = bound("min")
+
+    /** The tallest the node may become, whatever the parent offers. */
+    public val max: PropertySpec<Float?> = bound("max")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredHeightIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required height between",
+                    "Bounds the height whatever the parent offers",
+                ),
+            params = listOf(min, max),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredHeightIn"),
+                    subsetCases("requiredHeightIn", listOf(min, max)),
+                ),
+        )
+}
+
+/** `layout.requiredSizeIn`: [SizeInModifier]'s four bounds the parent may not override. */
+public object RequiredSizeInModifier {
+    /** The narrowest the node may become, whatever the parent offers. */
+    public val minWidth: PropertySpec<Float?> = bound("minWidth")
+
+    /** The widest the node may become, whatever the parent offers. */
+    public val maxWidth: PropertySpec<Float?> = bound("maxWidth")
+
+    /** The shortest the node may become, whatever the parent offers. */
+    public val minHeight: PropertySpec<Float?> = bound("minHeight")
+
+    /** The tallest the node may become, whatever the parent offers. */
+    public val maxHeight: PropertySpec<Float?> = bound("maxHeight")
+
+    private fun bound(key: String): PropertySpec<Float?> =
+        prop(
+            key,
+            TypeRef.Nullable(TypeRef.Dp),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1024.0,
+                    step = 1.0,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Dp,
+                    hardRange = true,
+                ),
+        )
+
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.requiredSizeIn"),
+            metadata =
+                ModifierMetadata(
+                    "Required size between",
+                    "Bounds the size whatever the parent offers",
+                ),
+            params = listOf(minWidth, maxWidth, minHeight, maxHeight),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredSizeIn"),
+                    subsetCases(
+                        "requiredSizeIn",
+                        listOf(minWidth, maxWidth, minHeight, maxHeight),
+                    ),
+                ),
+        )
+}
+
+/** `layout.displayCutoutPadding`: insets the node clear of the display cutout. No arguments. */
+public object DisplayCutoutPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.displayCutoutPadding"),
+            metadata = ModifierMetadata("Cutout padding", "Insets clear of the display cutout"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "displayCutoutPadding"),
+                ),
+        )
+}
+
+/** `layout.safeContentPadding`: insets the node inside every safe-content inset. No arguments. */
+public object SafeContentPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.safeContentPadding"),
+            metadata = ModifierMetadata("Safe content padding", "Insets inside the safe content area"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "safeContentPadding"),
+                ),
+        )
+}
+
+/** `layout.safeGesturesPadding`: insets the node clear of the safe gesture areas. No arguments. */
+public object SafeGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.safeGesturesPadding"),
+            metadata = ModifierMetadata("Safe gestures padding", "Insets clear of the safe gesture areas"),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "safeGesturesPadding"),
+                ),
+        )
+}
+
+/** `layout.systemGesturesPadding`: insets the node clear of the system gesture areas. No arguments. */
+public object SystemGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.systemGesturesPadding"),
+            metadata =
+                ModifierMetadata(
+                    "System gestures padding",
+                    "Insets clear of the system gesture areas",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "systemGesturesPadding"),
+                ),
+        )
+}
+
+/**
+ * `layout.mandatorySystemGesturesPadding`: insets the node clear of the gesture areas the
+ * system will not yield. No arguments.
+ */
+public object MandatorySystemGesturesPaddingModifier {
+    public val spec: ModifierSpec =
+        ModifierSpec(
+            type = ModifierType("layout.mandatorySystemGesturesPadding"),
+            metadata =
+                ModifierMetadata(
+                    "Mandatory gestures padding",
+                    "Insets clear of the mandatory system gesture areas",
+                ),
+            params = emptyList(),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol(
+                        "androidx.compose.foundation.layout",
+                        "mandatorySystemGesturesPadding",
+                    ),
+                ),
+        )
+}
+
 /**
  * The layout family, in the order the schema registers it.
  *
  * Named after the objects above rather than beside them: a registry is a list of what the
  * module declares, so it reads last.
+ *
+ * `layout.imeNestedScroll` is deliberately absent: `imeNestedScroll` does not resolve in
+ * Compose Multiplatform `commonMain` (unresolved on desktop and Android in CI), so neither
+ * the applier nor the generated call can name it from shared code. It returns only with a
+ * common API or a platform-split design both backends can emit.
  */
 public object LayoutModifiers {
     public val all: List<ModifierSpec> =
@@ -420,5 +1231,32 @@ public object LayoutModifiers {
             OffsetModifier.spec,
             WeightModifier.spec,
             AlignModifier.spec,
+            AspectRatioModifier.spec,
+            WidthInModifier.spec,
+            HeightInModifier.spec,
+            WrapContentSizeModifier.spec,
+            WrapContentWidthModifier.spec,
+            WrapContentHeightModifier.spec,
+            ZIndexModifier.spec,
+            RequiredWidthModifier.spec,
+            RequiredHeightModifier.spec,
+            RequiredSizeModifier.spec,
+            SizeInModifier.spec,
+            DefaultMinSizeModifier.spec,
+            MatchParentSizeModifier.spec,
+            StatusBarsPaddingModifier.spec,
+            NavigationBarsPaddingModifier.spec,
+            ImePaddingModifier.spec,
+            SystemBarsPaddingModifier.spec,
+            SafeDrawingPaddingModifier.spec,
+            AnimateContentSizeModifier.spec,
+            RequiredWidthInModifier.spec,
+            RequiredHeightInModifier.spec,
+            RequiredSizeInModifier.spec,
+            DisplayCutoutPaddingModifier.spec,
+            SafeContentPaddingModifier.spec,
+            SafeGesturesPaddingModifier.spec,
+            SystemGesturesPaddingModifier.spec,
+            MandatorySystemGesturesPaddingModifier.spec,
         )
 }

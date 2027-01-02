@@ -7,6 +7,7 @@ import dev.rotalex.lutter.builtins.actions.StateActions
 import dev.rotalex.lutter.builtins.actions.UiActions
 import dev.rotalex.lutter.builtins.enums.ContentScaleSpec
 import dev.rotalex.lutter.builtins.enums.HorizontalArrangementSpec
+import dev.rotalex.lutter.builtins.enums.ToggleableStateSpec
 import dev.rotalex.lutter.builtins.enums.VerticalArrangementSpec
 import dev.rotalex.lutter.builtins.functions.CoreFunctions
 import dev.rotalex.lutter.builtins.functions.ListFunctions
@@ -35,8 +36,13 @@ import dev.rotalex.lutter.schema.types.type
  * its components to a stub cannot also bind modifiers to [ModifierSpec]. The runtime halves
  * are `registerBuiltinRenderers` and `registerBuiltinModifierAppliers` in
  * `:core:builtins-compose`.
+ *
+ * Plain and rich tooltips are deliberately absent: Material 3 declares them on a
+ * `TooltipScope` receiver, so they are not standalone placeables — neither the renderer nor
+ * the generated call can name them outside a `TooltipBox`. They return only with a
+ * `TooltipBox` design that carries the anchor both backends need.
  */
-public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, A, F, T>.registerBuiltinSpecs(): Unit {
+public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, A, F, T>.registerBuiltinSpecs() {
     component(ColumnSpec.spec)
     component(RowSpec.spec)
     component(BoxSpec.spec)
@@ -67,26 +73,89 @@ public fun <M : Any, A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, M, 
     component(NavigationRailSpec.spec)
     component(NavigationDrawerSpec.spec)
     component(NavigationItemSpec.spec)
+    component(TopAppBarSpec.spec)
+    component(FloatingActionButtonSpec.spec)
+    component(IconButtonSpec.spec)
+    component(ExtendedFloatingActionButtonSpec.spec)
+    component(AssistChipSpec.spec)
+    component(FilterChipSpec.spec)
+    component(InputChipSpec.spec)
+    component(SuggestionChipSpec.spec)
+    component(BadgeSpec.spec)
+    component(ListItemSpec.spec)
+    component(TabRowSpec.spec)
+    component(TabSpec.spec)
+    component(SegmentedButtonRowSpec.spec)
+    component(SegmentedButtonSpec.spec)
+    component(LazyVerticalGridSpec.spec)
+    component(OutlinedButtonSpec.spec)
+    component(TextButtonSpec.spec)
+    component(ElevatedButtonSpec.spec)
+    component(FilledTonalButtonSpec.spec)
+    component(FilledIconButtonSpec.spec)
+    component(FilledTonalIconButtonSpec.spec)
+    component(OutlinedIconButtonSpec.spec)
+    component(ElevatedCardSpec.spec)
+    component(OutlinedCardSpec.spec)
+    component(SmallFloatingActionButtonSpec.spec)
+    component(LargeFloatingActionButtonSpec.spec)
+    component(VerticalDividerSpec.spec)
+    component(CircularProgressIndicatorSpec.spec)
+    component(OutlinedTextFieldSpec.spec)
+    component(AlertDialogSpec.spec)
+    component(DropdownMenuSpec.spec)
+    component(DropdownMenuItemSpec.spec)
+    component(BottomAppBarSpec.spec)
+    component(CenterAlignedTopAppBarSpec.spec)
+    component(MediumTopAppBarSpec.spec)
+    component(LargeTopAppBarSpec.spec)
+    component(SnackbarSpec.spec)
+    component(BadgedBoxSpec.spec)
+    component(NavigationRailItemSpec.spec)
+    component(NavigationDrawerItemSpec.spec)
+    component(PrimaryTabRowSpec.spec)
+    component(SecondaryTabRowSpec.spec)
+    component(PrimaryScrollableTabRowSpec.spec)
+    component(SecondaryScrollableTabRowSpec.spec)
+    component(LazyHorizontalGridSpec.spec)
+    component(LazyVerticalStaggeredGridSpec.spec)
+    component(LazyHorizontalStaggeredGridSpec.spec)
+    component(TriStateCheckboxSpec.spec)
+    component(DismissibleNavigationDrawerSpec.spec)
+    component(PermanentNavigationDrawerSpec.spec)
+    component(SelectionContainerSpec.spec)
+    component(DisableSelectionSpec.spec)
+    component(PullToRefreshBoxSpec.spec)
+    component(DatePickerSpec.spec)
+    component(DateRangePickerSpec.spec)
+    component(TimePickerSpec.spec)
+    component(HorizontalPagerSpec.spec)
+    component(VerticalPagerSpec.spec)
+    component(SwipeToDismissBoxSpec.spec)
+    component(HorizontalMultiBrowseCarouselSpec.spec)
+    component(HorizontalUncontainedCarouselSpec.spec)
+    component(HorizontalCenteredHeroCarouselSpec.spec)
 }
 
 /** Registers every builtin modifier. The applier half is `registerBuiltinModifierAppliers`. */
-public fun <A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, ModifierSpec, A, F, T>.registerBuiltinModifiers(): Unit {
+public fun <A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, ModifierSpec, A, F, T>.registerBuiltinModifiers() {
     for (spec in LayoutModifiers.all) modifier(spec)
     for (spec in DecorationModifiers.all) modifier(spec)
     for (spec in InteractionModifiers.all) modifier(spec)
 }
 
 /** Registers the enum types the modifier and layout properties name. */
-public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSpec>.registerBuiltinEnums(): Unit {
+public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSpec>.registerBuiltinEnums() {
     type(AlignmentSpec.spec)
     type(ShapeSpec.spec)
     type(VerticalArrangementSpec.spec)
     type(HorizontalArrangementSpec.spec)
     type(ContentScaleSpec.spec)
+    type(ToggleableStateSpec.spec)
 }
 
 /** Registers builtin icon set. The runtime resolver half is `MaterialIconImages`. */
-public fun <C : Any, M : Any, A : Any, F : Any, T : Any> SchemaBuilder<C, M, A, F, T>.registerBuiltinIconSets(): Unit {
+public fun <C : Any, M : Any, A : Any, F : Any, T : Any> SchemaBuilder<C, M, A, F, T>.registerBuiltinIconSets() {
     iconSet(MaterialIconSet.set)
 }
 
@@ -97,8 +166,7 @@ public fun <C : Any, M : Any, A : Any, F : Any, T : Any> SchemaBuilder<C, M, A, 
  * other half is [builtinFunctionImpls]: a spec is only half a function, and an
  * assembly that registers these without wiring those gets every call refused at run time.
  */
-public fun <C : Any, M : Any, A : Any, T : Any>
-    SchemaBuilder<C, M, A, FunctionSpec, T>.registerBuiltinFunctions(): Unit {
+public fun <C : Any, M : Any, A : Any, T : Any> SchemaBuilder<C, M, A, FunctionSpec, T>.registerBuiltinFunctions() {
     for (spec in ListFunctions.all) function(spec)
     for (spec in StringFunctions.all) function(spec)
     for (spec in NumberFunctions.all) function(spec)
@@ -111,8 +179,7 @@ public fun <C : Any, M : Any, A : Any, T : Any>
  * runtime half, and `CoverageTests` holds the bijection, because a registered spec alone is
  * not handler coverage.
  */
-public fun <C : Any, M : Any, F : Any, T : Any>
-    SchemaBuilder<C, M, ActionSpec, F, T>.registerBuiltinActions(): Unit {
+public fun <C : Any, M : Any, F : Any, T : Any> SchemaBuilder<C, M, ActionSpec, F, T>.registerBuiltinActions() {
     for (spec in NavActions.all) action(spec)
     for (spec in StateActions.all) action(spec)
     for (spec in FlowActions.all) action(spec)
@@ -127,9 +194,10 @@ public fun <C : Any, M : Any, F : Any, T : Any>
  * in two registries that two assemblies build separately; coverage test is what holds
  * them together, because there is nowhere at construction time that sees both.
  */
-public fun builtinFunctionImpls(): FunctionImpls = FunctionImpls.of(
-    ListFunctions.impls + StringFunctions.impls + NumberFunctions.impls + CoreFunctions.impls,
-)
+public fun builtinFunctionImpls(): FunctionImpls =
+    FunctionImpls.of(
+        ListFunctions.impls + StringFunctions.impls + NumberFunctions.impls + CoreFunctions.impls,
+    )
 
 /**
  * The argument a `ParamSig` declared, or the refusal that says the checker and the
@@ -145,6 +213,7 @@ internal inline fun <reified T : Value> declaredArgument(
     args: List<Value>,
     index: Int,
     id: FunctionId,
-): T = args.getOrNull(index) as? T ?: throw IllegalStateException(
-    "'$id' argument ${index + 1} is not the type its ParamSig declares",
-)
+): T =
+    args.getOrNull(index) as? T ?: throw IllegalStateException(
+        "'$id' argument ${index + 1} is not the type its ParamSig declares",
+    )

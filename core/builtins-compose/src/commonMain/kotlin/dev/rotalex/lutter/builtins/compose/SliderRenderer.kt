@@ -21,7 +21,10 @@ internal object SliderRenderer : ComponentRenderer {
     private val ON_VALUE_CHANGE: EventKey = SliderSpec.onValueChange.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Slider(
             value = props[SliderSpec.value] ?: 0f,
@@ -29,6 +32,7 @@ internal object SliderRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_VALUE_CHANGE, mapOf("value" to Value.Float32(value)))
             },
             modifier = scope.modifierFor(node),
+            enabled = props[SliderSpec.enabled] ?: true,
         )
     }
 }

@@ -137,7 +137,9 @@ public object CodegenCoverage {
         emit: ValueEmit? = null,
     ): String? {
 
-        if (from.isEmpty() && emit !is ValueEmit.Literal) return "param '$param' binds no property"
+        if (from.isEmpty() && emit !is ValueEmit.Literal && emit !is ValueEmit.Cases) {
+            return "param '$param' binds no property"
+        }
         for (key in from) {
             if (spec.properties.none { it.key == key }) {
                 return "param '$param' reads undeclared '${key.value}'"
@@ -147,13 +149,14 @@ public object CodegenCoverage {
     }
 
     private fun patternProblem(spec: ComponentSpec, param: String, pattern: String): String? {
+        val spelled: String = pattern.replace("{{", "\uE050").replace("}}", "\uE051")
         var index = 0
-        while (index < pattern.length) {
-            val open = pattern.indexOf('{', index)
+        while (index < spelled.length) {
+            val open = spelled.indexOf('{', index)
             if (open < 0) return null
-            val close = pattern.indexOf('}', open)
+            val close = spelled.indexOf('}', open)
             if (close < 0) return null
-            val raw = pattern.substring(open + 1, close)
+            val raw = spelled.substring(open + 1, close)
             val key = try {
                 PropertyKey(raw)
             } catch (_: IllegalArgumentException) {

@@ -1,0 +1,2185 @@
+package dev.rotalex.lutter.editor.redesign.preview
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.OpenInNew
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Render-only Fast Compose previews of the editor redesign, redo grounded
+ * in the real dev-branch UI (origin/dev d3f5a1f4).
+ *
+ * Colours are the real light scheme from editor/ui/theme/LutterTheme.kt:
+ * indigo primary 3F51B5, surface FBF8FF, surfaceVariant E3E1EC (the real
+ * canvas backdrop), primaryContainer DEE0FF for selection, tertiary teal
+ * 00696E for valid state, error BA1A1A. Shapes 4/8/12/16/24 and spacing
+ * 4/8/12/16/24 mirror LutterShapes and LutterSpacing. Icons are real
+ * Material Icons Extended names (Icons.Filled), the family the editor
+ * already uses; Fast Compose bundles a subset, verified by probe render,
+ * and only bundled names are used here. Interpreted, not type-checked;
+ * excluded from the app source set.
+ *
+ * Desktop previews are 1600x900dp at density 1. Mobile previews are
+ * 720x1280 render-dp at density 1, representing a 360x640dp phone at 2x
+ * design scale, so mobile sizes below are doubled design values.
+ *
+ * One labelled primary action per screen; secondary and destructive
+ * actions live in the trailing overflow; rows, tiles and tabs are the
+ * affordances instead of extra buttons; one left alignment per pane.
+ */
+val Primary = Color(0xFF3F51B5)
+val PrimaryDark = Color(0xFF2A3A9E)
+val OnPrimary = Color(0xFFFFFFFF)
+val PrimaryContainer = Color(0xFFDEE0FF)
+val OnPrimaryContainer = Color(0xFF00105C)
+val Secondary = Color(0xFF5B5D72)
+val SecondaryContainer = Color(0xFFE0E0F9)
+val Tertiary = Color(0xFF00696E)
+val TertiaryContainer = Color(0xFF9CF1F8)
+val ErrorRed = Color(0xFFBA1A1A)
+val ErrorContainer = Color(0xFFFFDAD6)
+val Surface = Color(0xFFFBF8FF)
+val Panel = Color(0xFFFFFFFF)
+val OnSurface = Color(0xFF1B1B21)
+val SurfaceVariant = Color(0xFFE3E1EC)
+val OnSurfaceVariant = Color(0xFF46464F)
+val Outline = Color(0xFF777680)
+val OutlineVariant = Color(0xFFC7C5D0)
+val Hover = Color(0xFFECEAF6)
+val Sunken = Color(0xFFF1EEF8)
+val InverseSurface = Color(0xFF303038)
+val InverseOnSurface = Color(0xFFF3EFF7)
+
+@Composable
+fun Txt(text: String, size: Int, color: Color, weight: FontWeight) {
+    Text(text, color = color, fontSize = size.sp, fontWeight = weight)
+}
+
+@Composable
+fun Mono(text: String, size: Int, color: Color) {
+    Text(text, color = color, fontSize = size.sp, fontFamily = FontFamily.Monospace)
+}
+
+@Composable
+fun Ico(icon: ImageVector, size: Int, tint: Color) {
+    Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size.dp))
+}
+
+@Composable
+fun HairlineH() {
+    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(OutlineVariant))
+}
+
+@Composable
+fun HairlineV() {
+    Box(modifier = Modifier.width(1.dp).fillMaxHeight().background(OutlineVariant))
+}
+
+@Composable
+fun PrimaryBtn(label: String, icon: ImageVector) {
+    Row(
+        modifier = Modifier.background(Primary, RoundedCornerShape(8.dp))
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Ico(icon, 16, OnPrimary)
+        Txt(label, 13, OnPrimary, FontWeight.SemiBold)
+    }
+}
+
+@Composable
+fun IconBtn(icon: ImageVector, selected: Boolean) {
+    Box(
+        modifier = Modifier.size(34.dp)
+            .background(if (selected) PrimaryContainer else Panel, RoundedCornerShape(8.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Ico(icon, 19, if (selected) Primary else OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun Chip(label: String, selected: Boolean) {
+    Box(
+        modifier = Modifier
+            .background(if (selected) PrimaryContainer else Panel, RoundedCornerShape(8.dp))
+            .border(1.dp, if (selected) Primary else OutlineVariant, RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+    ) {
+        Txt(label, 12, if (selected) OnPrimaryContainer else OnSurfaceVariant, FontWeight.Medium)
+    }
+}
+
+@Composable
+fun SectionTitle(title: String, action: ImageVector) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(title, 13, OnSurface, FontWeight.SemiBold)
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(action, 17, OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun SearchField(placeholder: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+            .background(Panel, RoundedCornerShape(10.dp))
+            .border(1.dp, OutlineVariant, RoundedCornerShape(10.dp))
+            .padding(horizontal = 10.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Ico(Icons.Filled.Search, 17, Outline)
+        Txt(placeholder, 13, Outline, FontWeight.Normal)
+    }
+}
+
+@Composable
+fun FieldRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(modifier = Modifier.width(96.dp)) {
+            Txt(label, 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Row(
+            modifier = Modifier.weight(1f).background(Panel, RoundedCornerShape(8.dp))
+                .border(1.dp, OutlineVariant, RoundedCornerShape(8.dp))
+                .padding(horizontal = 10.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Mono(value, 12, OnSurface)
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.ArrowDropDown, 16, Outline)
+        }
+    }
+}
+
+@Composable
+fun ToggleRow(label: String, on: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(label, 13, OnSurface, FontWeight.Normal)
+        Spacer(modifier = Modifier.weight(1f))
+        Box(
+            modifier = Modifier.width(40.dp).height(22.dp)
+                .background(if (on) Primary else SurfaceVariant, RoundedCornerShape(11.dp))
+                .padding(3.dp),
+            contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
+        ) {
+            Box(modifier = Modifier.size(16.dp).background(Panel, CircleShape))
+        }
+    }
+}
+
+@Composable
+fun RailItem(icon: ImageVector, label: String, selected: Boolean) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Box(
+            modifier = Modifier.width(46.dp).height(30.dp)
+                .background(if (selected) PrimaryContainer else Panel, RoundedCornerShape(15.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(icon, 19, if (selected) Primary else OnSurfaceVariant)
+        }
+        Txt(label, 10, if (selected) OnSurface else OnSurfaceVariant, FontWeight.Medium)
+    }
+}
+
+@Composable
+fun Rail(selected: String) {
+    Column(
+        modifier = Modifier.width(68.dp).fillMaxHeight().background(Panel).padding(top = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        RailItem(Icons.Filled.Dashboard, "Editor", selected == "Editor")
+        RailItem(Icons.Filled.Code, "Code", selected == "Code")
+        Spacer(modifier = Modifier.height(8.dp))
+        Box(modifier = Modifier.width(36.dp).height(1.dp).background(OutlineVariant))
+        Spacer(modifier = Modifier.height(8.dp))
+        RailItem(Icons.Filled.Layers, "Layers", selected == "Layers")
+        RailItem(Icons.Filled.Widgets, "Palette", selected == "Palette")
+        RailItem(Icons.Filled.Description, "Pages", selected == "Pages")
+        RailItem(Icons.Filled.Palette, "Theme", selected == "Theme")
+        RailItem(Icons.Filled.History, "History", selected == "History")
+        Spacer(modifier = Modifier.weight(1f))
+        RailItem(Icons.Filled.Settings, "Settings", false)
+        Spacer(modifier = Modifier.height(10.dp))
+    }
+}
+
+@Composable
+fun DocTab(label: String, selected: Boolean) {
+    Row(
+        modifier = Modifier
+            .background(if (selected) Hover else Panel, RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Ico(Icons.Filled.Description, 15, if (selected) Primary else Outline)
+        Txt(label, 13, if (selected) OnSurface else OnSurfaceVariant, FontWeight.Medium)
+        if (selected) {
+            Ico(Icons.Filled.Close, 14, Outline)
+        }
+    }
+}
+
+@Composable
+fun TopBar(primaryLabel: String, primaryIcon: ImageVector) {
+    Column(modifier = Modifier.fillMaxWidth().background(Panel)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier.size(34.dp).background(Primary, RoundedCornerShape(9.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Ico(Icons.Filled.Layers, 20, OnPrimary)
+            }
+            Column {
+                Txt("lutter · shop-app", 14, OnSurface, FontWeight.SemiBold)
+                Txt("Saved · just now", 11, Tertiary, FontWeight.Medium)
+            }
+            Spacer(modifier = Modifier.width(14.dp))
+            DocTab("Home", true)
+            DocTab("Detail", false)
+            IconBtn(Icons.Filled.Add, false)
+            Spacer(modifier = Modifier.weight(1f))
+            Row(
+                modifier = Modifier.width(230.dp).background(Sunken, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Ico(Icons.Filled.Search, 16, Outline)
+                Txt("Search commands", 12, Outline, FontWeight.Normal)
+                Spacer(modifier = Modifier.weight(1f))
+                Mono("Ctrl K", 11, Outline)
+            }
+            IconBtn(Icons.Filled.Code, false)
+            IconBtn(Icons.Filled.Save, false)
+            PrimaryBtn(primaryLabel, primaryIcon)
+            IconBtn(Icons.Filled.MoreVert, false)
+        }
+        HairlineH()
+    }
+}
+
+@Composable
+fun StatusBar(left: String) {
+    Column(modifier = Modifier.fillMaxWidth().background(Panel)) {
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().height(30.dp).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 15, Tertiary)
+            Txt("Document valid", 12, Tertiary, FontWeight.Medium)
+            Txt(left, 12, OnSurfaceVariant, FontWeight.Normal)
+            Spacer(modifier = Modifier.weight(1f))
+            Txt("Phone 390 x 844", 12, OnSurfaceVariant, FontWeight.Normal)
+            Txt("100%", 12, OnSurface, FontWeight.Medium)
+            Txt("Light", 12, OnSurfaceVariant, FontWeight.Normal)
+            Txt("en", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun PreviewBar() {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Chip("Phone", true)
+        Chip("Tablet", false)
+        Chip("Desktop", false)
+        Spacer(modifier = Modifier.weight(1f))
+        IconBtn(Icons.Filled.DarkMode, false)
+        Row(
+            modifier = Modifier.background(Tertiary, RoundedCornerShape(8.dp))
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Ico(Icons.Filled.PlayArrow, 16, OnPrimary)
+            Txt("Run", 13, OnPrimary, FontWeight.SemiBold)
+        }
+    }
+}
+
+@Composable
+fun ProductCard(name: String, price: String, tint: Color, selected: Boolean) {
+    Column(
+        modifier = Modifier.width(132.dp)
+            .background(Panel, RoundedCornerShape(12.dp))
+            .border(if (selected) 2.dp else 1.dp, if (selected) Primary else OutlineVariant, RoundedCornerShape(12.dp))
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().height(74.dp)
+                .background(tint, RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(Icons.Filled.Image, 26, Panel)
+        }
+        Txt(name, 13, OnSurface, FontWeight.SemiBold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(price, 12, Primary, FontWeight.SemiBold)
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.Favorite, 15, Outline)
+        }
+    }
+}
+
+@Composable
+fun PhoneMock() {
+    Column(
+        modifier = Modifier.width(330.dp).height(648.dp)
+            .background(Panel, RoundedCornerShape(28.dp))
+            .border(1.dp, Outline, RoundedCornerShape(28.dp))
+            .padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column {
+                Txt("Good morning", 12, OnSurfaceVariant, FontWeight.Normal)
+                Txt("Shop home", 19, OnSurface, FontWeight.SemiBold)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Box(
+                modifier = Modifier.size(36.dp).background(PrimaryContainer, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Txt("J", 15, Primary, FontWeight.SemiBold)
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().background(Sunken, RoundedCornerShape(10.dp))
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Search, 17, Outline)
+            Txt("Search products", 13, Outline, FontWeight.Normal)
+        }
+        Box(
+            modifier = Modifier.fillMaxWidth()
+                .background(Primary, RoundedCornerShape(16.dp))
+                .border(2.dp, PrimaryDark, RoundedCornerShape(16.dp))
+                .padding(16.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Txt("Weekend sale", 17, OnPrimary, FontWeight.SemiBold)
+                Txt("Up to 40% on audio", 13, PrimaryContainer, FontWeight.Normal)
+                Spacer(modifier = Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.background(Panel, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                ) {
+                    Txt("Shop now", 12, Primary, FontWeight.SemiBold)
+                }
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt("Featured", 15, OnSurface, FontWeight.SemiBold)
+            Spacer(modifier = Modifier.weight(1f))
+            Txt("See all", 12, Primary, FontWeight.Medium)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ProductCard("Headphones", "$ 89", Tertiary, true)
+            ProductCard("Smart watch", "$ 149", Secondary, false)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(12.dp))
+                .border(1.dp, OutlineVariant, RoundedCornerShape(12.dp))
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Ico(Icons.Filled.Star, 18, Tertiary)
+            Column {
+                Txt("Free shipping", 13, OnSurface, FontWeight.SemiBold)
+                Txt("On orders over $ 50", 11, OnSurfaceVariant, FontWeight.Normal)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.ChevronRight, 18, Outline)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceAround,
+        ) {
+            Ico(Icons.Filled.Home, 22, Primary)
+            Ico(Icons.Filled.GridView, 22, Outline)
+            Ico(Icons.Filled.Favorite, 22, Outline)
+            Ico(Icons.Filled.Settings, 22, Outline)
+        }
+    }
+}
+
+@Composable
+fun SelectionTag(label: String) {
+    Box(
+        modifier = Modifier.background(Primary, RoundedCornerShape(4.dp))
+            .padding(horizontal = 7.dp, vertical = 3.dp),
+    ) {
+        Mono(label, 11, OnPrimary)
+    }
+}
+
+@Composable
+fun CanvasArea() {
+    Column(modifier = Modifier.fillMaxSize().background(SurfaceVariant)) {
+        PreviewBar()
+        Box(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(
+                    modifier = Modifier.width(330.dp).padding(bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SelectionTag("Home · Column")
+                    Spacer(modifier = Modifier.weight(1f))
+                    Mono("390 x 844", 11, OnSurfaceVariant)
+                }
+                PhoneMock()
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Chip("Snap on", true)
+            Chip("Guides", false)
+            Spacer(modifier = Modifier.weight(1f))
+            Mono("x 24  y 148", 11, OnSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+fun PaletteTile(icon: ImageVector, name: String, selected: Boolean) {
+    Column(
+        modifier = Modifier.width(76.dp)
+            .background(if (selected) PrimaryContainer else Sunken, RoundedCornerShape(12.dp))
+            .border(1.dp, if (selected) Primary else OutlineVariant, RoundedCornerShape(12.dp))
+            .padding(vertical = 9.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Ico(icon, 22, if (selected) Primary else OnSurfaceVariant)
+        Txt(name, 11, OnSurface, FontWeight.Medium)
+    }
+}
+
+@Composable
+fun PaletteGrid() {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PaletteTile(Icons.Filled.TextFields, "Text", false)
+            PaletteTile(Icons.Filled.Image, "Image", false)
+            PaletteTile(Icons.Filled.ViewAgenda, "Column", true)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PaletteTile(Icons.Filled.MoreHoriz, "Row", false)
+            PaletteTile(Icons.Filled.Dashboard, "Card", false)
+            PaletteTile(Icons.Filled.Smartphone, "Button", false)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PaletteTile(Icons.Filled.CheckCircle, "Checkbox", false)
+            PaletteTile(Icons.Filled.Tune, "Slider", false)
+            PaletteTile(Icons.Filled.Menu, "Top bar", false)
+        }
+    }
+}
+
+@Composable
+fun PaletteListRow(icon: ImageVector, name: String, category: String, favorite: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(32.dp).background(Sunken, RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(icon, 18, Primary)
+        }
+        Column {
+            Txt(name, 13, OnSurface, FontWeight.Medium)
+            Txt(category, 11, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.Star, 17, if (favorite) Tertiary else OutlineVariant)
+    }
+}
+
+@Composable
+fun LeftPaletteTree() {
+    Column(modifier = Modifier.width(276.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Components", Icons.Filled.MoreVert)
+        SearchField("Search components")
+        Spacer(modifier = Modifier.height(12.dp))
+        PaletteGrid()
+        Spacer(modifier = Modifier.height(10.dp))
+        HairlineH()
+        SectionTitle("Layers · Home", Icons.Filled.Add)
+        TreeRows(false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Drag onto the canvas to insert", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun TreeRow(name: String, depth: Int, icon: ImageVector, selected: Boolean, branch: Boolean, hidden: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(start = (10 + depth * 18).dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (branch) {
+            Ico(Icons.Filled.ExpandMore, 16, OnSurfaceVariant)
+        } else {
+            Spacer(modifier = Modifier.width(16.dp))
+        }
+        Ico(icon, 16, if (selected) Primary else OnSurfaceVariant)
+        Txt(name, 13, if (hidden) Outline else OnSurface, if (selected) FontWeight.SemiBold else FontWeight.Normal)
+        Spacer(modifier = Modifier.weight(1f))
+        if (selected) {
+            Ico(Icons.Filled.Lock, 15, OnSurfaceVariant)
+        }
+        Ico(Icons.Filled.Visibility, 16, if (hidden) OutlineVariant else OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun TreeRows(full: Boolean) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        TreeRow("Home", 0, Icons.Filled.Description, false, true, false)
+        TreeRow("Header", 1, Icons.Filled.ViewAgenda, false, true, false)
+        TreeRow("Title", 2, Icons.Filled.TextFields, false, false, false)
+        TreeRow("Avatar", 2, Icons.Filled.Image, false, false, false)
+        TreeRow("Search field", 1, Icons.Filled.Search, false, false, false)
+        TreeRow("Sale banner", 1, Icons.Filled.Dashboard, true, true, false)
+        TreeRow("Banner title", 2, Icons.Filled.TextFields, false, false, false)
+        TreeRow("Shop button", 2, Icons.Filled.Smartphone, false, false, false)
+        TreeRow("Featured row", 1, Icons.Filled.ViewAgenda, false, true, false)
+        TreeRow("Product card", 2, Icons.Filled.Dashboard, false, false, false)
+        TreeRow("Product card 2", 2, Icons.Filled.Dashboard, false, false, false)
+        if (full) {
+            TreeRow("Shipping note", 1, Icons.Filled.Info, false, false, false)
+            TreeRow("Bottom bar", 1, Icons.Filled.Menu, false, true, false)
+            TreeRow("Home tab", 2, Icons.Filled.Home, false, false, false)
+            TreeRow("Promo draft", 1, Icons.Filled.Image, false, false, true)
+            TreeRow("Footer", 1, Icons.Filled.ViewAgenda, false, false, false)
+        }
+    }
+}
+
+@Composable
+fun InspectorPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier.size(36.dp).background(PrimaryContainer, RoundedCornerShape(9.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Ico(Icons.Filled.Dashboard, 20, Primary)
+            }
+            Column {
+                Txt("Sale banner", 15, OnSurface, FontWeight.SemiBold)
+                Txt("Card · home/sale-banner", 11, OnSurfaceVariant, FontWeight.Normal)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.MoreVert, 19, OnSurfaceVariant)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Chip("Design", true)
+            Chip("Modifiers", false)
+            Chip("Actions", false)
+            Chip("State", false)
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        SectionTitle("Layout", Icons.Filled.Tune)
+        FieldRow("Width", "fillMaxWidth()")
+        FieldRow("Height", "wrapContent")
+        FieldRow("Padding", "16 dp")
+        FieldRow("Spacing", "6 dp")
+        Spacer(modifier = Modifier.height(6.dp))
+        HairlineH()
+        SectionTitle("Appearance", Icons.Filled.Palette)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(modifier = Modifier.width(96.dp)) {
+                Txt("Fill", 12, OnSurfaceVariant, FontWeight.Normal)
+            }
+            Row(
+                modifier = Modifier.weight(1f).background(Panel, RoundedCornerShape(8.dp))
+                    .border(1.dp, OutlineVariant, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box(modifier = Modifier.size(20.dp).background(Primary, RoundedCornerShape(5.dp)))
+                Mono("primary · #3F51B5", 12, OnSurface)
+            }
+        }
+        FieldRow("Corner", "16 dp")
+        FieldRow("Elevation", "0 dp")
+        ToggleRow("Visible", true)
+        ToggleRow("Clip content", true)
+        Spacer(modifier = Modifier.height(6.dp))
+        HairlineH()
+        SectionTitle("Content", Icons.Filled.Edit)
+        FieldRow("Title", "Weekend sale")
+        FieldRow("Subtitle", "Up to 40% on audio")
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("No diagnostics on this node", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun CanvasInspectorDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Export", Icons.Filled.FileDownload)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Editor")
+            HairlineV()
+            LeftPaletteTree()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            InspectorPane()
+        }
+        StatusBar("Page Home · 14 nodes · Sale banner selected")
+    }
+}
+
+@Composable
+fun LeftTreeFull() {
+    Column(modifier = Modifier.width(320.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Layers", Icons.Filled.MoreVert)
+        SearchField("Filter layers")
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Chip("Home", true)
+            Chip("Detail", false)
+            Chip("Settings", false)
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        TreeRows(true)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Warning, 16, ErrorRed)
+            Txt("1 hidden node, 0 errors", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun NodeSummaryPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Selection", Icons.Filled.MoreVert)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt("Sale banner", 16, OnSurface, FontWeight.SemiBold)
+            Txt("Home / Sale banner · Card", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        FieldRow("Node id", "sale-banner")
+        FieldRow("Parent", "Home")
+        FieldRow("Children", "3")
+        FieldRow("Bounds", "24, 148 · 342 x 132")
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Structure", Icons.Filled.Layers)
+        PaletteListRow(Icons.Filled.Dashboard, "Wrap in Column", "Structure", false)
+        PaletteListRow(Icons.Filled.ContentCopy, "Duplicate node", "Structure", false)
+        PaletteListRow(Icons.Filled.Edit, "Rename node", "Structure", false)
+        PaletteListRow(Icons.Filled.Lock, "Lock position", "Structure", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Delete and extract live in overflow", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun LayerTreeDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Add layer", Icons.Filled.Add)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Layers")
+            HairlineV()
+            LeftTreeFull()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            NodeSummaryPane()
+        }
+        StatusBar("Page Home · 16 nodes · depth 3")
+    }
+}
+
+@Composable
+fun LeftPaletteFull() {
+    Column(modifier = Modifier.width(340.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Component palette", Icons.Filled.MoreVert)
+        SearchField("Search components")
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Chip("All", true)
+            Chip("Layout", false)
+            Chip("Input", false)
+            Chip("Display", false)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        PaletteGrid()
+        Spacer(modifier = Modifier.height(8.dp))
+        SectionTitle("Recent", Icons.Filled.History)
+        PaletteListRow(Icons.Filled.Dashboard, "Card", "Display", true)
+        PaletteListRow(Icons.Filled.TextFields, "Text", "Display", false)
+        PaletteListRow(Icons.Filled.Smartphone, "Button", "Input", true)
+        SectionTitle("Favourites", Icons.Filled.Star)
+        PaletteListRow(Icons.Filled.ViewAgenda, "Column", "Layout", true)
+        PaletteListRow(Icons.Filled.Image, "Image", "Display", true)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Click inserts into the selected parent", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun InsertPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Insert target", Icons.Filled.MoreVert)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt("Column", 16, OnSurface, FontWeight.SemiBold)
+            Txt("Layout · vertical stack", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        FieldRow("Parent", "Home")
+        FieldRow("Position", "After Sale banner")
+        FieldRow("Spacing", "12 dp")
+        FieldRow("Alignment", "Start")
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Preview", Icons.Filled.Visibility)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp)
+                .background(Sunken, RoundedCornerShape(12.dp))
+                .border(1.dp, OutlineVariant, RoundedCornerShape(12.dp))
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(modifier = Modifier.fillMaxWidth().height(34.dp).background(PrimaryContainer, RoundedCornerShape(8.dp)))
+            Box(modifier = Modifier.fillMaxWidth(0.7f).height(34.dp).background(SecondaryContainer, RoundedCornerShape(8.dp)))
+            Box(modifier = Modifier.fillMaxWidth(0.85f).height(34.dp).background(TertiaryContainer, RoundedCornerShape(8.dp)))
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Valid drop target", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun ComponentPaletteDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Insert component", Icons.Filled.Add)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Palette")
+            HairlineV()
+            LeftPaletteFull()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            InsertPane()
+        }
+        StatusBar("Palette · 42 components · Column selected")
+    }
+}
+
+@Composable
+fun PageRow(name: String, route: String, nodes: String, selected: Boolean, start: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Column(
+            modifier = Modifier.width(44.dp).height(58.dp)
+                .background(if (selected) Panel else Sunken, RoundedCornerShape(8.dp))
+                .border(1.dp, OutlineVariant, RoundedCornerShape(8.dp))
+                .padding(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Box(modifier = Modifier.width(32.dp).height(10.dp).background(Primary, RoundedCornerShape(3.dp)))
+            Box(modifier = Modifier.width(32.dp).height(16.dp).background(SurfaceVariant, RoundedCornerShape(3.dp)))
+            Box(modifier = Modifier.width(22.dp).height(8.dp).background(SurfaceVariant, RoundedCornerShape(3.dp)))
+        }
+        Column {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+            ) {
+                Txt(name, 14, OnSurface, FontWeight.SemiBold)
+                if (start) {
+                    Box(
+                        modifier = Modifier.background(TertiaryContainer, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    ) {
+                        Txt("Start", 10, Tertiary, FontWeight.SemiBold)
+                    }
+                }
+            }
+            Mono(route, 11, OnSurfaceVariant)
+            Txt(nodes, 11, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.MoreVert, 18, OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun LeftPages() {
+    Column(modifier = Modifier.width(340.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Pages", Icons.Filled.MoreVert)
+        SearchField("Filter pages")
+        Spacer(modifier = Modifier.height(8.dp))
+        PageRow("Home", "/home", "16 nodes · edited 09:41", true, true)
+        PageRow("Product detail", "/product/{id}", "22 nodes · edited 09:12", false, false)
+        PageRow("Cart", "/cart", "11 nodes · edited yesterday", false, false)
+        PageRow("Checkout", "/checkout", "18 nodes · edited yesterday", false, false)
+        PageRow("Settings", "/settings", "9 nodes · edited Monday", false, false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Design only here; pages lane owns state", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun PageSettingsPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Page settings", Icons.Filled.MoreVert)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt("Home", 16, OnSurface, FontWeight.SemiBold)
+            Txt("Start page of shop-app", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        FieldRow("Route", "/home")
+        FieldRow("Title", "Shop home")
+        FieldRow("Background", "surface")
+        ToggleRow("Start page", true)
+        ToggleRow("Show top bar", false)
+        ToggleRow("Show bottom bar", true)
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Navigation", Icons.Filled.OpenInNew)
+        PaletteListRow(Icons.Filled.Description, "Product detail", "From product card", false)
+        PaletteListRow(Icons.Filled.Description, "Cart", "From bottom bar", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Route is unique", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun PagesDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("New page", Icons.Filled.Add)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Pages")
+            HairlineV()
+            LeftPages()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            PageSettingsPane()
+        }
+        StatusBar("Pages · 5 pages · Home is start page")
+    }
+}
+
+@Composable
+fun CodeLine(number: String, code: String, color: Color, highlighted: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (highlighted) PrimaryContainer else Panel)
+            .padding(horizontal = 12.dp, vertical = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(modifier = Modifier.width(28.dp)) {
+            Mono(number, 12, Outline)
+        }
+        Mono(code, 13, color)
+    }
+}
+
+@Composable
+fun CodeCenter() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Chip("HomeScreen.kt", true)
+            Chip("Theme.kt", false)
+            Spacer(modifier = Modifier.weight(1f))
+            Txt("Generated · read only", 12, OnSurfaceVariant, FontWeight.Normal)
+            IconBtn(Icons.Filled.ContentCopy, false)
+        }
+        HairlineH()
+        Spacer(modifier = Modifier.height(10.dp))
+        CodeLine("1", "package dev.rotalex.shop", Secondary, false)
+        CodeLine("2", "", OnSurface, false)
+        CodeLine("3", "@Composable", Tertiary, false)
+        CodeLine("4", "fun HomeScreen() {", Primary, false)
+        CodeLine("5", "    Column(modifier = Modifier.fillMaxSize()) {", OnSurface, false)
+        CodeLine("6", "        Header(title = \"Shop home\")", OnSurface, false)
+        CodeLine("7", "        SearchField(placeholder = \"Search products\")", OnSurface, false)
+        CodeLine("8", "        Card(colors = CardDefaults.cardColors(", OnSurface, true)
+        CodeLine("9", "            containerColor = MaterialTheme.colorScheme.primary)) {", OnSurface, true)
+        CodeLine("10", "            Text(\"Weekend sale\", style = titleMedium)", OnSurface, true)
+        CodeLine("11", "            Text(\"Up to 40% on audio\")", OnSurface, true)
+        CodeLine("12", "            Button(onClick = onShopNow) { Text(\"Shop now\") }", OnSurface, true)
+        CodeLine("13", "        }", OnSurface, false)
+        CodeLine("14", "        FeaturedRow(products = state.featured)", OnSurface, false)
+        CodeLine("15", "        ShippingNote(threshold = 50)", OnSurface, false)
+        CodeLine("16", "    }", OnSurface, false)
+        CodeLine("17", "}", OnSurface, false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Lines 8-12 map to Sale banner", 12, OnSurfaceVariant, FontWeight.Normal)
+            Spacer(modifier = Modifier.weight(1f))
+            Mono("Kotlin · Compose", 11, Outline)
+        }
+    }
+}
+
+@Composable
+fun OutlinePane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Outline", Icons.Filled.MoreVert)
+        TreeRows(false)
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Diagnostics", Icons.Filled.Warning)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 17, Tertiary)
+            Column {
+                Txt("No errors", 13, OnSurface, FontWeight.Medium)
+                Txt("Generator output is current", 11, OnSurfaceVariant, FontWeight.Normal)
+            }
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Design only here; code lane owns state", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun CodeViewDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Copy code", Icons.Filled.ContentCopy)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Code")
+            HairlineV()
+            LeftTreeFull()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CodeCenter()
+            }
+            HairlineV()
+            OutlinePane()
+        }
+        StatusBar("Code · HomeScreen.kt · Sale banner highlighted")
+    }
+}
+
+@Composable
+fun SwatchRow(name: String, hex: String, color: Color, selected: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(34.dp).background(color, RoundedCornerShape(8.dp))
+                .border(1.dp, OutlineVariant, RoundedCornerShape(8.dp)),
+        )
+        Column {
+            Txt(name, 13, OnSurface, FontWeight.Medium)
+            Mono(hex, 11, OnSurfaceVariant)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        if (selected) {
+            Ico(Icons.Filled.Check, 18, Primary)
+        }
+    }
+}
+
+@Composable
+fun LeftTokens() {
+    Column(modifier = Modifier.width(340.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Theme tokens", Icons.Filled.MoreVert)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Chip("Light", true)
+            Chip("Dark", false)
+            Chip("Type", false)
+            Chip("Spacing", false)
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        SwatchRow("primary", "#3F51B5", Primary, true)
+        SwatchRow("onPrimary", "#FFFFFF", Panel, false)
+        SwatchRow("primaryContainer", "#DEE0FF", PrimaryContainer, false)
+        SwatchRow("secondary", "#5B5D72", Secondary, false)
+        SwatchRow("secondaryContainer", "#E0E0F9", SecondaryContainer, false)
+        SwatchRow("tertiary", "#00696E", Tertiary, false)
+        SwatchRow("tertiaryContainer", "#9CF1F8", TertiaryContainer, false)
+        SwatchRow("error", "#BA1A1A", ErrorRed, false)
+        SwatchRow("surface", "#FBF8FF", Surface, false)
+        SwatchRow("surfaceVariant", "#E3E1EC", SurfaceVariant, false)
+        SwatchRow("outline", "#777680", Outline, false)
+        SwatchRow("outlineVariant", "#C7C5D0", OutlineVariant, false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Real LutterTheme roles, not a new palette", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun ThemePreviewCenter() {
+    Column(modifier = Modifier.fillMaxSize().background(SurfaceVariant)) {
+        PreviewBar()
+        Box(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    SelectionTag("Light")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    PhoneMock()
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        modifier = Modifier.background(InverseSurface, RoundedCornerShape(4.dp))
+                            .padding(horizontal = 7.dp, vertical = 3.dp),
+                    ) {
+                        Mono("Dark", 11, InverseOnSurface)
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Column(
+                        modifier = Modifier.width(330.dp).height(648.dp)
+                            .background(Color(0xFF131318), RoundedCornerShape(28.dp))
+                            .border(1.dp, Outline, RoundedCornerShape(28.dp))
+                            .padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        Txt("Shop home", 19, Color(0xFFE4E1E9), FontWeight.SemiBold)
+                        Box(
+                            modifier = Modifier.fillMaxWidth()
+                                .background(Color(0xFF2A3A9E), RoundedCornerShape(16.dp))
+                                .padding(16.dp),
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Txt("Weekend sale", 17, Color(0xFFDEE0FF), FontWeight.SemiBold)
+                                Txt("Up to 40% on audio", 13, Color(0xFFBAC3FF), FontWeight.Normal)
+                                Box(
+                                    modifier = Modifier.background(Color(0xFFBAC3FF), RoundedCornerShape(8.dp))
+                                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                                ) {
+                                    Txt("Shop now", 12, Color(0xFF08218A), FontWeight.SemiBold)
+                                }
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column(
+                                modifier = Modifier.width(132.dp)
+                                    .background(Color(0xFF1E1E24), RoundedCornerShape(12.dp))
+                                    .padding(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(modifier = Modifier.fillMaxWidth().height(74.dp).background(Color(0xFF004F53), RoundedCornerShape(8.dp)))
+                                Txt("Headphones", 13, Color(0xFFE4E1E9), FontWeight.SemiBold)
+                                Txt("$ 89", 12, Color(0xFF80D4DA), FontWeight.SemiBold)
+                            }
+                            Column(
+                                modifier = Modifier.width(132.dp)
+                                    .background(Color(0xFF1E1E24), RoundedCornerShape(12.dp))
+                                    .padding(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(modifier = Modifier.fillMaxWidth().height(74.dp).background(Color(0xFF434559), RoundedCornerShape(8.dp)))
+                                Txt("Smart watch", 13, Color(0xFFE4E1E9), FontWeight.SemiBold)
+                                Txt("$ 149", 12, Color(0xFFBAC3FF), FontWeight.SemiBold)
+                            }
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceAround,
+                        ) {
+                            Ico(Icons.Filled.Home, 22, Color(0xFFBAC3FF))
+                            Ico(Icons.Filled.GridView, 22, Color(0xFF918F9A))
+                            Ico(Icons.Filled.Favorite, 22, Color(0xFF918F9A))
+                            Ico(Icons.Filled.Settings, 22, Color(0xFF918F9A))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TokenEditorPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Token editor", Icons.Filled.MoreVert)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(modifier = Modifier.size(52.dp).background(Primary, RoundedCornerShape(12.dp)))
+            Column {
+                Txt("primary", 16, OnSurface, FontWeight.SemiBold)
+                Mono("#3F51B5 · light", 12, OnSurfaceVariant)
+                Mono("#BAC3FF · dark", 12, OnSurfaceVariant)
+            }
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+        FieldRow("Role", "primary")
+        FieldRow("Light", "#3F51B5")
+        FieldRow("Dark", "#BAC3FF")
+        FieldRow("On colour", "onPrimary")
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Used by", Icons.Filled.Layers)
+        PaletteListRow(Icons.Filled.Dashboard, "Sale banner fill", "Home", false)
+        PaletteListRow(Icons.Filled.Smartphone, "Primary buttons", "All pages", false)
+        PaletteListRow(Icons.Filled.CheckCircle, "Selected tab", "Navigation", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Contrast on white 7.0 : 1", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun ThemeTokensDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Apply theme", Icons.Filled.Check)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Theme")
+            HairlineV()
+            LeftTokens()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                ThemePreviewCenter()
+            }
+            HairlineV()
+            TokenEditorPane()
+        }
+        StatusBar("Theme · indigo and slate · light and dark")
+    }
+}
+
+@Composable
+fun TargetRow(icon: ImageVector, name: String, detail: String, selected: Boolean, ready: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(38.dp).background(if (selected) Panel else Sunken, RoundedCornerShape(10.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(icon, 21, Primary)
+        }
+        Column {
+            Txt(name, 14, OnSurface, FontWeight.SemiBold)
+            Txt(detail, 11, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        if (ready) {
+            Ico(Icons.Filled.CheckCircle, 19, Tertiary)
+        } else {
+            Ico(Icons.Filled.Warning, 19, ErrorRed)
+        }
+    }
+}
+
+@Composable
+fun LeftTargets() {
+    Column(modifier = Modifier.width(340.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Export targets", Icons.Filled.MoreVert)
+        TargetRow(Icons.Filled.Smartphone, "Android · Compose", "Kotlin · Material 3", true, true)
+        TargetRow(Icons.Filled.Computer, "Desktop · Compose", "Kotlin · Material 3", false, true)
+        TargetRow(Icons.Filled.ViewAgenda, "Web · Compose HTML", "Kotlin/JS · DOM", false, true)
+        TargetRow(Icons.Filled.Code, "Flutter", "Dart · Material", false, false)
+        TargetRow(Icons.Filled.Description, "JSON document", "Lutter document", false, true)
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Readiness", Icons.Filled.CheckCircle)
+        PaletteListRow(Icons.Filled.Check, "Document valid", "0 errors", false)
+        PaletteListRow(Icons.Filled.Check, "Assets resolved", "6 of 6", false)
+        PaletteListRow(Icons.Filled.Warning, "Flutter losses", "2 declared", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Losses are declared before export", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun ExportSettingsPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Export settings", Icons.Filled.MoreVert)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt("Android · Compose", 16, OnSurface, FontWeight.SemiBold)
+            Txt("shop-app · 5 pages", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        FieldRow("Package", "dev.rotalex.shop")
+        FieldRow("Output", "build/generated")
+        FieldRow("Theme", "LutterTheme")
+        ToggleRow("Include previews", true)
+        ToggleRow("Split per page", true)
+        ToggleRow("Minify names", false)
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Files", Icons.Filled.FolderOpen)
+        PaletteListRow(Icons.Filled.Description, "HomeScreen.kt", "Generated", false)
+        PaletteListRow(Icons.Filled.Description, "DetailScreen.kt", "Generated", false)
+        PaletteListRow(Icons.Filled.Palette, "Theme.kt", "Generated", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Ready to export", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun ExportTargetsDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Export project", Icons.Filled.FileDownload)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("Editor")
+            HairlineV()
+            LeftTargets()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            ExportSettingsPane()
+        }
+        StatusBar("Export · Android Compose · ready")
+    }
+}
+
+@Composable
+fun HistoryRow(title: String, time: String, selected: Boolean, named: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(34.dp)
+                .background(if (selected) Panel else Sunken, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(Icons.Filled.History, 18, Primary)
+        }
+        Column {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+            ) {
+                Txt(title, 13, OnSurface, FontWeight.SemiBold)
+                if (named) {
+                    Box(
+                        modifier = Modifier.background(TertiaryContainer, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    ) {
+                        Txt("Named", 10, Tertiary, FontWeight.SemiBold)
+                    }
+                }
+            }
+            Txt(time, 11, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.MoreVert, 18, OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun LeftHistory() {
+    Column(modifier = Modifier.width(340.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("History", Icons.Filled.MoreVert)
+        SearchField("Search versions")
+        Spacer(modifier = Modifier.height(6.dp))
+        SectionTitle("Today", Icons.Filled.History)
+        HistoryRow("Edited Sale banner", "09:41 · autosave", true, false)
+        HistoryRow("Added Featured row", "09:18 · autosave", false, false)
+        HistoryRow("Changed primary token", "08:57 · named", false, true)
+        SectionTitle("Yesterday", Icons.Filled.History)
+        HistoryRow("Created Checkout page", "17:22 · autosave", false, false)
+        HistoryRow("Renamed Home", "16:03 · autosave", false, false)
+        HistoryRow("First draft", "11:40 · named", false, true)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.Info, 16, Tertiary)
+            Txt("Restore keeps the current version too", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Composable
+fun VersionPane() {
+    Column(modifier = Modifier.width(324.dp).fillMaxHeight().background(Panel)) {
+        SectionTitle("Version detail", Icons.Filled.MoreVert)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt("Edited Sale banner", 16, OnSurface, FontWeight.SemiBold)
+            Txt("Today 09:41 · autosave", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        FieldRow("Pages", "5")
+        FieldRow("Nodes", "76")
+        FieldRow("Changed", "Sale banner, Header")
+        Spacer(modifier = Modifier.height(8.dp))
+        HairlineH()
+        SectionTitle("Changes", Icons.Filled.Edit)
+        PaletteListRow(Icons.Filled.Edit, "Sale banner title", "Weekend sale", false)
+        PaletteListRow(Icons.Filled.Palette, "Banner fill", "primary", false)
+        PaletteListRow(Icons.Filled.Add, "Shop button", "Added", false)
+        Spacer(modifier = Modifier.weight(1f))
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Ico(Icons.Filled.CheckCircle, 16, Tertiary)
+            Txt("Snapshot is complete", 12, OnSurfaceVariant, FontWeight.Normal)
+        }
+    }
+}
+
+@Preview(widthDp = 1600, heightDp = 900)
+@Composable
+fun HistoryDesktop() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        TopBar("Restore version", Icons.Filled.History)
+        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Rail("History")
+            HairlineV()
+            LeftHistory()
+            HairlineV()
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                CanvasArea()
+            }
+            HairlineV()
+            VersionPane()
+        }
+        StatusBar("History · 6 versions · snapshot 09:41")
+    }
+}
+
+@Composable
+fun MobileTopBar(title: String, subtitle: String) {
+    Column(modifier = Modifier.fillMaxWidth().background(Panel)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(112.dp).padding(horizontal = 28.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            Box(
+                modifier = Modifier.size(64.dp).background(Primary, RoundedCornerShape(18.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Ico(Icons.Filled.Layers, 36, OnPrimary)
+            }
+            Column {
+                Txt(title, 30, OnSurface, FontWeight.SemiBold)
+                Txt(subtitle, 22, Tertiary, FontWeight.Medium)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.Search, 34, OnSurfaceVariant)
+            Ico(Icons.Filled.Save, 34, OnSurfaceVariant)
+            Ico(Icons.Filled.MoreVert, 36, OnSurfaceVariant)
+        }
+        HairlineH()
+    }
+}
+
+@Composable
+fun MobileNavItem(icon: ImageVector, label: String, selected: Boolean) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            modifier = Modifier.width(92.dp).height(56.dp)
+                .background(if (selected) PrimaryContainer else Panel, RoundedCornerShape(28.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(icon, 34, if (selected) Primary else OnSurfaceVariant)
+        }
+        Txt(label, 20, if (selected) OnSurface else OnSurfaceVariant, FontWeight.Medium)
+    }
+}
+
+@Composable
+fun MobileBottomNav(selected: String) {
+    Column(modifier = Modifier.fillMaxWidth().background(Panel)) {
+        HairlineH()
+        Row(
+            modifier = Modifier.fillMaxWidth().height(132.dp).padding(horizontal = 36.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            MobileNavItem(Icons.Filled.Dashboard, "Editor", selected == "Editor")
+            MobileNavItem(Icons.Filled.Widgets, "Palette", selected == "Palette")
+            MobileNavItem(Icons.Filled.Layers, "Layers", selected == "Layers")
+            MobileNavItem(Icons.Filled.Code, "Code", selected == "Code")
+        }
+    }
+}
+
+@Composable
+fun MobilePrimary(label: String, icon: ImageVector) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 18.dp)
+            .background(Primary, RoundedCornerShape(16.dp))
+            .padding(vertical = 24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Ico(icon, 30, OnPrimary)
+        Spacer(modifier = Modifier.width(14.dp))
+        Txt(label, 27, OnPrimary, FontWeight.SemiBold)
+    }
+}
+
+@Composable
+fun MobileSection(title: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(title, 26, OnSurface, FontWeight.SemiBold)
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.MoreVert, 30, OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun MobileChip(label: String, selected: Boolean) {
+    Box(
+        modifier = Modifier
+            .background(if (selected) PrimaryContainer else Panel, RoundedCornerShape(16.dp))
+            .border(2.dp, if (selected) Primary else OutlineVariant, RoundedCornerShape(16.dp))
+            .padding(horizontal = 22.dp, vertical = 13.dp),
+    ) {
+        Txt(label, 24, if (selected) OnPrimaryContainer else OnSurfaceVariant, FontWeight.Medium)
+    }
+}
+
+@Composable
+fun MobileSearch(placeholder: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp)
+            .background(Panel, RoundedCornerShape(20.dp))
+            .border(2.dp, OutlineVariant, RoundedCornerShape(20.dp))
+            .padding(horizontal = 22.dp, vertical = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Ico(Icons.Filled.Search, 30, Outline)
+        Txt(placeholder, 25, Outline, FontWeight.Normal)
+    }
+}
+
+@Composable
+fun MobileField(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(modifier = Modifier.width(170.dp)) {
+            Txt(label, 24, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Row(
+            modifier = Modifier.weight(1f).background(Panel, RoundedCornerShape(14.dp))
+                .border(2.dp, OutlineVariant, RoundedCornerShape(14.dp))
+                .padding(horizontal = 18.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Mono(value, 23, OnSurface)
+            Spacer(modifier = Modifier.weight(1f))
+            Ico(Icons.Filled.ArrowDropDown, 28, Outline)
+        }
+    }
+}
+
+@Composable
+fun MobileTreeRow(name: String, depth: Int, icon: ImageVector, selected: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(start = (28 + depth * 36).dp, end = 28.dp, top = 17.dp, bottom = 17.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Ico(Icons.Filled.ExpandMore, 28, OnSurfaceVariant)
+        Ico(icon, 30, if (selected) Primary else OnSurfaceVariant)
+        Txt(name, 26, OnSurface, if (selected) FontWeight.SemiBold else FontWeight.Normal)
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.Visibility, 30, OnSurfaceVariant)
+        Ico(Icons.Filled.MoreVert, 30, OnSurfaceVariant)
+    }
+}
+
+@Composable
+fun MobileListRow(icon: ImageVector, title: String, subtitle: String, selected: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 28.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(68.dp)
+                .background(if (selected) Panel else Sunken, RoundedCornerShape(18.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Ico(icon, 34, Primary)
+        }
+        Column {
+            Txt(title, 27, OnSurface, FontWeight.SemiBold)
+            Txt(subtitle, 22, OnSurfaceVariant, FontWeight.Normal)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Ico(Icons.Filled.ChevronRight, 32, Outline)
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun CanvasInspectorMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Surface)) {
+        MobileTopBar("Home", "Saved · shop-app")
+        Box(
+            modifier = Modifier.weight(1f).fillMaxWidth().background(SurfaceVariant),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(
+                    modifier = Modifier.width(470.dp).padding(bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    MobileChip("Phone", true)
+                    MobileChip("Tablet", false)
+                    Spacer(modifier = Modifier.weight(1f))
+                    Ico(Icons.Filled.DarkMode, 30, OnSurfaceVariant)
+                    Ico(Icons.Filled.PlayArrow, 32, Tertiary)
+                }
+                Box(
+                    modifier = Modifier.width(470.dp).height(560.dp)
+                        .background(Panel, RoundedCornerShape(36.dp))
+                        .border(2.dp, Outline, RoundedCornerShape(36.dp))
+                        .padding(26.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                        Txt("Shop home", 34, OnSurface, FontWeight.SemiBold)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().background(Sunken, RoundedCornerShape(16.dp))
+                                .padding(horizontal = 20.dp, vertical = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            Ico(Icons.Filled.Search, 28, Outline)
+                            Txt("Search products", 24, Outline, FontWeight.Normal)
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxWidth()
+                                .background(Primary, RoundedCornerShape(24.dp))
+                                .border(3.dp, PrimaryDark, RoundedCornerShape(24.dp))
+                                .padding(24.dp),
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Txt("Weekend sale", 30, OnPrimary, FontWeight.SemiBold)
+                                Txt("Up to 40% on audio", 24, PrimaryContainer, FontWeight.Normal)
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                            ProductCard("Headphones", "$ 89", Tertiary, true)
+                            ProductCard("Smart watch", "$ 149", Secondary, false)
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(18.dp))
+                                .border(2.dp, OutlineVariant, RoundedCornerShape(18.dp))
+                                .padding(horizontal = 22.dp, vertical = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            Ico(Icons.Filled.Star, 30, Tertiary)
+                            Column {
+                                Txt("Free shipping", 25, OnSurface, FontWeight.SemiBold)
+                                Txt("On orders over $ 50", 21, OnSurfaceVariant, FontWeight.Normal)
+                            }
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceAround,
+                        ) {
+                            Ico(Icons.Filled.Home, 34, Primary)
+                            Ico(Icons.Filled.GridView, 34, Outline)
+                            Ico(Icons.Filled.Favorite, 34, Outline)
+                            Ico(Icons.Filled.Settings, 34, Outline)
+                        }
+                    }
+                }
+            }
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(36.dp)),
+        ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(modifier = Modifier.width(72.dp).height(8.dp).background(OutlineVariant, RoundedCornerShape(4.dp)))
+            }
+            MobileSection("Sale banner · Card")
+            MobileField("Fill", "primary #3F51B5")
+            MobileField("Padding", "16 dp")
+            MobileField("Corner", "16 dp")
+            MobilePrimary("Apply to selection", Icons.Filled.Check)
+        }
+        MobileBottomNav("Editor")
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun LayerTreeMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Layers", "Home · 16 nodes")
+        MobileSearch("Filter layers")
+        Spacer(modifier = Modifier.height(14.dp))
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            MobileTreeRow("Home", 0, Icons.Filled.Description, false)
+            MobileTreeRow("Header", 1, Icons.Filled.ViewAgenda, false)
+            MobileTreeRow("Title", 2, Icons.Filled.TextFields, false)
+            MobileTreeRow("Search field", 1, Icons.Filled.Search, false)
+            MobileTreeRow("Sale banner", 1, Icons.Filled.Dashboard, true)
+            MobileTreeRow("Banner title", 2, Icons.Filled.TextFields, false)
+            MobileTreeRow("Featured row", 1, Icons.Filled.ViewAgenda, false)
+            MobileTreeRow("Product card", 2, Icons.Filled.Dashboard, false)
+            MobileTreeRow("Product card 2", 2, Icons.Filled.Dashboard, false)
+            MobileTreeRow("Shipping note", 1, Icons.Filled.Info, false)
+            MobileTreeRow("Bottom bar", 1, Icons.Filled.Menu, false)
+            MobileTreeRow("Home tab", 2, Icons.Filled.Home, false)
+            MobileTreeRow("Footer", 1, Icons.Filled.ViewAgenda, false)
+        }
+        MobilePrimary("Add layer", Icons.Filled.Add)
+        MobileBottomNav("Layers")
+    }
+}
+
+@Composable
+fun MobilePaletteTile(icon: ImageVector, name: String, selected: Boolean) {
+    Column(
+        modifier = Modifier.width(196.dp)
+            .background(if (selected) PrimaryContainer else Sunken, RoundedCornerShape(24.dp))
+            .border(2.dp, if (selected) Primary else OutlineVariant, RoundedCornerShape(24.dp))
+            .padding(vertical = 28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Ico(icon, 44, if (selected) Primary else OnSurfaceVariant)
+        Txt(name, 24, OnSurface, FontWeight.Medium)
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun ComponentPaletteMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Components", "Insert into Home")
+        MobileSearch("Search components")
+        Spacer(modifier = Modifier.height(22.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            MobileChip("All", true)
+            MobileChip("Layout", false)
+            MobileChip("Input", false)
+            MobileChip("Display", false)
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                MobilePaletteTile(Icons.Filled.TextFields, "Text", false)
+                MobilePaletteTile(Icons.Filled.Image, "Image", false)
+                MobilePaletteTile(Icons.Filled.ViewAgenda, "Column", true)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                MobilePaletteTile(Icons.Filled.MoreHoriz, "Row", false)
+                MobilePaletteTile(Icons.Filled.Dashboard, "Card", false)
+                MobilePaletteTile(Icons.Filled.Smartphone, "Button", false)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                MobilePaletteTile(Icons.Filled.CheckCircle, "Checkbox", false)
+                MobilePaletteTile(Icons.Filled.Tune, "Slider", false)
+                MobilePaletteTile(Icons.Filled.Menu, "Top bar", false)
+            }
+            MobileSection("Recent")
+            MobileListRow(Icons.Filled.Dashboard, "Card", "Display · favourite", false)
+        }
+        MobilePrimary("Insert component", Icons.Filled.Add)
+        MobileBottomNav("Palette")
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun PagesMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Pages", "shop-app · 5 pages")
+        MobileSearch("Filter pages")
+        Spacer(modifier = Modifier.height(16.dp))
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            MobileListRow(Icons.Filled.Home, "Home", "/home · start page", true)
+            MobileListRow(Icons.Filled.Description, "Product detail", "/product/{id} · 22 nodes", false)
+            MobileListRow(Icons.Filled.Description, "Cart", "/cart · 11 nodes", false)
+            MobileListRow(Icons.Filled.Description, "Checkout", "/checkout · 18 nodes", false)
+            MobileListRow(Icons.Filled.Settings, "Settings", "/settings · 9 nodes", false)
+            MobileSection("Current page")
+            MobileField("Route", "/home")
+            MobileField("Title", "Shop home")
+        }
+        MobilePrimary("New page", Icons.Filled.Add)
+        MobileBottomNav("Editor")
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun CodeViewMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Code", "HomeScreen.kt · generated")
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            MobileChip("HomeScreen.kt", true)
+            MobileChip("Theme.kt", false)
+        }
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            CodeLine("3", "@Composable", Tertiary, false)
+            CodeLine("4", "fun HomeScreen() {", Primary, false)
+            CodeLine("5", "    Column(Modifier.fillMaxSize()) {", OnSurface, false)
+            CodeLine("6", "        Header(\"Shop home\")", OnSurface, false)
+            CodeLine("7", "        SearchField(\"Search\")", OnSurface, false)
+            CodeLine("8", "        Card(colors = primary) {", OnSurface, true)
+            CodeLine("9", "            Text(\"Weekend sale\")", OnSurface, true)
+            CodeLine("10", "            Button { Text(\"Shop now\") }", OnSurface, true)
+            CodeLine("11", "        }", OnSurface, false)
+            CodeLine("12", "        FeaturedRow(state.featured)", OnSurface, false)
+            CodeLine("13", "    }", OnSurface, false)
+            CodeLine("14", "}", OnSurface, false)
+            Spacer(modifier = Modifier.height(20.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Ico(Icons.Filled.CheckCircle, 30, Tertiary)
+                Txt("No errors · output current", 24, OnSurfaceVariant, FontWeight.Normal)
+            }
+        }
+        MobilePrimary("Copy code", Icons.Filled.ContentCopy)
+        MobileBottomNav("Code")
+    }
+}
+
+@Composable
+fun MobileSwatch(name: String, hex: String, color: Color, selected: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (selected) PrimaryContainer else Panel)
+            .padding(horizontal = 28.dp, vertical = 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(64.dp).background(color, RoundedCornerShape(16.dp))
+                .border(2.dp, OutlineVariant, RoundedCornerShape(16.dp)),
+        )
+        Column {
+            Txt(name, 26, OnSurface, FontWeight.Medium)
+            Mono(hex, 22, OnSurfaceVariant)
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        if (selected) {
+            Ico(Icons.Filled.Check, 34, Primary)
+        }
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun ThemeTokensMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Theme", "Indigo and slate")
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            MobileChip("Light", true)
+            MobileChip("Dark", false)
+            MobileChip("Type", false)
+            MobileChip("Spacing", false)
+        }
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            MobileSwatch("primary", "#3F51B5", Primary, true)
+            MobileSwatch("primaryContainer", "#DEE0FF", PrimaryContainer, false)
+            MobileSwatch("secondary", "#5B5D72", Secondary, false)
+            MobileSwatch("tertiary", "#00696E", Tertiary, false)
+            MobileSwatch("error", "#BA1A1A", ErrorRed, false)
+            MobileSwatch("surface", "#FBF8FF", Surface, false)
+            MobileSwatch("surfaceVariant", "#E3E1EC", SurfaceVariant, false)
+            MobileSwatch("outlineVariant", "#C7C5D0", OutlineVariant, false)
+        }
+        MobilePrimary("Apply theme", Icons.Filled.Check)
+        MobileBottomNav("Editor")
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun ExportTargetsMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("Export", "shop-app · 5 pages")
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            MobileListRow(Icons.Filled.Smartphone, "Android · Compose", "Kotlin · ready", true)
+            MobileListRow(Icons.Filled.Computer, "Desktop · Compose", "Kotlin · ready", false)
+            MobileListRow(Icons.Filled.ViewAgenda, "Web · Compose HTML", "Kotlin/JS · ready", false)
+            MobileListRow(Icons.Filled.Code, "Flutter", "Dart · 2 losses declared", false)
+            MobileListRow(Icons.Filled.Description, "JSON document", "Lutter document", false)
+            MobileSection("Settings")
+            MobileField("Package", "dev.rotalex.shop")
+            MobileField("Output", "build/generated")
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Ico(Icons.Filled.CheckCircle, 30, Tertiary)
+                Txt("Document valid · assets resolved", 24, OnSurfaceVariant, FontWeight.Normal)
+            }
+        }
+        MobilePrimary("Export project", Icons.Filled.FileDownload)
+        MobileBottomNav("Editor")
+    }
+}
+
+@Preview(widthDp = 720, heightDp = 1280)
+@Composable
+fun HistoryMobile() {
+    Column(modifier = Modifier.fillMaxSize().background(Panel)) {
+        MobileTopBar("History", "7 versions")
+        MobileSearch("Search versions")
+        Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            MobileSection("Today")
+            MobileListRow(Icons.Filled.History, "Edited Sale banner", "09:41 · autosave", true)
+            MobileListRow(Icons.Filled.History, "Added Featured row", "09:18 · autosave", false)
+            MobileListRow(Icons.Filled.History, "Changed primary token", "08:57 · named", false)
+            MobileSection("Yesterday")
+            MobileListRow(Icons.Filled.History, "Created Checkout page", "17:22 · autosave", false)
+            MobileListRow(Icons.Filled.History, "First draft", "11:40 · named", false)
+            MobileSection("Monday")
+            MobileListRow(Icons.Filled.History, "Imported theme", "10:05 · autosave", false)
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Ico(Icons.Filled.Info, 30, Tertiary)
+                Txt("Restore keeps the current version", 24, OnSurfaceVariant, FontWeight.Normal)
+            }
+        }
+        MobilePrimary("Restore version", Icons.Filled.History)
+        MobileBottomNav("Editor")
+    }
+}

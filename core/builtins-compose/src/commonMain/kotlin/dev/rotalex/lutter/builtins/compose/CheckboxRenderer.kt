@@ -21,7 +21,10 @@ internal object CheckboxRenderer : ComponentRenderer {
     private val ON_CHECKED_CHANGE: EventKey = CheckboxSpec.onCheckedChange.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         Checkbox(
             checked = props[CheckboxSpec.checked] ?: false,
@@ -29,6 +32,7 @@ internal object CheckboxRenderer : ComponentRenderer {
                 scope.Dispatch(node, ON_CHECKED_CHANGE, mapOf("checked" to Value.Bool(checked)))
             },
             modifier = scope.modifierFor(node),
+            enabled = props[CheckboxSpec.enabled] ?: true,
         )
     }
 }

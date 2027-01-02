@@ -127,9 +127,6 @@ public class KotlinGenerator<A : Any, T : Any>(
     private val cancelSymbol: KotlinSymbol = KotlinSymbol("kotlinx.coroutines", "cancel")
     private val dispatchersSymbol: KotlinSymbol = KotlinSymbol("kotlinx.coroutines", "Dispatchers")
 
-    private val lazyItems: KotlinSymbol =
-        KotlinSymbol("androidx.compose.foundation.lazy", "items")
-
     private val boxWithConstraints: KotlinSymbol =
         KotlinSymbol("androidx.compose.foundation.layout", "BoxWithConstraints")
 
@@ -1505,6 +1502,11 @@ public class KotlinGenerator<A : Any, T : Any>(
             ?.let { args += it }
         var trailing: KtExpr.Lambda? = null
         for (slot in binding.slots) {
+            val declaredSlot = spec.slots.firstOrNull { it.name == slot.slot }
+            val emptyOptional: Boolean =
+                declaredSlot?.cardinality == dev.rotalex.lutter.schema.component.Cardinality.ZeroOrOne &&
+                    node.slots[slot.slot].isNullOrEmpty()
+            if (emptyOptional && slot.target is LambdaTarget.NamedParam) continue
             val lambda: KtExpr.Lambda = slotLambda(slot, node, spec, scopes) ?: return null
             val target = slot.target
             if (target is LambdaTarget.Trailing && trailing == null) {
@@ -2349,7 +2351,7 @@ public class KotlinGenerator<A : Any, T : Any>(
 
                 val frame: KtExpr.Call =
                     KtExpr.Call(
-                        callee = KtExpr.Ref(KtSymbolRef(lazyItems)),
+                        callee = KtExpr.Ref(KtSymbolRef(iteration.itemsSymbol)),
                         args = listOf(KtArg(null, source)),
                         trailing = KtExpr.Lambda(listOf(iteration.itemName), body),
                     )
@@ -2607,7 +2609,9 @@ public class KotlinGenerator<A : Any, T : Any>(
 
         val match: EmitCase? =
             emit.cases.firstOrNull { cased ->
-                cased.whenPresent.all { key -> entry.args[key]?.let { carriesValue(it) } == true }
+                cased.whenPresent.all { key ->
+                    entry.args[key]?.let { it.origin != PropOrigin.Default && carriesValue(it) } == true
+                }
             }
         if (match == null) return ModifierFrag.Dropped
         val filled = fillPattern(match.pattern, entry.args, spec.params, node, entries) ?: return null

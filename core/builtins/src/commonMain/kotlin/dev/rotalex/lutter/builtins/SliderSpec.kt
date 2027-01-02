@@ -3,12 +3,11 @@ package dev.rotalex.lutter.builtins
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.type.TypeRef
+import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.component.Category
-import dev.rotalex.lutter.schema.component.CodegenBinding
 import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.EditorHints
 import dev.rotalex.lutter.schema.component.EventArgSpec
-import dev.rotalex.lutter.schema.component.EventBinding
 import dev.rotalex.lutter.schema.component.EventSpec
 import dev.rotalex.lutter.schema.component.KotlinSymbol
 import dev.rotalex.lutter.schema.component.PropertySpec
@@ -41,6 +40,16 @@ public object SliderSpec {
                 ),
         )
 
+    /** Whether the control answers taps. On unless the document turns it off. */
+    public val enabled: PropertySpec<Boolean> =
+        prop(
+            "enabled",
+            TypeRef.Bool,
+            default = Value.Bool(true),
+            editor = EditorHints.Toggle,
+            doc = "Whether the control answers taps.",
+        )
+
     /** The drag, carrying the new position as its one handler argument. */
     public val onValueChange: EventSpec =
         EventSpec(
@@ -53,6 +62,7 @@ public object SliderSpec {
         componentSpec(ComponentType("m3.Slider"), version = 1) {
             metadata(displayName = "Slider", category = Category.Input)
             property(value)
+            property(enabled)
             property(AccessibilitySpecs.label)
             property(AccessibilitySpecs.role(null))
             property(AccessibilitySpecs.hidden)
@@ -61,6 +71,7 @@ public object SliderSpec {
             event(onValueChange)
             composeCall(KotlinSymbol("androidx.compose.material3", "Slider")) {
                 param("value", from = value)
+                param("enabled", from = enabled)
                 event(onValueChange, param = "onValueChange", lambdaParams = listOf("value"))
             }
         }

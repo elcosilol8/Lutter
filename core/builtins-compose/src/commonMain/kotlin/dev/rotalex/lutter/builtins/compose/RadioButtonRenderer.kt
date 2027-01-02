@@ -19,12 +19,16 @@ internal object RadioButtonRenderer : ComponentRenderer {
     private val ON_CLICK: EventKey = RadioButtonSpec.onClick.key
 
     @Composable
-    override fun Render(node: ResolvedNode, scope: RenderScope): Unit {
+    override fun Render(
+        node: ResolvedNode,
+        scope: RenderScope,
+    ) {
         val props = scope.props(node)
         RadioButton(
             selected = props[RadioButtonSpec.selected] ?: false,
             onClick = { scope.Dispatch(node, ON_CLICK) },
             modifier = scope.modifierFor(node),
+            enabled = props[RadioButtonSpec.enabled] ?: true,
         )
     }
 }
