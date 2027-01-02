@@ -14,8 +14,30 @@ import dev.rotalex.lutter.schema.modifier.ModifierSpec
 
 /** `decoration.background`: a colour painted behind the content, square unless a shape is named. */
 public object BackgroundModifier {
-    public val color: PropertySpec<ColorArgb> =
-        prop("color", TypeRef.Color, required = true, editor = EditorHints.Color())
+    public val color: PropertySpec<ColorArgb?> =
+        prop("color", TypeRef.Nullable(TypeRef.Color), editor = EditorHints.Color())
+
+    /** Gradient start colour; with [gradientEnd] it paints a brush instead of a flat colour. */
+    public val gradientStart: PropertySpec<ColorArgb?> = colorProp("gradientStart")
+
+    /** Gradient end colour. */
+    public val gradientEnd: PropertySpec<ColorArgb?> = colorProp("gradientEnd")
+
+    /** Opacity of the brush painting. */
+    public val alpha: PropertySpec<Float?> =
+        prop(
+            "alpha",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 1.0,
+                    step = 0.01,
+                    slider = true,
+                    unit = EditorHints.Numeric.Unit.Percent,
+                    hardRange = true,
+                ),
+        )
 
     /** The shape the colour is painted in. Absent is the square Compose defaults to. */
     public val shape: PropertySpec<String> =
@@ -29,11 +51,36 @@ public object BackgroundModifier {
         ModifierSpec(
             type = ModifierType("decoration.background"),
             metadata = ModifierMetadata("Background", "A colour painted behind the content"),
-            params = listOf(color, shape),
+            params = listOf(color, shape, gradientStart, gradientEnd, alpha),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation", "background"),
                     listOf(
+                        EmitCase(
+                            setOf(gradientStart.key, gradientEnd.key, shape.key, alpha.key),
+                            "background(brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})), " +
+                                "shape = {shape}, alpha = {alpha})",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
+                        EmitCase(
+                            setOf(gradientStart.key, gradientEnd.key, shape.key),
+                            "background(brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})), shape = {shape})",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
+                        EmitCase(
+                            setOf(gradientStart.key, gradientEnd.key, alpha.key),
+                            "background(brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})), alpha = {alpha})",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
+                        EmitCase(
+                            setOf(gradientStart.key, gradientEnd.key),
+                            "background(brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})))",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
                         EmitCase(
                             setOf(color.key, shape.key),
                             "background(color = {color}, shape = {shape})",
@@ -66,11 +113,10 @@ public object ClipModifier {
 
 /** `decoration.border`: a stroke drawn on the edge, square like a background without a shape. */
 public object BorderModifier {
-    public val width: PropertySpec<Float> =
+    public val width: PropertySpec<Float?> =
         prop(
             "width",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -82,8 +128,17 @@ public object BorderModifier {
                 ),
         )
 
-    public val color: PropertySpec<ColorArgb> =
-        prop("color", TypeRef.Color, required = true, editor = EditorHints.Color())
+    public val color: PropertySpec<ColorArgb?> =
+        prop("color", TypeRef.Nullable(TypeRef.Color), editor = EditorHints.Color())
+
+    /** Gradient start colour; with [gradientEnd] the stroke is a brush. */
+    public val gradientStart: PropertySpec<ColorArgb?> = colorProp("gradientStart")
+
+    /** Gradient end colour. */
+    public val gradientEnd: PropertySpec<ColorArgb?> = colorProp("gradientEnd")
+
+    /** Spell width and colour as one border-stroke argument instead of two. */
+    public val asBorderStroke: PropertySpec<Boolean> = boolProp("asBorderStroke", default = false)
 
     /** The shape the stroke follows. Absent is the square Compose defaults to. */
     public val shape: PropertySpec<String> =
@@ -97,18 +152,41 @@ public object BorderModifier {
         ModifierSpec(
             type = ModifierType("decoration.border"),
             metadata = ModifierMetadata("Border", "A stroke drawn on the edge"),
-            params = listOf(width, color, shape),
+            params = listOf(width, color, shape, gradientStart, gradientEnd, asBorderStroke),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation", "border"),
                     listOf(
+                        EmitCase(
+                            setOf(width.key, gradientStart.key, gradientEnd.key, shape.key),
+                            "border(width = {width}, brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})), shape = {shape})",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
+                        EmitCase(
+                            setOf(width.key, gradientStart.key, gradientEnd.key),
+                            "border(width = {width}, brush = Brush.horizontalGradient(" +
+                                "listOf({gradientStart}, {gradientEnd})))",
+                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                        ),
+                        EmitCase(
+                            setOf(width.key, color.key, shape.key, asBorderStroke.key),
+                            "border(border = BorderStroke(width = {width}, color = {color}), " +
+                                "shape = {shape})",
+                            listOf(KotlinSymbol("androidx.compose.foundation", "BorderStroke")),
+                        ),
+                        EmitCase(
+                            setOf(width.key, color.key, asBorderStroke.key),
+                            "border(border = BorderStroke(width = {width}, color = {color}))",
+                            listOf(KotlinSymbol("androidx.compose.foundation", "BorderStroke")),
+                        ),
                         EmitCase(
                             setOf(width.key, color.key, shape.key),
                             "border(width = {width}, color = {color}, shape = {shape})",
                         ),
                         EmitCase(
                             setOf(width.key, color.key),
-                            "border(color = {color}, width = {width})",
+                            "border(width = {width}, color = {color})",
                         ),
                     ),
                 ),
@@ -172,12 +250,26 @@ public object RotateModifier {
 
 /** `decoration.scale`: grows or shrinks the drawn subtree, layout untouched. */
 public object ScaleModifier {
+    /** One scale for both axes; wins over the per-axis pair. */
+    public val scale: PropertySpec<Float?> =
+        prop(
+            "scale",
+            TypeRef.Nullable(TypeRef.Float32),
+            editor =
+                EditorHints.Numeric(
+                    min = 0.0,
+                    max = 4.0,
+                    step = 0.01,
+                    slider = true,
+                    hardRange = false,
+                ),
+        )
+
     /** Horizontal scale. One is natural size. */
-    public val scaleX: PropertySpec<Float> =
+    public val scaleX: PropertySpec<Float?> =
         prop(
             "scaleX",
-            TypeRef.Float32,
-            required = true,
+            TypeRef.Nullable(TypeRef.Float32),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -190,11 +282,10 @@ public object ScaleModifier {
         )
 
     /** Vertical scale. One is natural size. */
-    public val scaleY: PropertySpec<Float> =
+    public val scaleY: PropertySpec<Float?> =
         prop(
             "scaleY",
-            TypeRef.Float32,
-            required = true,
+            TypeRef.Nullable(TypeRef.Float32),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -210,8 +301,18 @@ public object ScaleModifier {
         ModifierSpec(
             type = ModifierType("decoration.scale"),
             metadata = ModifierMetadata("Scale", "Grows or shrinks the drawn subtree"),
-            params = listOf(scaleX, scaleY),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "scale")),
+            params = listOf(scale, scaleX, scaleY),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.ui.draw", "scale"),
+                    listOf(
+                        EmitCase(
+                            setOf(scaleX.key, scaleY.key),
+                            "scale(scaleX = {scaleX}, scaleY = {scaleY})",
+                        ),
+                        EmitCase(setOf(scale.key), "scale(scale = {scale})"),
+                    ),
+                ),
         )
 }
 
@@ -234,23 +335,43 @@ public object ShadowModifier {
                 ),
         )
 
+    /** The shape casting the shadow. */
+    public val shape: PropertySpec<String> =
+        prop(
+            "shape",
+            ShapeSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
+    /** Whether the content clips to the shadow shape. */
+    public val clip: PropertySpec<Boolean> = boolProp("clip", default = false)
+
+    /** The ambient shadow colour. */
+    public val ambientColor: PropertySpec<ColorArgb?> = colorProp("ambientColor")
+
+    /** The spot shadow colour. */
+    public val spotColor: PropertySpec<ColorArgb?> = colorProp("spotColor")
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("decoration.shadow"),
             metadata = ModifierMetadata("Shadow", "A soft shadow under the node"),
-            params = listOf(elevation),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "shadow")),
+            params = listOf(elevation, shape, clip, ambientColor, spotColor),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.ui.draw", "shadow"),
+                    shadowEmitCases(elevation, shape, clip, ambientColor, spotColor),
+                ),
         )
 }
 
 /** `decoration.blur`: the subtree drawn blurred by a radius, layout untouched. */
 public object BlurModifier {
     /** The blur radius. */
-    public val radius: PropertySpec<Float> =
+    public val radius: PropertySpec<Float?> =
         prop(
             "radius",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -262,12 +383,41 @@ public object BlurModifier {
                 ),
         )
 
+    /** Horizontal blur radius, for the two-axis spelling. */
+    public val radiusX: PropertySpec<Float?> = dpProp("radiusX", max = 64.0)
+
+    /** Vertical blur radius, for the two-axis spelling. */
+    public val radiusY: PropertySpec<Float?> = dpProp("radiusY", max = 64.0)
+
+    /** How the blur treats the node's edge. */
+    public val edgeTreatment: PropertySpec<String> =
+        choiceProp("edgeTreatment", BlurredEdgeTreatmentSpec.Type)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("decoration.blur"),
             metadata = ModifierMetadata("Blur", "Draws the subtree blurred"),
-            params = listOf(radius),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.ui.draw", "blur")),
+            params = listOf(radius, radiusX, radiusY, edgeTreatment),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.ui.draw", "blur"),
+                    listOf(
+                        EmitCase(
+                            setOf(radiusX.key, radiusY.key, edgeTreatment.key),
+                            "blur(radiusX = {radiusX}, radiusY = {radiusY}, " +
+                                "edgeTreatment = {edgeTreatment})",
+                        ),
+                        EmitCase(
+                            setOf(radiusX.key, radiusY.key),
+                            "blur(radiusX = {radiusX}, radiusY = {radiusY})",
+                        ),
+                        EmitCase(
+                            setOf(radius.key, edgeTreatment.key),
+                            "blur(radius = {radius}, edgeTreatment = {edgeTreatment})",
+                        ),
+                        EmitCase(setOf(radius.key), "blur(radius = {radius})"),
+                    ),
+                ),
         )
 }
 
@@ -318,6 +468,35 @@ public object GraphicsLayerModifier {
 
     /** Vertical shift of the layer, in pixels. */
     public val translationY: PropertySpec<Float?> = pixels("translationY")
+
+    /** Shadow elevation of the layer, in pixels. */
+    public val shadowElevation: PropertySpec<Float?> = pixels("shadowElevation")
+
+    /** Distance of the camera for 3D rotation, in pixels. */
+    public val cameraDistance: PropertySpec<Float?> = pixels("cameraDistance")
+
+    /** Horizontal pivot of the transform, as a fraction. */
+    public val transformOriginX: PropertySpec<Float?> = factor("transformOriginX")
+
+    /** Vertical pivot of the transform, as a fraction. */
+    public val transformOriginY: PropertySpec<Float?> = factor("transformOriginY")
+
+    /** The shape the layer clips and shadows with. */
+    public val shape: PropertySpec<String> =
+        prop(
+            "shape",
+            ShapeSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.Segmented),
+        )
+
+    /** Whether the layer clips to its shape. */
+    public val clip: PropertySpec<Boolean> = boolProp("clip", default = false)
+
+    /** The ambient shadow colour of the layer. */
+    public val ambientShadowColor: PropertySpec<ColorArgb?> = colorProp("ambientShadowColor")
+
+    /** The spot shadow colour of the layer. */
+    public val spotShadowColor: PropertySpec<ColorArgb?> = colorProp("spotShadowColor")
 
     private fun factor(key: String): PropertySpec<Float?> =
         prop(
@@ -379,6 +558,14 @@ public object GraphicsLayerModifier {
                     rotationZ,
                     translationX,
                     translationY,
+                    shadowElevation,
+                    cameraDistance,
+                    transformOriginX,
+                    transformOriginY,
+                    shape,
+                    clip,
+                    ambientShadowColor,
+                    spotShadowColor,
                 ),
             emit =
                 ModifierEmit(
@@ -394,8 +581,27 @@ public object GraphicsLayerModifier {
                             rotationZ,
                             translationX,
                             translationY,
+                            shadowElevation,
+                            cameraDistance,
+                            shape,
+                            clip,
+                            ambientShadowColor,
+                            spotShadowColor,
                         ),
-                    ),
+                    ) +
+                        listOf(
+                            EmitCase(
+                                setOf(transformOriginX.key, transformOriginY.key),
+                                "graphicsLayer(transformOrigin = " +
+                                    "TransformOrigin({transformOriginX}, {transformOriginY}))",
+                                listOf(
+                                    KotlinSymbol(
+                                        "androidx.compose.ui.graphics",
+                                        "TransformOrigin",
+                                    ),
+                                ),
+                            ),
+                        ),
                 ),
         )
 }
@@ -414,4 +620,28 @@ public object DecorationModifiers {
             BlurModifier.spec,
             GraphicsLayerModifier.spec,
         )
+}
+
+/** Emission cases for `shadow`: every shape carries the elevation Compose requires. */
+internal fun shadowEmitCases(
+    elevation: PropertySpec<Float>,
+    shape: PropertySpec<String>,
+    clip: PropertySpec<Boolean>,
+    ambientColor: PropertySpec<ColorArgb?>,
+    spotColor: PropertySpec<ColorArgb?>,
+): List<EmitCase> {
+    val rest = listOf(shape, clip, ambientColor, spotColor)
+    val subsets =
+        (0 until (1 shl rest.size))
+            .map { mask -> rest.filterIndexed { index, _ -> mask and (1 shl index) != 0 } }
+            .sortedByDescending { it.size }
+    return subsets.map { subset ->
+        val args =
+            listOf("elevation = {elevation}") +
+                subset.map { "${it.key.value} = {${it.key.value}}" }
+        EmitCase(
+            subset.map { it.key }.toSet() + elevation.key,
+            "shadow(" + args.joinToString(", ") + ")",
+        )
+    }
 }

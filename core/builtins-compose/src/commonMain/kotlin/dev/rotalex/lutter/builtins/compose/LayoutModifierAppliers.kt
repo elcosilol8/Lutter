@@ -1,6 +1,8 @@
 package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.displayCutoutPadding
@@ -35,6 +37,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import dev.rotalex.lutter.builtins.AlignModifier
@@ -102,6 +105,29 @@ internal object PaddingApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val props = args.reader()
+        val start = props[PaddingModifier.start]
+        val top = props[PaddingModifier.top]
+        val end = props[PaddingModifier.end]
+        val bottom = props[PaddingModifier.bottom]
+        if (start != null && top != null && end != null && bottom != null) {
+            return if (props[PaddingModifier.asPaddingValues] == true) {
+                modifier.padding(
+                    PaddingValues(
+                        start = start.dp,
+                        top = top.dp,
+                        end = end.dp,
+                        bottom = bottom.dp,
+                    ),
+                )
+            } else {
+                modifier.padding(
+                    start = start.dp,
+                    top = top.dp,
+                    end = end.dp,
+                    bottom = bottom.dp,
+                )
+            }
+        }
         val all = props[PaddingModifier.all]
         if (all != null) return modifier.padding(all.dp)
         val horizontal = props[PaddingModifier.horizontal]
@@ -118,9 +144,17 @@ internal object SizeApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val props = args.reader()
-        val width = props[SizeModifier.width] ?: return modifier
-        val height = props[SizeModifier.height] ?: return modifier
-        return modifier.size(width.dp, height.dp)
+        val width = props[SizeModifier.width]
+        val height = props[SizeModifier.height]
+        if (width != null && height != null) {
+            return if (props[SizeModifier.asDpSize] == true) {
+                modifier.size(DpSize(width.dp, height.dp))
+            } else {
+                modifier.size(width.dp, height.dp)
+            }
+        }
+        val size = props[SizeModifier.size] ?: return modifier
+        return modifier.size(size.dp)
     }
 }
 
@@ -130,7 +164,14 @@ internal object WidthApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val width = args.reader()[WidthModifier.value] ?: return modifier
+        val props = args.reader()
+        val intrinsic = props[WidthModifier.intrinsicSize]
+        if (intrinsic != null) {
+            return modifier.width(
+                if (intrinsic == "Max") IntrinsicSize.Max else IntrinsicSize.Min,
+            )
+        }
+        val width = props[WidthModifier.value] ?: return modifier
         return modifier.width(width.dp)
     }
 }
@@ -141,7 +182,14 @@ internal object HeightApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val height = args.reader()[HeightModifier.value] ?: return modifier
+        val props = args.reader()
+        val intrinsic = props[HeightModifier.intrinsicSize]
+        if (intrinsic != null) {
+            return modifier.height(
+                if (intrinsic == "Max") IntrinsicSize.Max else IntrinsicSize.Min,
+            )
+        }
+        val height = props[HeightModifier.value] ?: return modifier
         return modifier.height(height.dp)
     }
 }
@@ -176,6 +224,7 @@ internal object WeightApplier : ModifierApplier {
         val fill = props[WeightModifier.fill] ?: true
         return when (val handle = scopes.handle) {
             is ScopeHandle.Row -> with(handle.scope) { modifier.weight(share, fill) }
+            is ScopeHandle.Column -> with(handle.scope) { modifier.weight(share, fill) }
             is ScopeHandle.SegmentedRow -> with(handle.scope) { modifier.weight(share, fill) }
             else -> modifier
         }
@@ -253,7 +302,15 @@ internal object WrapContentSizeApplier : ModifierApplier {
         modifier: Modifier,
         args: ResolvedArgs,
         scopes: ScopeBag,
-    ): Modifier = modifier.wrapContentSize()
+    ): Modifier {
+        val props = args.reader()
+        val align = props[dev.rotalex.lutter.builtins.WrapContentSizeModifier.align]
+        val unbounded = props[dev.rotalex.lutter.builtins.WrapContentSizeModifier.unbounded] ?: false
+        return modifier.wrapContentSize(
+            align = align?.let { AlignmentMaps.box(it) } ?: androidx.compose.ui.Alignment.Center,
+            unbounded = unbounded,
+        )
+    }
 }
 
 /** The horizontal hug. */
@@ -262,7 +319,21 @@ internal object WrapContentWidthApplier : ModifierApplier {
         modifier: Modifier,
         args: ResolvedArgs,
         scopes: ScopeBag,
-    ): Modifier = modifier.wrapContentWidth()
+    ): Modifier {
+        val props = args.reader()
+        val align = props[dev.rotalex.lutter.builtins.WrapContentWidthModifier.align]
+        val unbounded =
+            props[dev.rotalex.lutter.builtins.WrapContentWidthModifier.unbounded] ?: false
+        return modifier.wrapContentWidth(
+            align =
+                when (align) {
+                    "Start" -> androidx.compose.ui.Alignment.Start
+                    "End" -> androidx.compose.ui.Alignment.End
+                    else -> androidx.compose.ui.Alignment.CenterHorizontally
+                },
+            unbounded = unbounded,
+        )
+    }
 }
 
 /** The vertical hug. */
@@ -271,7 +342,21 @@ internal object WrapContentHeightApplier : ModifierApplier {
         modifier: Modifier,
         args: ResolvedArgs,
         scopes: ScopeBag,
-    ): Modifier = modifier.wrapContentHeight()
+    ): Modifier {
+        val props = args.reader()
+        val align = props[dev.rotalex.lutter.builtins.WrapContentHeightModifier.align]
+        val unbounded =
+            props[dev.rotalex.lutter.builtins.WrapContentHeightModifier.unbounded] ?: false
+        return modifier.wrapContentHeight(
+            align =
+                when (align) {
+                    "Top" -> androidx.compose.ui.Alignment.Top
+                    "Bottom" -> androidx.compose.ui.Alignment.Bottom
+                    else -> androidx.compose.ui.Alignment.CenterVertically
+                },
+            unbounded = unbounded,
+        )
+    }
 }
 
 /** Stacking order applies only when written. */
@@ -293,7 +378,14 @@ internal object RequiredWidthApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val width = args.reader()[RequiredWidthModifier.width] ?: return modifier
+        val props = args.reader()
+        val intrinsic = props[RequiredWidthModifier.intrinsicSize]
+        if (intrinsic != null) {
+            return modifier.requiredWidth(
+                if (intrinsic == "Max") IntrinsicSize.Max else IntrinsicSize.Min,
+            )
+        }
+        val width = props[RequiredWidthModifier.width] ?: return modifier
         return modifier.requiredWidth(width.dp)
     }
 }
@@ -305,7 +397,14 @@ internal object RequiredHeightApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val height = args.reader()[RequiredHeightModifier.height] ?: return modifier
+        val props = args.reader()
+        val intrinsic = props[RequiredHeightModifier.intrinsicSize]
+        if (intrinsic != null) {
+            return modifier.requiredHeight(
+                if (intrinsic == "Max") IntrinsicSize.Max else IntrinsicSize.Min,
+            )
+        }
+        val height = props[RequiredHeightModifier.height] ?: return modifier
         return modifier.requiredHeight(height.dp)
     }
 }
@@ -318,9 +417,17 @@ internal object RequiredSizeApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val props = args.reader()
-        val width = props[RequiredSizeModifier.width] ?: return modifier
-        val height = props[RequiredSizeModifier.height] ?: return modifier
-        return modifier.requiredSize(width.dp, height.dp)
+        val width = props[RequiredSizeModifier.width]
+        val height = props[RequiredSizeModifier.height]
+        if (width != null && height != null) {
+            return if (props[RequiredSizeModifier.asDpSize] == true) {
+                modifier.requiredSize(DpSize(width.dp, height.dp))
+            } else {
+                modifier.requiredSize(width.dp, height.dp)
+            }
+        }
+        val size = props[RequiredSizeModifier.size] ?: return modifier
+        return modifier.requiredSize(size.dp)
     }
 }
 
@@ -435,7 +542,15 @@ internal object AnimateContentSizeApplier : ModifierApplier {
         modifier: Modifier,
         args: ResolvedArgs,
         scopes: ScopeBag,
-    ): Modifier = modifier.animateContentSize()
+    ): Modifier {
+        val align =
+            args.reader()[dev.rotalex.lutter.builtins.AnimateContentSizeModifier.alignment]
+        return if (align == null) {
+            modifier.animateContentSize()
+        } else {
+            modifier.animateContentSize(alignment = AlignmentMaps.box(align))
+        }
+    }
 }
 
 /** An unwritten bound is no bound, as [SizeInApplier] reads; the parent's offer is ignored. */

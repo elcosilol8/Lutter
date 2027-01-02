@@ -172,15 +172,45 @@ public object PaddingModifier {
                 ),
         )
 
+    /** The inset on the start edge, for the four-sides spelling. */
+    public val start: PropertySpec<Float?> = dpProp("start", max = 128.0)
+
+    /** The inset on the top edge, for the four-sides spelling. */
+    public val top: PropertySpec<Float?> = dpProp("top", max = 128.0)
+
+    /** The inset on the end edge, for the four-sides spelling. */
+    public val end: PropertySpec<Float?> = dpProp("end", max = 128.0)
+
+    /** The inset on the bottom edge, for the four-sides spelling. */
+    public val bottom: PropertySpec<Float?> = dpProp("bottom", max = 128.0)
+
+    /** Spell the four sides as one padding-values argument instead of four. */
+    public val asPaddingValues: PropertySpec<Boolean> = boolProp("asPaddingValues", default = false)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.padding"),
             metadata = ModifierMetadata("Padding", "Insets the content inside its bounds"),
-            params = listOf(all, horizontal, vertical),
+            params = listOf(all, horizontal, vertical, start, top, end, bottom, asPaddingValues),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation.layout", "padding"),
                     listOf(
+                        EmitCase(
+                            setOf(start.key, top.key, end.key, bottom.key, asPaddingValues.key),
+                            "padding(PaddingValues(start = {start}, top = {top}, " +
+                                "end = {end}, bottom = {bottom}))",
+                            listOf(
+                                KotlinSymbol(
+                                    "androidx.compose.foundation.layout",
+                                    "PaddingValues",
+                                ),
+                            ),
+                        ),
+                        EmitCase(
+                            setOf(start.key, top.key, end.key, bottom.key),
+                            "padding(start = {start}, top = {top}, end = {end}, bottom = {bottom})",
+                        ),
                         EmitCase(setOf(all.key), "padding({all})"),
                         EmitCase(
                             setOf(horizontal.key, vertical.key),
@@ -193,13 +223,12 @@ public object PaddingModifier {
         )
 }
 
-/** `layout.size`: an exact width and height, both required for a number to mean anything. */
+/** `layout.size`: an exact width and height, one square size, or a size value. */
 public object SizeModifier {
-    public val width: PropertySpec<Float> =
+    public val width: PropertySpec<Float?> =
         prop(
             "width",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -211,11 +240,10 @@ public object SizeModifier {
                 ),
         )
 
-    public val height: PropertySpec<Float> =
+    public val height: PropertySpec<Float?> =
         prop(
             "height",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -226,23 +254,43 @@ public object SizeModifier {
                     hardRange = true,
                 ),
         )
+
+    /** One square size for both axes. */
+    public val size: PropertySpec<Float?> = dpProp("size")
+
+    /** Spell width and height as one size value instead of two arguments. */
+    public val asDpSize: PropertySpec<Boolean> = boolProp("asDpSize", default = false)
 
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.size"),
             metadata = ModifierMetadata("Size", "An exact width and height"),
-            params = listOf(width, height),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "size")),
+            params = listOf(width, height, size, asDpSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "size"),
+                    listOf(
+                        EmitCase(
+                            setOf(width.key, height.key, asDpSize.key),
+                            "size(size = DpSize(width = {width}, height = {height}))",
+                            listOf(KotlinSymbol("androidx.compose.ui.unit", "DpSize")),
+                        ),
+                        EmitCase(
+                            setOf(width.key, height.key),
+                            "size(width = {width}, height = {height})",
+                        ),
+                        EmitCase(setOf(size.key), "size(size = {size})"),
+                    ),
+                ),
         )
 }
 
 /** `layout.width`: an exact width; the height is left to the content. */
 public object WidthModifier {
-    public val value: PropertySpec<Float> =
+    public val value: PropertySpec<Float?> =
         prop(
             "width",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -253,23 +301,36 @@ public object WidthModifier {
                     hardRange = true,
                 ),
         )
+
+    /** Size to the content's smallest or largest intrinsic measure instead. */
+    public val intrinsicSize: PropertySpec<String> =
+        choiceProp("intrinsicSize", IntrinsicSizeSpec.Type)
 
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.width"),
             metadata = ModifierMetadata("Width", "An exact width"),
-            params = listOf(value),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "width")),
+            params = listOf(value, intrinsicSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "width"),
+                    listOf(
+                        EmitCase(
+                            setOf(intrinsicSize.key),
+                            "width(intrinsicSize = {intrinsicSize})",
+                        ),
+                        EmitCase(setOf(value.key), "width(width = {width})"),
+                    ),
+                ),
         )
 }
 
 /** `layout.height`: an exact height; the width is left to the content. */
 public object HeightModifier {
-    public val value: PropertySpec<Float> =
+    public val value: PropertySpec<Float?> =
         prop(
             "height",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -281,12 +342,26 @@ public object HeightModifier {
                 ),
         )
 
+    /** Size to the content's smallest or largest intrinsic measure instead. */
+    public val intrinsicSize: PropertySpec<String> =
+        choiceProp("intrinsicSize", IntrinsicSizeSpec.Type)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.height"),
             metadata = ModifierMetadata("Height", "An exact height"),
-            params = listOf(value),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "height")),
+            params = listOf(value, intrinsicSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "height"),
+                    listOf(
+                        EmitCase(
+                            setOf(intrinsicSize.key),
+                            "height(intrinsicSize = {intrinsicSize})",
+                        ),
+                        EmitCase(setOf(value.key), "height(height = {height})"),
+                    ),
+                ),
         )
 }
 
@@ -324,7 +399,7 @@ public object WeightModifier {
             type = ModifierType("layout.weight"),
             metadata = ModifierMetadata("Weight", "The share of the row's free space"),
             params = listOf(weight, fill),
-            requiresScope = setOf(LayoutScopes.Row),
+            requiresScope = setOf(LayoutScopes.Row, LayoutScopes.Column),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation.layout", "weight"),
@@ -635,34 +710,112 @@ public object HeightInModifier {
 
 /** `layout.wrapContentSize`: the node hugs its content instead of stretching. */
 public object WrapContentSizeModifier {
+    /** Where the content sits inside the wrapped space. */
+    public val align: PropertySpec<String> =
+        prop(
+            "align",
+            AlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
+
+    /** Whether the content may measure beyond the incoming bounds. */
+    public val unbounded: PropertySpec<Boolean> = boolProp("unbounded", default = false)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.wrapContentSize"),
             metadata = ModifierMetadata("Wrap content", "Hugs the content on both axes"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentSize")),
+            params = listOf(align, unbounded),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "wrapContentSize"),
+                    listOf(
+                        EmitCase(
+                            setOf(align.key, unbounded.key),
+                            "wrapContentSize(align = {align}, unbounded = {unbounded})",
+                        ),
+                        EmitCase(setOf(align.key), "wrapContentSize(align = {align})"),
+                        EmitCase(
+                            setOf(unbounded.key),
+                            "wrapContentSize(unbounded = {unbounded})",
+                        ),
+                        EmitCase(emptySet(), "wrapContentSize()"),
+                    ),
+                ),
         )
 }
 
 /** `layout.wrapContentWidth`: the width hugs its content. */
 public object WrapContentWidthModifier {
+    /** Where the content sits inside the wrapped space. */
+    public val align: PropertySpec<String> =
+        prop(
+            "align",
+            HorizontalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
+
+    /** Whether the content may measure beyond the incoming bounds. */
+    public val unbounded: PropertySpec<Boolean> = boolProp("unbounded", default = false)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.wrapContentWidth"),
             metadata = ModifierMetadata("Wrap width", "The width hugs the content"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentWidth")),
+            params = listOf(align, unbounded),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "wrapContentWidth"),
+                    listOf(
+                        EmitCase(
+                            setOf(align.key, unbounded.key),
+                            "wrapContentWidth(align = {align}, unbounded = {unbounded})",
+                        ),
+                        EmitCase(setOf(align.key), "wrapContentWidth(align = {align})"),
+                        EmitCase(
+                            setOf(unbounded.key),
+                            "wrapContentWidth(unbounded = {unbounded})",
+                        ),
+                        EmitCase(emptySet(), "wrapContentWidth()"),
+                    ),
+                ),
         )
 }
 
 /** `layout.wrapContentHeight`: the height hugs its content. */
 public object WrapContentHeightModifier {
+    /** Where the content sits inside the wrapped space. */
+    public val align: PropertySpec<String> =
+        prop(
+            "align",
+            VerticalAlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
+
+    /** Whether the content may measure beyond the incoming bounds. */
+    public val unbounded: PropertySpec<Boolean> = boolProp("unbounded", default = false)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.wrapContentHeight"),
             metadata = ModifierMetadata("Wrap height", "The height hugs the content"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "wrapContentHeight")),
+            params = listOf(align, unbounded),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "wrapContentHeight"),
+                    listOf(
+                        EmitCase(
+                            setOf(align.key, unbounded.key),
+                            "wrapContentHeight(align = {align}, unbounded = {unbounded})",
+                        ),
+                        EmitCase(setOf(align.key), "wrapContentHeight(align = {align})"),
+                        EmitCase(
+                            setOf(unbounded.key),
+                            "wrapContentHeight(unbounded = {unbounded})",
+                        ),
+                        EmitCase(emptySet(), "wrapContentHeight()"),
+                    ),
+                ),
         )
 }
 
@@ -696,11 +849,10 @@ public object ZIndexModifier {
 
 /** `layout.requiredWidth`: an exact width the parent may not shrink or stretch. */
 public object RequiredWidthModifier {
-    public val width: PropertySpec<Float> =
+    public val width: PropertySpec<Float?> =
         prop(
             "width",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -711,23 +863,36 @@ public object RequiredWidthModifier {
                     hardRange = true,
                 ),
         )
+
+    /** Size to the content's intrinsic measure, whatever the parent offers. */
+    public val intrinsicSize: PropertySpec<String> =
+        choiceProp("intrinsicSize", IntrinsicSizeSpec.Type)
 
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.requiredWidth"),
             metadata = ModifierMetadata("Required width", "An exact width, whatever the parent offers"),
-            params = listOf(width),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredWidth")),
+            params = listOf(width, intrinsicSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredWidth"),
+                    listOf(
+                        EmitCase(
+                            setOf(intrinsicSize.key),
+                            "requiredWidth(intrinsicSize = {intrinsicSize})",
+                        ),
+                        EmitCase(setOf(width.key), "requiredWidth(width = {width})"),
+                    ),
+                ),
         )
 }
 
 /** `layout.requiredHeight`: an exact height the parent may not shrink or stretch. */
 public object RequiredHeightModifier {
-    public val height: PropertySpec<Float> =
+    public val height: PropertySpec<Float?> =
         prop(
             "height",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -738,23 +903,36 @@ public object RequiredHeightModifier {
                     hardRange = true,
                 ),
         )
+
+    /** Size to the content's intrinsic measure, whatever the parent offers. */
+    public val intrinsicSize: PropertySpec<String> =
+        choiceProp("intrinsicSize", IntrinsicSizeSpec.Type)
 
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.requiredHeight"),
             metadata = ModifierMetadata("Required height", "An exact height, whatever the parent offers"),
-            params = listOf(height),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredHeight")),
+            params = listOf(height, intrinsicSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredHeight"),
+                    listOf(
+                        EmitCase(
+                            setOf(intrinsicSize.key),
+                            "requiredHeight(intrinsicSize = {intrinsicSize})",
+                        ),
+                        EmitCase(setOf(height.key), "requiredHeight(height = {height})"),
+                    ),
+                ),
         )
 }
 
 /** `layout.requiredSize`: an exact width and height the parent may not override. */
 public object RequiredSizeModifier {
-    public val width: PropertySpec<Float> =
+    public val width: PropertySpec<Float?> =
         prop(
             "width",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -766,11 +944,10 @@ public object RequiredSizeModifier {
                 ),
         )
 
-    public val height: PropertySpec<Float> =
+    public val height: PropertySpec<Float?> =
         prop(
             "height",
-            TypeRef.Dp,
-            required = true,
+            TypeRef.Nullable(TypeRef.Dp),
             editor =
                 EditorHints.Numeric(
                     min = 0.0,
@@ -781,13 +958,34 @@ public object RequiredSizeModifier {
                     hardRange = true,
                 ),
         )
+
+    /** One square size for both axes. */
+    public val size: PropertySpec<Float?> = dpProp("size", max = 1024.0)
+
+    /** Spell width and height as one size value instead of two arguments. */
+    public val asDpSize: PropertySpec<Boolean> = boolProp("asDpSize", default = false)
 
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.requiredSize"),
             metadata = ModifierMetadata("Required size", "An exact size, whatever the parent offers"),
-            params = listOf(width, height),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.foundation.layout", "requiredSize")),
+            params = listOf(width, height, size, asDpSize),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.foundation.layout", "requiredSize"),
+                    listOf(
+                        EmitCase(
+                            setOf(width.key, height.key, asDpSize.key),
+                            "requiredSize(size = DpSize(width = {width}, height = {height}))",
+                            listOf(KotlinSymbol("androidx.compose.ui.unit", "DpSize")),
+                        ),
+                        EmitCase(
+                            setOf(width.key, height.key),
+                            "requiredSize(width = {width}, height = {height})",
+                        ),
+                        EmitCase(setOf(size.key), "requiredSize(size = {size})"),
+                    ),
+                ),
         )
 }
 
@@ -978,12 +1176,30 @@ public object SafeDrawingPaddingModifier {
 
 /** `layout.animateContentSize`: size changes animate instead of jumping. No arguments. */
 public object AnimateContentSizeModifier {
+    /** The corner or centre the size grows from. */
+    public val alignment: PropertySpec<String> =
+        prop(
+            "alignment",
+            AlignmentSpec.Type,
+            editor = EditorHints.Choice(EditorHints.Choice.Presentation.AlignmentGrid),
+        )
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("layout.animateContentSize"),
             metadata = ModifierMetadata("Animate size", "Size changes animate instead of jumping"),
-            params = emptyList(),
-            emit = ModifierEmit(KotlinSymbol("androidx.compose.animation", "animateContentSize")),
+            params = listOf(alignment),
+            emit =
+                ModifierEmit(
+                    KotlinSymbol("androidx.compose.animation", "animateContentSize"),
+                    listOf(
+                        EmitCase(
+                            setOf(alignment.key),
+                            "animateContentSize(alignment = {alignment})",
+                        ),
+                        EmitCase(emptySet(), "animateContentSize()"),
+                    ),
+                ),
         )
 }
 

@@ -7,6 +7,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import dev.rotalex.lutter.builtins.ClickableModifier
 import dev.rotalex.lutter.builtins.FocusableModifier
 import dev.rotalex.lutter.builtins.SelectableModifier
 import dev.rotalex.lutter.builtins.TestTagModifier
@@ -27,7 +28,14 @@ internal object ClickableApplier : ModifierApplier {
         modifier: Modifier,
         args: ResolvedArgs,
         scopes: ScopeBag,
-    ): Modifier = modifier.clickable { }
+    ): Modifier {
+        val props = args.reader()
+        return modifier.clickable(
+            enabled = props[ClickableModifier.enabled] ?: true,
+            onClickLabel = props[ClickableModifier.onClickLabel],
+            role = VariantMaps.role(props[ClickableModifier.role]),
+        ) {}
+    }
 }
 
 /**
@@ -42,8 +50,13 @@ internal object SelectableApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val selected = args.reader()[SelectableModifier.selected] ?: return modifier
-        return modifier.selectable(selected = selected) { }
+        val props = args.reader()
+        val selected = props[SelectableModifier.selected] ?: return modifier
+        return modifier.selectable(
+            selected = selected,
+            enabled = props[SelectableModifier.enabled] ?: true,
+            role = VariantMaps.role(props[SelectableModifier.role]),
+        ) {}
     }
 }
 
@@ -54,8 +67,13 @@ internal object ToggleableApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val value = args.reader()[ToggleableModifier.value] ?: return modifier
-        return modifier.toggleable(value = value) { }
+        val props = args.reader()
+        val value = props[ToggleableModifier.value] ?: return modifier
+        return modifier.toggleable(
+            value = value,
+            enabled = props[ToggleableModifier.enabled] ?: true,
+            role = VariantMaps.role(props[ToggleableModifier.role]),
+        ) {}
     }
 }
 

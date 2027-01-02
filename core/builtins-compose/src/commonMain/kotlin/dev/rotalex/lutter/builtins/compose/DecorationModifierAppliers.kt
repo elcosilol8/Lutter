@@ -1,14 +1,20 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.builtins.AlphaModifier
@@ -34,8 +40,20 @@ internal object BackgroundApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val props = args.reader()
-        val color = props[BackgroundModifier.color] ?: return modifier
         val shape = props[BackgroundModifier.shape]
+        val gradientStart = props[BackgroundModifier.gradientStart]
+        val gradientEnd = props[BackgroundModifier.gradientEnd]
+        if (gradientStart != null && gradientEnd != null) {
+            return modifier.background(
+                brush =
+                    Brush.horizontalGradient(
+                        listOf(gradientStart.toCompose(), gradientEnd.toCompose()),
+                    ),
+                shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
+                alpha = props[BackgroundModifier.alpha] ?: 1f,
+            )
+        }
+        val color = props[BackgroundModifier.color] ?: return modifier
         return if (shape == null) {
             modifier.background(color.toCompose())
         } else {
@@ -63,8 +81,26 @@ internal object BorderApplier : ModifierApplier {
     ): Modifier {
         val props = args.reader()
         val width = props[BorderModifier.width] ?: return modifier
-        val color = props[BorderModifier.color] ?: return modifier
         val shape = props[BorderModifier.shape]
+        val gradientStart = props[BorderModifier.gradientStart]
+        val gradientEnd = props[BorderModifier.gradientEnd]
+        if (gradientStart != null && gradientEnd != null) {
+            return modifier.border(
+                width = width.dp,
+                brush =
+                    Brush.horizontalGradient(
+                        listOf(gradientStart.toCompose(), gradientEnd.toCompose()),
+                    ),
+                shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
+            )
+        }
+        val color = props[BorderModifier.color] ?: return modifier
+        if (props[BorderModifier.asBorderStroke] == true) {
+            return modifier.border(
+                border = BorderStroke(width.dp, color.toCompose()),
+                shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
+            )
+        }
         return if (shape == null) {
             modifier.border(width.dp, color.toCompose())
         } else {
@@ -104,9 +140,11 @@ internal object ScaleApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val props = args.reader()
-        val scaleX = props[ScaleModifier.scaleX] ?: return modifier
-        val scaleY = props[ScaleModifier.scaleY] ?: return modifier
-        return modifier.scale(scaleX, scaleY)
+        val scaleX = props[ScaleModifier.scaleX]
+        val scaleY = props[ScaleModifier.scaleY]
+        if (scaleX != null && scaleY != null) return modifier.scale(scaleX, scaleY)
+        val scale = props[ScaleModifier.scale] ?: return modifier
+        return modifier.scale(scale)
     }
 }
 
@@ -117,8 +155,16 @@ internal object ShadowApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val elevation = args.reader()[ShadowModifier.elevation] ?: return modifier
-        return modifier.shadow(elevation.dp)
+        val props = args.reader()
+        val elevation = props[ShadowModifier.elevation] ?: return modifier
+        val shape = props[ShadowModifier.shape]
+        return modifier.shadow(
+            elevation = elevation.dp,
+            shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
+            clip = props[ShadowModifier.clip] ?: false,
+            ambientColor = props[ShadowModifier.ambientColor]?.toCompose() ?: Color.Black,
+            spotColor = props[ShadowModifier.spotColor]?.toCompose() ?: Color.Black,
+        )
     }
 }
 
@@ -129,8 +175,19 @@ internal object BlurApplier : ModifierApplier {
         args: ResolvedArgs,
         scopes: ScopeBag,
     ): Modifier {
-        val radius = args.reader()[BlurModifier.radius] ?: return modifier
-        return modifier.blur(radius.dp)
+        val props = args.reader()
+        val edge =
+            when (props[BlurModifier.edgeTreatment]) {
+                "Unbounded" -> BlurredEdgeTreatment.Unbounded
+                else -> BlurredEdgeTreatment.Rectangle
+            }
+        val radiusX = props[BlurModifier.radiusX]
+        val radiusY = props[BlurModifier.radiusY]
+        if (radiusX != null && radiusY != null) {
+            return modifier.blur(radiusX.dp, radiusY.dp, edge)
+        }
+        val radius = props[BlurModifier.radius] ?: return modifier
+        return modifier.blur(radius.dp, edge)
     }
 }
 
@@ -153,10 +210,31 @@ internal object GraphicsLayerApplier : ModifierApplier {
         val rotationZ = props[GraphicsLayerModifier.rotationZ]
         val translationX = props[GraphicsLayerModifier.translationX]
         val translationY = props[GraphicsLayerModifier.translationY]
+        val shadowElevation = props[GraphicsLayerModifier.shadowElevation]
+        val cameraDistance = props[GraphicsLayerModifier.cameraDistance]
+        val originX = props[GraphicsLayerModifier.transformOriginX]
+        val originY = props[GraphicsLayerModifier.transformOriginY]
+        val shape = props[GraphicsLayerModifier.shape]
+        val clip = props[GraphicsLayerModifier.clip]
+        val ambient = props[GraphicsLayerModifier.ambientShadowColor]
+        val spot = props[GraphicsLayerModifier.spotShadowColor]
         if (
-            scaleX == null && scaleY == null && alpha == null && rotationX == null &&
-            rotationY == null && rotationZ == null && translationX == null &&
-            translationY == null
+            scaleX == null &&
+            scaleY == null &&
+            alpha == null &&
+            rotationX == null &&
+            rotationY == null &&
+            rotationZ == null &&
+            translationX == null &&
+            translationY == null &&
+            shadowElevation == null &&
+            cameraDistance == null &&
+            originX == null &&
+            originY == null &&
+            shape == null &&
+            clip == null &&
+            ambient == null &&
+            spot == null
         ) {
             return modifier
         }
@@ -164,11 +242,23 @@ internal object GraphicsLayerApplier : ModifierApplier {
             scaleX = scaleX ?: 1f,
             scaleY = scaleY ?: 1f,
             alpha = alpha ?: 1f,
+            shadowElevation = shadowElevation ?: 0f,
+            cameraDistance = cameraDistance ?: 8f,
             rotationX = rotationX ?: 0f,
             rotationY = rotationY ?: 0f,
             rotationZ = rotationZ ?: 0f,
             translationX = translationX ?: 0f,
             translationY = translationY ?: 0f,
+            transformOrigin =
+                if (originX != null && originY != null) {
+                    TransformOrigin(originX, originY)
+                } else {
+                    TransformOrigin.Center
+                },
+            shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
+            clip = clip ?: false,
+            ambientShadowColor = ambient?.toCompose() ?: Color.Black,
+            spotShadowColor = spot?.toCompose() ?: Color.Black,
         )
     }
 }

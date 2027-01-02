@@ -1,29 +1,48 @@
 package dev.rotalex.lutter.builtins.compose
 
+import dev.rotalex.lutter.builtins.AbsoluteOffsetModifier
+import dev.rotalex.lutter.builtins.AbsolutePaddingModifier
+import dev.rotalex.lutter.builtins.AlignByBaselineModifier
 import dev.rotalex.lutter.builtins.AlignModifier
 import dev.rotalex.lutter.builtins.AlphaModifier
 import dev.rotalex.lutter.builtins.AnimateContentSizeModifier
 import dev.rotalex.lutter.builtins.AspectRatioModifier
 import dev.rotalex.lutter.builtins.BackgroundModifier
+import dev.rotalex.lutter.builtins.BasicMarqueeModifier
 import dev.rotalex.lutter.builtins.BlurModifier
 import dev.rotalex.lutter.builtins.BorderModifier
+import dev.rotalex.lutter.builtins.CaptionBarPaddingModifier
 import dev.rotalex.lutter.builtins.ClickableModifier
 import dev.rotalex.lutter.builtins.ClipModifier
+import dev.rotalex.lutter.builtins.ClipScrollableContainerModifier
+import dev.rotalex.lutter.builtins.ClipToBoundsModifier
+import dev.rotalex.lutter.builtins.CombinedClickableModifier
+import dev.rotalex.lutter.builtins.ConsumeWindowInsetsModifier
 import dev.rotalex.lutter.builtins.DefaultMinSizeModifier
 import dev.rotalex.lutter.builtins.DisplayCutoutPaddingModifier
+import dev.rotalex.lutter.builtins.DropShadowModifier
 import dev.rotalex.lutter.builtins.FillMaxHeightModifier
 import dev.rotalex.lutter.builtins.FillMaxSizeModifier
 import dev.rotalex.lutter.builtins.FillMaxWidthModifier
+import dev.rotalex.lutter.builtins.FocusGroupModifier
+import dev.rotalex.lutter.builtins.FocusTargetModifier
 import dev.rotalex.lutter.builtins.FocusableModifier
 import dev.rotalex.lutter.builtins.GraphicsLayerModifier
 import dev.rotalex.lutter.builtins.HeightInModifier
 import dev.rotalex.lutter.builtins.HeightModifier
 import dev.rotalex.lutter.builtins.ImePaddingModifier
+import dev.rotalex.lutter.builtins.InnerShadowModifier
+import dev.rotalex.lutter.builtins.LayoutIdModifier
 import dev.rotalex.lutter.builtins.MandatorySystemGesturesPaddingModifier
 import dev.rotalex.lutter.builtins.MatchParentSizeModifier
+import dev.rotalex.lutter.builtins.MinimumInteractiveComponentSizeModifier
 import dev.rotalex.lutter.builtins.NavigationBarsPaddingModifier
 import dev.rotalex.lutter.builtins.OffsetModifier
+import dev.rotalex.lutter.builtins.PaddingFromBaselineModifier
+import dev.rotalex.lutter.builtins.PaddingFromBaselineSpModifier
 import dev.rotalex.lutter.builtins.PaddingModifier
+import dev.rotalex.lutter.builtins.PointerHoverIconModifier
+import dev.rotalex.lutter.builtins.ProgressSemanticsModifier
 import dev.rotalex.lutter.builtins.RequiredHeightInModifier
 import dev.rotalex.lutter.builtins.RequiredHeightModifier
 import dev.rotalex.lutter.builtins.RequiredSizeInModifier
@@ -45,9 +64,17 @@ import dev.rotalex.lutter.builtins.SystemBarsPaddingModifier
 import dev.rotalex.lutter.builtins.SystemGesturesPaddingModifier
 import dev.rotalex.lutter.builtins.TestTagModifier
 import dev.rotalex.lutter.builtins.ToggleableModifier
+import dev.rotalex.lutter.builtins.TriStateToggleableModifier
+import dev.rotalex.lutter.builtins.VisibleModifier
+import dev.rotalex.lutter.builtins.WaterfallPaddingModifier
 import dev.rotalex.lutter.builtins.WeightModifier
 import dev.rotalex.lutter.builtins.WidthInModifier
 import dev.rotalex.lutter.builtins.WidthModifier
+import dev.rotalex.lutter.builtins.WindowInsetsBottomHeightModifier
+import dev.rotalex.lutter.builtins.WindowInsetsEndWidthModifier
+import dev.rotalex.lutter.builtins.WindowInsetsPaddingModifier
+import dev.rotalex.lutter.builtins.WindowInsetsStartWidthModifier
+import dev.rotalex.lutter.builtins.WindowInsetsTopHeightModifier
 import dev.rotalex.lutter.builtins.WrapContentHeightModifier
 import dev.rotalex.lutter.builtins.WrapContentSizeModifier
 import dev.rotalex.lutter.builtins.WrapContentWidthModifier
@@ -114,4 +141,31 @@ public fun ModifierApplierRegistryBuilder.registerBuiltinModifierAppliers() {
     register(MandatorySystemGesturesPaddingModifier.spec.type, MandatorySystemGesturesPaddingApplier)
     register(GraphicsLayerModifier.spec.type, GraphicsLayerApplier)
     register(SelectableGroupModifier.spec.type, SelectableGroupApplier)
+    register(AbsoluteOffsetModifier.spec.type, AbsoluteOffsetApplier)
+    register(AbsolutePaddingModifier.spec.type, AbsolutePaddingApplier)
+    register(AlignByBaselineModifier.spec.type, AlignByBaselineApplier)
+    register(CaptionBarPaddingModifier.spec.type, CaptionBarPaddingApplier)
+    register(WaterfallPaddingModifier.spec.type, WaterfallPaddingApplier)
+    register(ClipToBoundsModifier.spec.type, ClipToBoundsApplier)
+    register(ClipScrollableContainerModifier.spec.type, ClipScrollableContainerApplier)
+    register(FocusGroupModifier.spec.type, FocusGroupApplier)
+    register(FocusTargetModifier.spec.type, FocusTargetApplier)
+    register(VisibleModifier.spec.type, VisibleApplier)
+    register(LayoutIdModifier.spec.type, LayoutIdApplier)
+    register(MinimumInteractiveComponentSizeModifier.spec.type, MinimumInteractiveComponentSizeApplier)
+    register(PointerHoverIconModifier.spec.type, PointerHoverIconApplier)
+    register(CombinedClickableModifier.spec.type, CombinedClickableApplier)
+    register(TriStateToggleableModifier.spec.type, TriStateToggleableApplier)
+    register(DropShadowModifier.spec.type, DropShadowApplier)
+    register(InnerShadowModifier.spec.type, InnerShadowApplier)
+    register(PaddingFromBaselineModifier.spec.type, PaddingFromBaselineApplier)
+    register(PaddingFromBaselineSpModifier.spec.type, PaddingFromBaselineSpApplier)
+    register(ProgressSemanticsModifier.spec.type, ProgressSemanticsApplier)
+    register(BasicMarqueeModifier.spec.type, BasicMarqueeApplier)
+    register(WindowInsetsPaddingModifier.spec.type, WindowInsetsPaddingApplier)
+    register(WindowInsetsTopHeightModifier.spec.type, WindowInsetsTopHeightApplier)
+    register(WindowInsetsBottomHeightModifier.spec.type, WindowInsetsBottomHeightApplier)
+    register(WindowInsetsStartWidthModifier.spec.type, WindowInsetsStartWidthApplier)
+    register(WindowInsetsEndWidthModifier.spec.type, WindowInsetsEndWidthApplier)
+    register(ConsumeWindowInsetsModifier.spec.type, ConsumeWindowInsetsApplier)
 }

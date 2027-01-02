@@ -142,6 +142,7 @@ public fun <A : Any, F : Any, T : Any> SchemaBuilder<ComponentSpec, ModifierSpec
     for (spec in LayoutModifiers.all) modifier(spec)
     for (spec in DecorationModifiers.all) modifier(spec)
     for (spec in InteractionModifiers.all) modifier(spec)
+    for (spec in VariantModifiers.all) modifier(spec)
 }
 
 /** Registers the enum types the modifier and layout properties name. */
@@ -152,6 +153,15 @@ public fun <C : Any, M : Any, A : Any, F : Any> SchemaBuilder<C, M, A, F, TypeSp
     type(HorizontalArrangementSpec.spec)
     type(ContentScaleSpec.spec)
     type(ToggleableStateSpec.spec)
+    type(IntrinsicSizeSpec.spec)
+    type(RoleSpec.spec)
+    type(OrientationSpec.spec)
+    type(WindowInsetsKindSpec.spec)
+    type(PointerIconKindSpec.spec)
+    type(BlurredEdgeTreatmentSpec.spec)
+    type(MarqueeAnimationModeSpec.spec)
+    type(HorizontalAlignmentSpec.spec)
+    type(VerticalAlignmentSpec.spec)
 }
 
 /** Registers builtin icon set. The runtime resolver half is `MaterialIconImages`. */

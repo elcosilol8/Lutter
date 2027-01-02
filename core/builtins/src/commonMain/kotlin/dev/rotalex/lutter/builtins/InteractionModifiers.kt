@@ -29,17 +29,44 @@ import dev.rotalex.lutter.schema.modifier.ModifierSpec
  * ends with the literal `{ }`.
  */
 public object ClickableModifier {
+    /** Whether the node answers presses. */
+    public val enabled: PropertySpec<Boolean> = boolProp("enabled", default = true)
+
+    /** What a screen reader calls the press. */
+    public val onClickLabel: PropertySpec<String> = textProp("onClickLabel")
+
+    /** The role the node announces. */
+    public val role: PropertySpec<String> = choiceProp("role", RoleSpec.Type)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("interaction.clickable"),
             metadata = ModifierMetadata("Clickable", "Takes presses; the handler arrives with events"),
-            params = emptyList(),
+            params = listOf(enabled, onClickLabel, role),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation", "clickable"),
-                    listOf(EmitCase(emptySet(), "clickable {{ }}")),
+                    pressCases("clickable", listOf(enabled, onClickLabel, role)),
                 ),
         )
+}
+
+/** Emission cases for a press affordance: every written subset, handler trailing. */
+internal fun pressCases(
+    function: String,
+    params: List<PropertySpec<*>>,
+    leading: List<PropertySpec<*>> = emptyList(),
+): List<EmitCase> {
+    val subsets =
+        (0 until (1 shl params.size))
+            .map { mask -> params.filterIndexed { index, _ -> mask and (1 shl index) != 0 } }
+            .sortedByDescending { it.size }
+    return subsets.map { subset ->
+        val all = leading + subset
+        val args = all.joinToString(", ") { "${it.key.value} = {${it.key.value}}" }
+        val call = if (args.isEmpty()) "$function {{ }}" else "$function($args) {{ }}"
+        EmitCase(all.map { it.key }.toSet(), call)
+    }
 }
 
 /**
@@ -54,15 +81,21 @@ public object SelectableModifier {
     public val selected: PropertySpec<Boolean> =
         prop("selected", TypeRef.Bool, required = true, editor = EditorHints.Toggle)
 
+    /** Whether the node answers presses. */
+    public val enabled: PropertySpec<Boolean> = boolProp("enabled", default = true)
+
+    /** The role the node announces. */
+    public val role: PropertySpec<String> = choiceProp("role", RoleSpec.Type)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("interaction.selectable"),
             metadata = ModifierMetadata("Selectable", "Takes presses as a selection"),
-            params = listOf(selected),
+            params = listOf(selected, enabled, role),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation.selection", "selectable"),
-                    listOf(EmitCase(setOf(selected.key), "selectable(selected = {selected}) {{ }}")),
+                    pressCases("selectable", listOf(enabled, role), leading = listOf(selected)),
                 ),
         )
 }
@@ -78,15 +111,21 @@ public object ToggleableModifier {
     public val value: PropertySpec<Boolean> =
         prop("value", TypeRef.Bool, required = true, editor = EditorHints.Toggle)
 
+    /** Whether the node answers presses. */
+    public val enabled: PropertySpec<Boolean> = boolProp("enabled", default = true)
+
+    /** The role the node announces. */
+    public val role: PropertySpec<String> = choiceProp("role", RoleSpec.Type)
+
     public val spec: ModifierSpec =
         ModifierSpec(
             type = ModifierType("interaction.toggleable"),
             metadata = ModifierMetadata("Toggleable", "Takes presses as a toggle"),
-            params = listOf(value),
+            params = listOf(value, enabled, role),
             emit =
                 ModifierEmit(
                     KotlinSymbol("androidx.compose.foundation.selection", "toggleable"),
-                    listOf(EmitCase(setOf(value.key), "toggleable(value = {value}) {{ }}")),
+                    pressCases("toggleable", listOf(enabled, role), leading = listOf(value)),
                 ),
         )
 }

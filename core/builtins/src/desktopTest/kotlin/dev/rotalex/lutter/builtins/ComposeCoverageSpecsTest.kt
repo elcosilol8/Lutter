@@ -330,10 +330,10 @@ class ComposeCoverageSpecsTest :
             RequiredWidthInModifier.spec.emit.cases.size shouldBe 3
             RequiredHeightInModifier.spec.emit.cases.size shouldBe 3
             RequiredSizeInModifier.spec.emit.cases.size shouldBe 15
-            GraphicsLayerModifier.spec.emit.cases.size shouldBe 255
+            GraphicsLayerModifier.spec.emit.cases.size shouldBe 16384
             GraphicsLayerModifier.spec.emit.cases
                 .first()
-                .whenPresent.size shouldBe 8
+                .whenPresent.size shouldBe 14
             GraphicsLayerModifier.spec.emit.cases
                 .last()
                 .whenPresent.size shouldBe 1
