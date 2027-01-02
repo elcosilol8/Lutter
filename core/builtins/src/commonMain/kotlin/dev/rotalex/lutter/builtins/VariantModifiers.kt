@@ -42,6 +42,25 @@ internal fun dpProp(
         doc = doc,
     )
 
+/** A plain number field, for the pixel-measured facts Compose spells as floats. */
+internal fun floatProp(
+    key: String,
+    max: Double = 512.0,
+    min: Double = 0.0,
+): PropertySpec<Float?> =
+    prop(
+        key,
+        TypeRef.Nullable(TypeRef.Float32),
+        editor =
+            EditorHints.Numeric(
+                min = min,
+                max = max,
+                step = 1.0,
+                slider = true,
+                hardRange = false,
+            ),
+    )
+
 internal fun intProp(
     key: String,
     max: Double = 100.0,
@@ -433,17 +452,17 @@ public object DropShadowModifier {
     /** The shadow colour. */
     public val color: PropertySpec<ColorArgb?> = colorProp("color")
 
-    /** How far right the shadow falls, in dp. */
-    public val offsetX: PropertySpec<Float?> = dpProp("offsetX", max = 64.0, min = -64.0)
+    /** How far right the shadow falls, in pixels. */
+    public val offsetX: PropertySpec<Float?> = floatProp("offsetX", max = 256.0, min = -256.0)
 
-    /** How far down the shadow falls, in dp. */
-    public val offsetY: PropertySpec<Float?> = dpProp("offsetY", max = 64.0, min = -64.0)
+    /** How far down the shadow falls, in pixels. */
+    public val offsetY: PropertySpec<Float?> = floatProp("offsetY", max = 256.0, min = -256.0)
 
-    /** How soft the shadow edge is, in dp. */
-    public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
+    /** How soft the shadow edge is, in pixels. */
+    public val blurRadius: PropertySpec<Float?> = floatProp("blurRadius", max = 256.0)
 
-    /** How far the shadow grows before it softens, in dp. */
-    public val spread: PropertySpec<Float?> = dpProp("spread", max = 64.0)
+    /** How far the shadow grows before it softens, in pixels. */
+    public val spread: PropertySpec<Float?> = floatProp("spread", max = 256.0)
 
     /** How strong the shadow is, from none to full. */
     public val alpha: PropertySpec<Float?> =
@@ -485,17 +504,17 @@ public object InnerShadowModifier {
     /** The shadow colour. */
     public val color: PropertySpec<ColorArgb?> = colorProp("color")
 
-    /** How far right the shadow falls, in dp. */
-    public val offsetX: PropertySpec<Float?> = dpProp("offsetX", max = 64.0, min = -64.0)
+    /** How far right the shadow falls, in pixels. */
+    public val offsetX: PropertySpec<Float?> = floatProp("offsetX", max = 256.0, min = -256.0)
 
-    /** How far down the shadow falls, in dp. */
-    public val offsetY: PropertySpec<Float?> = dpProp("offsetY", max = 64.0, min = -64.0)
+    /** How far down the shadow falls, in pixels. */
+    public val offsetY: PropertySpec<Float?> = floatProp("offsetY", max = 256.0, min = -256.0)
 
-    /** How soft the shadow edge is, in dp. */
-    public val blurRadius: PropertySpec<Float?> = dpProp("blurRadius", max = 64.0)
+    /** How soft the shadow edge is, in pixels. */
+    public val blurRadius: PropertySpec<Float?> = floatProp("blurRadius", max = 256.0)
 
-    /** How far the shadow grows before it softens, in dp. */
-    public val spread: PropertySpec<Float?> = dpProp("spread", max = 64.0)
+    /** How far the shadow grows before it softens, in pixels. */
+    public val spread: PropertySpec<Float?> = floatProp("spread", max = 256.0)
 
     /** How strong the shadow is, from none to full. */
     public val alpha: PropertySpec<Float?> =
@@ -551,9 +570,8 @@ internal fun shadowCases(
             .sortedByDescending { it.size }
     val imports =
         listOf(
-            KotlinSymbol("androidx.compose.ui.unit", "DpOffset"),
+            KotlinSymbol("androidx.compose.ui.geometry", "Offset"),
             KotlinSymbol("androidx.compose.ui.graphics", "RectangleShape"),
-            KotlinSymbol("androidx.compose.ui.unit", "dp"),
         )
 
     fun block(subset: List<PropertySpec<*>>): String {
@@ -562,9 +580,9 @@ internal fun shadowCases(
         if (written("blurRadius")) assignments += "radius = {blurRadius}"
         if (written("spread")) assignments += "spread = {spread}"
         if (written("offsetX") || written("offsetY")) {
-            val x = if (written("offsetX")) "{offsetX}" else "0.dp"
-            val y = if (written("offsetY")) "{offsetY}" else "0.dp"
-            assignments += "offset = DpOffset(x = $x, y = $y)"
+            val x = if (written("offsetX")) "{offsetX}" else "0f"
+            val y = if (written("offsetY")) "{offsetY}" else "0f"
+            assignments += "offset = Offset(x = $x, y = $y)"
         }
         if (written("color")) assignments += "color = {color}"
         if (written("alpha")) assignments += "alpha = {alpha}"

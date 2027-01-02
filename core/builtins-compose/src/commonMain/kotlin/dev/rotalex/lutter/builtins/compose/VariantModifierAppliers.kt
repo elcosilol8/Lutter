@@ -312,12 +312,12 @@ internal object DropShadowApplier : ModifierApplier {
         return modifier.dropShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
         ) {
-            blur?.let { radius = it.dp }
-            spread?.let { this.spread = it.dp }
+            blur?.let { radius = it }
+            spread?.let { this.spread = it }
             if (offsetX != null || offsetY != null) {
                 offset =
-                    androidx.compose.ui.unit
-                        .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp)
+                    androidx.compose.ui.geometry
+                        .Offset(x = offsetX ?: 0f, y = offsetY ?: 0f)
             }
             color?.let { this.color = it.toCompose() }
             alpha?.let { this.alpha = it }
@@ -342,12 +342,12 @@ internal object InnerShadowApplier : ModifierApplier {
         return modifier.innerShadow(
             shape = shape?.let { ShapeMaps.of(it) } ?: RectangleShape,
         ) {
-            blur?.let { radius = it.dp }
-            spread?.let { this.spread = it.dp }
+            blur?.let { radius = it }
+            spread?.let { this.spread = it }
             if (offsetX != null || offsetY != null) {
                 offset =
-                    androidx.compose.ui.unit
-                        .DpOffset(x = (offsetX ?: 0f).dp, y = (offsetY ?: 0f).dp)
+                    androidx.compose.ui.geometry
+                        .Offset(x = offsetX ?: 0f, y = offsetY ?: 0f)
             }
             color?.let { this.color = it.toCompose() }
             alpha?.let { this.alpha = it }
