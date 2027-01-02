@@ -108,7 +108,7 @@ internal fun colorsEmit(
             EmitCase(
                 subset.map { it.first.key }.toSet(),
                 "${factory.name}($args)",
-                listOf(factory),
+                listOf(ownerImport(factory)),
             )
         },
     )
@@ -202,7 +202,17 @@ internal fun elevationEmit(
             EmitCase(
                 setOf(elevation.key),
                 "${factory.name}($param = {elevation})",
-                listOf(factory),
+                listOf(ownerImport(factory)),
             ),
         ),
     )
+
+/**
+ * The import a factory pattern needs: the owning defaults object.
+ *
+ * A factory symbol names `CardDefaults.cardColors`, and the pattern spells
+ * that whole path, so the import is `CardDefaults` itself. Importing the
+ * member path instead leaves the owner unresolved in generated code.
+ */
+internal fun ownerImport(factory: KotlinSymbol): KotlinSymbol =
+    KotlinSymbol(factory.packageName, factory.name.substringBefore('.'))
