@@ -182,18 +182,11 @@ class ActionEmitterTest {
 
     @Test
     fun `an append step spells a record argument as its constructor call`() {
-        val step = ActionStep(
-            action = ActionId("list.append"),
-            args = mapOf(
-                targetKey to PropertyValue.Computed(Expr.Ref(RefTarget.State(count))),
-                valueKey to PropertyValue.Const(
-                    Value.Obj(
-                        TypeId("dm_user"),
-                        mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36)),
-                    ),
-                ),
-            ),
-        )
+        val fields = mapOf(PropertyKey("name") to Value.Str("Ada"), PropertyKey("age") to Value.Int32(36))
+        val record = Value.Obj(TypeId("dm_user"), fields)
+        val target = PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))
+        val args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record))
+        val step = ActionStep(action = ActionId("list.append"), args = args)
 
         assertEquals(
             "state.count = state.count + User(name = \"Ada\", age = 36)",
