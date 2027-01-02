@@ -5,9 +5,9 @@ plugins {
     alias(rootLibs.plugins.kotlin.serialization) apply false
     alias(rootLibs.plugins.compose.compiler) apply false
     alias(rootLibs.plugins.compose) apply false
-    alias(rootLibs.plugins.android.kotlin.multiplatform.library) apply false
+    id("com.android.kotlin.multiplatform.library") version "9.5.3" apply false
 
-    alias(rootLibs.plugins.android.application) apply false
+    id("com.android.application") version "9.5.3" apply false
 
     alias(libs.plugins.dokka) apply false
     alias(libs.plugins.spotless)
