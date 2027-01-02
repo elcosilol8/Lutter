@@ -128,6 +128,7 @@ public object AssistChipSpec {
                         elevationEmit(
                             KotlinSymbol("androidx.compose.material3", "AssistChipDefaults.assistChipElevation"),
                             elevation,
+                            param = "elevation",
                         ),
                 )
                 param(

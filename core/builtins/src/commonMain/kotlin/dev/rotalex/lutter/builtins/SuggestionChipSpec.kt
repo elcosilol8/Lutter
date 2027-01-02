@@ -128,6 +128,7 @@ public object SuggestionChipSpec {
                                 "SuggestionChipDefaults.suggestionChipElevation",
                             ),
                             elevation,
+                            param = "elevation",
                         ),
                 )
                 param(

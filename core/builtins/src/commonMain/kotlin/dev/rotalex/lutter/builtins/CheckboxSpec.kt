@@ -81,9 +81,9 @@ public object CheckboxSpec {
                         colorsEmit(
                             KotlinSymbol("androidx.compose.material3", "CheckboxDefaults.colors"),
                             listOf(
-                                checkedColor to "checkedColor",
-                                uncheckedColor to "uncheckedColor",
-                                checkmarkColor to "checkmarkColor",
+                                checkedColor to "checkedBoxColor",
+                                uncheckedColor to "uncheckedBoxColor",
+                                checkmarkColor to "checkedCheckmarkColor",
                             ),
                         ),
                 )

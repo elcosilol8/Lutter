@@ -37,12 +37,12 @@ internal object CheckboxRenderer : ComponentRenderer {
             colors =
                 CheckboxDefaults.colors().let { base ->
                     base.copy(
-                        checkedColor =
-                            props[CheckboxSpec.checkedColor]?.toCompose() ?: base.checkedColor,
-                        uncheckedColor =
-                            props[CheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedColor,
-                        checkmarkColor =
-                            props[CheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkmarkColor,
+                        checkedBoxColor =
+                            props[CheckboxSpec.checkedColor]?.toCompose() ?: base.checkedBoxColor,
+                        uncheckedBoxColor =
+                            props[CheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedBoxColor,
+                        checkedCheckmarkColor =
+                            props[CheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkedCheckmarkColor,
                     )
                 },
             enabled = props[CheckboxSpec.enabled] ?: true,

@@ -46,7 +46,7 @@ internal object AssistChipRenderer : ComponentRenderer {
                 },
             elevation =
                 props[AssistChipSpec.elevation]?.let {
-                    AssistChipDefaults.assistChipElevation(defaultElevation = it.dp)
+                    AssistChipDefaults.assistChipElevation(elevation = it.dp)
                 } ?: AssistChipDefaults.assistChipElevation(),
             border = borderOf(props[AssistChipSpec.borderWidth], props[AssistChipSpec.borderColor]),
             leadingIcon =

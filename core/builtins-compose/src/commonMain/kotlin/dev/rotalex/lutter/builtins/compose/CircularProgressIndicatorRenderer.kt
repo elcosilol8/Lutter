@@ -42,7 +42,7 @@ internal object CircularProgressIndicatorRenderer : ComponentRenderer {
             }
         val gap =
             props[CircularProgressIndicatorSpec.gapSize]?.dp
-                ?: ProgressIndicatorDefaults.CircularTrackGapSize
+                ?: 4.dp
         val stroke =
             props[CircularProgressIndicatorSpec.strokeWidth]?.dp
                 ?: ProgressIndicatorDefaults.CircularStrokeWidth

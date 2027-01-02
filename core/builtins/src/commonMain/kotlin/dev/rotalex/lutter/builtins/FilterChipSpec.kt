@@ -136,6 +136,7 @@ public object FilterChipSpec {
                         elevationEmit(
                             KotlinSymbol("androidx.compose.material3", "FilterChipDefaults.filterChipElevation"),
                             elevation,
+                            param = "elevation",
                         ),
                 )
                 param(

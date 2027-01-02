@@ -48,7 +48,7 @@ internal object FilterChipRenderer : ComponentRenderer {
                 },
             elevation =
                 props[FilterChipSpec.elevation]?.let {
-                    FilterChipDefaults.filterChipElevation(defaultElevation = it.dp)
+                    FilterChipDefaults.filterChipElevation(elevation = it.dp)
                 } ?: FilterChipDefaults.filterChipElevation(),
             border = borderOf(props[FilterChipSpec.borderWidth], props[FilterChipSpec.borderColor]),
             leadingIcon =

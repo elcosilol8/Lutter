@@ -34,12 +34,12 @@ internal object TriStateCheckboxRenderer : ComponentRenderer {
             colors =
                 CheckboxDefaults.colors().let { base ->
                     base.copy(
-                        checkedColor =
-                            props[TriStateCheckboxSpec.checkedColor]?.toCompose() ?: base.checkedColor,
-                        uncheckedColor =
-                            props[TriStateCheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedColor,
-                        checkmarkColor =
-                            props[TriStateCheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkmarkColor,
+                        checkedBoxColor =
+                            props[TriStateCheckboxSpec.checkedColor]?.toCompose() ?: base.checkedBoxColor,
+                        uncheckedBoxColor =
+                            props[TriStateCheckboxSpec.uncheckedColor]?.toCompose() ?: base.uncheckedBoxColor,
+                        checkedCheckmarkColor =
+                            props[TriStateCheckboxSpec.checkmarkColor]?.toCompose() ?: base.checkedCheckmarkColor,
                     )
                 },
             enabled = props[TriStateCheckboxSpec.enabled] ?: true,

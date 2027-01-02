@@ -3,7 +3,6 @@ package dev.rotalex.lutter.builtins
 import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
@@ -42,9 +41,6 @@ public object DismissibleNavigationDrawerSpec {
     /** The body the drawer pushes aside; no receiver. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
-    /** The colour dimming the body behind the drawer. */
-    public val scrimColor: PropertySpec<ColorArgb?> = colorProp("scrimColor")
-
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.DismissibleNavigationDrawer"), version = 1) {
@@ -55,12 +51,10 @@ public object DismissibleNavigationDrawerSpec {
                 keywords = listOf("drawer", "navigation", "dismissible", "menu"),
             )
             property(gesturesEnabled)
-            property(scrimColor)
             slot(drawerContent)
             slot(content)
             composeCall(KotlinSymbol("androidx.compose.material3", "DismissibleNavigationDrawer")) {
                 param("gesturesEnabled", from = gesturesEnabled)
-                param("scrimColor", from = scrimColor)
                 slot("drawerContent", LambdaTarget.NamedParam("drawerContent"))
                 slot("content", LambdaTarget.Trailing)
             }
