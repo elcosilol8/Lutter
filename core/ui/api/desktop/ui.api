@@ -25,6 +25,10 @@ public final class dev/rotalex/lutter/ui/CodeEditorSurface$DefaultImpls {
 	public static fun selectedText (Ldev/rotalex/lutter/ui/CodeEditorSurface;)Ljava/lang/String;
 }
 
+public final class dev/rotalex/lutter/ui/CodeEditorViewKt {
+	public static final fun CodeEditorView (Ldev/rotalex/lutter/ui/CodeDocument;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class dev/rotalex/lutter/ui/CodeFramework : java/lang/Enum {
 	public static final field Compose Ldev/rotalex/lutter/ui/CodeFramework;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
