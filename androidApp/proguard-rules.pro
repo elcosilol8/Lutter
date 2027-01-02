@@ -6,6 +6,10 @@
 # consumes the library as a composite-build project dependency, where
 # consumer-rule flow is not something to bet the editor on. The
 # apk-size workflow greps the R8 mapping to prove these names survived.
+# Ktor's debug detector references java.lang.management, which Android
+# does not ship; the reference is guarded at runtime and R8 only needs
+# to not fail the build over the absent JDK classes.
+-dontwarn java.lang.management.**
 -keep class io.github.rotalexdev.sweeteditor.native.NativeJni { *; }
 -keep class io.github.rotalexdev.sweeteditor.compose.ComposeNativeMeasurer { *; }
 -keep interface io.github.rotalexdev.sweeteditor.native.NativeTextMeasurer { *; }
