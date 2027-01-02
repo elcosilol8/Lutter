@@ -1378,7 +1378,7 @@ public class DocumentGenerator(
                             .any { it in available }
                 policyAllows(spec.type) &&
                     scopeFits &&
-                    spec.requiresScope.all { it in available } &&
+                    (spec.requiresScope.isEmpty() || spec.requiresScope.any { it in available }) &&
                     (!atRoot || spec.emit.scopeEntries.isEmpty())
             }
         if (usable.isEmpty() || random.nextInt(100) >= MODIFIER_PERCENT) return emptyList()

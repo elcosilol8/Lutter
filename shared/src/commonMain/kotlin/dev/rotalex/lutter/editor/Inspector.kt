@@ -424,9 +424,10 @@ public object Inspector {
                             null
                         }
                     } ?: spec.requiresScope
-                        .sortedBy { scopeLabel(it) }
-                        .firstOrNull { it !in provided }
-                        ?.let { "Needs a ${scopeLabel(it)} parent" }
+                        .takeIf { it.isNotEmpty() && it.none { scope -> scope in provided } }
+                        ?.sortedBy { scopeLabel(it) }
+                        ?.joinToString(" or ") { scopeLabel(it) }
+                        ?.let { "Needs a $it parent" }
                         ?: alignReason(type.value, spec, provided)
                 ModifierCatalogEntry(
                     type = type,

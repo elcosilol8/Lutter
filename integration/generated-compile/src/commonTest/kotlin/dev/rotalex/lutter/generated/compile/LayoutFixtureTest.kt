@@ -26,7 +26,6 @@ import kotlin.test.assertTrue
  * computed for it, and the modifier the generator wrote for it.
  */
 class LayoutFixtureTest {
-
     @Test
     fun `row_weight carries the row scope onto both children and emits the weight`() {
         val (resolved, screen) = proofOf("row_weight")
@@ -63,7 +62,6 @@ class LayoutFixtureTest {
 
     @Test
     fun `a lazy column iterates its state list and binds the item`() {
-
         val (_, screen) = proofOf("lazy_list")
 
         assertTrue(screen.contains("state.teams"), "no items source in:\n$screen")
@@ -72,7 +70,7 @@ class LayoutFixtureTest {
     }
 
     @Test
-    fun `a weight outside a row is refused rather than generated`() {
+    fun `a weight outside a row or column is refused rather than generated`() {
         val result = analyze(WEIGHT_OUTSIDE_ROW)
 
         assertEquals(
@@ -81,7 +79,7 @@ class LayoutFixtureTest {
         )
         assertEquals(Severity.Error, result.diagnostics.single().severity)
         assertEquals(
-            "Modifier 'layout.weight' needs 'compose.RowScope' (node 'n_a')",
+            "Modifier 'layout.weight' needs 'compose.RowScope' or 'compose.ColumnScope' (node 'n_a')",
             result.diagnostics.single().message,
         )
         assertNull(result.resolved, "a refused document resolves nothing")
@@ -93,8 +91,9 @@ class LayoutFixtureTest {
         val result = ConformanceHarness.analyze(schema, id)
         assertTrue(result.diagnostics.isEmpty(), "fixture '$id': ${result.diagnostics}")
         val resolved = assertNotNull(result.resolved, "fixture '$id' resolved nothing")
-        val generated = KotlinGenerator(schema, CodegenOptions(PACKAGE + id))
-            .generate(resolved, result.diagnostics)
+        val generated =
+            KotlinGenerator(schema, CodegenOptions(PACKAGE + id))
+                .generate(resolved, result.diagnostics)
         assertTrue(
             generated.diagnostics.none { it.severity == Severity.Error },
             "fixture '$id': ${generated.diagnostics}",
@@ -108,19 +107,21 @@ class LayoutFixtureTest {
         return Analyzer(ConformanceHarness.schema()).analyze(document)
     }
 
-    private fun scopesOf(resolved: ResolvedDocument, id: String): Set<ScopeId> =
-        assertNotNull(resolved.nodes[NodeId(id)], "no node '$id'").scopes
+    private fun scopesOf(
+        resolved: ResolvedDocument,
+        id: String,
+    ): Set<ScopeId> = assertNotNull(resolved.nodes[NodeId(id)], "no node '$id'").scopes
 
     private companion object {
         const val PACKAGE: String = "dev.rotalex.lutter.generated."
 
         /**
- * `layout.weight` on a `core.Box` child: a scope-gated modifier outside its scope.
- *
- * A constant rather than a `fixtures/` file, because `generateFixtures` runs the CLI
- * over that directory and the CLI exits non-zero on an analysis error. A document that
- * is *meant* to be refused cannot live where generation reads.
- */
+         * `layout.weight` on a `core.Box` child: a scope-gated modifier outside its scope.
+         *
+         * A constant rather than a `fixtures/` file, because `generateFixtures` runs the CLI
+         * over that directory and the CLI exits non-zero on an analysis error. A document that
+         * is *meant* to be refused cannot live where generation reads.
+         */
         val WEIGHT_OUTSIDE_ROW: String =
             """
             {
