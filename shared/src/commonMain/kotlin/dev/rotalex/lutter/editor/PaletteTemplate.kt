@@ -20,6 +20,8 @@ import dev.rotalex.lutter.schema.component.ComponentSpec
 import dev.rotalex.lutter.schema.component.PropertySpec
 import dev.rotalex.lutter.schema.component.SlotSpec
 import dev.rotalex.lutter.schema.registry.Registry
+import dev.rotalex.lutter.schema.types.EnumTypeSpec
+import dev.rotalex.lutter.schema.types.TypeSpec
 
 /**
  * The rows a palette entry inserts: the component, plus the least it can carry and still be seen.
@@ -72,7 +74,7 @@ import dev.rotalex.lutter.schema.registry.Registry
  * degrades to the bare node rather than guessing at some other type to put in a button.
  */
 internal fun paletteSubtree(
-    schema: SchemaView<ComponentSpec, *, *, *, *>,
+    schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
     type: ComponentType,
     root: NodeId,
     fresh: () -> NodeId,
@@ -128,7 +130,7 @@ internal fun paletteSubtree(
  * outranks a rule about what an empty one could be.
  */
 internal fun templateProps(
-    schema: SchemaView<ComponentSpec, *, *, *, *>,
+    schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
     spec: ComponentSpec,
     resources: List<ResourceDecl> = emptyList(),
     enums: Map<TypeId, EnumTypeDecl> = emptyMap(),
@@ -146,7 +148,7 @@ internal fun templateProps(
                 } else if (property.key == VISIBLE) {
                     Value.Bool(true)
                 } else {
-                    fill(property.type, labelOf(spec), enums) ?: return null
+                    fill(schema, property.type, labelOf(spec), enums) ?: return null
                 }
         props[property.key] = PropertyValue.Const(value)
     }
@@ -190,11 +192,16 @@ private const val SEED_URL: String = "https://example.com"
  * Colour, url and enum are seeded rather than refused — a declared component with a required
  * colour, url or enum param used to vanish from the palette silently, which read as the
  * component not existing. Colour takes the one declared neutral above, url the placeholder
- * the tests already spell, and enum its first declared entry from [enums]. An enum with no
- * entries has no seed to give, so it stays `null`: the component is not placeable until the
+ * the tests already spell, and enum its first declared entry — from the schema's type
+ * registry first, where a builtin enum's entries live, and from the document's [enums] for
+ * an id the schema declared nothing for, the same order analysis reads them in. Reading
+ * only [enums] left a component whose required enum is the schema's own (a tri-state
+ * checkbox's state) with no seed and no palette entry. An enum with no entries in either
+ * place has no seed to give, so it stays `null`: the component is not placeable until the
  * enum declares one, which the component dialog states beside the param.
  */
 private fun fill(
+    schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
     type: TypeRef,
     label: String,
     enums: Map<TypeId, EnumTypeDecl>,
@@ -241,11 +248,16 @@ private fun fill(
         }
 
         is TypeRef.Enum -> {
-            enums[type.id]
-                ?.entries
-                ?.firstOrNull()
-                ?.name
-                ?.let { Value.Enum(it) }
+            val entry: String? =
+                (schema.types[type.id] as? EnumTypeSpec)
+                    ?.entries
+                    ?.firstOrNull()
+                    ?.name
+                    ?: enums[type.id]
+                        ?.entries
+                        ?.firstOrNull()
+                        ?.name
+            entry?.let { Value.Enum(it) }
         }
 
         is TypeRef.ListOf -> {
@@ -253,7 +265,7 @@ private fun fill(
         }
 
         is TypeRef.Nullable -> {
-            fill(type.inner, label, enums)
+            fill(schema, type.inner, label, enums)
         }
 
         else -> {
@@ -269,7 +281,7 @@ private fun fill(
  * first registered set and its first name are the only pair this editor can pick without a picker.
  */
 private fun iconProps(
-    schema: SchemaView<ComponentSpec, *, *, *, *>,
+    schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
     spec: ComponentSpec,
     resources: List<ResourceDecl> = emptyList(),
     enums: Map<TypeId, EnumTypeDecl> = emptyMap(),
@@ -295,7 +307,7 @@ private fun iconProps(
                         ?: if (!lookup && unfillableResource(property)) {
                             return null
                         } else {
-                            fill(property.type, labelOf(spec), enums) ?: return null
+                            fill(schema, property.type, labelOf(spec), enums) ?: return null
                         }
                 }
             }

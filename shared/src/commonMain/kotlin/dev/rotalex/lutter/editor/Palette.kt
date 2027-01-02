@@ -7,6 +7,7 @@ import dev.rotalex.lutter.model.ids.TypeId
 import dev.rotalex.lutter.schema.SchemaView
 import dev.rotalex.lutter.schema.component.Category
 import dev.rotalex.lutter.schema.component.ComponentSpec
+import dev.rotalex.lutter.schema.types.TypeSpec
 
 /**
  * One component a palette can offer, as the component's own metadata describes it (* "Component palette → `schema.components.all` metadata").
@@ -77,7 +78,7 @@ public object Palette {
      * `when` over the enum would produce.
      */
     public fun of(
-        schema: SchemaView<ComponentSpec, *, *, *, *>,
+        schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
         resources: List<ResourceDecl> = emptyList(),
         enums: Map<TypeId, EnumTypeDecl> = emptyMap(),
     ): List<PaletteSection> {
@@ -199,7 +200,7 @@ public object Palette {
      * component that vanished and a Code tab full of errors about a node they had just added.
      */
     private fun placeable(
-        schema: SchemaView<ComponentSpec, *, *, *, *>,
+        schema: SchemaView<ComponentSpec, *, *, *, TypeSpec>,
         spec: ComponentSpec,
         resources: List<ResourceDecl>,
         enums: Map<TypeId, EnumTypeDecl>,

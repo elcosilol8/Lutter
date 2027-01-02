@@ -734,7 +734,23 @@ public class DocumentGenerator(
         if (drawable.isEmpty()) error("Only '$SLOT_OUTLET' satisfies '$filter', and an outlet cannot be drawn here")
         val leaves = drawable.filter { it.slots.isEmpty() }
         val pool = if (depth <= 0 && leaves.isNotEmpty()) leaves else drawable
-        return pool[random.nextInt(pool.size)]
+
+        /**
+         * A child bound to this host is weighted to parity with the rest of the pool combined.
+         *
+         * It can be drawn nowhere else, so a uniform draw starves it twice over: its host must
+         * first be drawn from the whole registry, and then it must win against that same
+         * registry inside the one slot that admits it. At a hundred-odd registered types that
+         * left `m3.NavigationItem` unplaced across the coverage corpus's nine hundred seeds,
+         * and widening the seed count only moves the same cliff to the next host-bound child
+         * the registry grows. Weighting by the pool's own size keeps the bound child's share
+         * where it is however large the registry gets, and a bar whose content is half items
+         * is the shape a document means anyway.
+         */
+        val bound = pool.filter { HOST_BOUND[it.type] == host }
+        if (bound.isEmpty()) return pool[random.nextInt(pool.size)]
+        val weighted = pool + bound.flatMap { child -> List(pool.size) { child } }
+        return weighted[random.nextInt(weighted.size)]
     }
 
     /**

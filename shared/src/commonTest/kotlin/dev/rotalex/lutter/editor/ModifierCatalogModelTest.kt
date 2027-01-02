@@ -434,12 +434,17 @@ class ModifierCatalogModelTest {
 
         assertEquals(
             listOf(
+                ModifierType("layout.displayCutoutPadding"),
                 ModifierType("layout.imePadding"),
+                ModifierType("layout.mandatorySystemGesturesPadding"),
                 ModifierType("layout.navigationBarsPadding"),
                 ModifierType("layout.padding"),
+                ModifierType("layout.safeContentPadding"),
                 ModifierType("layout.safeDrawingPadding"),
+                ModifierType("layout.safeGesturesPadding"),
                 ModifierType("layout.statusBarsPadding"),
                 ModifierType("layout.systemBarsPadding"),
+                ModifierType("layout.systemGesturesPadding"),
             ),
             Inspector.filterCatalog(model.modifierCatalog, "pad").map { it.type },
         )
