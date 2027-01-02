@@ -235,7 +235,7 @@ class TypedInspectorModelTest {
         assertEquals(
             (arrangementChoice.control as PropertyControl.Choice)
                 .options
-                .mapNotNull { (it.value as? Value.Enum)?.name },
+                .mapNotNull { (it.value as? Value.Enum)?.entry },
             arrangementRow.enumOptions.map { it.name },
         )
         assertEquals(arrangementChoice.presentConflicts, arrangementRow.presentConflicts)

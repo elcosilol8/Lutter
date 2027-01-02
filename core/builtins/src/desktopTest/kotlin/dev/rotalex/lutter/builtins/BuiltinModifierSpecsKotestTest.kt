@@ -45,7 +45,7 @@ class BuiltinModifierSpecsKotestTest :
             WeightModifier.spec.params.map { it.key } shouldBe
                 listOf(PropertyKey("weight"), PropertyKey("fill"))
             WeightModifier.spec.params
-                .single()
+                .first()
                 .default shouldBe Value.Float32(1f)
         }
 
