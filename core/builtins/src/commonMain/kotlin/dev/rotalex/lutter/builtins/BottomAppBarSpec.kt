@@ -44,7 +44,7 @@ public object BottomAppBarSpec {
             slot(floatingActionButton)
             composeCall(KotlinSymbol("androidx.compose.material3", "BottomAppBar")) {
                 slot("floatingActionButton", LambdaTarget.NamedParam("floatingActionButton"))
-                slot("content", LambdaTarget.Trailing)
+                slot("content", LambdaTarget.NamedParam("actions"))
             }
         }
 }
