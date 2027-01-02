@@ -89,7 +89,7 @@ public object TopAppBarSpec {
                 slot("subtitle", LambdaTarget.NamedParam("subtitle"))
                 slot("navigationIcon", LambdaTarget.NamedParam("navigationIcon"))
                 slot("actions", LambdaTarget.NamedParam("actions"))
-                requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api"))
+                requiresOptIn(KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3ExpressiveApi"))
             }
         }
 }

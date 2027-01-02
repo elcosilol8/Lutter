@@ -35,7 +35,9 @@ import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
@@ -95,6 +97,7 @@ internal object VariantMaps {
     fun orientation(entry: String?): Orientation =
         if (entry == "Horizontal") Orientation.Horizontal else Orientation.Vertical
 
+    @Composable
     fun insets(entry: String?): WindowInsets =
         when (entry) {
             "navigationBars" -> WindowInsets.navigationBars
@@ -421,7 +424,7 @@ internal object WindowInsetsPaddingApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val entry = args.reader()[WindowInsetsPaddingModifier.insets] ?: return modifier
-        return modifier.windowInsetsPadding(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.windowInsetsPadding(VariantMaps.insets(entry)) }
     }
 }
 
@@ -432,7 +435,7 @@ internal object WindowInsetsTopHeightApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val entry = args.reader()[WindowInsetsTopHeightModifier.insets] ?: return modifier
-        return modifier.windowInsetsTopHeight(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.windowInsetsTopHeight(VariantMaps.insets(entry)) }
     }
 }
 
@@ -443,7 +446,7 @@ internal object WindowInsetsBottomHeightApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val entry = args.reader()[WindowInsetsBottomHeightModifier.insets] ?: return modifier
-        return modifier.windowInsetsBottomHeight(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.windowInsetsBottomHeight(VariantMaps.insets(entry)) }
     }
 }
 
@@ -454,7 +457,7 @@ internal object WindowInsetsStartWidthApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val entry = args.reader()[WindowInsetsStartWidthModifier.insets] ?: return modifier
-        return modifier.windowInsetsStartWidth(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.windowInsetsStartWidth(VariantMaps.insets(entry)) }
     }
 }
 
@@ -465,7 +468,7 @@ internal object WindowInsetsEndWidthApplier : ModifierApplier {
         scopes: ScopeBag,
     ): Modifier {
         val entry = args.reader()[WindowInsetsEndWidthModifier.insets] ?: return modifier
-        return modifier.windowInsetsEndWidth(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.windowInsetsEndWidth(VariantMaps.insets(entry)) }
     }
 }
 
@@ -491,6 +494,6 @@ internal object ConsumeWindowInsetsApplier : ModifierApplier {
             )
         }
         val entry = props[ConsumeWindowInsetsModifier.insets] ?: return modifier
-        return modifier.consumeWindowInsets(VariantMaps.insets(entry))
+        return modifier.composed { Modifier.consumeWindowInsets(VariantMaps.insets(entry)) }
     }
 }

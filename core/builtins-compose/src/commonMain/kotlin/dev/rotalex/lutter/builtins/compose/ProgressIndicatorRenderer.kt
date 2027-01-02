@@ -2,7 +2,6 @@ package dev.rotalex.lutter.builtins.compose
 
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
@@ -34,7 +33,7 @@ internal object ProgressIndicatorRenderer : ComponentRenderer {
                 "Square" -> StrokeCap.Square
                 else -> StrokeCap.Round
             }
-        val gap = props[ProgressIndicatorSpec.gapSize]?.dp ?: ProgressIndicatorDefaults.LinearTrackGapSize
+        val gap = props[ProgressIndicatorSpec.gapSize]?.dp ?: 4.dp
         if (progress != null) {
             LinearProgressIndicator(
                 progress = { progress },

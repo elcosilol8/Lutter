@@ -36,7 +36,12 @@ class TopAppBarFabSpecsTest :
             TopAppBarSpec.spec.metadata.keywords
                 .shouldNotBeEmpty()
             TopAppBarSpec.spec.slots.map { it.name } shouldBe
-                listOf(SlotName("title"), SlotName("navigationIcon"), SlotName("actions"))
+                listOf(
+                    SlotName("subtitle"),
+                    SlotName("title"),
+                    SlotName("navigationIcon"),
+                    SlotName("actions"),
+                )
             TopAppBarSpec.title.cardinality shouldBe Cardinality.ExactlyOne
             TopAppBarSpec.navigationIcon.cardinality shouldBe Cardinality.ZeroOrOne
             TopAppBarSpec.actions.cardinality shouldBe Cardinality.Many
@@ -45,6 +50,8 @@ class TopAppBarFabSpecsTest :
             TopAppBarSpec.spec.properties.map { it.key } shouldBe
                 listOf(
                     PropertyKey("a11yLabel"),
+                    PropertyKey("containerColor"),
+                    PropertyKey("contentColor"),
                     PropertyKey("a11yRole"),
                     PropertyKey("a11yHidden"),
                     PropertyKey("a11yFocusOrder"),
@@ -52,16 +59,17 @@ class TopAppBarFabSpecsTest :
 
             val call = TopAppBarSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "TopAppBar")
-            call.params shouldBe emptyList()
+            call.params.map { it.name } shouldBe listOf("colors")
             call.events shouldBe emptyList()
             call.slots.map { it.slot to it.target } shouldBe
                 listOf(
                     SlotName("title") to LambdaTarget.NamedParam("title"),
+                    SlotName("subtitle") to LambdaTarget.NamedParam("subtitle"),
                     SlotName("navigationIcon") to LambdaTarget.NamedParam("navigationIcon"),
                     SlotName("actions") to LambdaTarget.NamedParam("actions"),
                 )
             call.requiresOptIn shouldBe
-                KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3Api")
+                KotlinSymbol("androidx.compose.material3", "ExperimentalMaterial3ExpressiveApi")
         }
 
         test("floating action button carries one content slot and a bound press") {

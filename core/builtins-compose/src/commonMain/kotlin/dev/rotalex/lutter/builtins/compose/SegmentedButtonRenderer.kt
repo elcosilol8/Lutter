@@ -1,8 +1,11 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import dev.rotalex.lutter.analysis.resolved.ResolvedNode
 import dev.rotalex.lutter.builtins.SegmentedButtonSpec
 import dev.rotalex.lutter.interpreter.RuntimeDiagnostic
@@ -66,7 +69,7 @@ internal object SegmentedButtonRenderer : ComponentRenderer {
                             borderOf(
                                 props[SegmentedButtonSpec.borderWidth],
                                 props[SegmentedButtonSpec.borderColor],
-                            ),
+                            ) ?: BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         contentPadding =
                             paddingOf(
                                 props[SegmentedButtonSpec.paddingStart],

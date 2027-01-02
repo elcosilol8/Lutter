@@ -4,7 +4,6 @@ import dev.rotalex.lutter.model.ids.ComponentType
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.model.ids.SlotName
 import dev.rotalex.lutter.model.type.TypeRef
-import dev.rotalex.lutter.model.value.ColorArgb
 import dev.rotalex.lutter.model.value.Value
 import dev.rotalex.lutter.schema.component.Cardinality
 import dev.rotalex.lutter.schema.component.Category
@@ -73,9 +72,6 @@ public object SwipeToDismissBoxSpec {
     /** The dismissible body; no receiver. */
     public val content: SlotSpec = SlotSpec(SlotName("content"), Cardinality.Many)
 
-    /** The colour behind the content while swiping. */
-    public val backgroundContentColor: PropertySpec<ColorArgb?> = colorProp("backgroundContentColor")
-
     /** The spec renderers, validation and codegen share. */
     public val spec: ComponentSpec =
         componentSpec(ComponentType("m3.SwipeToDismissBox"), version = 1) {
@@ -86,7 +82,6 @@ public object SwipeToDismissBoxSpec {
                 keywords = listOf("swipe", "dismiss", "delete", "gesture"),
             )
             property(enableDismissFromStartToEnd)
-            property(backgroundContentColor)
             property(enableDismissFromEndToStart)
             property(gesturesEnabled)
             event(onDismiss)
@@ -116,7 +111,6 @@ public object SwipeToDismissBoxSpec {
                 param("enableDismissFromStartToEnd", from = enableDismissFromStartToEnd)
                 param("enableDismissFromEndToStart", from = enableDismissFromEndToStart)
                 param("gesturesEnabled", from = gesturesEnabled)
-                param("backgroundContentColor", from = backgroundContentColor)
                 event(onDismiss, param = "onDismiss", lambdaParams = listOf("value"))
                 slot("backgroundContent", LambdaTarget.NamedParam("backgroundContent"))
                 slot("content", LambdaTarget.Trailing)

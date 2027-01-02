@@ -9,7 +9,6 @@ import dev.rotalex.lutter.builtins.SwipeToDismissBoxSpec
 import dev.rotalex.lutter.model.ids.EventKey
 import dev.rotalex.lutter.runtime.ComponentRenderer
 import dev.rotalex.lutter.runtime.RenderScope
-import dev.rotalex.lutter.runtime.toCompose
 
 /**
  * The swipe-to-dismiss renderer: the content swiped over its background, the settle
@@ -42,9 +41,6 @@ internal object SwipeToDismissBoxRenderer : ComponentRenderer {
             enableDismissFromEndToStart =
                 props[SwipeToDismissBoxSpec.enableDismissFromEndToStart] ?: true,
             gesturesEnabled = props[SwipeToDismissBoxSpec.gesturesEnabled] ?: true,
-            backgroundContentColor =
-                props[SwipeToDismissBoxSpec.backgroundContentColor]?.toCompose()
-                    ?: androidx.compose.ui.graphics.Color.Transparent,
             onDismiss = { scope.Dispatch(node, ON_DISMISS) },
         ) {
             scope.RenderSlot(node, SwipeToDismissBoxSpec.content.name)

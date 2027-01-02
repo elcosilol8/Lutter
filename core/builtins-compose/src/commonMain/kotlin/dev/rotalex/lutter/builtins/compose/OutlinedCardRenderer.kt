@@ -1,6 +1,8 @@
 package dev.rotalex.lutter.builtins.compose
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -54,7 +56,7 @@ internal object OutlinedCardRenderer : ComponentRenderer {
                 borderOf(
                     scope.props(node)[OutlinedCardSpec.borderWidth],
                     scope.props(node)[OutlinedCardSpec.borderColor],
-                ),
+                ) ?: BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             scope.withScope(ScopeHandle.Column(this)) { RenderSlot(node, OutlinedCardSpec.content.name) }
         }

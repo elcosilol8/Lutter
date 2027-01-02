@@ -128,7 +128,7 @@ public object OutlinedButtonSpec {
                     from = listOf(elevation.key),
                     emit =
                         elevationEmit(
-                            KotlinSymbol("androidx.compose.material3", "ButtonDefaults.outlinedButtonElevation"),
+                            KotlinSymbol("androidx.compose.material3", "ButtonDefaults.buttonElevation"),
                             elevation,
                         ),
                 )
