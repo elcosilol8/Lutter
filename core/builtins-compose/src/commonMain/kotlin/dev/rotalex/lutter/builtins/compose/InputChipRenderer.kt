@@ -46,7 +46,15 @@ internal object InputChipRenderer : ComponentRenderer {
                             props[InputChipSpec.contentColor]?.toCompose() ?: base.labelColor,
                     )
                 },
-            border = borderOf(props[InputChipSpec.borderWidth], props[InputChipSpec.borderColor]),
+            border =
+                borderOf(
+                    props[InputChipSpec.borderWidth],
+                    props[InputChipSpec.borderColor],
+                    InputChipDefaults.inputChipBorder(
+                        enabled = props[InputChipSpec.enabled] ?: true,
+                        selected = props[InputChipSpec.selected] ?: false,
+                    ),
+                ),
             leadingIcon =
                 if (node.slots[InputChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

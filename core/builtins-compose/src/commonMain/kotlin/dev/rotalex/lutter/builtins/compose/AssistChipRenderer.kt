@@ -48,7 +48,14 @@ internal object AssistChipRenderer : ComponentRenderer {
                 props[AssistChipSpec.elevation]?.let {
                     AssistChipDefaults.assistChipElevation(elevation = it.dp)
                 } ?: AssistChipDefaults.assistChipElevation(),
-            border = borderOf(props[AssistChipSpec.borderWidth], props[AssistChipSpec.borderColor]),
+            border =
+                borderOf(
+                    props[AssistChipSpec.borderWidth],
+                    props[AssistChipSpec.borderColor],
+                    AssistChipDefaults.assistChipBorder(
+                        enabled = props[AssistChipSpec.enabled] ?: true,
+                    ),
+                ),
             leadingIcon =
                 if (node.slots[AssistChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

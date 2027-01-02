@@ -52,7 +52,14 @@ internal object OutlinedButtonRenderer : ComponentRenderer {
                 props[OutlinedButtonSpec.elevation]?.let {
                     ButtonDefaults.buttonElevation(defaultElevation = it.dp)
                 } ?: ButtonDefaults.buttonElevation(),
-            border = borderOf(props[OutlinedButtonSpec.borderWidth], props[OutlinedButtonSpec.borderColor]),
+            border =
+                borderOf(
+                    props[OutlinedButtonSpec.borderWidth],
+                    props[OutlinedButtonSpec.borderColor],
+                    ButtonDefaults.outlinedButtonBorder(
+                        enabled = props[OutlinedButtonSpec.enabled] ?: true,
+                    ),
+                ),
             contentPadding =
                 paddingOf(
                     props[OutlinedButtonSpec.paddingStart],

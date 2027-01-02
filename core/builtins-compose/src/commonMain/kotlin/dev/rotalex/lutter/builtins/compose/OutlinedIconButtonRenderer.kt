@@ -46,7 +46,14 @@ internal object OutlinedIconButtonRenderer : ComponentRenderer {
                             props[OutlinedIconButtonSpec.contentColor]?.toCompose() ?: base.contentColor,
                     )
                 },
-            border = borderOf(props[OutlinedIconButtonSpec.borderWidth], props[OutlinedIconButtonSpec.borderColor]),
+            border =
+                borderOf(
+                    props[OutlinedIconButtonSpec.borderWidth],
+                    props[OutlinedIconButtonSpec.borderColor],
+                    IconButtonDefaults.outlinedIconButtonBorder(
+                        enabled = props[OutlinedIconButtonSpec.enabled] ?: true,
+                    ),
+                ),
             enabled = props[OutlinedIconButtonSpec.enabled] ?: true,
         ) {
             scope.RenderSlot(node, OutlinedIconButtonSpec.content.name)

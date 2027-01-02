@@ -54,7 +54,14 @@ internal object SuggestionChipRenderer : ComponentRenderer {
                 props[SuggestionChipSpec.elevation]?.let {
                     SuggestionChipDefaults.suggestionChipElevation(elevation = it.dp)
                 } ?: SuggestionChipDefaults.suggestionChipElevation(),
-            border = borderOf(props[SuggestionChipSpec.borderWidth], props[SuggestionChipSpec.borderColor]),
+            border =
+                borderOf(
+                    props[SuggestionChipSpec.borderWidth],
+                    props[SuggestionChipSpec.borderColor],
+                    SuggestionChipDefaults.suggestionChipBorder(
+                        enabled = props[SuggestionChipSpec.enabled] ?: true,
+                    ),
+                ),
             icon =
                 if (node.slots[SuggestionChipSpec.icon.name].isNullOrEmpty()) {
                     null

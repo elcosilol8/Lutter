@@ -27,15 +27,23 @@ internal fun shapeOf(
         else -> defaultShape
     }
 
-/** The border a width and colour name, or null when either is unwritten. */
+/**
+ * The border a width and colour name.
+ *
+ * Either unwritten means [defaultBorder], the same default codegen keeps by
+ * omitting the parameter: a chip or outlined button draws its outline until
+ * the document writes both halves of another one, in preview and generated
+ * code alike.
+ */
 internal fun borderOf(
     width: Float?,
     color: ColorArgb?,
+    defaultBorder: BorderStroke? = null,
 ): BorderStroke? =
     if (width != null && color != null) {
         BorderStroke(width.dp, color.toCompose())
     } else {
-        null
+        defaultBorder
     }
 
 /**

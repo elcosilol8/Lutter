@@ -586,7 +586,7 @@ internal fun shadowCases(
         }
         if (written("color")) assignments += "color = {color}"
         if (written("alpha")) assignments += "alpha = {alpha}"
-        return "{ " + assignments.joinToString("; ") + " }"
+        return "{{ " + assignments.joinToString("; ") + " }}"
     }
     return subsets.map { subset ->
         EmitCase(

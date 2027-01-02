@@ -50,7 +50,15 @@ internal object FilterChipRenderer : ComponentRenderer {
                 props[FilterChipSpec.elevation]?.let {
                     FilterChipDefaults.filterChipElevation(elevation = it.dp)
                 } ?: FilterChipDefaults.filterChipElevation(),
-            border = borderOf(props[FilterChipSpec.borderWidth], props[FilterChipSpec.borderColor]),
+            border =
+                borderOf(
+                    props[FilterChipSpec.borderWidth],
+                    props[FilterChipSpec.borderColor],
+                    FilterChipDefaults.filterChipBorder(
+                        enabled = props[FilterChipSpec.enabled] ?: true,
+                        selected = props[FilterChipSpec.selected] ?: false,
+                    ),
+                ),
             leadingIcon =
                 if (node.slots[FilterChipSpec.leadingIcon.name].isNullOrEmpty()) {
                     null

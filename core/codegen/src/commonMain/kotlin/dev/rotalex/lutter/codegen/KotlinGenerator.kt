@@ -1675,6 +1675,11 @@ public class KotlinGenerator<A : Any, T : Any>(
     /**
      * The parameters worth spelling, with the properties that feed each one.
      *
+     * A cases parameter whose written properties match no case is omitted, the
+     * same reading a modifier entry gets when no case matches: half a border
+     * (width without colour) keeps the component default on both backends
+     * instead of refusing the document.
+     *
      * A property sitting at its declared default does not count as present
      * unless the binding says to spell defaults: modifier cases already read
      * presence that way, and a component case keyed on a defaulted flag
@@ -1701,6 +1706,12 @@ public class KotlinGenerator<A : Any, T : Any>(
                 continue
             }
             if (param.omitWhenDefault && present.all { isDefault(node, it) }) continue
+            val cases = param.emit as? ValueEmit.Cases
+            if (cases != null &&
+                cases.cases.none { kase -> kase.whenPresent.all { key -> key in present } }
+            ) {
+                continue
+            }
             kept += KeptParam(param, present)
         }
         return kept
