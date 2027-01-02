@@ -166,8 +166,11 @@ public object BorderModifier {
                         EmitCase(
                             setOf(width.key, gradientStart.key, gradientEnd.key),
                             "border(width = {width}, brush = Brush.horizontalGradient(" +
-                                "listOf({gradientStart}, {gradientEnd})))",
-                            listOf(KotlinSymbol("androidx.compose.ui.graphics", "Brush")),
+                                "listOf({gradientStart}, {gradientEnd})), shape = RectangleShape)",
+                            listOf(
+                                KotlinSymbol("androidx.compose.ui.graphics", "Brush"),
+                                KotlinSymbol("androidx.compose.ui.graphics", "RectangleShape"),
+                            ),
                         ),
                         EmitCase(
                             setOf(width.key, color.key, shape.key, asBorderStroke.key),

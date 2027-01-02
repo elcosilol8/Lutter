@@ -87,7 +87,7 @@ public object NavigationRailItemSpec {
                         colorsEmit(
                             KotlinSymbol("androidx.compose.material3", "NavigationRailItemDefaults.colors"),
                             listOf(
-                                containerColor to "selectedIndicatorColor",
+                                containerColor to "indicatorColor",
                                 contentColor to "selectedIconColor",
                             ),
                         ),
