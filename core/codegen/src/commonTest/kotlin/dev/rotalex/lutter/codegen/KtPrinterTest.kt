@@ -581,6 +581,23 @@ class KtPrinterTest {
     }
 
     @Test
+    fun `a standalone expression renders alone and names every symbol it uses`() {
+        val dp = KotlinSymbol("androidx.compose.ui.unit", "dp")
+        val spacedBy = KotlinSymbol("androidx.compose.foundation.layout", "Arrangement")
+        val expr = KtExpr.Binary(
+            KtOp.Add,
+            KtExpr.Call(
+                KtExpr.Member(KtExpr.Ref(KtSymbolRef(spacedBy)), "spacedBy"),
+                listOf(KtArg(null, KtExpr.Literal("8.0.dp", listOf(dp)))),
+            ),
+            KtExpr.Ref(KtSymbolRef(KotlinSymbol("kotlin.collections", "listOf"))),
+        )
+
+        assertEquals("Arrangement.spacedBy(8.0.dp) + listOf", KtPrinter().renderStandalone(expr))
+        assertEquals(listOf(spacedBy, dp), KtPrinter().symbolsOf(expr))
+    }
+
+    @Test
     fun `a pattern binds exactly the arguments it names`() {
         val failure = assertFailsWith<CodegenBug> {
             KtPrinter().print(ktFile(drawn(KtExpr.PatternCall("{0} == {1}", listOf(KtExpr.Name("a"))))))

@@ -71,6 +71,9 @@ public class ActionEmitter(
     private val records: RecordSpelling =
         RecordSpelling(models, modelPackage(options.basePackage))
 
+    /** Renders a computed argument spliced into a template pattern, as the generator's does. */
+    private val printer: KtPrinter = KtPrinter(ImportPolicy(), options.formatting)
+
     /**
  * What a `Template` action's pattern needs imported, for a caller that wants it.
  *
@@ -583,9 +586,11 @@ public class ActionEmitter(
     /**
  * A plugin's own pattern, its `{key}` placeholders filled from the step's arguments.
  *
- * The same grammar and the same rule a component parameter's pattern follows: a pattern spells
- * the whole expression, so only a literal fills one and the text is the statement rather than
- * the arguments of a call this emitter would have to invent.
+ * The same grammar and the same rule a component parameter's pattern follows: a literal
+ * fills its hole as its own text, and anything else — a computed argument above all — is
+ * rendered by the printer and spliced in parenthesised, with the symbols it names carried
+ * beside the text for the snippet's imports. The parentheses are unconditional because the
+ * pattern's own text decides what binds to the hole.
  */
     private fun templated(step: ActionStep, emit: ActionEmit.Template, at: DiagnosticLocation): Emitted? {
         val filled: StringBuilder = StringBuilder()
@@ -619,16 +624,13 @@ public class ActionEmitter(
                 return null
             }
             val value: KtExpr = argumentValue(written, key, at) ?: return null
-            if (value !is KtExpr.Literal) {
-                refuse(
-                    DiagnosticCodes.CodegenStrategyUnsupported,
-                    at,
-                    "Pattern key '{$raw}' holds a computed value, and a pattern is text",
-                )
-                return null
+            if (value is KtExpr.Literal) {
+                filled.append(value.text)
+                symbols.addAll(value.imports)
+            } else {
+                filled.append('(').append(printer.renderStandalone(value)).append(')')
+                symbols.addAll(printer.symbolsOf(value))
             }
-            filled.append(value.text)
-            symbols.addAll(value.imports)
             index = close + 1
         }
         return Emitted(KtStmt.Expr(KtExpr.Snippet(filled.toString(), symbols)))

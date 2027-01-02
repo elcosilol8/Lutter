@@ -1990,6 +1990,19 @@ public class KotlinGenerator<A : Any, T : Any>(
         return symbol
     }
 
+    /**
+     * A spec pattern with its `{key}` holes filled from [values], or a refusal.
+     *
+     * A literal fills its hole as its own text, byte for byte as it always has. Anything
+     * else — a computed property above all, which is how a pager or carousel count arrives
+     * when the document binds it to state — is rendered by the printer and spliced in
+     * parenthesised, with the symbols it names carried beside the text for the snippet's
+     * imports. The parentheses are unconditional because the pattern's own text decides
+     * what binds to the hole: `{spacing}.dp` reads a member off whatever fills it, and
+     * only a parenthesised splice keeps `a + b` from spelling `a + b.dp`. Refusing the
+     * computed case instead made a document the interpreter runs a document codegen
+     * would not emit, which is the parity break the fuzz batch caught.
+     */
     private fun fillPattern(
         pattern: String,
         values: Map<PropertyKey, ResolvedProp>,
@@ -2029,16 +2042,13 @@ public class KotlinGenerator<A : Any, T : Any>(
             val value: KtExpr? = valueOf(prop, declared, node, entries)
             if (value == null) return null
 
-            if (value !is KtExpr.Literal) {
-                refuse(
-                    DiagnosticCodes.CodegenStrategyUnsupported,
-                    node,
-                    "Pattern key '{$raw}' holds a computed value, and a pattern is text",
-                )
-                return null
+            if (value is KtExpr.Literal) {
+                filled.append(value.text)
+                symbols.addAll(value.imports)
+            } else {
+                filled.append('(').append(printer.renderStandalone(value)).append(')')
+                symbols.addAll(printer.symbolsOf(value))
             }
-            filled.append(value.text)
-            symbols.addAll(value.imports)
             index = close + 1
         }
         return filled.toString().replace(ESCAPED_OPEN, "{").replace(ESCAPED_CLOSE, "}") to symbols

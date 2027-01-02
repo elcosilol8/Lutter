@@ -25,6 +25,31 @@ public class KtPrinter(
  */
     internal fun printTraced(file: KtFile): Pair<String, List<EmitSpan>> = extractSpans(render(file))
 
+    /**
+     * [expr] alone, as text, for splicing into a spec pattern's `{key}` hole.
+     *
+     * The pattern around the hole is spec-authored text the printer writes verbatim, so the
+     * spliced expression is rendered with simple names and no alias resolution — the same
+     * terms a [KtExpr.Snippet]'s own text already travels under. What the splice needs from
+     * the tree besides its spelling is [symbolsOf], so the imports the names resolve through
+     * are recorded on the snippet the filled pattern becomes.
+     */
+    internal fun renderStandalone(expr: KtExpr): String = renderExpr(expr, 0, emptyMap())
+
+    /**
+     * Every symbol [expr] names, in first-use order, for a splice's import list.
+     *
+     * Default-imported packages are omitted, as they are when the whole file is collected:
+     * those names are already in scope and no import line is ever written for them. A symbol
+     * in the generated file's own package is kept here and dropped by that same collection,
+     * which is the one place that knows the file's package.
+     */
+    internal fun symbolsOf(expr: KtExpr): List<KotlinSymbol> {
+        val seen: MutableMap<String, MutableList<KotlinSymbol>> = LinkedHashMap()
+        collectExprSymbols(expr, "", seen)
+        return seen.values.flatten().distinct()
+    }
+
     private fun render(file: KtFile): String = buildString {
         if (file.header != null) appendLine(file.header)
         appendLine("package " + file.pkg)

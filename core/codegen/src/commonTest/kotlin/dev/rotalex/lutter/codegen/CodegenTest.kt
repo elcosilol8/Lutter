@@ -26,6 +26,7 @@ import dev.rotalex.lutter.model.doc.StateDecl
 import dev.rotalex.lutter.model.doc.TextRole
 import dev.rotalex.lutter.model.doc.ThemeDecl
 import dev.rotalex.lutter.model.doc.TokenName
+import dev.rotalex.lutter.model.expr.BinaryOp
 import dev.rotalex.lutter.model.expr.Expr
 import dev.rotalex.lutter.model.expr.ExprType
 import dev.rotalex.lutter.model.expr.PropertyValue
@@ -1474,7 +1475,7 @@ class CodegenTest {
     }
 
     @Test
-    fun `a computed value cannot fill a pattern, because a pattern is text`() {
+    fun `a computed value fills a modifier pattern parenthesised`() {
 
         val entry = ResolvedModifier(
             casedPaddingType,
@@ -1499,11 +1500,102 @@ class CodegenTest {
 
         val result = generate(homeDocument(root, pageCount()))
 
-        assertTrue(result.files.files.isEmpty())
-        assertEquals(listOf("codegen.strategy_unsupported"), result.diagnostics.map { it.code.value })
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(screen.content.contains(".padding((state.count))"), screen.content)
+    }
+
+    @Test
+    fun `a computed value fills a parameter pattern parenthesised, deterministically`() {
+
+        val sum = Expr.Binary(
+            BinaryOp.Add,
+            Expr.Ref(RefTarget.State(count)),
+            Expr.Const(Value.Int32(1)),
+        )
+        val props = mapOf(
+            spacingKey to ResolvedProp(
+                spacingKey,
+                PropertyValue.Computed(sum),
+                PropOrigin.Specified,
+                null,
+                TypedExpr(sum, ExprType.Of(TypeRef.Int32), emptySet()),
+            ),
+        )
+        val document = homeDocument(
+            columnNode("n_1", props, listOf(textNode("n_2", "Hi"))),
+            pageCount(),
+        )
+
+        val result = generate(document)
+        val again = generate(document)
+
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(
+            screen.content.contains("verticalArrangement = Arrangement.spacedBy((state.count + 1))"),
+            screen.content,
+        )
         assertEquals(
-            "Pattern key '{all}' holds a computed value, and a pattern is text at 'n_1'",
-            result.diagnostics.single().message,
+            result.files.files.map { it.path to it.content },
+            again.files.files.map { it.path to it.content },
+        )
+    }
+
+    @Test
+    fun `a computed value under a pattern suffix binds to the parentheses and imports what it names`() {
+
+        val dpPaddingType = ModifierType("test.dpPadding")
+        val schema = Schema.build<ComponentSpec, ModifierSpec, String, FunctionSpec, TypeSpec> {
+            component(columnStub(columnType))
+            component(textStub(textType, KotlinSymbol("androidx.compose.material3", "Text")))
+            modifier(
+                ModifierSpec(
+                    dpPaddingType,
+                    ModifierMetadata("Padding"),
+                    listOf(prop<Float>("all", TypeRef.Dp)),
+                    emit = ModifierEmit(
+                        KotlinSymbol("androidx.compose.foundation.layout", "padding"),
+                        listOf(EmitCase(setOf(allKey), "padding({all}.dp)")),
+                    ),
+                ),
+            )
+        }
+        val sum = Expr.Binary(
+            BinaryOp.Add,
+            Expr.Ref(RefTarget.State(count)),
+            Expr.Const(Value.Dp(1f)),
+        )
+        val entry = ResolvedModifier(
+            dpPaddingType,
+            mapOf(
+                allKey to ResolvedProp(
+                    allKey,
+                    PropertyValue.Computed(sum),
+                    PropOrigin.Specified,
+                    null,
+                    TypedExpr(sum, ExprType.Of(TypeRef.Dp), emptySet()),
+                ),
+            ),
+        )
+        val root = ResolvedNode(
+            NodeId("n_1"),
+            columnType,
+            emptyMap(),
+            listOf(entry),
+            mapOf(childrenSlot to listOf(textNode("n_2", "Hi"))),
+            emptySet(),
+        )
+
+        val result = KotlinGenerator(schema, CodegenOptions("com.example.app"))
+            .generate(homeDocument(root, pageCount()))
+
+        assertTrue(result.diagnostics.isEmpty(), "got ${result.diagnostics}")
+        val screen = result.files.files.single { it.path == "screens/HomeScreen.kt" }
+        assertTrue(screen.content.contains(".padding((state.count + 1.0.dp).dp)"), screen.content)
+        assertTrue(
+            screen.content.contains("import androidx.compose.ui.unit.dp\n"),
+            screen.content,
         )
     }
 

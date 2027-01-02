@@ -422,6 +422,37 @@ class ActionEmitterTest {
             source(sequenceOf(step), specs = intrinsic + analytics),
         )
     }
+
+    @Test
+    fun `a template action fills its placeholders from a computed argument parenthesised`() {
+        val step = ActionStep(
+            action = ActionId("analytics.log"),
+            args = mapOf(
+                eventKey to PropertyValue.Computed(
+                    Expr.Binary(
+                        BinaryOp.Add,
+                        Expr.Ref(RefTarget.State(count)),
+                        Expr.Const(Value.Int32(1)),
+                    ),
+                ),
+            ),
+        )
+
+        assertEquals(
+            """
+            package com.example.app.screens
+
+            import com.example.analytics.Analytics
+
+            public fun onClick() {
+                Analytics.track((state.count + 1))
+            }
+
+            """.trimIndent(),
+            source(sequenceOf(step), specs = intrinsic + analytics),
+        )
+    }
+
     @Test
     fun `a template action refuses a placeholder no argument fills`() {
         val step = ActionStep(action = ActionId("analytics.log"))
