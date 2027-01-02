@@ -1672,13 +1672,26 @@ public class KotlinGenerator<A : Any, T : Any>(
         return KtExpr.Call(KtExpr.Name(name.value), emptyList())
     }
 
+    /**
+     * The parameters worth spelling, with the properties that feed each one.
+     *
+     * A property sitting at its declared default does not count as present
+     * unless the binding says to spell defaults: modifier cases already read
+     * presence that way, and a component case keyed on a defaulted flag
+     * (`asAnnotated = false`) otherwise matches on every node and selects the
+     * variant nobody wrote.
+     */
     private fun keptParams(
         binding: CodegenBinding.ComposeCall,
         node: ResolvedNode,
     ): List<KeptParam> {
         val kept: MutableList<KeptParam> = mutableListOf()
         for (param in binding.params) {
-            val present: List<PropertyKey> = param.from.filter { key -> valueful(node, key) }
+            val present: List<PropertyKey> =
+                param.from.filter { key ->
+                    valueful(node, key) &&
+                        (param.omitWhenDefault.not() || isDefault(node, key).not())
+                }
             if (present.isEmpty()) {
                 val catchAll: Boolean =
                     (param.emit as? ValueEmit.Cases)
