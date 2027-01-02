@@ -961,7 +961,7 @@ public object Inspector {
 
     /** The same spec under another declared hint, for asking the core a narrower question. */
     private fun PropertySpec<*>.withEditor(editor: EditorHints): PropertySpec<*> =
-        PropertySpec(
+        PropertySpec<Any>(
             key = key,
             type = type,
             default = default,
