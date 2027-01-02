@@ -899,12 +899,39 @@ private fun ChoiceArg(
                         open = false
                         onPick(option)
                     },
-                    modifier = Modifier.testTag("$tag:option:${option.label}"),
+                    modifier = Modifier.testTag(optionTag(tag, field.kind, option)),
                 )
             }
         }
     }
 }
+
+/**
+ * The test tag one [ChoiceArg] option carries: the id it writes, never its label.
+ *
+ * A label is presentation — it gains a type suffix, a friendlier spelling, a translation —
+ * and a tag spelled from it breaks every test that names the option the day the words
+ * improve. The state and page ids are what the pick writes, so they are what the tag names,
+ * in the shape the state picker used before the core's options replaced it.
+ */
+private fun optionTag(
+    tag: String,
+    kind: ActionFieldKind,
+    option: ValueOption,
+): String =
+    when (kind) {
+        ActionFieldKind.RememberedValue -> {
+            "$tag:state:${(option.value as? Value.Str)?.v ?: option.label}"
+        }
+
+        ActionFieldKind.Page -> {
+            "$tag:page:${(option.value as? Value.Ref)?.id ?: option.label}"
+        }
+
+        else -> {
+            "$tag:option:${option.label}"
+        }
+    }
 
 /**
  * Dialogs and sheets, linked to this handler in plain words.
