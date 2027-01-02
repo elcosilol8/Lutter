@@ -209,10 +209,8 @@ class ActionEmitterTest {
                 mapOf(PropertyKey("name") to Value.Str("Ada")),
             )
         val target = PropertyValue.Computed(Expr.Ref(RefTarget.State(count)))
-        val step = ActionStep(
-            action = ActionId("list.append"),
-            args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record)),
-        )
+        val args = mapOf(targetKey to target, valueKey to PropertyValue.Const(record))
+        val step = ActionStep(action = ActionId("list.append"), args = args)
 
         val found = mutableListOf<Diagnostic>()
         emitter(intrinsic, HostDecl { null }, found).emit(sequenceOf(step), DiagnosticLocation())
