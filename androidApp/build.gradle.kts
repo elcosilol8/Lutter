@@ -1,6 +1,6 @@
 
 plugins {
-    alias(rootLibs.plugins.android.application)
+    id("com.android.application")
     alias(libs.plugins.paparazzi)
 
     alias(rootLibs.plugins.compose)
