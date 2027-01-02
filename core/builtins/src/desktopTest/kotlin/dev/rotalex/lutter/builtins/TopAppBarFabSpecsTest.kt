@@ -59,7 +59,7 @@ class TopAppBarFabSpecsTest :
 
             val call = TopAppBarSpec.spec.codegen.shouldBeInstanceOf<CodegenBinding.ComposeCall>()
             call.function shouldBe KotlinSymbol("androidx.compose.material3", "TopAppBar")
-            call.params.map { it.name } shouldBe listOf("colors")
+            call.params.map { it.param } shouldBe listOf("colors")
             call.events shouldBe emptyList()
             call.slots.map { it.slot to it.target } shouldBe
                 listOf(

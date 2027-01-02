@@ -35,9 +35,9 @@ internal object RowRenderer : ComponentRenderer {
                 },
             verticalAlignment =
                 when (props[RowSpec.verticalAlignment]) {
-                    "Top" -> androidx.compose.ui.Alignment.Top
+                    "CenterVertically" -> androidx.compose.ui.Alignment.CenterVertically
                     "Bottom" -> androidx.compose.ui.Alignment.Bottom
-                    else -> androidx.compose.ui.Alignment.CenterVertically
+                    else -> androidx.compose.ui.Alignment.Top
                 },
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, RowSpec.children.name) }

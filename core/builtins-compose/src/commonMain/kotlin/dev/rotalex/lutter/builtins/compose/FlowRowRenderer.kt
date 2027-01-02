@@ -37,9 +37,9 @@ internal object FlowRowRenderer : ComponentRenderer {
             maxItemsInEachRow = props[FlowRowSpec.maxItemsInEachRow] ?: Int.MAX_VALUE,
             itemVerticalAlignment =
                 when (props[FlowRowSpec.itemVerticalAlignment]) {
-                    "Top" -> androidx.compose.ui.Alignment.Top
+                    "CenterVertically" -> androidx.compose.ui.Alignment.CenterVertically
                     "Bottom" -> androidx.compose.ui.Alignment.Bottom
-                    else -> androidx.compose.ui.Alignment.CenterVertically
+                    else -> androidx.compose.ui.Alignment.Top
                 },
         ) {
             scope.withScope(ScopeHandle.Row(this)) { RenderSlot(node, FlowRowSpec.children.name) }
